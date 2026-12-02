@@ -13,6 +13,17 @@ describe('bibliografia', () => {
       expect(['pt', 'en', 'es', 'fr', 'it'], key).toContain(s.language);
     }
   });
+
+  it('todo link da Wikipédia aponta para um trecho do autor (ou para a obra) e tem idioma válido', () => {
+    for (const [key, s] of Object.entries(sources)) {
+      for (const [name, links] of Object.entries((s.wikipedia ?? {}) as Record<string, object>)) {
+        if (name !== 'title') expect(String(s.author), `${key}: ${name}`).toContain(name);
+        const langs = Object.keys(links);
+        expect(langs.length, key).toBeGreaterThan(0);
+        for (const l of langs) expect(['pt', 'en', 'es'], `${key}: ${l}`).toContain(l);
+      }
+    }
+  });
 });
 
 describe.each(files.map((f) => [f.file, f] as const))('%s', (_, { body, frontmatter }) => {

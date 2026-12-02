@@ -1,5 +1,5 @@
 ---
-import { sources, abntParts, sourceAnchor } from '../lib/sources';
+import { sources, abntParts, authorParts, sourceAnchor, wikipediaUrl } from '../lib/sources';
 import { getLessons, getSpecies } from '../lib/content';
 import { lessonUrl, speciesUrl } from '../i18n/routes';
 import { useTranslations, type Locale } from '../i18n';
@@ -33,11 +33,31 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   <div class="prose">
     <ul class="references">
       {sorted.map(([key, source]) => {
-        const { author, title, imprint, note, url } = abntParts(source);
+        const { title, imprint, note, url } = abntParts(source);
+        const titleWiki = wikipediaUrl(source.wikipedia?.title, locale);
         const citedIn = citing.filter((c) => c.sources.includes(key));
         return (
           <li id={sourceAnchor(key)}>
-            {author}. <strong>{title}</strong>. {imprint}
+            {authorParts(source, locale).map((p) =>
+              p.href ? (
+                <a href={p.href} class="wiki" title="Wikipedia">
+                  {p.text}
+                </a>
+              ) : (
+                p.text
+              ),
+            )}
+            .{' '}
+            <strong>
+              {titleWiki ? (
+                <a href={titleWiki} class="wiki" title="Wikipedia">
+                  {title}
+                </a>
+              ) : (
+                title
+              )}
+            </strong>
+            . {imprint}
             {note && <span class="muted"> {note}</span>}
             {url && (
               <span>

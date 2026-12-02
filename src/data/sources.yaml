@@ -1,5 +1,7 @@
 # Bibliografia do site. Uma entrada por obra; a chave é usada em <Ref source="..."> e <Quote source="...">.
-# Campos: citation (autor-data ABNT), author, title, subtitle, edition, place, publisher, year, language, note, url.
+# Campos: citation (autor-data ABNT), author, title, subtitle, edition, place, publisher, year, language, note, url,
+# wikipedia (artigos por idioma; a chave é o trecho do autor que vira link, ou `title` para a obra).
+# Só ligue um artigo depois de conferir que é a mesma pessoa (há homônimos: KIMURA, TOMLINSON).
 # Só preencha o que foi conferido na própria obra; deixe o campo de fora se não souber.
 
 noronha2010:
@@ -49,6 +51,10 @@ naka-tecnicas1:
   title: Técnicas del bonsái I
   publisher: Omega
   language: es
+  wikipedia:
+    'NAKA, John Yoshio':
+      pt: John Y. Naka
+      en: John Naka
 
 naka-tecnicas2:
   citation: NAKA, 2006
@@ -57,6 +63,10 @@ naka-tecnicas2:
   publisher: Omega
   year: 2006
   language: es
+  wikipedia:
+    'NAKA, John Yoshio':
+      pt: John Y. Naka
+      en: John Naka
 
 warren2014:
   citation: WARREN, 2014
@@ -193,6 +203,9 @@ kimura-art:
   title: The bonsai art of Kimura
   publisher: Stone Lantern
   language: en
+  wikipedia:
+    'KIMURA, Masahiko':
+      en: Masahiko Kimura (bonsai artist)
 
 kimura-magician2007:
   citation: KIMURA, 2007
@@ -201,6 +214,9 @@ kimura-magician2007:
   publisher: Stone Lantern
   year: 2007
   language: en
+  wikipedia:
+    'KIMURA, Masahiko':
+      en: Masahiko Kimura (bonsai artist)
 
 leal2012:
   citation: LEAL, 2012
@@ -208,6 +224,9 @@ leal2012:
   title: Osamu Hidaka
   year: 2012
   language: pt
+  wikipedia:
+    title:
+      pt: Osamu Hidaka
 
 lesniewicz:
   citation: LESNIEWICZ, [s.d.]a
@@ -283,6 +302,10 @@ naka-satsuki1979:
   title: Bonsai techniques for satsuki
   year: 1979
   language: en
+  wikipedia:
+    'NAKA, John Y.':
+      pt: John Y. Naka
+      en: John Naka
 
 prescott:
   citation: PRESCOTT, [s.d.]
@@ -336,6 +359,9 @@ yoshimura:
   title: The art of bonsai
   publisher: Tuttle
   language: en
+  wikipedia:
+    'YOSHIMURA, Yuji':
+      en: Yuji Yoshimura
 
 zane2003:
   citation: ZANE, 2003
@@ -559,6 +585,10 @@ naka-shari:
   title: Shari
   language: pt
   note: 'Artigo traduzido, em duas partes.'
+  wikipedia:
+    'NAKA, John Yoshio':
+      pt: John Y. Naka
+      en: John Naka
 
 clube-algarve-dicionario:
   citation: CLUBE BONSAI DO ALGARVE, [s.d.]
