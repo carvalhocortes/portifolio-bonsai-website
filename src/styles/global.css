@@ -1,42 +1,60 @@
-@import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/geist';
 
+/*
+ * Sistema visual do Nebari
+ * - Uma largura de página (--page) para todo o site; o texto corrido limita a linha (--measure).
+ * - Tipografia: só Geist. Títulos em 600 com tracking fechado; texto em 400.
+ * - Cor: neutros levemente esverdeados + musgo como única cor de destaque.
+ * - Cantos: 8px em controles (botões, campos, pílulas de filtro), 12px em cartões e imagens.
+ */
 :root {
-  /* Paleta Nebari */
-  --moss: #4f6b3a;
-  --bark: #6b4a2f;
-  --terracotta: #b8613a;
-  --paper: #f6f2ea;
-  --ink: #1f2a1c;
+  --moss: #3f6b3a;
+  --moss-strong: #2f5229;
+  --moss-soft: #e6eee2;
 
-  --bg: var(--paper);
-  --bg-muted: #ede7db;
-  --text: var(--ink);
-  --text-muted: #4c5647;
-  --line: #d9d1c1;
+  --bg: #f7f8f5;
+  --surface: #ffffff;
+  --surface-muted: #eef1eb;
+  --text: #17201a;
+  --text-muted: #4d5a50;
+  --text-faint: #6b776d;
+  --line: #dde3da;
   --primary: var(--moss);
-  --accent: var(--terracotta);
-  --link: #3e5a2b;
+  --primary-strong: var(--moss-strong);
+  --primary-soft: var(--moss-soft);
+  --link: var(--moss-strong);
+  /* compatibilidade com componentes antigos */
+  --accent: var(--moss);
+  --bg-muted: var(--surface-muted);
 
-  --font-heading: 'Fraunces Variable', Georgia, serif;
+  --font-heading: 'Geist Variable', system-ui, sans-serif;
   --font-body: 'Geist Variable', system-ui, sans-serif;
-  --width: 72rem;
-  --width-prose: 42rem;
-  --radius: 10px;
+
+  --page: 80rem;
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --measure: 44rem;
+  --width: var(--page);
+  --width-prose: var(--measure);
+  --radius-control: 8px;
+  --radius: 12px;
+  --header-h: 4rem;
 
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141a12;
-    --bg-muted: #1d251a;
-    --text: #ebe6da;
-    --text-muted: #b5b9a8;
-    --line: #313b2c;
-    --primary: #9db57f;
-    --accent: #d98a62;
-    --link: #b3cc93;
+    --bg: #101511;
+    --surface: #161d17;
+    --surface-muted: #1c241d;
+    --text: #e8ede6;
+    --text-muted: #aab5ab;
+    --text-faint: #87938a;
+    --line: #2a332b;
+    --primary: #8fbf84;
+    --primary-strong: #a9d39e;
+    --primary-soft: #223024;
+    --link: #a9d39e;
   }
 }
 
@@ -48,6 +66,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
 body {
@@ -57,39 +76,49 @@ body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-heading);
-  font-weight: 500;
-  line-height: 1.2;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  letter-spacing: -0.035em;
   margin: 0 0 1rem;
 }
 
 h2 {
-  font-size: 1.6rem;
-  margin: 2.5rem 0 0.75rem;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  margin: 2.75rem 0 0.75rem;
 }
 
 h3 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   margin: 2rem 0 0.5rem;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 a {
   color: var(--link);
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--primary);
+  text-decoration-thickness: 2px;
 }
 
 img {
@@ -98,7 +127,7 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -110,43 +139,154 @@ img {
 .skip-link:focus {
   left: 1rem;
   top: 1rem;
-  background: var(--bg);
+  background: var(--surface);
   padding: 0.5rem 1rem;
-  z-index: 10;
+  z-index: 30;
 }
 
+/* Contêiner único do site */
 .container {
-  max-width: var(--width);
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 var(--gutter);
 }
 
 .prose {
-  max-width: var(--width-prose);
+  max-width: var(--measure);
 }
 
-.prose p,
-.prose li {
-  text-wrap: pretty;
+.page-top {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
 }
 
-.eyebrow {
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary);
-  margin: 0 0 0.5rem;
+.lead {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 40rem;
 }
 
 .muted {
   color: var(--text-muted);
 }
 
-.page-top {
-  padding-top: 3rem;
+/* Cabeçalho de página: título + descrição, mesma largura em todas as páginas */
+.page-header {
+  padding: clamp(2rem, 5vw, 3.5rem) 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2rem;
 }
 
-.lead {
-  font-size: 1.2rem;
+.page-header h1 {
+  margin-bottom: 0.6rem;
+}
+
+.page-header p {
+  margin: 0;
+  max-width: 42rem;
   color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* Trilha de navegação (breadcrumb) */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--text-faint);
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 0.4rem;
+  color: var(--line);
+}
+
+.crumbs a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* Botões: um estilo primário e um secundário para o site inteiro */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.button:hover {
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
+  color: var(--bg);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--primary-strong);
+}
+
+.button.secondary:hover {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+/* Layout com barras laterais (lições e páginas de texto) */
+.with-sidebars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  .with-sidebars {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 80rem) {
+  .with-sidebars {
+    grid-template-columns: 15rem minmax(0, var(--measure)) 13rem;
+    justify-content: space-between;
+  }
+}
+
+.sticky-aside {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  align-self: start;
+  max-height: calc(100dvh - var(--header-h) - 3rem);
+  overflow-y: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

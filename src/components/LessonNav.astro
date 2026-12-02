@@ -1,0 +1,144 @@
+---
+/** Barra lateral da lição: as lições do mesmo nível, com a atual destacada, e os outros níveis. */
+import { levels } from '../lib/taxonomy';
+import { getLessons } from '../lib/content';
+import { lessonUrl, pageUrl } from '../i18n/routes';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  level: (typeof levels)[number];
+  currentKey: string;
+}
+const { locale, level, currentKey } = Astro.props;
+const t = useTranslations(locale);
+const all = await getLessons(locale);
+const inLevel = all.filter((l) => l.lesson.data.level === level);
+const firstOf = (lv: string) => all.find((l) => l.lesson.data.level === lv);
+---
+
+<nav class="lesson-nav" aria-label={t('lesson.levelLessons')}>
+  <details data-lesson-nav>
+    <summary>{t(`level.${level}` as MessageKey)}</summary>
+    <ol>
+      {inLevel.map(({ lesson, slug }) => (
+        <li>
+          <a
+            href={lessonUrl(locale, slug)}
+            aria-current={lesson.data.key === currentKey ? 'page' : undefined}
+          >
+            <span class="n">{lesson.data.order}</span>
+            <span>{lesson.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </details>
+  <p class="others">
+    {levels
+      .filter((lv) => lv !== level)
+      .map((lv) => {
+        const first = firstOf(lv);
+        return first ? (
+          <a href={lessonUrl(locale, first.slug)}>{t(`level.${lv}` as MessageKey)}</a>
+        ) : null;
+      })}
+    <a href={pageUrl(locale, 'path')}>{t('lesson.allLevels')}</a>
+  </p>
+</nav>
+
+<script>
+  // Na tela larga a lista fica sempre aberta; no celular começa fechada para não empurrar a lição.
+  const wide = window.matchMedia('(min-width: 64rem)');
+  const sync = () =>
+    document.querySelectorAll<HTMLDetailsElement>('[data-lesson-nav]').forEach((d) => {
+      d.open = wide.matches;
+    });
+  sync();
+  wide.addEventListener('change', sync);
+</script>
+
+<style>
+  .lesson-nav {
+    font-size: 0.93rem;
+  }
+  summary {
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    cursor: pointer;
+    list-style: none;
+    margin-bottom: 0.5rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.1rem;
+  }
+  ol a {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    gap: 0.25rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius-control);
+    color: var(--text-muted);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+  ol a:hover {
+    background: var(--surface-muted);
+    color: var(--text);
+  }
+  ol a[aria-current='page'] {
+    background: var(--primary-soft);
+    color: var(--primary-strong);
+    font-weight: 600;
+  }
+  .n {
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  [aria-current='page'] .n {
+    color: inherit;
+  }
+  .others {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 1.25rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .others a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .others a:hover {
+    color: var(--primary);
+  }
+  /* Abaixo de 1024px a lista vira um bloco recolhível no topo da lição */
+  @media (max-width: 63.99rem) {
+    .lesson-nav {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+    }
+    details:not([open]) summary {
+      margin-bottom: 0;
+    }
+    summary::after {
+      content: ' +';
+    }
+    details[open] summary::after {
+      content: ' −';
+    }
+  }
+</style>

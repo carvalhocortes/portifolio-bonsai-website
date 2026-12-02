@@ -24,119 +24,154 @@ const d = species.data;
 const portrait = speciesImage(d.key);
 ---
 
-<article class="container" data-pagefind-body>
-  <header class="prose page-top">
-    <p class="eyebrow">
-      <a href={pageUrl(locale, 'species')}>{t('species.title')}</a>
-    </p>
+<div class="container species">
+  <header class="species-header">
+    <ol class="crumbs">
+      <li>
+        <a href={pageUrl(locale, 'species')}>{t('species.title')}</a>
+      </li>
+      <li aria-current="page">{d.commonName}</li>
+    </ol>
     <h1>{d.commonName}</h1>
     <p class="scientific">
-      <em>{d.scientificName}</em>
+      <em>{d.scientificName}</em> · {d.family}
     </p>
     <p class="lead">{d.description}</p>
     {isFallback && <TranslationNotice locale={locale} />}
   </header>
 
-  <div class="prose">
-    {portrait && (
-      <figure class="portrait">
-        <Image src={portrait} alt={`${d.commonName} (${d.scientificName})`} width={720} />
-      </figure>
-    )}
-    <dl class="facts">
-      <div>
-        <dt>{t('species.family')}</dt>
-        <dd>{d.family}</dd>
+  <div class="layout">
+    <aside class="side">
+      <div class="sticky-aside">
+        {portrait && (
+          <Image
+            class="portrait"
+            src={portrait}
+            alt={`${d.commonName} (${d.scientificName})`}
+            widths={[360, 560, 720]}
+            sizes="(min-width: 64rem) 22rem, 100vw"
+          />
+        )}
+        <dl class="facts">
+          {d.synonyms.length > 0 && (
+            <div>
+              <dt>{t('species.synonyms')}</dt>
+              <dd>
+                <em>{d.synonyms.join(', ')}</em>
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt>{t('species.origin')}</dt>
+            <dd>{d.native ? t('species.native') : t('species.exotic')}</dd>
+          </div>
+          <div>
+            <dt>{t('species.light')}</dt>
+            <dd>{t(`light.${d.light}` as MessageKey)}</dd>
+          </div>
+          <div>
+            <dt>{t('species.difficulty')}</dt>
+            <dd>{t(`difficulty.${d.difficulty}` as MessageKey)}</dd>
+          </div>
+          <div class="wide">
+            <dt>{t('species.zonesGood')}</dt>
+            <dd>
+              <ZoneBadges locale={locale} zones={d.zones.good} />
+            </dd>
+          </div>
+          {d.zones.careful.length > 0 && (
+            <div class="wide">
+              <dt>{t('species.zonesCareful')}</dt>
+              <dd>
+                <ZoneBadges locale={locale} zones={d.zones.careful} tone="careful" />
+              </dd>
+            </div>
+          )}
+          {d.zones.poor.length > 0 && (
+            <div class="wide">
+              <dt>{t('species.zonesPoor')}</dt>
+              <dd>
+                <ZoneBadges locale={locale} zones={d.zones.poor} tone="poor" />
+              </dd>
+            </div>
+          )}
+        </dl>
       </div>
-      {d.synonyms.length > 0 && (
-        <div>
-          <dt>{t('species.synonyms')}</dt>
-          <dd>
-            <em>{d.synonyms.join(', ')}</em>
-          </dd>
-        </div>
-      )}
-      <div>
-        <dt>{t('species.origin')}</dt>
-        <dd>{d.native ? t('species.native') : t('species.exotic')}</dd>
-      </div>
-      <div>
-        <dt>{t('species.light')}</dt>
-        <dd>{t(`light.${d.light}` as MessageKey)}</dd>
-      </div>
-      <div>
-        <dt>{t('species.difficulty')}</dt>
-        <dd>{t(`difficulty.${d.difficulty}` as MessageKey)}</dd>
-      </div>
-      <div>
-        <dt>{t('species.zonesGood')}</dt>
-        <dd>
-          <ZoneBadges locale={locale} zones={d.zones.good} />
-        </dd>
-      </div>
-      {d.zones.careful.length > 0 && (
-        <div>
-          <dt>{t('species.zonesCareful')}</dt>
-          <dd>
-            <ZoneBadges locale={locale} zones={d.zones.careful} tone="careful" />
-          </dd>
-        </div>
-      )}
-      {d.zones.poor.length > 0 && (
-        <div>
-          <dt>{t('species.zonesPoor')}</dt>
-          <dd>
-            <ZoneBadges locale={locale} zones={d.zones.poor} tone="poor" />
-          </dd>
-        </div>
-      )}
-    </dl>
-    <RegionalNotice />
-    <Content components={mdxComponents} />
-    <Comments locale={locale} term={`species:${d.key}`} />
-    <AskForm locale={locale} subject={d.commonName} />
+    </aside>
+
+    <article class="prose" data-pagefind-body>
+      <RegionalNotice />
+      <Content components={mdxComponents} />
+      <Comments locale={locale} term={`species:${d.key}`} />
+      <AskForm locale={locale} subject={d.commonName} />
+    </article>
   </div>
-</article>
+</div>
 
 <style>
-  .portrait {
-    margin: 0 0 1.5rem;
+  .species-header {
+    padding: clamp(1.5rem, 4vw, 3rem) 0 1.5rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 2rem;
   }
-  .portrait :global(img) {
-    display: block;
-    width: 100%;
-    border-radius: var(--radius);
-  }
-  .portrait figcaption {
-    font-size: 0.85rem;
-    font-style: italic;
-    color: var(--text-muted);
-    margin-top: 0.4rem;
-  }
-  .eyebrow a {
-    color: inherit;
+  .species-header h1 {
+    margin-bottom: 0.2rem;
   }
   .scientific {
-    margin-top: -0.75rem;
+    margin: 0 0 0.75rem;
     color: var(--text-muted);
     font-size: 1.1rem;
   }
+  .layout {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 64rem) {
+    .layout {
+      grid-template-columns: minmax(0, var(--measure)) 22rem;
+      justify-content: space-between;
+    }
+    .side {
+      order: 2;
+    }
+  }
+  .side :global(.portrait) {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+  }
   .facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    gap: 0.75rem 1.5rem;
-    padding: 1rem 1.2rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 1rem;
+    margin: 0;
+    padding: 1rem 1.1rem;
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    margin: 0 0 1.5rem;
+  }
+  .facts .wide {
+    grid-column: 1 / -1;
   }
   dt {
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--primary);
+    font-size: 0.8rem;
+    color: var(--text-faint);
   }
   dd {
     margin: 0.1rem 0 0;
+    font-weight: 500;
+  }
+  @media (max-width: 63.99rem) {
+    .side .sticky-aside {
+      position: static;
+      max-height: none;
+    }
+    .side :global(.portrait) {
+      max-width: 26rem;
+    }
+  }
+  article > :global(:first-child) {
+    margin-top: 0;
   }
 </style>

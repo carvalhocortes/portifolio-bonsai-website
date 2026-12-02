@@ -1,9 +1,10 @@
 ---
 import { render } from 'astro:content';
+import Toc from '../components/Toc.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
 import { mdxComponents } from '../components/mdx';
 import type { ContentPage } from '../lib/content';
-import type { Locale } from '../i18n';
+import { useTranslations, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -11,13 +12,48 @@ interface Props {
   isFallback: boolean;
 }
 const { locale, page, isFallback } = Astro.props;
-const { Content } = await render(page);
+const t = useTranslations(locale);
+const { Content, headings } = await render(page);
+const hasToc = headings.filter((h) => h.depth === 2).length > 1;
 ---
 
-<article class="container prose" data-pagefind-body>
-  <header class="page-top">
+<div class="container">
+  <header class="page-header">
     <h1>{page.data.title}</h1>
+    <p>{page.data.description}</p>
     {isFallback && <TranslationNotice locale={locale} />}
   </header>
-  <Content components={mdxComponents} />
-</article>
+  <div class:list={['text-page', { 'has-toc': hasToc }]}>
+    {hasToc && (
+      <aside>
+        <div class="sticky-aside">
+          <Toc headings={headings} label={t('page.toc')} />
+        </div>
+      </aside>
+    )}
+    <article class="prose" data-pagefind-body>
+      <Content components={mdxComponents} />
+    </article>
+  </div>
+</div>
+
+<style>
+  .text-page.has-toc {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 64rem) {
+    .text-page.has-toc {
+      grid-template-columns: 15rem minmax(0, var(--measure));
+      gap: 4rem;
+    }
+  }
+  @media (max-width: 63.99rem) {
+    aside {
+      display: none;
+    }
+  }
+  article > :global(:first-child) {
+    margin-top: 0;
+  }
+</style>

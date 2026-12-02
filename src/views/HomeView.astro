@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import hero from '../assets/generated/IMG-001.jpg';
-import RegionalNotice from '../components/RegionalNotice.astro';
 import { levels } from '../lib/taxonomy';
+import { getLessons, getSpecies } from '../lib/content';
+import { speciesImage } from '../lib/speciesImages';
+import { lessonUrl, pageUrl, speciesUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
-import { pageUrl } from '../i18n/routes';
 
 interface Props {
   locale: Locale;
@@ -12,137 +13,270 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const pathUrl = pageUrl(locale, 'path');
+const lessons = await getLessons(locale);
+const featured = (await getSpecies(locale))
+  .filter((s) => speciesImage(s.species.data.key))
+  .sort((a, b) => Number(b.species.data.native) - Number(a.species.data.native))
+  .slice(0, 4);
 ---
 
 <section class="container hero">
   <div class="hero-text">
     <h1>{t('home.title')}</h1>
-    <p class="lead prose">{t('home.text')}</p>
+    <p class="lead">{t('home.text')}</p>
     <div class="actions">
       <a class="button" href={pageUrl(locale, 'start')}>
-        {t('home.ctaStart')} →
+        {t('home.ctaStart')}
       </a>
       <a class="button secondary" href={pathUrl}>
-        {t('home.cta')}
+        {t('nav.path')}
       </a>
     </div>
   </div>
-  <figure class="hero-image">
-    <Image
-      src={hero}
-      alt={t('home.imageAlt')}
-      widths={[480, 800, 1200]}
-      sizes="(max-width: 48rem) 100vw, 50vw"
-      loading="eager"
-    />
-  </figure>
+  <Image
+    class="hero-image"
+    src={hero}
+    alt={t('home.imageAlt')}
+    widths={[560, 900, 1300]}
+    sizes="(min-width: 64rem) 55vw, 100vw"
+    loading="eager"
+  />
 </section>
 
-<section class="container">
+<section class="container levels">
   <h2>{t('home.levels')}</h2>
-  <ol class="levels">
-    {levels.map((level, i) => (
+  <div class="rows">
+    {levels.map((level) => {
+      const inLevel = lessons.filter((l) => l.lesson.data.level === level);
+      return (
+        <div class="row">
+          <div class="row-head">
+            <h3>
+              <a href={`${pathUrl}#${level}`}>{t(`level.${level}` as MessageKey)}</a>
+            </h3>
+            <p>{t(`level.${level}.text` as MessageKey)}</p>
+            <span class="count">
+              {inLevel.length} {t('path.lessonsCount')}
+            </span>
+          </div>
+          <ol class="first-lessons">
+            {inLevel.slice(0, 4).map(({ lesson, slug }) => (
+              <li>
+                <a href={lessonUrl(locale, slug)}>
+                  <span class="n">{lesson.data.order}</span>
+                  {lesson.data.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<section class="container species">
+  <div class="section-head">
+    <h2>{t('home.featuredSpecies')}</h2>
+    <a href={pageUrl(locale, 'species')}>{t('home.allSpecies')} →</a>
+  </div>
+  <ul class="species-grid">
+    {featured.map(({ species, slug }) => (
       <li>
-        <a href={`${pathUrl}#${level}`}>
-          <span class="number">{i + 1}</span>
-          <strong>{t(`level.${level}` as MessageKey)}</strong>
-          <span class="muted">{t(`level.${level}.text` as MessageKey)}</span>
+        <a href={speciesUrl(locale, slug)}>
+          <Image
+            src={speciesImage(species.data.key)!}
+            alt=""
+            widths={[320, 480]}
+            sizes="(min-width: 64rem) 20vw, 50vw"
+          />
+          <span class="name">{species.data.commonName}</span>
+          <em>{species.data.scientificName}</em>
         </a>
       </li>
     ))}
-  </ol>
-  <div class="prose">
-    <RegionalNotice />
+  </ul>
+</section>
+
+<section class="container">
+  <div class="start-band">
+    <div>
+      <h2>{t('home.startTitle')}</h2>
+      <p>{t('home.startText')}</p>
+    </div>
+    <a class="button" href={pageUrl(locale, 'start')}>
+      {t('home.ctaStart')}
+    </a>
   </div>
 </section>
 
 <style>
   .hero {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 2.5rem;
+    gap: 2rem;
     align-items: center;
-    padding-block: 4rem 2rem;
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4.5rem);
   }
-  .hero-image {
-    margin: 0;
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 3.5rem;
+    }
   }
-  .hero-image :global(img) {
-    display: block;
+  .hero h1 {
+    font-size: clamp(2.4rem, 4.6vw, 3.75rem);
+    margin-bottom: 1.1rem;
+  }
+  .hero :global(.hero-image) {
     width: 100%;
     height: auto;
     border-radius: var(--radius);
-  }
-  .hero-image figcaption {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    margin-top: 0.3rem;
-    text-align: right;
-  }
-  .button {
-    display: inline-block;
-    margin-top: 0.5rem;
-    background: var(--primary);
-    color: var(--bg);
-    padding: 0.7rem 1.3rem;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 500;
+    display: block;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 0.5rem;
+    margin-top: 1.75rem;
   }
-  .button.secondary {
-    background: transparent;
-    color: var(--primary);
-    border: 1px solid var(--primary);
-  }
-  .button:hover {
-    background: var(--accent);
-    color: var(--bg);
+
+  .levels h2,
+  .section-head h2 {
+    margin-top: 0;
   }
   .levels {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1rem;
+    padding-block: 1rem 3rem;
   }
-  .levels a {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    height: 100%;
-    padding: 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+  .rows {
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    gap: 1rem 3rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 56rem) {
+    .row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+  .row-head h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.5rem;
+  }
+  .row-head h3 a {
     color: var(--text);
     text-decoration: none;
   }
-  .levels a:hover {
-    border-color: var(--accent);
+  .row-head h3 a:hover {
+    color: var(--primary);
   }
-  .number {
-    font-family: var(--font-heading);
-    font-size: 2rem;
-    color: var(--accent);
-    line-height: 1;
+  .row-head p {
+    margin: 0 0 0.5rem;
+    color: var(--text-muted);
   }
-  strong {
-    font-family: var(--font-heading);
-    font-weight: 500;
-    font-size: 1.3rem;
+  .count {
+    font-size: 0.85rem;
+    color: var(--text-faint);
   }
-  @media (max-width: 40rem) {
-    .hero {
-      grid-template-columns: 1fr;
-      padding-top: 2rem;
+  .first-lessons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0.5rem;
+  }
+  .first-lessons a {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+  .first-lessons a:hover {
+    border-color: var(--primary);
+  }
+  .n {
+    color: var(--primary);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .species {
+    padding-block: 1rem 3rem;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .section-head a {
+    white-space: nowrap;
+  }
+  .species-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @media (min-width: 56rem) {
+    .species-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-    .hero-image {
-      order: -1;
-    }
+  }
+  .species-grid a {
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .species-grid :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 0.6rem;
+    transition: transform 0.3s ease;
+  }
+  .species-grid a:hover :global(img) {
+    transform: translateY(-3px);
+  }
+  .name {
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .species-grid em {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .start-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: var(--radius);
+    background: var(--primary-soft);
+  }
+  .start-band h2 {
+    margin: 0 0 0.4rem;
+  }
+  .start-band p {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--text-muted);
   }
 </style>

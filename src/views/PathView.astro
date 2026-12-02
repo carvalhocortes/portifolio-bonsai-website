@@ -13,25 +13,38 @@ const lessons = await getLessons(locale);
 ---
 
 <div class="container">
-  <header class="prose page-top">
+  <header class="page-header">
     <h1>{t('path.title')}</h1>
-    <p class="muted">{t('path.intro')}</p>
+    <p>{t('path.intro')}</p>
   </header>
+
+  <nav class="jump" aria-label={t('path.title')}>
+    {levels.map((level) => (
+      <a href={`#${level}`}>
+        {t(`level.${level}` as MessageKey)}{' '}
+        <span>{lessons.filter((l) => l.lesson.data.level === level).length}</span>
+      </a>
+    ))}
+  </nav>
 
   {levels.map((level) => {
     const inLevel = lessons.filter((l) => l.lesson.data.level === level);
     return (
-      <section id={level}>
-        <h2>{t(`level.${level}` as MessageKey)}</h2>
+      <section id={level} class="level">
+        <div class="level-head">
+          <h2>{t(`level.${level}` as MessageKey)}</h2>
+          <p>{t(`level.${level}.text` as MessageKey)}</p>
+        </div>
         {inLevel.length === 0 ? (
           <p class="muted">{t('path.comingSoon')}</p>
         ) : (
-          <ol class="lessons">
+          <ol class="grid">
             {inLevel.map(({ lesson, slug, minutes }) => (
               <li>
                 <a href={lessonUrl(locale, slug)}>
+                  <span class="n">{lesson.data.order}</span>
                   <span class="title">{lesson.data.title}</span>
-                  <span class="muted">{lesson.data.description}</span>
+                  <span class="desc">{lesson.data.description}</span>
                   <span class="meta">
                     {minutes} {t('path.minutes')}
                   </span>
@@ -46,32 +59,91 @@ const lessons = await getLessons(locale);
 </div>
 
 <style>
-  .lessons {
-    padding-left: 1.4rem;
-    max-width: var(--width-prose);
-  }
-  .lessons li {
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     margin-bottom: 1rem;
   }
-  .lessons li::marker {
-    color: var(--accent);
-    font-family: var(--font-heading);
-  }
-  .lessons a {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
+  .jump a {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--surface);
     color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .jump a:hover {
+    border-color: var(--primary);
+  }
+  .jump span {
+    color: var(--text-faint);
+    font-weight: 400;
+    margin-left: 0.25rem;
+  }
+  .level {
+    padding-top: 1.5rem;
+  }
+  .level-head {
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .level-head h2 {
+    margin: 1rem 0 0;
+  }
+  .level-head p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+  }
+  .grid a {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 0.5rem;
+    height: 100%;
+    padding: 1.1rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+  .grid a:hover {
+    border-color: var(--primary);
+  }
+  .n {
+    grid-row: 1 / 4;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
   }
   .title {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.3;
   }
-  a:hover .title {
-    color: var(--accent);
+  .desc {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.5;
+    margin-top: 0.3rem;
   }
   .meta {
-    font-size: 0.8rem;
-    color: var(--primary);
+    margin-top: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--text-faint);
   }
 </style>

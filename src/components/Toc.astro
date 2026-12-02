@@ -1,0 +1,56 @@
+---
+/** "Nesta lição" / "Nesta página": links para os subtítulos (h2) do texto. */
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  label: string;
+}
+const { headings, label } = Astro.props;
+const items = headings.filter((h) => h.depth === 2);
+---
+
+{items.length > 1 && (
+  <nav class="toc" aria-label={label}>
+    <p class="label">{label}</p>
+    <ul>
+      {items.map((h) => (
+        <li>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .toc {
+    font-size: 0.88rem;
+    border-left: 1px solid var(--line);
+    padding-left: 1rem;
+  }
+  .label {
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin: 0 0 0.6rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+    line-height: 1.35;
+    display: block;
+  }
+  a:hover {
+    color: var(--primary);
+  }
+</style>

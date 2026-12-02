@@ -11,35 +11,37 @@ const terms = glossaryFor(locale);
 const termByKey = Object.fromEntries(terms.map((x) => [x.key, x.term]));
 ---
 
-<div class="container prose" data-pagefind-body>
-  <header class="page-top">
+<div class="container" data-pagefind-body>
+  <header class="page-header">
     <h1>{t('glossary.title')}</h1>
-    <p class="muted">{t('glossary.intro')}</p>
+    <p>{t('glossary.intro')}</p>
   </header>
-  <dl class="glossary">
-    {terms.map((x) => (
-      <div id={glossaryAnchor(x.key)}>
-        <dt>
-          {x.term}
-          {x.japanese && x.japanese !== x.term && <span class="jp"> · {x.japanese}</span>}
-        </dt>
-        <dd>
-          {x.definition}
-          {x.related.length > 0 && (
-            <span class="related">
-              {' → '}
-              {x.related.map((k, i) => (
-                <>
-                  {i > 0 && ', '}
-                  <a href={`#${glossaryAnchor(k)}`}>{termByKey[k] ?? k}</a>
-                </>
-              ))}
-            </span>
-          )}
-        </dd>
-      </div>
-    ))}
-  </dl>
+  <div class="prose">
+    <dl class="glossary">
+      {terms.map((x) => (
+        <div id={glossaryAnchor(x.key)}>
+          <dt>
+            {x.term}
+            {x.japanese && x.japanese !== x.term && <span class="jp"> · {x.japanese}</span>}
+          </dt>
+          <dd>
+            {x.definition}
+            {x.related.length > 0 && (
+              <span class="related">
+                {' → '}
+                {x.related.map((k, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={`#${glossaryAnchor(k)}`}>{termByKey[k] ?? k}</a>
+                  </>
+                ))}
+              </span>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
 </div>
 
 <style>

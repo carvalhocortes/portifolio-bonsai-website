@@ -7,5 +7,6 @@
   do celular (`public/apple-touch-icon.png`, 180 px) e foto de perfil (`public/icon-512.png`).
 - **Referências:** `LOGO-A-referencia.jpg` e `LOGO-B-referencia.jpg` são as imagens geradas no Nano Banana que serviram
   de base para o desenho em SVG.
-- **Cores:** musgo `#4F6B3A`, casca `#6B4A2F`, terracota `#B8613A`, papel `#F6F2EA`, tinta `#1F2A1C`.
-- **Fontes:** Fraunces (títulos e nome) e Geist (texto).
+- **Cores (site):** musgo `#3F6B3A` como única cor de destaque, fundo `#F7F8F5`, texto `#17201A` (detalhes em
+  `src/styles/global.css`). O ícone em círculo mantém o musgo `#4F6B3A`.
+- **Fonte:** Geist em todo o site e nas imagens geradas (ver ADR 0012).

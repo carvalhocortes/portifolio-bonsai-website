@@ -167,6 +167,19 @@ const en: LocaleDefinition = {
     'home.ctaStart': 'Start here',
     'nav.menu': 'Main menu',
     'nav.footer': 'Footer links',
+    'lesson.toc': 'In this lesson',
+    'lesson.prev': 'Previous',
+    'lesson.next': 'Next',
+    'lesson.levelLessons': 'Lessons in this level',
+    'lesson.allLevels': 'All levels',
+    'page.toc': 'On this page',
+    'home.featuredSpecies': 'Species to start with',
+    'home.allSpecies': 'See all species',
+    'home.startTitle': 'Not sure where to start?',
+    'home.startText':
+      'Answer two questions and get the right species for your climate and the first lessons.',
+    'path.lessonsCount': 'lessons',
+    'path.startLevel': 'Start this level',
   },
 };
 
