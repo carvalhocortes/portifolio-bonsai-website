@@ -2,6 +2,9 @@
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import { speciesImage } from '../lib/speciesImages';
+import { bookPhoto } from '../lib/bookPhotos';
+import { getSource } from '../lib/sources';
+import Ref from '../components/Ref.astro';
 import AskForm from '../components/AskForm.astro';
 import Comments from '../components/Comments.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
@@ -22,6 +25,8 @@ const t = useTranslations(locale);
 const { Content } = await render(species);
 const d = species.data;
 const portrait = speciesImage(d.key);
+const fromBook = bookPhoto(d.key);
+const bookTitle = fromBook ? getSource(fromBook.source).title : '';
 ---
 
 <div class="container species">
@@ -96,6 +101,20 @@ const portrait = speciesImage(d.key);
             </div>
           )}
         </dl>
+        {fromBook && (
+          <figure class="book-photo">
+            <Image
+              src={fromBook.image}
+              alt={`${d.commonName}: ${t('species.bookPhoto')} ${bookTitle}`}
+              widths={[360, 640]}
+              sizes="(min-width: 64rem) 20rem, 100vw"
+            />
+            <figcaption>
+              {t('species.bookPhoto')} <em>{bookTitle}</em>{' '}
+              <Ref source={fromBook.source} page={fromBook.page} />
+            </figcaption>
+          </figure>
+        )}
       </div>
     </aside>
 
@@ -141,6 +160,22 @@ const portrait = speciesImage(d.key);
   .facts .wide {
     grid-column: 1 / -1;
   }
+  .book-photo {
+    margin: 1rem 0 0;
+  }
+  .book-photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    background: #fff;
+  }
+  .book-photo figcaption {
+    margin-top: 0.45rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
   dt {
     font-size: 0.8rem;
     color: var(--text-faint);
@@ -149,11 +184,12 @@ const portrait = speciesImage(d.key);
     margin: 0.1rem 0 0;
     font-weight: 500;
   }
+  /* Retrato, dados e foto do livro passam da altura da tela: a coluna rola com a página. */
+  .side .sticky-aside {
+    position: static;
+    max-height: none;
+  }
   @media (max-width: 63.99rem) {
-    .side .sticky-aside {
-      position: static;
-      max-height: none;
-    }
     .side :global(.portrait) {
       max-width: 26rem;
     }

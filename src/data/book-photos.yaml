@@ -1,0 +1,64 @@
+# Fotos das espécies tiradas das obras do acervo (uma por espécie), recortadas da página citada.
+# A imagem fica em src/assets/book-photos/<key>.jpg; `source` é uma chave de sources.yaml e `page` a página impressa.
+# Sem foto aproveitável nas obras: aroeira, figueira-branca, ipê, juazeiro, pau-ferro, pithecellobium, tamarindo,
+# ácer e resedá (nestes dois, o texto do livro contorna a árvore e não dá para recortar limpo).
+
+acerola:
+  source: lesniewicz-interieur
+azalea:
+  source: callaham-satsuki
+  page: 14
+black-olive:
+  source: morris-bbg
+  page: 34
+black-pine:
+  source: schoech-pines
+  page: 106
+bougainvillea:
+  source: morris-bbg
+  page: 33
+boxwood:
+  source: morris-bbg
+  page: 38
+calliandra:
+  source: casadois
+  page: 79
+carmona:
+  source: mistral-carmona
+chinese-elm:
+  source: morris-bbg
+  page: 78
+ficus-microcarpa:
+  source: meislik
+  page: 31
+jaboticaba:
+  source: casadois
+  page: 83
+juniper:
+  source: schoech-junipers
+olive:
+  source: lewis-survival
+  page: 120
+orange-jasmine:
+  source: lewis-survival
+  page: 114
+pomegranate:
+  source: lewis-survival
+  page: 138
+portulacaria:
+  source: busch
+  page: 41
+privet:
+  source: lewis-survival
+  page: 110
+rio-grande-cherry:
+  source: noronha2010
+  page: 164
+sageretia:
+  source: lewis-survival
+  page: 144
+serissa:
+  source: mistral-serissa
+surinam-cherry:
+  source: leal2012
+  page: 45

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { collections, readCollection, readSources, readYaml } from './helpers';
 
 const sources = readSources();
@@ -71,5 +73,15 @@ describe('referências nos dados', () => {
       ),
     ];
     for (const key of keys) expect(sources, `obra "${key}"`).toHaveProperty(key as string);
+  });
+});
+
+describe('fotos das obras nas fichas', () => {
+  const photos = readYaml('book-photos.yaml') as Record<string, { source: string; page?: number }>;
+  const speciesKeys = new Set(readCollection('species').map((f) => String(f.frontmatter.key)));
+  it.each(Object.entries(photos))('%s tem ficha, obra cadastrada e imagem', (key, photo) => {
+    expect(speciesKeys.has(key), key).toBe(true);
+    expect(sources[photo.source], photo.source).toBeTruthy();
+    expect(existsSync(join(process.cwd(), 'src/assets/book-photos', `${key}.jpg`)), key).toBe(true);
   });
 });
