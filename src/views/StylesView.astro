@@ -25,7 +25,7 @@ const glossaryUrl = pageUrl(locale, 'glossary');
     {list.map((s) => (
       <li id={s.key}>
         <div class="diagram">
-          <StyleDiagram style={s.key} size={140} title={s.name} />
+          <StyleDiagram style={s.key} size={110} title={s.name} />
         </div>
         <div>
           <h2>{s.name}</h2>
@@ -50,14 +50,14 @@ const glossaryUrl = pageUrl(locale, 'glossary');
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr));
     gap: 1.25rem;
   }
   .styles li {
     display: grid;
-    grid-template-columns: 140px 1fr;
-    gap: 1rem;
-    padding: 1rem;
+    grid-template-columns: 110px 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
@@ -86,9 +86,16 @@ const glossaryUrl = pageUrl(locale, 'glossary');
     font-size: 0.85rem;
     margin-top: 1.5rem;
   }
-  @media (max-width: 30rem) {
-    .styles li {
+  @media (max-width: 34rem) {
+    .styles {
       grid-template-columns: 1fr;
+    }
+    .styles li {
+      grid-template-columns: 80px 1fr;
+    }
+    .diagram :global(svg) {
+      width: 80px;
+      height: 80px;
     }
   }
 </style>
