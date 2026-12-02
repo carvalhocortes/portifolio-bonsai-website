@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 
 export const root = join(import.meta.dirname, '..');
-export const collections = ['lessons', 'pages'] as const;
+export const collections = ['lessons', 'pages', 'species'] as const;
 
 export interface ContentFile {
   collection: string;
@@ -16,6 +16,8 @@ export interface ContentFile {
 /** Lê todos os .mdx de uma coleção, de todas as pastas de idioma. */
 export function readCollection(collection: string): ContentFile[] {
   const base = join(root, 'src/content', collection);
+  // Coleção ainda sem nenhum arquivo: o Git não guarda pastas vazias.
+  if (!existsSync(base)) return [];
   return readdirSync(base).flatMap((locale) =>
     readdirSync(join(base, locale))
       .filter((f) => f.endsWith('.mdx'))
@@ -29,6 +31,10 @@ export function readCollection(collection: string): ContentFile[] {
 
 export function localeFolderExists(collection: string, locale: string) {
   return existsSync(join(root, 'src/content', collection, locale));
+}
+
+export function readGlossary(): Record<string, Record<string, unknown>> {
+  return parse(readFileSync(join(root, 'src/data/glossary.yaml'), 'utf8'));
 }
 
 export function readSources(): Record<string, Record<string, unknown>> {

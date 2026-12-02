@@ -4,7 +4,7 @@ import Comments from '../components/Comments.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
 import { mdxComponents } from '../components/mdx';
-import type { Lesson } from '../lib/content';
+import { readingMinutes, type Lesson } from '../lib/content';
 import { pageUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
 
@@ -16,7 +16,8 @@ interface Props {
 const { locale, lesson, isFallback } = Astro.props;
 const t = useTranslations(locale);
 const { Content } = await render(lesson);
-const { level, order, minutes, title, description, key } = lesson.data;
+const { level, order, title, description, key } = lesson.data;
+const minutes = readingMinutes(lesson.body);
 const meta = ` · ${t('path.lesson')} ${order} · ${minutes} ${t('path.minutes')}`;
 ---
 

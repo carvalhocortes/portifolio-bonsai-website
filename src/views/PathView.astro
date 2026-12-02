@@ -27,13 +27,13 @@ const lessons = await getLessons(locale);
           <p class="muted">{t('path.comingSoon')}</p>
         ) : (
           <ol class="lessons">
-            {inLevel.map(({ lesson, slug }) => (
+            {inLevel.map(({ lesson, slug, minutes }) => (
               <li>
                 <a href={lessonUrl(locale, slug)}>
                   <span class="title">{lesson.data.title}</span>
                   <span class="muted">{lesson.data.description}</span>
                   <span class="meta">
-                    {lesson.data.minutes} {t('path.minutes')}
+                    {minutes} {t('path.minutes')}
                   </span>
                 </a>
               </li>

@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultLocale, localeCodes, locales } from '../src/i18n';
 import { pageSlugs } from '../src/i18n/routes';
-import { collections, localeFolderExists, readCollection } from './helpers';
+import { collections, localeFolderExists, readCollection, readGlossary } from './helpers';
 
 const base = locales[defaultLocale];
 
@@ -40,7 +40,8 @@ describe.each(collections)('conteúdo: %s', (collection) => {
     new Set(files.filter((f) => f.locale === locale).map((f) => f.frontmatter.key as string));
   const allKeys = new Set(files.map((f) => f.frontmatter.key as string));
 
-  it.each(localeCodes)('existe a pasta do idioma "%s"', (locale) => {
+  it.each(localeCodes)('existe a pasta do idioma "%s" (se a coleção já tem itens)', (locale) => {
+    if (files.length === 0) return;
     expect(localeFolderExists(collection, locale)).toBe(true);
   });
 
@@ -63,15 +64,42 @@ describe.each(collections)('conteúdo: %s', (collection) => {
     }
   });
 
-  it('traduções de lição mantêm nível, ordem e fontes do original', () => {
-    if (collection !== 'lessons') return;
+  /** Campos que são fatos, não texto: precisam ser iguais em todas as traduções. */
+  const sharedFields: Record<string, string[]> = {
+    lessons: ['level', 'order', 'sources'],
+    species: ['scientificName', 'family', 'native', 'zones', 'light', 'difficulty', 'sources'],
+  };
+
+  it('traduções mantêm os mesmos dados factuais do original', () => {
+    const fields = sharedFields[collection];
+    if (!fields) return;
     for (const f of files.filter((f) => f.locale !== defaultLocale)) {
       const original = files.find(
         (o) => o.locale === defaultLocale && o.frontmatter.key === f.frontmatter.key,
       );
       if (!original) continue;
-      for (const field of ['level', 'order', 'sources']) {
+      for (const field of fields) {
         expect(f.frontmatter[field], `${f.file}: ${field}`).toEqual(original.frontmatter[field]);
+      }
+    }
+  });
+});
+
+describe('glossário', () => {
+  const glossary = readGlossary();
+
+  it.each(Object.keys(glossary))('"%s" tem termo e definição em todos os idiomas', (key) => {
+    for (const locale of localeCodes) {
+      const entry = glossary[key][locale] as { term?: string; definition?: string } | undefined;
+      expect(entry?.term?.trim(), `${key}.${locale}.term`).toBeTruthy();
+      expect(entry?.definition?.trim(), `${key}.${locale}.definition`).toBeTruthy();
+    }
+  });
+
+  it('termos relacionados existem', () => {
+    for (const [key, entry] of Object.entries(glossary)) {
+      for (const related of (entry.related as string[] | undefined) ?? []) {
+        expect(glossary, `${key} → ${related}`).toHaveProperty(related);
       }
     }
   });

@@ -1,0 +1,53 @@
+---
+/** Lista de zonas climáticas como etiquetas, com link para a página das zonas. */
+import { zones as allZones } from '../content.config';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+import { pageUrl } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  zones: (typeof allZones)[number][];
+  tone?: 'good' | 'careful' | 'poor';
+}
+const { locale, zones, tone = 'good' } = Astro.props;
+const t = useTranslations(locale);
+const href = pageUrl(locale, 'zones');
+---
+
+<ul class={`zone-badges ${tone}`}>
+  {zones.map((z) => (
+    <li>
+      <a href={`${href}#${z}`}>{t(`zone.${z}` as MessageKey)}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .zone-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    display: inline-block;
+    font-size: 0.8rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .good a {
+    border-color: var(--primary);
+  }
+  .careful a {
+    border-style: dashed;
+  }
+  .poor a {
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+</style>

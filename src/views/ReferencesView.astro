@@ -1,7 +1,7 @@
 ---
 import { sources, abntParts, sourceAnchor } from '../lib/sources';
-import { getLessons } from '../lib/content';
-import { lessonUrl } from '../i18n/routes';
+import { getLessons, getSpecies } from '../lib/content';
+import { lessonUrl, speciesUrl } from '../i18n/routes';
 import { useTranslations, type Locale } from '../i18n';
 
 interface Props {
@@ -9,7 +9,17 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const lessons = await getLessons(locale);
+const lessons = (await getLessons(locale)).map((l) => ({
+  title: l.lesson.data.title,
+  sources: l.lesson.data.sources,
+  url: lessonUrl(locale, l.slug),
+}));
+const species = (await getSpecies(locale)).map((s) => ({
+  title: s.species.data.commonName,
+  sources: s.species.data.sources,
+  url: speciesUrl(locale, s.slug),
+}));
+const citing = [...lessons, ...species];
 const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   a.author.localeCompare(b.author, 'pt'),
 );
@@ -23,7 +33,7 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   <ul class="references">
     {sorted.map(([key, source]) => {
       const { author, title, imprint, note } = abntParts(source);
-      const citedIn = lessons.filter((l) => l.lesson.data.sources.includes(key));
+      const citedIn = citing.filter((c) => c.sources.includes(key));
       return (
         <li id={sourceAnchor(key)}>
           {author}. <strong>{title}</strong>. {imprint}
@@ -34,7 +44,7 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
               {citedIn.map((l, i) => (
                 <>
                   {i > 0 && ', '}
-                  <a href={lessonUrl(locale, l.slug)}>{l.lesson.data.title}</a>
+                  <a href={l.url}>{l.title}</a>
                 </>
               ))}
             </p>

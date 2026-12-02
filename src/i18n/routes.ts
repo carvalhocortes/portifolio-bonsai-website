@@ -31,3 +31,8 @@ export function pageUrl(locale: Locale, page: Page): string {
 export function lessonUrl(locale: Locale, slug: string): string {
   return buildPath(locale, `${pageSlugs.path[locale]}/${slug}`);
 }
+
+/** Fichas de espécie: /especies/<slug>/, /en/species/<slug>/ … */
+export function speciesUrl(locale: Locale, slug: string): string {
+  return buildPath(locale, `${pageSlugs.species[locale]}/${slug}`);
+}
