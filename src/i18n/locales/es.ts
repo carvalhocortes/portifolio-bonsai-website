@@ -57,6 +57,8 @@ const es: LocaleDefinition = {
     'references.page': 'p.',
     'quote.translation': 'Traducción nuestra',
     'figure.source': 'Fuente',
+    'figure.enlarge': 'Ampliar imagen',
+    'figure.close': 'Cerrar',
     'zone.appliesTo': 'Vale para',
     'zone.equatorial': 'Ecuatorial húmeda',
     'zone.semiarid': 'Tropical semiárida',

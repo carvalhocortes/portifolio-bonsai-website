@@ -53,8 +53,9 @@ const bookTitle = fromBook ? getSource(fromBook.source).title : '';
             class="portrait"
             src={portrait}
             alt={`${d.commonName} (${d.scientificName})`}
-            widths={[360, 560, 720]}
+            widths={[360, 560, 720, 1024]}
             sizes="(min-width: 64rem) 20rem, 100vw"
+            data-zoom
           />
         )}
         <dl class="facts">
@@ -106,8 +107,9 @@ const bookTitle = fromBook ? getSource(fromBook.source).title : '';
             <Image
               src={fromBook.image}
               alt={`${d.commonName}: ${t('species.bookPhoto')} ${bookTitle}`}
-              widths={[360, 640]}
+              widths={[360, 640, 1200]}
               sizes="(min-width: 64rem) 20rem, 100vw"
+              data-zoom
             />
             <figcaption>
               {t('species.bookPhoto')} <em>{bookTitle}</em>{' '}

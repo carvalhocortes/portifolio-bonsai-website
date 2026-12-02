@@ -58,6 +58,8 @@ const en: LocaleDefinition = {
     'references.page': 'p.',
     'quote.translation': 'Our translation',
     'figure.source': 'Source',
+    'figure.enlarge': 'Enlarge image',
+    'figure.close': 'Close',
     'zone.appliesTo': 'Applies to',
     'zone.equatorial': 'Humid equatorial',
     'zone.semiarid': 'Semi-arid tropical',

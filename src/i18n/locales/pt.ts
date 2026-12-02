@@ -55,6 +55,8 @@ const pt = {
     'references.page': 'p.',
     'quote.translation': 'Tradução nossa',
     'figure.source': 'Fonte',
+    'figure.enlarge': 'Ampliar imagem',
+    'figure.close': 'Fechar',
     'zone.appliesTo': 'Vale para',
     'zone.equatorial': 'Equatorial úmida',
     'zone.semiarid': 'Tropical semiárida',
