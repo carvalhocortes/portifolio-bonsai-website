@@ -1,0 +1,53 @@
+---
+/**
+ * Toda imagem do site passa por aqui, e toda imagem tem crédito.
+ * - Ilustração gerada: credit="Ilustração: Nebari Brasil (IMG-001)"
+ * - Recorte de obra:   credit="Foto de Masakuni Kawasumi" source="kawasumi" page="72"
+ * Os testes falham se `credit` faltar.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Ref from './Ref.astro';
+import { localeFromUrl } from '../config';
+import { useTranslations } from '../i18n';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  credit: string;
+  source?: string;
+  page?: string | number;
+  width?: number;
+}
+
+const { src, alt, caption, credit, source, page, width = 960 } = Astro.props;
+const t = useTranslations(localeFromUrl(Astro.url));
+---
+
+<figure class="figure">
+  <Image src={src} alt={alt} width={width} />
+  <figcaption>
+    {caption && <span>{caption} </span>}
+    <!-- prettier-ignore -->
+    <span class="credit">{t('figure.source')}: {credit}{source && ' '}{source && <Ref source={source} page={page} />}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .figure {
+    margin: 2rem 0;
+  }
+  .figure :global(img) {
+    border-radius: var(--radius);
+    display: block;
+  }
+  figcaption {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+  }
+  .credit {
+    font-style: italic;
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import TranslationNotice from '../components/TranslationNotice.astro';
+import { mdxComponents } from '../components/mdx';
+import type { ContentPage } from '../lib/content';
+import type { Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  page: ContentPage;
+  isFallback: boolean;
+}
+const { locale, page, isFallback } = Astro.props;
+const { Content } = await render(page);
+---
+
+<article class="container prose">
+  <header class="page-top">
+    <h1>{page.data.title}</h1>
+    {isFallback && <TranslationNotice locale={locale} />}
+  </header>
+  <Content components={mdxComponents} />
+</article>

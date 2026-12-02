@@ -1,0 +1,41 @@
+---
+/**
+ * Símbolo do Nebari Brasil: uma árvore cujas raízes (o nebari) se abrem
+ * sobre a borda de um vaso baixo. Traço único, herda a cor do texto.
+ */
+interface Props {
+  size?: number;
+  title?: string;
+}
+const { size = 40, title } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+>
+  {title && <title>{title}</title>}
+  <!-- copa: três "almofadas" de folhagem -->
+  <path d="M10 27c0-4 4-6 8-5 2-4 9-5 12-1 3-1 6 1 6 4 0 3-3 5-7 5H15c-3 0-5-1-5-3z" />
+  <path d="M33 17c0-3 3-5 6-4 2-3 8-3 10 1 3 0 5 2 5 4s-2 4-5 4H37c-2 0-4-2-4-5z" />
+  <path d="M23 11c0-3 3-4 5-3 2-2 6-2 7 1 2 0 3 1 3 3s-2 3-4 3h-8c-2 0-3-2-3-4z" />
+  <!-- tronco com conicidade e movimento -->
+  <path d="M29 47c1-6-3-9-2-14 1-3 4-4 5-8" />
+  <path d="M35 47c-1-5 2-8 1-12-1-2-3-3-4-10" />
+  <path d="M31 33c3-2 6-6 8-11" />
+  <!-- nebari: raízes que se abrem sobre a borda -->
+  <path d="M29 47c-3 0-7 0-10 1.5" />
+  <path d="M35 47c3 0 7 0 10 1.5" />
+  <!-- vaso baixo -->
+  <path d="M8 48.5h48" />
+  <path d="M11 48.5l2 6h38l2-6" />
+  <path d="M17 54.5v2M47 54.5v2" />
+</svg>

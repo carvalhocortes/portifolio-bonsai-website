@@ -1,0 +1,152 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/geist';
+
+:root {
+  /* Paleta Nebari Brasil */
+  --moss: #4f6b3a;
+  --bark: #6b4a2f;
+  --terracotta: #b8613a;
+  --paper: #f6f2ea;
+  --ink: #1f2a1c;
+
+  --bg: var(--paper);
+  --bg-muted: #ede7db;
+  --text: var(--ink);
+  --text-muted: #4c5647;
+  --line: #d9d1c1;
+  --primary: var(--moss);
+  --accent: var(--terracotta);
+  --link: #3e5a2b;
+
+  --font-heading: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Geist Variable', system-ui, sans-serif;
+  --width: 72rem;
+  --width-prose: 42rem;
+  --radius: 10px;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141a12;
+    --bg-muted: #1d251a;
+    --text: #ebe6da;
+    --text-muted: #b5b9a8;
+    --line: #313b2c;
+    --primary: #9db57f;
+    --accent: #d98a62;
+    --link: #b3cc93;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 2.5rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin: 2rem 0 0.5rem;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--bg);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.container {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.prose {
+  max-width: var(--width-prose);
+}
+
+.prose p,
+.prose li {
+  text-wrap: pretty;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0 0 0.5rem;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.page-top {
+  padding-top: 3rem;
+}
+
+.lead {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}

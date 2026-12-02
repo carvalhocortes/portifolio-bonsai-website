@@ -1,0 +1,29 @@
+---
+import { localeFromUrl } from '../config';
+import { useTranslations } from '../i18n';
+
+const t = useTranslations(localeFromUrl(Astro.url));
+---
+
+<aside class="regional-notice" role="note">
+  <p class="title">{t('notice.title')}</p>
+  <p>{t('notice.text')}</p>
+</aside>
+
+<style>
+  .regional-notice {
+    border-left: 4px solid var(--primary);
+    background: var(--bg-muted);
+    padding: 0.9rem 1.2rem;
+    margin: 1.5rem 0 2rem;
+    font-size: 0.95rem;
+  }
+  p {
+    margin: 0;
+  }
+  .title {
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 0.25rem;
+  }
+</style>

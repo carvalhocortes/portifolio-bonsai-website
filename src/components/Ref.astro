@@ -1,0 +1,36 @@
+---
+/**
+ * Citação no padrão autor-data (ABNT): (NORONHA, 2010, p. 15).
+ * Uso no MDX: <Ref source="noronha2010" page="15" />
+ * A chave precisa existir em src/data/sources.yaml (os testes conferem).
+ */
+import { getSource, sourceAnchor } from '../lib/sources';
+import { localeFromUrl } from '../config';
+import { pageUrl } from '../i18n/routes';
+
+interface Props {
+  source: string;
+  /** Página ou intervalo ("15", "86-107"). */
+  page?: string | number;
+}
+
+const { source: key, page } = Astro.props;
+const source = getSource(key);
+const pageText = page !== undefined ? `, p. ${page}` : '';
+const href = `${pageUrl(localeFromUrl(Astro.url), 'references')}#${sourceAnchor(key)}`;
+---
+
+<!-- Numa linha só: qualquer quebra vira espaço dentro dos parênteses. -->
+<!-- prettier-ignore -->
+<span class="ref">(<a href={href} title={source.title}>{source.citation}</a>{pageText})</span>
+
+<style>
+  .ref {
+    white-space: nowrap;
+    font-size: 0.9em;
+    color: var(--text-muted);
+  }
+  a {
+    color: inherit;
+  }
+</style>

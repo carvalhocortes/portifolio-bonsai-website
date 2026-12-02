@@ -1,0 +1,63 @@
+---
+/**
+ * Citação literal CURTA, sempre no idioma original da obra.
+ * Quando o idioma da obra é diferente do idioma da página, passe `translation`.
+ *
+ *   <Quote source="noronha2010" page="15">O cultivo do bonsai é …</Quote>
+ *   <Quote source="noronha2010" page="15" translation="Growing bonsai is …">O cultivo …</Quote>
+ */
+import Ref from './Ref.astro';
+import { getSource } from '../lib/sources';
+import { localeFromUrl } from '../config';
+import { htmlLang, useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  source: string;
+  page?: string | number;
+  translation?: string;
+}
+
+const { source: key, page, translation } = Astro.props;
+const t = useTranslations(localeFromUrl(Astro.url));
+const sourceLanguage = getSource(key).language;
+const quoteLang = (htmlLang as Record<string, string>)[sourceLanguage as Locale] ?? sourceLanguage;
+---
+
+<figure class="quote">
+  <blockquote lang={quoteLang}>
+    <!-- prettier-ignore -->
+    <p>“<slot />”</p>
+  </blockquote>
+  {translation && (
+    <p class="translation">
+      {translation} <span class="note">({t('quote.translation')})</span>
+    </p>
+  )}
+  <figcaption>
+    <Ref source={key} page={page} />
+  </figcaption>
+</figure>
+
+<style>
+  .quote {
+    margin: 1.75rem 0;
+    padding-left: 1.2rem;
+    border-left: 2px solid var(--accent);
+  }
+  blockquote {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+  blockquote p,
+  .translation {
+    margin: 0 0 0.4rem;
+  }
+  .translation {
+    color: var(--text-muted);
+  }
+  .note {
+    font-size: 0.85em;
+  }
+</style>

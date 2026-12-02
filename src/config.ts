@@ -1,0 +1,31 @@
+import { defaultLocale, localeCodes, type Locale } from './i18n';
+
+export const siteConfig = {
+  url: 'https://bonsai.carvalhocortes.com.br',
+  author: 'Fernando Côrtes',
+  authorUrl: 'https://carvalhocortes.com.br',
+  repository: 'https://github.com/carvalhocortes/portifolio-bonsai-website',
+
+  /**
+   * GoatCounter: crie a conta em https://www.goatcounter.com e coloque aqui o código
+   * (ex.: "nebari" para nebari.goatcounter.com). Vazio = sem analytics.
+   */
+  goatcounterCode: '',
+
+  /**
+   * Giscus: depois de ativar Discussions no repositório, gere os ids em https://giscus.app.
+   * Enquanto `repoId` estiver vazio, a seção de comentários não aparece.
+   */
+  giscus: {
+    repo: 'carvalhocortes/portifolio-bonsai-website',
+    repoId: '',
+    category: 'Comentários',
+    categoryId: '',
+  },
+};
+
+/** Idioma da página a partir do caminho da URL (/en/…, /es/… ou português na raiz). */
+export function localeFromUrl(url: URL): Locale {
+  const first = url.pathname.split('/').filter(Boolean)[0];
+  return localeCodes.find((l) => l !== defaultLocale && l === first) ?? defaultLocale;
+}

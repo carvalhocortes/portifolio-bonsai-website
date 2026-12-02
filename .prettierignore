@@ -1,0 +1,6 @@
+_acervo/
+dist/
+.astro/
+node_modules/
+package-lock.json
+src/content/**/*.mdx

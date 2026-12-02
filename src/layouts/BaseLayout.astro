@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../config';
+import { htmlLang, localeCodes, useTranslations, type Locale } from '../i18n';
+import { pageUrl } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** URL desta página em cada idioma (para hreflang e o seletor de idioma). */
+  alternates?: Partial<Record<Locale, string>>;
+}
+
+const { locale, title, description, alternates = {} } = Astro.props;
+const t = useTranslations(locale);
+const siteName = t('site.name');
+const fullTitle = title ? `${title} · ${siteName}` : `${siteName} · ${t('site.tagline')}`;
+const metaDescription = description ?? t('site.description');
+const canonical = new URL(Astro.url.pathname, siteConfig.url).href;
+const languageLinks = Object.fromEntries(
+  localeCodes.map((l) => [l, alternates[l] ?? pageUrl(l, 'home')]),
+) as Record<Locale, string>;
+const absolute = (path: string) => new URL(path, siteConfig.url).href;
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {localeCodes
+      .filter((l) => alternates[l])
+      .map((l) => (
+        <link rel="alternate" hreflang={htmlLang[l]} href={absolute(alternates[l]!)} />
+      ))}
+    {alternates.pt && <link rel="alternate" hreflang="x-default" href={absolute(alternates.pt)} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title ?? siteName} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={htmlLang[locale].replace('-', '_')} />
+    <meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141A12" media="(prefers-color-scheme: dark)" />
+    {siteConfig.goatcounterCode && (
+      <script
+        is:inline
+        async
+        data-goatcounter={`https://${siteConfig.goatcounterCode}.goatcounter.com/count`}
+        src="//gc.zgo.at/count.js"
+      />
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#content">
+      {t('nav.skip')}
+    </a>
+    <Header locale={locale} alternates={languageLinks} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

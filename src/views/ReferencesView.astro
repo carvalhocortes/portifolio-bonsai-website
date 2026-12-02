@@ -1,0 +1,68 @@
+---
+import { sources, abntParts, sourceAnchor } from '../lib/sources';
+import { getLessons } from '../lib/content';
+import { lessonUrl } from '../i18n/routes';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const lessons = await getLessons(locale);
+const sorted = Object.entries(sources).sort(([, a], [, b]) =>
+  a.author.localeCompare(b.author, 'pt'),
+);
+---
+
+<div class="container prose">
+  <header class="page-top">
+    <h1>{t('references.title')}</h1>
+    <p class="muted">{t('references.intro')}</p>
+  </header>
+  <ul class="references">
+    {sorted.map(([key, source]) => {
+      const { author, title, imprint, note } = abntParts(source);
+      const citedIn = lessons.filter((l) => l.lesson.data.sources.includes(key));
+      return (
+        <li id={sourceAnchor(key)}>
+          {author}. <strong>{title}</strong>. {imprint}
+          {note && <span class="muted"> {note}</span>}
+          {citedIn.length > 0 && (
+            <p class="cited-in">
+              {t('references.citedIn')}:{' '}
+              {citedIn.map((l, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a href={lessonUrl(locale, l.slug)}>{l.lesson.data.title}</a>
+                </>
+              ))}
+            </p>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<style>
+  .references {
+    list-style: none;
+    padding: 0;
+  }
+  .references li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .references li:target {
+    background: var(--bg-muted);
+  }
+  strong {
+    font-weight: 600;
+  }
+  .cited-in {
+    margin: 0.3rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+</style>

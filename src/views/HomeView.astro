@@ -1,0 +1,114 @@
+---
+import Logo from '../components/Logo.astro';
+import RegionalNotice from '../components/RegionalNotice.astro';
+import { levels } from '../content.config';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+import { pageUrl } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const pathUrl = pageUrl(locale, 'path');
+---
+
+<section class="container hero">
+  <div class="hero-logo">
+    <Logo size={160} />
+  </div>
+  <div>
+    <h1>{t('home.title')}</h1>
+    <p class="lead prose">{t('home.text')}</p>
+    <a class="button" href={pathUrl}>
+      {t('home.cta')} →
+    </a>
+  </div>
+</section>
+
+<section class="container">
+  <h2>{t('home.levels')}</h2>
+  <ol class="levels">
+    {levels.map((level, i) => (
+      <li>
+        <a href={`${pathUrl}#${level}`}>
+          <span class="number">{i + 1}</span>
+          <strong>{t(`level.${level}` as MessageKey)}</strong>
+          <span class="muted">{t(`level.${level}.text` as MessageKey)}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <div class="prose">
+    <RegionalNotice />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding-block: 4rem 2rem;
+  }
+  .hero-logo {
+    color: var(--primary);
+  }
+  .button {
+    display: inline-block;
+    margin-top: 0.5rem;
+    background: var(--primary);
+    color: var(--bg);
+    padding: 0.7rem 1.3rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .button:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .levels {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+  .levels a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .levels a:hover {
+    border-color: var(--accent);
+  }
+  .number {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  strong {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 1.3rem;
+  }
+  @media (max-width: 40rem) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-top: 2rem;
+    }
+    .hero-logo :global(svg) {
+      width: 96px;
+      height: 96px;
+    }
+  }
+</style>

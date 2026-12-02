@@ -1,0 +1,69 @@
+# Bibliografia do site. Uma entrada por obra; a chave é usada em <Ref source="..."> e <Quote source="...">.
+# Campos: citation (autor-data ABNT), author, title, subtitle, edition, place, publisher, year, language, note, url.
+# Só preencha o que foi conferido na própria obra; deixe o campo de fora se não souber.
+
+noronha2010:
+  citation: NORONHA, 2010
+  author: NORONHA, Fábio Antakly
+  title: Cultivando bonsai no Brasil
+  edition: 6. ed.
+  place: São Paulo
+  publisher: Escrituras
+  year: 2010
+  language: pt
+
+seto-historia:
+  citation: SETO, [s.d.]
+  author: SETO, Claudio
+  title: A história do bonsai no Brasil
+  place: Curitiba
+  publisher: Sociedade de Estudos da Tradição Oriental
+  language: pt
+  note: Texto publicado no site Atelier do Bonsai.
+
+kawasumi:
+  citation: KAWASUMI, [s.d.]
+  author: KAWASUMI, Masakuni
+  title: The secret techniques of bonsai
+  publisher: Kodansha
+  language: en
+
+lewis-survival:
+  citation: LEWIS, [s.d.]
+  author: LEWIS, Colin
+  title: Bonsai survival manual
+  publisher: Storey
+  language: en
+
+tomlinson1991:
+  citation: TOMLINSON, 1991
+  author: TOMLINSON, Harry
+  title: The complete book of bonsai
+  publisher: Abbeville Press
+  year: 1991
+  language: en
+
+naka-tecnicas1:
+  citation: NAKA, [s.d.]a
+  author: NAKA, John Yoshio
+  title: Técnicas del bonsái I
+  publisher: Omega
+  language: es
+
+naka-tecnicas2:
+  citation: NAKA, 2006
+  author: NAKA, John Yoshio
+  title: Técnicas del bonsái II
+  publisher: Omega
+  year: 2006
+  language: es
+
+warren2014:
+  citation: WARREN, 2014
+  author: WARREN, Peter
+  title: Bonsai passo a passo
+  subtitle: árvores, técnicas, cuidados
+  place: São Paulo
+  publisher: Publifolha
+  year: 2014
+  language: pt

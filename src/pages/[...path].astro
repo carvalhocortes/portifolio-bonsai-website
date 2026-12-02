@@ -1,0 +1,87 @@
+---
+/**
+ * Rota única: gera todas as páginas do site em todos os idiomas.
+ * As URLs vêm de src/i18n/routes.ts; o português fica na raiz.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeView from '../views/HomeView.astro';
+import PathView from '../views/PathView.astro';
+import LessonView from '../views/LessonView.astro';
+import ReferencesView from '../views/ReferencesView.astro';
+import TextPageView from '../views/TextPageView.astro';
+import { localeCodes, useTranslations, type Locale } from '../i18n';
+import { pageSlugs, pageUrl, lessonUrl, type Page } from '../i18n/routes';
+import { getLessons, getContentPage, splitId, type Lesson } from '../lib/content';
+
+type Alternates = Record<Locale, string>;
+type Route =
+  | { kind: 'page'; page: Page; locale: Locale; alternates: Alternates }
+  | { kind: 'lesson'; locale: Locale; lesson: Lesson; isFallback: boolean; alternates: Alternates };
+
+export const getStaticPaths = (async () => {
+  // getStaticPaths roda isolado do resto do arquivo: helpers ficam aqui dentro.
+  /** "/en/path/x/" → "en/path/x" (undefined para a raiz). */
+  const toParam = (url: string) => url.replace(/^\/|\/$/g, '') || undefined;
+  const routes: { params: { path?: string }; props: Route }[] = [];
+
+  for (const page of Object.keys(pageSlugs) as Page[]) {
+    const alternates = Object.fromEntries(
+      localeCodes.map((l) => [l, pageUrl(l, page)]),
+    ) as Alternates;
+    for (const locale of localeCodes) {
+      routes.push({
+        params: { path: toParam(alternates[locale]) },
+        props: { kind: 'page', page, locale, alternates },
+      });
+    }
+  }
+
+  for (const locale of localeCodes) {
+    for (const { lesson, slug, isFallback, versions } of await getLessons(locale)) {
+      const alternates = Object.fromEntries(
+        localeCodes.map((l) => [l, lessonUrl(l, splitId((versions[l] ?? versions.pt!).id).slug)]),
+      ) as Alternates;
+      routes.push({
+        params: { path: toParam(lessonUrl(locale, slug)) },
+        props: { kind: 'lesson', locale, lesson, isFallback, alternates },
+      });
+    }
+  }
+
+  return routes;
+}) satisfies GetStaticPaths;
+
+const route = Astro.props as Route;
+const { locale, alternates } = route;
+const t = useTranslations(locale);
+
+let title: string | undefined;
+let description: string | undefined;
+let textPage: Awaited<ReturnType<typeof getContentPage>> | undefined;
+
+if (route.kind === 'lesson') {
+  title = route.lesson.data.title;
+  description = route.lesson.data.description;
+} else if (route.page === 'about') {
+  textPage = await getContentPage('about', locale);
+  title = textPage.page.data.title;
+  description = textPage.page.data.description;
+} else if (route.page === 'path') {
+  title = t('path.title');
+} else if (route.page === 'references') {
+  title = t('references.title');
+}
+---
+
+<BaseLayout locale={locale} title={title} description={description} alternates={alternates}>
+  {route.kind === 'lesson' && (
+    <LessonView locale={locale} lesson={route.lesson} isFallback={route.isFallback} />
+  )}
+  {route.kind === 'page' && route.page === 'home' && <HomeView locale={locale} />}
+  {route.kind === 'page' && route.page === 'path' && <PathView locale={locale} />}
+  {route.kind === 'page' && route.page === 'references' && <ReferencesView locale={locale} />}
+  {textPage && (
+    <TextPageView locale={locale} page={textPage.page} isFallback={textPage.isFallback} />
+  )}
+</BaseLayout>

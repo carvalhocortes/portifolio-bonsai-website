@@ -1,0 +1,77 @@
+---
+import { levels } from '../content.config';
+import { getLessons } from '../lib/content';
+import { lessonUrl } from '../i18n/routes';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const lessons = await getLessons(locale);
+---
+
+<div class="container">
+  <header class="prose page-top">
+    <h1>{t('path.title')}</h1>
+    <p class="muted">{t('path.intro')}</p>
+  </header>
+
+  {levels.map((level) => {
+    const inLevel = lessons.filter((l) => l.lesson.data.level === level);
+    return (
+      <section id={level}>
+        <h2>{t(`level.${level}` as MessageKey)}</h2>
+        {inLevel.length === 0 ? (
+          <p class="muted">{t('path.comingSoon')}</p>
+        ) : (
+          <ol class="lessons">
+            {inLevel.map(({ lesson, slug }) => (
+              <li>
+                <a href={lessonUrl(locale, slug)}>
+                  <span class="title">{lesson.data.title}</span>
+                  <span class="muted">{lesson.data.description}</span>
+                  <span class="meta">
+                    {lesson.data.minutes} {t('path.minutes')}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    );
+  })}
+</div>
+
+<style>
+  .lessons {
+    padding-left: 1.4rem;
+    max-width: var(--width-prose);
+  }
+  .lessons li {
+    margin-bottom: 1rem;
+  }
+  .lessons li::marker {
+    color: var(--accent);
+    font-family: var(--font-heading);
+  }
+  .lessons a {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+  }
+  a:hover .title {
+    color: var(--accent);
+  }
+  .meta {
+    font-size: 0.8rem;
+    color: var(--primary);
+  }
+</style>
