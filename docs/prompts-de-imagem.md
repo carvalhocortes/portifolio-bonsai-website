@@ -101,6 +101,58 @@ Clean botanical instructional illustration, soft watercolor and fine ink line, m
 
 ---
 
+## Lições do avançado
+
+### IMG-030 · Avançado 1: Madeira morta · 4:5
+
+Arquivo: `IMG-030.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no watermark, centered subject with generous margin, consistent light from upper left, educational diagram style similar to a modern horticulture handbook. Close-up of an old juniper bonsai trunk with a bleached silver-white shari spiraling up the trunk, a narrow reddish-brown living vein running alongside it, fine carved grooves following the wood grain, a jin branch tip at the top, soft natural light, neutral background. Portrait 4:5 aspect ratio.
+```
+
+### IMG-031 · Avançado 2: Coleta responsável · 4:5
+
+Arquivo: `IMG-031.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no watermark, centered subject with generous margin, consistent light from upper left, educational diagram style similar to a modern horticulture handbook. Two hands wrapping the root ball of a small gnarled tree in wet sphagnum moss and burlap at the edge of a grassy farm field, a spade and pruning saw on the ground, the partly dug trench visible, early spring light. Portrait 4:5 aspect ratio.
+```
+
+### IMG-032 · Avançado 3: Pinheiro-negro no Brasil · 4:5
+
+Arquivo: `IMG-032.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no watermark, centered subject with generous margin, consistent light from upper left, educational diagram style similar to a modern horticulture handbook. Overhead detail of a Japanese black pine branch in midsummer after candle cutting, short stubs where the new shoots were removed and small clusters of fresh buds emerging among the older paired needles, tweezers and fine scissors resting nearby. Portrait 4:5 aspect ratio.
+```
+
+### IMG-033 · Avançado 5: Design e estética · 4:5
+
+Arquivo: `IMG-033.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no watermark, centered subject with generous margin, consistent light from upper left, educational diagram style similar to a modern horticulture handbook. A mature informal upright bonsai seen from the front, foliage pads arranged with clearly unequal empty spaces between them, foreground pads slightly larger than the rear ones, trunk tapering steadily from a broad root base, planted off-center in a shallow unglazed oval pot, plain light background. Portrait 4:5 aspect ratio.
+```
+
+### IMG-034 · Avançado 6: Shohin e mame · 4:5
+
+Arquivo: `IMG-034.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no watermark, centered subject with generous margin, consistent light from upper left, educational diagram style similar to a modern horticulture handbook. A dark wooden three-tier shohin display stand holding five small bonsai of different species (a juniper on top, a flowering azalea, a dwarf pomegranate with tiny fruit, a Chinese elm, a serissa), each in a different small pot, beside a low stand with one more small tree and a tiny grass companion plant, against a plain beige wall. Portrait 4:5 aspect ratio.
+```
+
+### IMG-035 · Avançado 7: Exposição · 4:5
+
+Arquivo: `IMG-035.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no watermark, centered subject with generous margin, consistent light from upper left, educational diagram style similar to a modern horticulture handbook. A corner of a Brazilian living room arranged as a bonsai display: plain cream wall, low wooden sideboard, a slanting bonsai on a small dark table placed off-center and flowing toward a small pot of dark mondo grass on a thin wooden board, a small natural stone between them, soft side light, nothing else in view. Portrait 4:5 aspect ratio.
+```
+
+---
+
 ## Retratos de espécies (todos 4:5)
 
 ### IMG-102 · Pitangueira

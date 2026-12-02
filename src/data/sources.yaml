@@ -565,3 +565,35 @@ clube-algarve-dicionario:
   author: CLUBE BONSAI DO ALGARVE
   title: Dicionário de termos bonsaístas
   language: pt
+
+# --- Legislação (para a lição de coleta) ---
+
+lei-9605-1998:
+  citation: BRASIL, 1998
+  author: BRASIL
+  title: 'Lei nº 9.605, de 12 de fevereiro de 1998: Lei de Crimes Ambientais'
+  place: Brasília
+  publisher: Presidência da República
+  year: 1998
+  language: pt
+  url: https://www.planalto.gov.br/ccivil_03/leis/l9605.htm
+
+lei-11428-2006:
+  citation: BRASIL, 2006
+  author: BRASIL
+  title: 'Lei nº 11.428, de 22 de dezembro de 2006: Lei da Mata Atlântica'
+  place: Brasília
+  publisher: Presidência da República
+  year: 2006
+  language: pt
+  url: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11428.htm
+
+lei-12651-2012:
+  citation: BRASIL, 2012
+  author: BRASIL
+  title: 'Lei nº 12.651, de 25 de maio de 2012: Código Florestal'
+  place: Brasília
+  publisher: Presidência da República
+  year: 2012
+  language: pt
+  url: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm

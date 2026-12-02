@@ -32,12 +32,18 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   </header>
   <ul class="references">
     {sorted.map(([key, source]) => {
-      const { author, title, imprint, note } = abntParts(source);
+      const { author, title, imprint, note, url } = abntParts(source);
       const citedIn = citing.filter((c) => c.sources.includes(key));
       return (
         <li id={sourceAnchor(key)}>
           {author}. <strong>{title}</strong>. {imprint}
           {note && <span class="muted"> {note}</span>}
+          {url && (
+            <span>
+              {' '}
+              {t('references.availableAt')} <a href={url}>{url}</a>.
+            </span>
+          )}
           {citedIn.length > 0 && (
             <p class="cited-in">
               {t('references.citedIn')}:{' '}

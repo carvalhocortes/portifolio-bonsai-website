@@ -51,6 +51,7 @@ const en: LocaleDefinition = {
     'references.intro':
       'Works consulted to write this site. The texts are our own: when an idea comes from a work, it is cited where it appears. No work is offered for download.',
     'references.citedIn': 'Cited in',
+    'references.availableAt': 'Available at:',
     'references.page': 'p.',
     'quote.translation': 'Our translation',
     'figure.source': 'Source',
