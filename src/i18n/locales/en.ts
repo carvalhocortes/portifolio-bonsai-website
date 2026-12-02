@@ -54,7 +54,6 @@ const en: LocaleDefinition = {
     'references.title': 'References',
     'references.intro':
       'Works consulted to write this site. The texts are our own: when an idea comes from a work, it is cited where it appears. No work is offered for download.',
-    'references.citedIn': 'Cited in',
     'references.availableAt': 'Available at:',
     'references.page': 'p.',
     'quote.translation': 'Our translation',
@@ -68,10 +67,6 @@ const en: LocaleDefinition = {
     'translation.pending':
       'This page has not been translated into English yet. You are reading the Portuguese original.',
     'comments.title': 'Comments and questions',
-    'footer.madeBy': 'A project by',
-    'footer.sourceCode': 'Source on GitHub',
-    'footer.rights':
-      'Site text under CC BY-NC-SA 4.0. Images from cited works belong to their authors and publishers.',
     'notFound.title': 'Page not found',
     'notFound.text': 'This branch has been pruned. Go back home and follow the path.',
     'nav.species': 'Species',
@@ -88,6 +83,7 @@ const en: LocaleDefinition = {
     'species.exotic': 'Exotic',
     'species.empty': 'No species match these filters.',
     'species.family': 'Family',
+    'species.bookPhoto': 'Photo published in',
     'species.synonyms': 'Synonyms',
     'species.light': 'Light',
     'species.difficulty': 'Difficulty',
@@ -166,7 +162,7 @@ const en: LocaleDefinition = {
       'Turn on JavaScript to see the suggestions, or follow the path from the first lesson.',
     'home.ctaStart': 'Start here',
     'nav.menu': 'Main menu',
-    'nav.footer': 'Footer links',
+    'nav.more': 'More',
     'lesson.toc': 'In this lesson',
     'lesson.prev': 'Previous',
     'lesson.next': 'Next',

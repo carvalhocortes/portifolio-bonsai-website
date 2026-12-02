@@ -4,6 +4,7 @@ export const siteConfig = {
   url: 'https://bonsai.carvalhocortes.com.br',
   author: 'Fernando Côrtes',
   authorUrl: 'https://carvalhocortes.com.br',
+  authorLinkedin: 'https://www.linkedin.com/in/carvalhocortes/',
   repository: 'https://github.com/carvalhocortes/portifolio-bonsai-website',
 
   /**

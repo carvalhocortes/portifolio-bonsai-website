@@ -3,6 +3,8 @@
 /*
  * Sistema visual do Nebari
  * - Uma largura de página (--page) para todo o site; o texto corrido limita a linha (--measure).
+ * - Título e texto começam sempre na margem do logo. Barras laterais (índice, lições, ficha) ficam à direita,
+ *   todas com a mesma largura (--aside), na grade .reading.
  * - Tipografia: só Geist. Títulos em 600 com tracking fechado; texto em 400.
  * - Cor: neutros levemente esverdeados + musgo como única cor de destaque.
  * - Cantos: 8px em controles (botões, campos, pílulas de filtro), 12px em cartões e imagens.
@@ -33,6 +35,7 @@
   --page: 80rem;
   --gutter: clamp(1.25rem, 3vw, 2.5rem);
   --measure: 44rem;
+  --aside: 20rem;
   --width: var(--page);
   --width-prose: var(--measure);
   --radius-control: 8px;
@@ -164,7 +167,7 @@ img {
   font-size: 1.2rem;
   line-height: 1.55;
   color: var(--text-muted);
-  max-width: 40rem;
+  max-width: var(--measure);
 }
 
 .muted {
@@ -184,7 +187,7 @@ img {
 
 .page-header p {
   margin: 0;
-  max-width: 42rem;
+  max-width: var(--measure);
   color: var(--text-muted);
   font-size: 1.1rem;
 }
@@ -256,23 +259,22 @@ img {
   color: var(--primary-strong);
 }
 
-/* Layout com barras laterais (lições e páginas de texto) */
-.with-sidebars {
+/* Grade de leitura: texto à esquerda (na margem do logo), barra lateral à direita */
+.reading {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;
 }
 
 @media (min-width: 64rem) {
-  .with-sidebars {
-    grid-template-columns: 15rem minmax(0, 1fr);
-  }
-}
-
-@media (min-width: 80rem) {
-  .with-sidebars {
-    grid-template-columns: 15rem minmax(0, var(--measure)) 13rem;
+  .reading {
+    grid-template-columns: minmax(0, var(--measure)) var(--aside);
     justify-content: space-between;
+    column-gap: 4rem;
+  }
+  .reading > aside {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
 
@@ -288,5 +290,12 @@ img {
   * {
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* No modo escuro, as ilustrações (fundo papel) ficam um pouco mais baixas para não ofuscar. */
+@media (prefers-color-scheme: dark) {
+  main img {
+    filter: brightness(0.86) contrast(1.02);
   }
 }
