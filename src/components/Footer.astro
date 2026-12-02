@@ -12,9 +12,10 @@ const t = useTranslations(locale);
 
 <footer class="site-footer">
   <div class="container">
-    <nav class="footer-nav" aria-label="Rodapé">
+    <nav class="footer-nav" aria-label={t('nav.footer')}>
       <a href={pageUrl(locale, 'zones')}>{t('nav.zones')}</a>
       <a href={pageUrl(locale, 'problems')}>{t('nav.problems')}</a>
+      <a href={pageUrl(locale, 'faq')}>{t('nav.faq')}</a>
       <a href={pageUrl(locale, 'references')}>{t('nav.references')}</a>
       <a href={pageUrl(locale, 'about')}>{t('nav.about')}</a>
     </nav>

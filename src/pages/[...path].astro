@@ -16,6 +16,7 @@ import GlossaryView from '../views/GlossaryView.astro';
 import StylesView from '../views/StylesView.astro';
 import CalendarView from '../views/CalendarView.astro';
 import SearchView from '../views/SearchView.astro';
+import StartView from '../views/StartView.astro';
 import { localeCodes, useTranslations, type Locale, type MessageKey } from '../i18n';
 import { pageSlugs, pageUrl, lessonUrl, speciesUrl, type Page } from '../i18n/routes';
 import {
@@ -101,7 +102,7 @@ const { locale, alternates } = route;
 const t = useTranslations(locale);
 
 /** Páginas fixas cujo texto vem da coleção `pages` (key = nome da página). */
-const textPages: Page[] = ['about', 'zones', 'problems'];
+const textPages: Page[] = ['about', 'zones', 'problems', 'faq'];
 /** Páginas fixas cujo título vem dos textos de interface. */
 const titleKeys: Partial<Record<Page, MessageKey>> = {
   path: 'path.title',
@@ -111,6 +112,7 @@ const titleKeys: Partial<Record<Page, MessageKey>> = {
   styles: 'styles.title',
   calendar: 'calendar.title',
   search: 'search.title',
+  start: 'start.title',
 };
 
 let title: string | undefined;
@@ -149,6 +151,7 @@ const page = route.kind === 'page' ? route.page : undefined;
   {page === 'styles' && <StylesView locale={locale} />}
   {page === 'calendar' && <CalendarView locale={locale} />}
   {page === 'search' && <SearchView locale={locale} />}
+  {page === 'start' && <StartView locale={locale} />}
   {textPage && (
     <TextPageView locale={locale} page={textPage.page} isFallback={textPage.isFallback} />
   )}

@@ -16,6 +16,8 @@ const en: LocaleDefinition = {
     calendar: 'calendar',
     search: 'search',
     problems: 'problems',
+    start: 'start-here',
+    faq: 'faq',
   },
   messages: {
     'site.name': 'Nebari',
@@ -121,7 +123,6 @@ const en: LocaleDefinition = {
     'season.summer.months': 'Dec–Feb',
     'season.autumn.months': 'Mar–May',
     'season.winter.months': 'Jun–Aug',
-    'figure.generated': 'AI-generated illustration for Nebari',
     'anatomy.alt':
       'Illustration of a bonsai in a shallow pot, with the pot cut away to show the soil layers and the drainage mesh.',
     'anatomy.apex': 'Apex',
@@ -148,6 +149,24 @@ const en: LocaleDefinition = {
     'ask.sent': 'Received! Thanks for your message.',
     'ask.error': 'Could not send right now. Please try again in a few minutes.',
     'nav.problems': 'Common problems',
+    'nav.start': 'Start here',
+    'nav.faq': 'FAQ',
+    'start.title': 'Start here',
+    'start.intro':
+      'Two quick questions to suggest the right species for your climate and where to start the learning path.',
+    'start.q1': '1. What is your climate zone?',
+    'start.q1help': 'Not sure? See the zones page.',
+    'start.q2': '2. What is your experience?',
+    'start.exp.none': 'I have never grown a bonsai',
+    'start.exp.have': 'I got one and want to keep it alive',
+    'start.exp.practice': 'I already grow bonsai and want to shape my trees',
+    'start.resultSpecies': 'Species for you',
+    'start.resultLessons': 'Start with these lessons',
+    'start.noscript':
+      'Turn on JavaScript to see the suggestions, or follow the path from the first lesson.',
+    'home.ctaStart': 'Start here',
+    'nav.menu': 'Main menu',
+    'nav.footer': 'Footer links',
   },
 };
 

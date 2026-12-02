@@ -74,7 +74,8 @@ social:
 - 600 a 1.100 palavras no português. Comece pelo problema do leitor, não pela definição.
 - Use `##` para seções (nunca `#`). Listas numeradas para passo a passo.
 - Links para outras lições usam a URL do idioma da página: `/trilha/rega/`, `/en/path/watering/`, `/es/ruta/riego/`.
-- Imagens: por enquanto **não** use `<Figure>`. Se uma ilustração ajudaria, descreva-a no relatório (prompt em inglês,
+- Imagens próprias do site entram com `<Figure src alt />`, sem crédito. Imagens de livros e revistas levam
+  `credit`, `source` e `page`. Se não houver imagem pronta, não use `<Figure>`. Se uma ilustração ajudaria, descreva-a no relatório (prompt em inglês,
   sem texto na imagem, proporção 4:5 ou 1:1), para ser gerada depois.
 
 ## Formato de uma ficha de espécie

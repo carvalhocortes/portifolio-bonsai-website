@@ -19,7 +19,7 @@ const keyOf = (url: string) => url.replace(/^\/|\/$/g, '') || 'index';
 
 export const getStaticPaths = (async () => {
   const paths: { params: { path: string }; props: Card }[] = [];
-  const textPages: Page[] = ['about', 'zones', 'problems'];
+  const textPages: Page[] = ['about', 'zones', 'problems', 'faq'];
   const titleKeys: Partial<Record<Page, MessageKey>> = {
     path: 'path.title',
     references: 'references.title',
@@ -28,6 +28,7 @@ export const getStaticPaths = (async () => {
     styles: 'styles.title',
     calendar: 'calendar.title',
     search: 'search.title',
+    start: 'start.title',
   };
   for (const locale of localeCodes) {
     const t = (k: MessageKey) => messages[locale as Locale][k];

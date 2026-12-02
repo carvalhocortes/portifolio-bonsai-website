@@ -79,7 +79,7 @@ Cada dica de calendário, rega e substrato é marcada com as zonas em que vale. 
 - **Componentes MDX:**
   - `<Ref source="noronha2010" page="88" />` gera a chamada autor-data (NORONHA, 2010, p. 88) com link para Referências;
   - `<Quote source="kawasumi" page="72" translation="…">texto curto</Quote>` mostra o original e a tradução;
-  - `<Figure src alt credit source page>` exige crédito, e os testes falham sem ele;
+  - `<Figure src alt credit source page>`: imagens de obras exigem crédito (os testes conferem); as ilustrações próprias do site não levam crédito;
   - `<RegionalNotice />` e `<ZoneNote zones={['subtropical']}>…</ZoneNote>`.
 
 ## 5. Tradução

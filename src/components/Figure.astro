@@ -15,7 +15,7 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   caption?: string;
-  credit: string;
+  credit?: string;
   source?: string;
   page?: string | number;
   width?: number;
@@ -27,11 +27,16 @@ const t = useTranslations(localeFromUrl(Astro.url));
 
 <figure class="figure">
   <Image src={src} alt={alt} width={width} />
-  <figcaption>
-    {caption && <span>{caption} </span>}
-    <!-- prettier-ignore -->
-    <span class="credit">{t('figure.source')}: {credit}{source && ' '}{source && <Ref source={source} page={page} />}</span>
-  </figcaption>
+  {(caption || credit) && (
+    <figcaption>
+      {caption && <span>{caption} </span>}
+      {credit && (
+        <span class="credit">
+          {t('figure.source')}: {credit} {source && <Ref source={source} page={page} />}
+        </span>
+      )}
+    </figcaption>
+  )}
 </figure>
 
 <style>
