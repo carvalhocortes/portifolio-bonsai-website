@@ -40,7 +40,7 @@ const portrait = speciesImage(d.key);
     {isFallback && <TranslationNotice locale={locale} />}
   </header>
 
-  <div class="layout">
+  <div class="reading">
     <aside class="side">
       <div class="sticky-aside">
         {portrait && (
@@ -49,7 +49,7 @@ const portrait = speciesImage(d.key);
             src={portrait}
             alt={`${d.commonName} (${d.scientificName})`}
             widths={[360, 560, 720]}
-            sizes="(min-width: 64rem) 22rem, 100vw"
+            sizes="(min-width: 64rem) 20rem, 100vw"
           />
         )}
         <dl class="facts">
@@ -121,19 +121,6 @@ const portrait = speciesImage(d.key);
     margin: 0 0 0.75rem;
     color: var(--text-muted);
     font-size: 1.1rem;
-  }
-  .layout {
-    display: grid;
-    gap: 2.5rem;
-  }
-  @media (min-width: 64rem) {
-    .layout {
-      grid-template-columns: minmax(0, var(--measure)) 22rem;
-      justify-content: space-between;
-    }
-    .side {
-      order: 2;
-    }
   }
   .side :global(.portrait) {
     display: block;

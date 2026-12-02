@@ -15,3 +15,6 @@ Para mudar uma decisão, crie um ADR novo que a substitua e marque o antigo como
 | [0008](0008-analytics-e-comentarios.md)                           | GoatCounter para analytics, Giscus para comentários          | Aceito (chaves pendentes) |
 | [0009](0009-conteudo-reaproveitavel-no-instagram.md)              | Conteúdo pensado para virar carrossel no Instagram           | Aceito (gerador pendente) |
 | [0010](0010-rota-unica-gera-todas-as-paginas.md)                  | Uma rota única gera todas as páginas                         | Aceito                    |
+| [0011](0011-busca-e-imagens-geradas-no-build.md)                  | Busca e imagens geradas no build                             | Aceito                    |
+| [0012](0012-sistema-visual.md)                                    | Sistema visual: largura única, só Geist e navegação no nível | Aceito                    |
+| [0013](0013-grade-de-leitura-menu-e-logo.md)                      | Grade de leitura única, menu no topo e logo original         | Aceito                    |

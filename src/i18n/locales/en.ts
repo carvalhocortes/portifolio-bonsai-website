@@ -68,10 +68,6 @@ const en: LocaleDefinition = {
     'translation.pending':
       'This page has not been translated into English yet. You are reading the Portuguese original.',
     'comments.title': 'Comments and questions',
-    'footer.madeBy': 'A project by',
-    'footer.sourceCode': 'Source on GitHub',
-    'footer.rights':
-      'Site text under CC BY-NC-SA 4.0. Images from cited works belong to their authors and publishers.',
     'notFound.title': 'Page not found',
     'notFound.text': 'This branch has been pruned. Go back home and follow the path.',
     'nav.species': 'Species',
@@ -166,7 +162,7 @@ const en: LocaleDefinition = {
       'Turn on JavaScript to see the suggestions, or follow the path from the first lesson.',
     'home.ctaStart': 'Start here',
     'nav.menu': 'Main menu',
-    'nav.footer': 'Footer links',
+    'nav.more': 'More',
     'lesson.toc': 'In this lesson',
     'lesson.prev': 'Previous',
     'lesson.next': 'Next',

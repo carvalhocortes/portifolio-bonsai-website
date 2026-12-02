@@ -23,7 +23,10 @@ const hasToc = headings.filter((h) => h.depth === 2).length > 1;
     <p>{page.data.description}</p>
     {isFallback && <TranslationNotice locale={locale} />}
   </header>
-  <div class:list={['text-page', { 'has-toc': hasToc }]}>
+  <div class="reading">
+    <article class="prose" data-pagefind-body>
+      <Content components={mdxComponents} />
+    </article>
     {hasToc && (
       <aside>
         <div class="sticky-aside">
@@ -31,23 +34,10 @@ const hasToc = headings.filter((h) => h.depth === 2).length > 1;
         </div>
       </aside>
     )}
-    <article class="prose" data-pagefind-body>
-      <Content components={mdxComponents} />
-    </article>
   </div>
 </div>
 
 <style>
-  .text-page.has-toc {
-    display: grid;
-    gap: 2.5rem;
-  }
-  @media (min-width: 64rem) {
-    .text-page.has-toc {
-      grid-template-columns: 15rem minmax(0, var(--measure));
-      gap: 4rem;
-    }
-  }
   @media (max-width: 63.99rem) {
     aside {
       display: none;

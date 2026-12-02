@@ -65,10 +65,6 @@ const pt = {
     'translation.pending':
       'Esta página ainda não foi traduzida para este idioma. Você está lendo o original em português.',
     'comments.title': 'Comentários e dúvidas',
-    'footer.madeBy': 'Um projeto de',
-    'footer.sourceCode': 'Código no GitHub',
-    'footer.rights':
-      'Textos do site sob CC BY-NC-SA 4.0. Imagens de obras citadas pertencem aos seus autores e editoras.',
     'notFound.title': 'Página não encontrada',
     'notFound.text': 'Esse galho foi podado. Volte para o início e siga a trilha.',
     'nav.species': 'Espécies',
@@ -163,7 +159,7 @@ const pt = {
       'Ative o JavaScript para ver as indicações, ou siga a trilha a partir da primeira lição.',
     'home.ctaStart': 'Comece aqui',
     'nav.menu': 'Menu principal',
-    'nav.footer': 'Links do rodapé',
+    'nav.more': 'Mais',
     'lesson.toc': 'Nesta lição',
     'lesson.prev': 'Anterior',
     'lesson.next': 'Próxima',

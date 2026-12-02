@@ -67,10 +67,6 @@ const es: LocaleDefinition = {
     'translation.pending':
       'Esta página aún no está traducida al español. Estás leyendo el original en portugués.',
     'comments.title': 'Comentarios y dudas',
-    'footer.madeBy': 'Un proyecto de',
-    'footer.sourceCode': 'Código en GitHub',
-    'footer.rights':
-      'Textos del sitio bajo CC BY-NC-SA 4.0. Las imágenes de obras citadas pertenecen a sus autores y editoriales.',
     'notFound.title': 'Página no encontrada',
     'notFound.text': 'Esta rama fue podada. Vuelve al inicio y sigue la ruta.',
     'nav.species': 'Especies',
@@ -165,7 +161,7 @@ const es: LocaleDefinition = {
       'Activa JavaScript para ver las sugerencias, o sigue la ruta desde la primera lección.',
     'home.ctaStart': 'Empieza aquí',
     'nav.menu': 'Menú principal',
-    'nav.footer': 'Enlaces del pie de página',
+    'nav.more': 'Más',
     'lesson.toc': 'En esta lección',
     'lesson.prev': 'Anterior',
     'lesson.next': 'Siguiente',
