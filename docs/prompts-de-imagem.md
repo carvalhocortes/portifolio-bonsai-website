@@ -8,6 +8,39 @@ Só as imagens que **faltam**. Cada bloco já está completo: copie e cole no Na
 
 ---
 
+## Logo
+
+Diferente das ilustrações, o logo **não** usa o prefixo de aquarela: precisa ser vetorial, chapado e legível em 32 px.
+O nome ("Nebari") não entra na imagem; ele é composto ao lado do símbolo, na fonte do site (Fraunces), para não sair com
+letras erradas. Gere as três variações e escolha uma; eu redesenho a escolhida em SVG para ficar nítida em qualquer
+tamanho.
+
+### LOGO-A · Símbolo em traço · 1:1
+
+Arquivo: `LOGO-A.png`
+
+```
+Minimal flat vector logo mark for a bonsai website named Nebari. A small bonsai tree whose visible surface roots (nebari) spread wide and grip the rim of a low rectangular bonsai pot, the roots being the visual focus. Single continuous line drawing, uniform medium stroke weight, rounded line ends, no fill, one color moss green #4F6B3A on a plain off-white #F6F2EA background. Simple, geometric, balanced, recognizable at 32 pixels, suitable for a favicon and an Instagram profile picture. No text, no letters, no watermark, no gradients, no shadows, no 3D. Centered with generous padding. Square 1:1 aspect ratio.
+```
+
+### LOGO-B · Símbolo sólido em círculo · 1:1
+
+Arquivo: `LOGO-B.png`
+
+```
+Minimal flat vector logo mark for a bonsai website named Nebari. A solid moss green #4F6B3A circle containing a simplified off-white #F6F2EA silhouette of a bonsai tree with three rounded foliage pads, a gently curving trunk and strong roots spreading over the edge of a shallow pot, negative-space style. Clean geometric shapes, no outlines, two colors only. Recognizable at 32 pixels, suitable for a favicon and an Instagram profile picture. No text, no letters, no watermark, no gradients, no shadows, no 3D. Centered. Square 1:1 aspect ratio.
+```
+
+### LOGO-C · Raiz abstrata · 1:1
+
+Arquivo: `LOGO-C.png`
+
+```
+Minimal flat vector logo mark for a bonsai website named Nebari, which means the surface roots of a tree. An abstract symbol: a short tapered trunk that splits at its base into five or six curved roots radiating over a single horizontal line, like a tree's root flare seen from the front, with one small rounded leaf pad on top. Terracotta #B8613A for the line representing the soil and pot rim, moss green #4F6B3A for the tree, plain off-white #F6F2EA background. Bold, simple, balanced, recognizable at 32 pixels. No text, no letters, no watermark, no gradients, no shadows, no 3D. Centered with generous padding. Square 1:1 aspect ratio.
+```
+
+---
+
 ## Lições
 
 ### IMG-014 · Iniciante 9: Poda de manutenção · 1:1
