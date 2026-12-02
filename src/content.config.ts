@@ -30,7 +30,6 @@ const lessons = defineCollection({
     description: z.string(),
     level: z.enum(levels),
     order: z.number().int().positive(),
-    minutes: z.number().int().positive(),
     zones: z.array(z.enum(zones)).optional(),
     sources: z.array(z.string()).default([]),
     /** Data da versão em português que esta tradução acompanha. */

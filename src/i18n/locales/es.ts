@@ -75,6 +75,7 @@ const es: LocaleDefinition = {
     'species.filterZone': 'Mi zona',
     'species.allZones': 'Todas las zonas',
     'species.nativeOnly': 'Solo nativas de Brasil',
+    'species.origin': 'Origen',
     'species.native': 'Nativa de Brasil',
     'species.exotic': 'Exótica',
     'species.empty': 'Ninguna especie con estos filtros.',

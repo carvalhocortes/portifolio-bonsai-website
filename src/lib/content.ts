@@ -36,11 +36,24 @@ export async function getLocalized<C extends Localized>(collection: C, locale: L
   });
 }
 
+/**
+ * Minutos de leitura a partir do texto (≈ 200 palavras por minuto), sem contar
+ * frontmatter, tags de componentes e URLs de links.
+ */
+export function readingMinutes(body: string | undefined): number {
+  const text = (body ?? '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/[#*_>\-|`]/g, ' ');
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
 /** Lições de um idioma, em ordem de nível e de lição. */
 export async function getLessons(locale: Locale) {
   const items = await getLocalized('lessons', locale);
   return items
-    .map(({ entry, ...rest }) => ({ lesson: entry, ...rest }))
+    .map(({ entry, ...rest }) => ({ lesson: entry, minutes: readingMinutes(entry.body), ...rest }))
     .sort(
       (a, b) =>
         levels.indexOf(a.lesson.data.level) - levels.indexOf(b.lesson.data.level) ||

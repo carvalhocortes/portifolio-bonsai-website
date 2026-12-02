@@ -73,6 +73,7 @@ const pt = {
     'species.filterZone': 'Minha zona',
     'species.allZones': 'Todas as zonas',
     'species.nativeOnly': 'Só nativas do Brasil',
+    'species.origin': 'Origem',
     'species.native': 'Nativa do Brasil',
     'species.exotic': 'Exótica',
     'species.empty': 'Nenhuma espécie com esses filtros.',
