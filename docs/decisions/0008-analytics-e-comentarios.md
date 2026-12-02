@@ -1,0 +1,22 @@
+# 0008. GoatCounter para analytics, Giscus para comentários
+
+Data: 2026-12-02 · Status: Aceito (configuração pendente)
+
+## Decisão
+
+- **GoatCounter:** grátis, sem cookies e sem banner de consentimento (LGPD). Mede páginas, idiomas e origem, inclusive o
+  Instagram via `utm_source`. Ativado ao preencher `goatcounterCode` em `src/config.ts`.
+- **Giscus** (GitHub Discussions do repositório) nas lições, com uma discussão por `key`, compartilhada entre os idiomas.
+  Ativado ao preencher `giscus.repoId` e `giscus.categoryId`.
+- **Planejado:** formulário "Mande sua dúvida" (Web3Forms + hCaptcha, como no portfólio) para quem não tem GitHub.
+
+## Alternativas
+
+- **Google Analytics:** mais completo, mas exige banner de cookies e envia dados ao Google.
+- **Plausible:** excelente, mas pago.
+- **Disqus:** anúncios e rastreamento. **Utterances:** parecido com Giscus, mas usa Issues.
+
+## Consequências
+
+- ⚠️ Para comentar no Giscus é preciso ter conta no GitHub, o que exclui boa parte do público de bonsai. Daí o formulário.
+- ⚠️ Comentários dos três idiomas aparecem juntos na mesma discussão.
