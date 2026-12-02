@@ -1,0 +1,14 @@
+# Glossário do site. Cada termo precisa ter pt, en e es (os testes conferem).
+# Campos: japanese (opcional, com a grafia original), pt/en/es: { term, definition }, related (chaves de outros termos).
+
+nebari:
+  japanese: Nebari (根張り)
+  pt:
+    term: Nebari
+    definition: Raízes superficiais que se abrem na base do tronco e aparecem acima do substrato. Dão a impressão de estabilidade e idade à árvore.
+  en:
+    term: Nebari
+    definition: Surface roots spreading from the base of the trunk, visible above the soil. They give the tree a sense of stability and age.
+  es:
+    term: Nebari
+    definition: Raíces superficiales que se abren en la base del tronco y se ven por encima del sustrato. Dan al árbol sensación de estabilidad y edad.

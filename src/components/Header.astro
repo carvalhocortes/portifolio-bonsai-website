@@ -14,6 +14,8 @@ const t = useTranslations(locale);
 const current = Astro.url.pathname.replace(/\/?$/, '/');
 const menu: { page: Page; label: string }[] = [
   { page: 'path', label: t('nav.path') },
+  { page: 'species', label: t('nav.species') },
+  { page: 'glossary', label: t('nav.glossary') },
   { page: 'references', label: t('nav.references') },
   { page: 'about', label: t('nav.about') },
 ];

@@ -1,0 +1,145 @@
+---
+import { zones } from '../content.config';
+import { getSpecies } from '../lib/content';
+import { speciesUrl } from '../i18n/routes';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const list = await getSpecies(locale);
+---
+
+<div class="container">
+  <header class="prose page-top">
+    <h1>{t('species.title')}</h1>
+    <p class="muted">{t('species.intro')}</p>
+  </header>
+
+  <form class="filters" data-species-filters>
+    <label>
+      {t('species.filterZone')}
+      <select name="zone">
+        <option value="">{t('species.allZones')}</option>
+        {zones.map((z) => (
+          <option value={z}>{t(`zone.${z}` as MessageKey)}</option>
+        ))}
+      </select>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="native" />
+      {t('species.nativeOnly')}
+    </label>
+  </form>
+
+  <ul class="cards" data-species-list>
+    {list.map(({ species, slug }) => {
+      const d = species.data;
+      return (
+        <li
+          data-zones={[...d.zones.good, ...d.zones.careful].join(' ')}
+          data-native={d.native ? 'true' : 'false'}
+        >
+          <a href={speciesUrl(locale, slug)}>
+            <span class="name">{d.commonName}</span>
+            <em class="muted">{d.scientificName}</em>
+            <span class="meta">
+              {d.native ? t('species.native') : t('species.exotic')} ·{' '}
+              {t(`difficulty.${d.difficulty}` as MessageKey)}
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="muted" data-species-empty hidden>
+    {t('species.empty')}
+  </p>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-species-filters]');
+  const items = document.querySelectorAll<HTMLLIElement>('[data-species-list] li');
+  const empty = document.querySelector<HTMLElement>('[data-species-empty]');
+  const KEY = 'nebari:zone';
+
+  function apply() {
+    if (!form) return;
+    const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
+    const nativeOnly = (form.elements.namedItem('native') as HTMLInputElement).checked;
+    localStorage.setItem(KEY, zone);
+    let visible = 0;
+    items.forEach((li) => {
+      const show =
+        (!zone || (li.dataset.zones ?? '').split(' ').includes(zone)) &&
+        (!nativeOnly || li.dataset.native === 'true');
+      li.hidden = !show;
+      if (show) visible++;
+    });
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  if (form) {
+    const saved = localStorage.getItem(KEY);
+    if (saved) (form.elements.namedItem('zone') as HTMLSelectElement).value = saved;
+    form.addEventListener('change', apply);
+    apply();
+  }
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+  }
+  select {
+    margin-left: 0.5rem;
+    font: inherit;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .check {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+  .cards a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    height: 100%;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .cards a:hover {
+    border-color: var(--accent);
+  }
+  .name {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+  }
+  .meta {
+    font-size: 0.8rem;
+    color: var(--primary);
+    margin-top: 0.3rem;
+  }
+</style>

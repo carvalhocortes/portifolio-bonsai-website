@@ -19,7 +19,7 @@ seto-historia:
   place: Curitiba
   publisher: Sociedade de Estudos da Tradição Oriental
   language: pt
-  note: Texto publicado no site Atelier do Bonsai.
+  note: 'Texto publicado no site Atelier do Bonsai.'
 
 kawasumi:
   citation: KAWASUMI, [s.d.]
@@ -66,4 +66,502 @@ warren2014:
   place: São Paulo
   publisher: Publifolha
   year: 2014
+  language: pt
+
+# --- Livros (acervo) ---
+
+adams2006:
+  citation: ADAMS, 2006
+  author: ADAMS, Peter
+  title: Bonsai with Japanese maples
+  publisher: Timber Press
+  year: 2006
+  language: en
+
+albek:
+  citation: ALBEK, [s.d.]
+  author: ALBEK, Morten
+  title: 'Shohin: unlocking the secrets of small trees'
+  publisher: Stone Lantern
+  language: en
+
+barboza2016:
+  citation: BARBOZA, 2016
+  author: BARBOZA, Scott Alan
+  title: 'Soil concepts: introductory soil physics'
+  year: 2016
+  language: en
+
+benz:
+  citation: BENZ, [s.d.]
+  author: BENZ, Willi
+  title: Bonsai, kusamono, suiseki
+  language: en
+
+bicocca:
+  citation: BICOCCA, [s.d.]
+  author: BICOCCA, Andrés
+  title: 'Bonsai yamadori: una nueva perspectiva'
+  publisher: Olea Bonsai
+  language: es
+
+brown-pruning:
+  citation: BROWN, [s.d.]
+  author: BROWN, George E.
+  title: The pruning of trees, shrubs and conifers
+  edition: 2. ed.
+  publisher: Timber Press
+  language: en
+
+busch:
+  citation: BUSCH, [s.d.]
+  author: BUSCH, Werner M.
+  title: Indoor bonsai for beginners
+  language: en
+
+callaham2012:
+  citation: CALLAHAM, 2012
+  author: CALLAHAM, Robert Z.
+  title: Romaji-English Japanese bonsai terms and tree names
+  year: 2012
+  language: en
+
+casadois:
+  citation: GUIA…, [200-]
+  author: GUIA como cultivar bonsai
+  title: tudo o que você precisa saber para ter espécies com técnica e saúde
+  publisher: CasaDois
+  language: pt
+  note: 'Revista-guia sem autor individual; ouve bonsaístas de MG e RJ.'
+
+chaddad1999:
+  citation: CHADDAD JUNIOR, 1999
+  author: CHADDAD JUNIOR, João
+  title: 'Bonsai: miniaturização de plantas'
+  publisher: ESALQ
+  year: 1999
+  language: pt
+
+coussins2001:
+  citation: COUSSINS, 2001
+  author: COUSSINS, Craig
+  title: Totally bonsai
+  publisher: Tuttle
+  year: 2001
+  language: en
+
+deardorff:
+  citation: DEARDORFF; WADSWORTH, [s.d.]
+  author: DEARDORFF, David; WADSWORTH, Kathryn
+  title: What's wrong with my plant (and how do I fix it)
+  publisher: Timber Press
+  language: en
+
+degroot2015:
+  citation: DEGROOT, 2015
+  author: DEGROOT, David
+  title: Principles of bonsai design
+  year: 2015
+  language: en
+
+enebro2004:
+  citation: ENEBRO, 2004
+  author: ENEBRO
+  title: cómo se forman los bonsái
+  publisher: Jardín Press
+  year: 2004
+  language: es
+  note: 'Obra coletiva da editora Jardín Press.'
+
+gustafson:
+  citation: GUSTAFSON, [s.d.]
+  author: GUSTAFSON, Herb L.
+  title: The bonsai workshop
+  publisher: Sterling
+  language: en
+
+jeker:
+  citation: JEKER, [s.d.]
+  author: JEKER, François
+  title: 'Bonsai aesthetics: a practical guide'
+  edition: v. 1.
+  language: en
+
+kimura-art:
+  citation: KIMURA, [s.d.]a
+  author: KIMURA, Masahiko
+  title: The bonsai art of Kimura
+  publisher: Stone Lantern
+  language: en
+
+kimura-magician2007:
+  citation: KIMURA, 2007
+  author: KIMURA, Masahiko
+  title: 'The magician: the bonsai art of Kimura 2'
+  publisher: Stone Lantern
+  year: 2007
+  language: en
+
+leal2012:
+  citation: LEAL, 2012
+  author: LEAL, Mário Alberto Garcia
+  title: Osamu Hidaka
+  year: 2012
+  language: pt
+
+lesniewicz:
+  citation: LESNIEWICZ, [s.d.]a
+  author: LESNIEWICZ, Paul
+  title: 'Bonsai: the complete guide to art and technique'
+  publisher: Cassell
+  language: en
+
+lesniewicz-interieur:
+  citation: LESNIEWICZ, [s.d.]b
+  author: LESNIEWICZ, Paul
+  title: Bonsaï d'intérieur
+  publisher: Bonsai Centrum
+  language: fr
+
+liang:
+  citation: LIANG, [s.d.]
+  author: LIANG, Amy
+  title: The living art of bonsai
+  publisher: Sterling
+  language: en
+
+meislik:
+  citation: MEISLIK, [s.d.]
+  author: MEISLIK, Jerry
+  title: 'Ficus: the exotic bonsai'
+  language: en
+
+miquel-olivos:
+  citation: MIQUEL et al., [s.d.]
+  author: MIQUEL, Josep M. et al.
+  title: Los olivos en bonsái
+  publisher: Jardín Press
+  language: es
+
+mistral-carmona:
+  citation: MISTRAL BONSAI, [s.d.]a
+  author: MISTRAL BONSAI
+  title: 'Carmona bonsái: el arte de dar forma a la naturaleza'
+  language: es
+
+mistral-serissa:
+  citation: MISTRAL BONSAI, [s.d.]b
+  author: MISTRAL BONSAI
+  title: 'Serissa bonsái: el arte de dar forma a la naturaleza'
+  language: es
+
+mistral-zelkova:
+  citation: MISTRAL BONSAI, [s.d.]c
+  author: MISTRAL BONSAI
+  title: 'Zelkova bonsái: el arte de dar forma a la naturaleza'
+  language: es
+
+morales2013:
+  citation: MORALES, 2013
+  author: MORALES, Pedro J.
+  title: Tropical bonsai
+  edition: v. 1.
+  publisher: Futago Bonsai
+  year: 2013
+  language: en
+
+morris-bbg:
+  citation: MORRIS; SAPHIRE, [s.d.]
+  author: MORRIS, Pat Lucke; SAPHIRE, Sigrun Wolff (ed.)
+  title: Growing bonsai indoors
+  publisher: Brooklyn Botanic Garden
+  language: en
+
+naka-satsuki1979:
+  citation: NAKA; OTA; ROKKAKU, 1979
+  author: NAKA, John Y.; OTA, Richard K.; ROKKAKU, Kenko
+  title: Bonsai techniques for satsuki
+  year: 1979
+  language: en
+
+prescott:
+  citation: PRESCOTT, [s.d.]
+  author: PRESCOTT, David
+  title: Manual do bonsai
+  publisher: Estampa
+  language: pt
+  note: 'Edição portuguesa; usa os meses do hemisfério norte.'
+
+schoech-junipers:
+  citation: SCHOECH, [s.d.]a
+  author: SCHOECH, Wayne (ed.)
+  title: 'Junipers: growing & styling juniper bonsai'
+  publisher: Stone Lantern
+  language: en
+
+schoech-pines:
+  citation: SCHOECH; PERSIANO, [s.d.]
+  author: SCHOECH, Wayne; PERSIANO, Michael (ed.)
+  title: 'Pines: growing & styling Japanese black & white pines'
+  publisher: Stone Lantern
+  language: en
+
+toogood2000:
+  citation: TOOGOOD, 2000
+  author: TOOGOOD, Alan
+  title: Enciclopedia de la propagación de plantas
+  publisher: Blume
+  year: 2000
+  language: es
+
+usp-botanica2019:
+  citation: UNIVERSIDADE DE SÃO PAULO, 2019
+  author: UNIVERSIDADE DE SÃO PAULO. Instituto de Biociências
+  title: Botânica no inverno 2019
+  place: São Paulo
+  publisher: IB-USP
+  year: 2019
+  language: pt
+
+yamamoto:
+  citation: YAMAMOTO, [s.d.]
+  author: YAMAMOTO, Junsun
+  title: 'The beauty of bonsai: a guide to displaying and viewing bonsai'
+  publisher: Kodansha
+  language: en
+
+yoshimura:
+  citation: YOSHIMURA; HALFORD, [s.d.]
+  author: YOSHIMURA, Yuji; HALFORD, Giovanna M.
+  title: The art of bonsai
+  publisher: Tuttle
+  language: en
+
+zane2003:
+  citation: ZANE, 2003
+  author: ZANE, Thomas L.
+  title: 'Intermediate bonsai: a course syllabus'
+  publisher: Backyard Bonsai
+  year: 2003
+  language: en
+
+# --- Revistas ---
+
+bonsai-today:
+  citation: BONSAI TODAY, [s.d.]
+  author: BONSAI TODAY
+  title: Bonsai Today
+  publisher: Stone Lantern
+  language: en
+  note: 'Revista; o número é indicado junto da página (ex.: "n. 2, p. 16").'
+
+bonsai-pasion:
+  citation: BONSÁI PASIÓN, [s.d.]
+  author: BONSÁI PASIÓN
+  title: Bonsái Pasión
+  language: es
+  note: 'Revista; o número é indicado junto da página.'
+
+esprit-bonsai:
+  citation: ESPRIT BONSAÏ, [s.d.]
+  author: ESPRIT BONSAÏ
+  title: Esprit Bonsaï
+  language: fr
+  note: 'Revista; o número é indicado junto da página.'
+
+france-bonsai:
+  citation: FRANCE BONSAÏ, [s.d.]
+  author: FRANCE BONSAÏ
+  title: France Bonsaï
+  language: fr
+  note: 'Revista; o número é indicado junto da página.'
+
+mistral-digital2009:
+  citation: MISTRAL BONSAI DIGITAL, 2009
+  author: MISTRAL BONSAI DIGITAL
+  title: Mistral Bonsai Digital
+  year: 2009
+  language: es
+  note: 'Boletim; o número é indicado junto da página (ex.: "n. 5, p. 3").'
+
+# --- Artigos e textos curtos ---
+
+atelier-bonsai:
+  citation: ATELIER DO BONSAI, [s.d.]
+  author: ATELIER DO BONSAI
+  title: Textos do site Atelier do Bonsai
+  language: pt
+  note: 'Série de textos (Como começar; Ganhei um bonsai, o que fazer; Ferramentas e materiais; Prevenção; Caminhos para se chegar a um bonsai).'
+
+magalhaes2002:
+  citation: MAGALHÃES, 2002
+  author: MAGALHÃES, Fernando
+  title: Cuidados básicos & cultivo
+  year: 2002
+  language: pt
+  note: 'Artigo em três partes.'
+
+nowacki:
+  citation: NOWACKI, [s.d.]
+  author: NOWACKI, Elio
+  title: 'Intervenções em bonsai: épocas (exceto pinheiros)'
+  language: pt
+
+ratto-curso:
+  citation: RATTO, [s.d.]a
+  author: RATTO, Cláudio C.
+  title: Curso básico de bonsai
+  language: pt
+
+morro-velho-substrato:
+  citation: BONSAI CLUBE MORRO VELHO, [s.d.]
+  author: BONSAI CLUBE MORRO VELHO
+  title: Solo para bonsai (substrato)
+  language: pt
+
+brenner-solo:
+  citation: BRENNER, [s.d.]
+  author: BRENNER, Thomas
+  title: Um método prático para determinar o solo ou composto ideal para seu bonsai
+  language: pt
+
+chaddad-ph:
+  citation: CHADDAD JUNIOR, [s.d.]
+  author: CHADDAD JUNIOR, João
+  title: pH do solo
+  language: pt
+
+walston-fertilizing:
+  citation: WALSTON, [s.d.]
+  author: WALSTON, Brent
+  title: Fertilizing your bonsai
+  language: en
+
+wikle2007:
+  citation: WIKLE, 2007
+  author: WIKLE, Jack
+  title: Thoughts on bonsai wiring
+  year: 2007
+  language: en
+
+gurruchaga-poda:
+  citation: GURRUCHAGA, [s.d.]
+  author: GURRUCHAGA, Maria Cristina de
+  title: Poda
+  language: es
+
+dias-utensilios:
+  citation: DIAS, [s.d.]
+  author: DIAS, Mauri Avila Baptista
+  title: Improvisando utensílios
+  language: pt
+
+vasconcelos-sashiki:
+  citation: VASCONCELOS, [s.d.]a
+  author: VASCONCELOS, Bergson de Mendonça
+  title: Sashiki (estaquia)
+  language: pt
+
+vasconcelos-misho:
+  citation: VASCONCELOS, [s.d.]b
+  author: VASCONCELOS, Bergson de Mendonça
+  title: 'Misho: tempo e paciência'
+  language: pt
+
+elias-enraizadores:
+  citation: ELIAS, [s.d.]
+  author: ELIAS, Luiz Carlos
+  title: Enraizadores
+  language: pt
+
+ribeiro-satsuki2014:
+  citation: RIBEIRO, 2014
+  author: RIBEIRO, Wagner
+  title: Desvendando os mistérios do bonsai de azaleia satsuki
+  year: 2014
+  language: pt
+
+silveira-hidaka2001:
+  citation: SILVEIRA, 2001
+  author: SILVEIRA, Júlio César Nascimento da
+  title: Método Hidaka
+  year: 2001
+  language: pt
+
+agua-como-molhar:
+  citation: ÁGUA…, [s.d.]
+  author: ÁGUA
+  title: como, quanto, quando molhar
+  language: pt
+  note: 'Texto sem autor identificado (Ribeirão Preto, SP).'
+
+misho-germination:
+  citation: MISHO BONSAI, [s.d.]
+  author: MISHO BONSAI
+  title: Germination instructions
+  language: en
+
+lewis-styles:
+  citation: LEWIS, [s.d.]b
+  author: LEWIS, Colin
+  title: Classic bonsai styles
+  note: 'Capítulo de The bonsai handbook.'
+  language: en
+
+projeto-bonsai-musgo2008:
+  citation: PROJETO BONSAI, 2008
+  author: PROJETO BONSAI
+  title: Como colocar musgo em um bonsai
+  year: 2008
+  language: pt
+
+shibata-usp:
+  citation: SHIBATA et al., [s.d.]
+  author: SHIBATA, Ana Paula et al.
+  title: 'Bonsai: a fisiologia por trás da técnica'
+  publisher: USP
+  language: pt
+
+morro-velho-proporcoes2001:
+  citation: BONSAI MORRO VELHO, 2001
+  author: BONSAI MORRO VELHO
+  title: Proporções e normas estéticas
+  year: 2001
+  language: pt
+
+marcelo-yamadori:
+  citation: MARCELO, [s.d.]
+  author: MARCELO, Rubens
+  title: Yamadori em árvores de raízes profundas
+  language: pt
+
+mavridis-pinheiros:
+  citation: MAVRIDIS, [s.d.]
+  author: MAVRIDIS, Mathieu
+  title: A cultura e formação dos pinheiros em bonsai
+  language: pt
+
+ratto-floresta:
+  citation: RATTO, [s.d.]b
+  author: RATTO, Cláudio C.
+  title: Preparando uma lasca de pedra para yose-ue (floresta)
+  language: pt
+
+morro-velho-tronco:
+  citation: BONSAI MORRO VELHO, [s.d.]
+  author: BONSAI MORRO VELHO
+  title: Formação do tronco
+  language: pt
+
+naka-shari:
+  citation: NAKA, [s.d.]b
+  author: NAKA, John Yoshio
+  title: Shari
+  language: pt
+  note: 'Artigo traduzido, em duas partes.'
+
+clube-algarve-dicionario:
+  citation: CLUBE BONSAI DO ALGARVE, [s.d.]
+  author: CLUBE BONSAI DO ALGARVE
+  title: Dicionário de termos bonsaístas
   language: pt

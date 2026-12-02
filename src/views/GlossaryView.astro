@@ -1,0 +1,68 @@
+---
+import { glossaryFor, glossaryAnchor } from '../lib/glossary';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const terms = glossaryFor(locale);
+const termByKey = Object.fromEntries(terms.map((x) => [x.key, x.term]));
+---
+
+<div class="container prose">
+  <header class="page-top">
+    <h1>{t('glossary.title')}</h1>
+    <p class="muted">{t('glossary.intro')}</p>
+  </header>
+  <dl class="glossary">
+    {terms.map((x) => (
+      <div id={glossaryAnchor(x.key)}>
+        <dt>
+          {x.term}
+          {x.japanese && x.japanese !== x.term && <span class="jp"> · {x.japanese}</span>}
+        </dt>
+        <dd>
+          {x.definition}
+          {x.related.length > 0 && (
+            <span class="related">
+              {' → '}
+              {x.related.map((k, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a href={`#${glossaryAnchor(k)}`}>{termByKey[k] ?? k}</a>
+                </>
+              ))}
+            </span>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .glossary > div {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .glossary > div:target {
+    background: var(--bg-muted);
+  }
+  dt {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+  }
+  .jp {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  dd {
+    margin: 0.2rem 0 0;
+  }
+  .related {
+    font-size: 0.9rem;
+  }
+</style>

@@ -1,0 +1,118 @@
+---
+import { render } from 'astro:content';
+import Comments from '../components/Comments.astro';
+import RegionalNotice from '../components/RegionalNotice.astro';
+import TranslationNotice from '../components/TranslationNotice.astro';
+import ZoneBadges from '../components/ZoneBadges.astro';
+import { mdxComponents } from '../components/mdx';
+import type { Species } from '../lib/content';
+import { pageUrl } from '../i18n/routes';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  species: Species;
+  isFallback: boolean;
+}
+const { locale, species, isFallback } = Astro.props;
+const t = useTranslations(locale);
+const { Content } = await render(species);
+const d = species.data;
+---
+
+<article class="container">
+  <header class="prose page-top">
+    <p class="eyebrow">
+      <a href={pageUrl(locale, 'species')}>{t('species.title')}</a>
+    </p>
+    <h1>{d.commonName}</h1>
+    <p class="scientific">
+      <em>{d.scientificName}</em>
+    </p>
+    <p class="lead">{d.description}</p>
+    {isFallback && <TranslationNotice locale={locale} />}
+  </header>
+
+  <div class="prose">
+    <dl class="facts">
+      <div>
+        <dt>{t('species.family')}</dt>
+        <dd>{d.family}</dd>
+      </div>
+      {d.synonyms.length > 0 && (
+        <div>
+          <dt>{t('species.synonyms')}</dt>
+          <dd>
+            <em>{d.synonyms.join(', ')}</em>
+          </dd>
+        </div>
+      )}
+      <div>
+        <dt>{t('species.native')}</dt>
+        <dd>{d.native ? t('species.native') : t('species.exotic')}</dd>
+      </div>
+      <div>
+        <dt>{t('species.light')}</dt>
+        <dd>{t(`light.${d.light}` as MessageKey)}</dd>
+      </div>
+      <div>
+        <dt>{t('species.difficulty')}</dt>
+        <dd>{t(`difficulty.${d.difficulty}` as MessageKey)}</dd>
+      </div>
+      <div>
+        <dt>{t('species.zonesGood')}</dt>
+        <dd>
+          <ZoneBadges locale={locale} zones={d.zones.good} />
+        </dd>
+      </div>
+      {d.zones.careful.length > 0 && (
+        <div>
+          <dt>{t('species.zonesCareful')}</dt>
+          <dd>
+            <ZoneBadges locale={locale} zones={d.zones.careful} tone="careful" />
+          </dd>
+        </div>
+      )}
+      {d.zones.poor.length > 0 && (
+        <div>
+          <dt>{t('species.zonesPoor')}</dt>
+          <dd>
+            <ZoneBadges locale={locale} zones={d.zones.poor} tone="poor" />
+          </dd>
+        </div>
+      )}
+    </dl>
+    <RegionalNotice />
+    <Content components={mdxComponents} />
+    <Comments locale={locale} term={`species:${d.key}`} />
+  </div>
+</article>
+
+<style>
+  .eyebrow a {
+    color: inherit;
+  }
+  .scientific {
+    margin-top: -0.75rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.75rem 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin: 0 0 1.5rem;
+  }
+  dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  dd {
+    margin: 0.1rem 0 0;
+  }
+</style>

@@ -1,13 +1,18 @@
 ---
 import { localeFromUrl } from '../config';
 import { useTranslations } from '../i18n';
+import { pageUrl } from '../i18n/routes';
 
-const t = useTranslations(localeFromUrl(Astro.url));
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
 ---
 
 <aside class="regional-notice" role="note">
   <p class="title">{t('notice.title')}</p>
   <p>{t('notice.text')}</p>
+  <p class="link">
+    <a href={pageUrl(locale, 'zones')}>{t('notice.findZone')} →</a>
+  </p>
 </aside>
 
 <style>
@@ -20,6 +25,9 @@ const t = useTranslations(localeFromUrl(Astro.url));
   }
   p {
     margin: 0;
+  }
+  .link {
+    margin-top: 0.4rem;
   }
   .title {
     font-weight: 600;

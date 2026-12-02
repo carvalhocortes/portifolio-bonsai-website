@@ -10,19 +10,45 @@ import PathView from '../views/PathView.astro';
 import LessonView from '../views/LessonView.astro';
 import ReferencesView from '../views/ReferencesView.astro';
 import TextPageView from '../views/TextPageView.astro';
-import { localeCodes, useTranslations, type Locale } from '../i18n';
-import { pageSlugs, pageUrl, lessonUrl, type Page } from '../i18n/routes';
-import { getLessons, getContentPage, splitId, type Lesson } from '../lib/content';
+import SpeciesIndexView from '../views/SpeciesIndexView.astro';
+import SpeciesView from '../views/SpeciesView.astro';
+import GlossaryView from '../views/GlossaryView.astro';
+import { localeCodes, useTranslations, type Locale, type MessageKey } from '../i18n';
+import { pageSlugs, pageUrl, lessonUrl, speciesUrl, type Page } from '../i18n/routes';
+import {
+  getLessons,
+  getSpecies,
+  getContentPage,
+  splitId,
+  type Lesson,
+  type Species,
+} from '../lib/content';
 
 type Alternates = Record<Locale, string>;
 type Route =
   | { kind: 'page'; page: Page; locale: Locale; alternates: Alternates }
-  | { kind: 'lesson'; locale: Locale; lesson: Lesson; isFallback: boolean; alternates: Alternates };
+  | { kind: 'lesson'; locale: Locale; lesson: Lesson; isFallback: boolean; alternates: Alternates }
+  | {
+      kind: 'species';
+      locale: Locale;
+      species: Species;
+      isFallback: boolean;
+      alternates: Alternates;
+    };
 
 export const getStaticPaths = (async () => {
   // getStaticPaths roda isolado do resto do arquivo: helpers ficam aqui dentro.
   /** "/en/path/x/" → "en/path/x" (undefined para a raiz). */
   const toParam = (url: string) => url.replace(/^\/|\/$/g, '') || undefined;
+  /** URL de cada tradução de um item, a partir das versões encontradas. */
+  const alternatesOf = (
+    versions: Partial<Record<Locale, { id: string }>>,
+    toUrl: (l: Locale, slug: string) => string,
+  ) =>
+    Object.fromEntries(
+      localeCodes.map((l) => [l, toUrl(l, splitId((versions[l] ?? versions.pt!).id).slug)]),
+    ) as Alternates;
+
   const routes: { params: { path?: string }; props: Route }[] = [];
 
   for (const page of Object.keys(pageSlugs) as Page[]) {
@@ -39,12 +65,27 @@ export const getStaticPaths = (async () => {
 
   for (const locale of localeCodes) {
     for (const { lesson, slug, isFallback, versions } of await getLessons(locale)) {
-      const alternates = Object.fromEntries(
-        localeCodes.map((l) => [l, lessonUrl(l, splitId((versions[l] ?? versions.pt!).id).slug)]),
-      ) as Alternates;
       routes.push({
         params: { path: toParam(lessonUrl(locale, slug)) },
-        props: { kind: 'lesson', locale, lesson, isFallback, alternates },
+        props: {
+          kind: 'lesson',
+          locale,
+          lesson,
+          isFallback,
+          alternates: alternatesOf(versions, lessonUrl),
+        },
+      });
+    }
+    for (const { species, slug, isFallback, versions } of await getSpecies(locale)) {
+      routes.push({
+        params: { path: toParam(speciesUrl(locale, slug)) },
+        props: {
+          kind: 'species',
+          locale,
+          species,
+          isFallback,
+          alternates: alternatesOf(versions, speciesUrl),
+        },
       });
     }
   }
@@ -56,6 +97,16 @@ const route = Astro.props as Route;
 const { locale, alternates } = route;
 const t = useTranslations(locale);
 
+/** Páginas fixas cujo texto vem da coleção `pages` (key = nome da página). */
+const textPages: Page[] = ['about', 'zones'];
+/** Páginas fixas cujo título vem dos textos de interface. */
+const titleKeys: Partial<Record<Page, MessageKey>> = {
+  path: 'path.title',
+  references: 'references.title',
+  species: 'species.title',
+  glossary: 'glossary.title',
+};
+
 let title: string | undefined;
 let description: string | undefined;
 let textPage: Awaited<ReturnType<typeof getContentPage>> | undefined;
@@ -63,24 +114,32 @@ let textPage: Awaited<ReturnType<typeof getContentPage>> | undefined;
 if (route.kind === 'lesson') {
   title = route.lesson.data.title;
   description = route.lesson.data.description;
-} else if (route.page === 'about') {
-  textPage = await getContentPage('about', locale);
+} else if (route.kind === 'species') {
+  title = `${route.species.data.commonName} (${route.species.data.scientificName})`;
+  description = route.species.data.description;
+} else if (textPages.includes(route.page)) {
+  textPage = await getContentPage(route.page, locale);
   title = textPage.page.data.title;
   description = textPage.page.data.description;
-} else if (route.page === 'path') {
-  title = t('path.title');
-} else if (route.page === 'references') {
-  title = t('references.title');
+} else if (titleKeys[route.page]) {
+  title = t(titleKeys[route.page]!);
 }
+
+const page = route.kind === 'page' ? route.page : undefined;
 ---
 
 <BaseLayout locale={locale} title={title} description={description} alternates={alternates}>
   {route.kind === 'lesson' && (
     <LessonView locale={locale} lesson={route.lesson} isFallback={route.isFallback} />
   )}
-  {route.kind === 'page' && route.page === 'home' && <HomeView locale={locale} />}
-  {route.kind === 'page' && route.page === 'path' && <PathView locale={locale} />}
-  {route.kind === 'page' && route.page === 'references' && <ReferencesView locale={locale} />}
+  {route.kind === 'species' && (
+    <SpeciesView locale={locale} species={route.species} isFallback={route.isFallback} />
+  )}
+  {page === 'home' && <HomeView locale={locale} />}
+  {page === 'path' && <PathView locale={locale} />}
+  {page === 'references' && <ReferencesView locale={locale} />}
+  {page === 'species' && <SpeciesIndexView locale={locale} />}
+  {page === 'glossary' && <GlossaryView locale={locale} />}
   {textPage && (
     <TextPageView locale={locale} page={textPage.page} isFallback={textPage.isFallback} />
   )}
