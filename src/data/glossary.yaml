@@ -1,6 +1,376 @@
 # Glossário do site. Cada termo precisa ter pt, en e es (os testes conferem).
 # Campos: japanese (opcional, com a grafia original), pt/en/es: { term, definition }, related (chaves de outros termos).
 
+air-layering:
+  japanese: Toriki (取り木)
+  pt:
+    term: Alporque
+    definition: Técnica que faz um galho ou tronco enraizar ainda preso à planta-mãe, envolvendo um anel sem casca com substrato úmido. Depois que as raízes se formam, a parte de cima é separada e vira uma nova árvore.
+  en:
+    term: Air layering
+    definition: A technique that makes a branch or trunk grow roots while still attached to the parent plant, by wrapping a ring of stripped bark in moist medium. Once roots form, the top is cut off and becomes a new tree.
+  es:
+    term: Acodo aéreo
+    definition: Técnica que hace enraizar una rama o tronco sin separarlo de la planta madre, envolviendo un anillo sin corteza con sustrato húmedo. Cuando salen las raíces, la parte superior se corta y se convierte en un árbol nuevo.
+  related: [cutting, misho, grafting]
+
+akadama:
+  japanese: Akadama (赤玉)
+  pt:
+    term: Akadama
+    definition: Argila vulcânica japonesa em grânulos, muito usada como base de substrato. Retém água e ar ao mesmo tempo, mas se desfaz com o tempo e é cara no Brasil.
+  en:
+    term: Akadama
+    definition: Granular Japanese volcanic clay widely used as a base for bonsai soil. It holds both water and air, but breaks down over time and is expensive outside Japan.
+  es:
+    term: Akadama
+    definition: Arcilla volcánica japonesa en gránulos, muy usada como base del sustrato. Retiene agua y aire a la vez, pero se deshace con el tiempo y es cara fuera de Japón.
+  related: [kanuma, caqueira, repotting]
+
+apex:
+  japanese: Atama (頭)
+  pt:
+    term: Ápice
+    definition: Topo da árvore, a parte mais alta da copa. Um ápice bem formado, arredondado e denso, ajuda a dar aparência de árvore madura.
+  en:
+    term: Apex
+    definition: The top of the tree, the highest part of the canopy. A well-developed, rounded and dense apex helps the tree look mature.
+  es:
+    term: Ápice
+    definition: La parte más alta de la copa del árbol. Un ápice bien formado, redondeado y denso ayuda a que el árbol parezca maduro.
+  related: [taper, pinching]
+
+back-branch:
+  pt:
+    term: Galho de trás
+    definition: Galho que sai para a parte de trás do tronco, em relação à frente escolhida. Dá profundidade à copa e evita que a árvore pareça achatada.
+  en:
+    term: Back branch
+    definition: A branch growing toward the rear of the trunk, relative to the chosen front. It gives the canopy depth so the tree does not look flat.
+  es:
+    term: Rama trasera
+    definition: Rama que sale hacia la parte de atrás del tronco, respecto al frente elegido. Da profundidad a la copa y evita que el árbol se vea plano.
+  related: [apex, wiring]
+
+bunjin:
+  japanese: Bunjin (文人)
+  pt:
+    term: Bunjin
+    definition: Estilo literato. Tronco fino, longo e sinuoso, com poucos galhos concentrados no alto; busca elegância e sugere uma árvore que sobreviveu a condições difíceis.
+  en:
+    term: Bunjin
+    definition: Literati style. A slender, tall, winding trunk with few branches gathered near the top; it aims for elegance and suggests a tree that survived harsh conditions.
+  es:
+    term: Bunjin
+    definition: Estilo literato. Tronco delgado, alto y sinuoso, con pocas ramas reunidas en la parte superior; busca elegancia y sugiere un árbol que sobrevivió a condiciones duras.
+  related: [moyogi, fukinagashi]
+
+caqueira:
+  pt:
+    term: Caqueira
+    definition: Caco de telha ou tijolo cerâmico moído e peneirado, usado no Brasil como componente de substrato. Barato e fácil de achar, melhora a drenagem e a aeração.
+  en:
+    term: Caqueira
+    definition: Crushed and sieved fragments of clay roof tile or brick, used in Brazil as a soil component. Cheap and easy to find, it improves drainage and aeration.
+  es:
+    term: Caqueira
+    definition: Trozos de teja o ladrillo cerámico molidos y tamizados, usados en Brasil como componente del sustrato. Barata y fácil de conseguir, mejora el drenaje y la aireación.
+  related: [akadama, kanuma, repotting]
+
+chokkan:
+  japanese: Chokkan (直幹)
+  pt:
+    term: Chokkan
+    definition: Estilo ereto formal. Tronco reto e vertical, mais grosso na base e afinando até o topo, com galhos distribuídos de forma equilibrada.
+  en:
+    term: Chokkan
+    definition: Formal upright style. A straight, vertical trunk, thick at the base and tapering to the top, with evenly balanced branches.
+  es:
+    term: Chokkan
+    definition: Estilo vertical formal. Tronco recto y vertical, grueso en la base y cada vez más fino hacia arriba, con ramas distribuidas de forma equilibrada.
+  related: [moyogi, taper]
+
+cut-paste:
+  pt:
+    term: Pasta cicatrizante
+    definition: Massa aplicada sobre cortes de poda para proteger a ferida do ressecamento e de fungos. Ajuda a casca a fechar o corte de forma mais limpa.
+  en:
+    term: Cut paste
+    definition: A sealant applied over pruning cuts to protect the wound from drying out and from fungi. It helps the bark close over the cut more cleanly.
+  es:
+    term: Pasta cicatrizante
+    definition: Pasta que se aplica sobre los cortes de poda para proteger la herida de la desecación y de los hongos. Ayuda a que la corteza cierre el corte de forma más limpia.
+  related: [root-pruning, grafting]
+
+cutting:
+  japanese: Sashiki (挿し木)
+  pt:
+    term: Estaca
+    definition: Pedaço de galho cortado e plantado para enraizar e formar uma nova planta, idêntica à de origem. É um jeito barato e rápido de multiplicar espécies que enraízam fácil.
+  en:
+    term: Cutting
+    definition: A piece of branch cut off and planted so it roots and becomes a new plant, identical to the original. It is a cheap, quick way to propagate species that root easily.
+  es:
+    term: Esqueje
+    definition: Trozo de rama cortado y plantado para que enraíce y forme una planta nueva, idéntica a la original. Es una forma barata y rápida de multiplicar especies que enraízan con facilidad.
+  related: [air-layering, misho, grafting]
+
+deciduous:
+  pt:
+    term: Caducifólia
+    definition: Planta que perde todas as folhas em uma época do ano, geralmente no outono e inverno, e brota de novo na primavera.
+  en:
+    term: Deciduous
+    definition: A plant that sheds all its leaves at one time of year, usually in autumn and winter, and leafs out again in spring.
+  es:
+    term: Caducifolio
+    definition: Planta que pierde todas sus hojas en una época del año, normalmente en otoño e invierno, y vuelve a brotar en primavera.
+  related: [evergreen, dormancy, defoliation]
+
+defoliation:
+  japanese: Hagari (葉刈り)
+  pt:
+    term: Desfolha
+    definition: Corte total ou parcial das folhas de uma árvore saudável, em geral caducifólia, para provocar uma nova brotação com folhas menores e mais ramificação. Enfraquece a planta e não deve ser feita todo ano.
+  en:
+    term: Defoliation
+    definition: Removing all or part of the leaves of a healthy tree, usually deciduous, to trigger a new flush with smaller leaves and more branching. It weakens the plant and should not be done every year.
+  es:
+    term: Defoliación
+    definition: Corte total o parcial de las hojas de un árbol sano, por lo general caducifolio, para provocar una nueva brotación con hojas más pequeñas y más ramificación. Debilita la planta y no conviene hacerla todos los años.
+  related: [pinching, deciduous]
+
+dormancy:
+  pt:
+    term: Dormência
+    definition: Período de repouso em que a planta quase para de crescer, geralmente no frio. Em boa parte do Brasil o inverno é ameno e a dormência é curta ou incompleta.
+  en:
+    term: Dormancy
+    definition: A resting period when the plant nearly stops growing, usually in the cold season. In mild climates such as much of Brazil, dormancy is short or incomplete.
+  es:
+    term: Dormancia
+    definition: Período de reposo en el que la planta casi deja de crecer, normalmente con el frío. En climas templados o cálidos, como gran parte de Brasil, la dormancia es corta o incompleta.
+  related: [deciduous, evergreen, repotting]
+
+evergreen:
+  pt:
+    term: Perenifólia
+    definition: Planta que mantém folhas o ano todo, trocando-as aos poucos. Inclui a maioria das coníferas e muitas espécies tropicais.
+  en:
+    term: Evergreen
+    definition: A plant that keeps its leaves all year, replacing them gradually. It includes most conifers and many tropical species.
+  es:
+    term: Perennifolio
+    definition: Planta que conserva las hojas todo el año y las va renovando poco a poco. Incluye la mayoría de las coníferas y muchas especies tropicales.
+  related: [deciduous, dormancy]
+
+fukinagashi:
+  japanese: Fukinagashi (吹き流し)
+  pt:
+    term: Fukinagashi
+    definition: Estilo varrido pelo vento. Tronco e todos os galhos se inclinam para o mesmo lado, como uma árvore exposta a vento constante.
+  en:
+    term: Fukinagashi
+    definition: Windswept style. The trunk and all branches lean to the same side, like a tree exposed to constant wind.
+  es:
+    term: Fukinagashi
+    definition: Estilo barrido por el viento. El tronco y todas las ramas se inclinan hacia el mismo lado, como un árbol sometido a viento constante.
+  related: [shakan, bunjin, jin]
+
+grafting:
+  japanese: Tsugiki (接ぎ木)
+  pt:
+    term: Enxertia
+    definition: União de uma parte de uma planta (galho, broto ou raiz) a outra, para que cresçam como uma só. Serve para adicionar galhos onde faltam ou trocar a variedade da copa.
+  en:
+    term: Grafting
+    definition: Joining part of one plant (a branch, bud or root) to another so they grow as one. It is used to add branches where they are missing or to change the foliage variety.
+  es:
+    term: Injerto
+    definition: Unión de una parte de una planta (rama, yema o raíz) a otra para que crezcan como una sola. Sirve para añadir ramas donde faltan o cambiar la variedad de la copa.
+  related: [air-layering, cutting]
+
+guy-wire:
+  pt:
+    term: Tirante
+    definition: Arame ou fio esticado entre um galho e o vaso, o tronco ou outro ponto fixo, para puxar o galho para baixo ou para o lado. É uma alternativa à aramação em galhos grossos.
+  en:
+    term: Guy wire
+    definition: A wire stretched between a branch and the pot, the trunk or another fixed point to pull the branch down or sideways. It is an alternative to coiled wire on thick branches.
+  es:
+    term: Tirante
+    definition: Alambre o cuerda tensada entre una rama y la maceta, el tronco u otro punto fijo, para bajar o desplazar la rama. Es una alternativa al alambrado en ramas gruesas.
+  related: [wiring]
+
+han-kengai:
+  japanese: Han-kengai (半懸崖)
+  pt:
+    term: Han-kengai
+    definition: Estilo semicascata. O tronco se inclina e desce para fora do vaso, mas sem passar da base do vaso.
+  en:
+    term: Han-kengai
+    definition: Semi-cascade style. The trunk bends out and down over the rim of the pot, but does not drop below the base of the pot.
+  es:
+    term: Han-kengai
+    definition: Estilo semicascada. El tronco se inclina y cae fuera de la maceta, pero sin bajar más allá de la base de la maceta.
+  related: [kengai, shakan]
+
+hokidachi:
+  japanese: Hokidachi (箒立ち)
+  pt:
+    term: Hokidachi
+    definition: Estilo vassoura. Tronco reto que se divide em vários galhos a partir de um mesmo ponto, formando uma copa arredondada, como uma vassoura invertida.
+  en:
+    term: Hokidachi
+    definition: Broom style. A straight trunk that splits into many branches from roughly the same point, forming a rounded crown like an upturned broom.
+  es:
+    term: Hokidachi
+    definition: Estilo escoba. Tronco recto que se divide en muchas ramas desde un mismo punto, formando una copa redondeada, como una escoba invertida.
+  related: [chokkan, deciduous]
+
+ikadabuki:
+  japanese: Ikadabuki (筏吹き)
+  pt:
+    term: Ikadabuki
+    definition: Estilo jangada. Um tronco deitado e enterrado enraíza ao longo do comprimento, e seus galhos crescem para cima como várias árvores em fila.
+  en:
+    term: Ikadabuki
+    definition: Raft style. A trunk laid on its side and buried roots along its length, and its branches grow upward like a row of separate trees.
+  es:
+    term: Ikadabuki
+    definition: Estilo balsa. Un tronco tumbado y enterrado enraíza a lo largo, y sus ramas crecen hacia arriba como varios árboles en fila.
+  related: [yose-ue, kabudachi]
+
+ishitsuki:
+  japanese: Ishitsuki (石付き)
+  pt:
+    term: Ishitsuki
+    definition: Estilo plantado na rocha. A árvore cresce numa cavidade ou fenda da pedra, com as raízes presas a ela, sem chegar ao vaso. Difere do seki-joju, em que as raízes passam por cima da pedra até o substrato.
+  en:
+    term: Ishitsuki
+    definition: Growing-on-rock style. The tree grows in a hollow or crevice of the stone, its roots held there without reaching a pot. It differs from seki-joju, where the roots run over the stone down into the soil.
+  es:
+    term: Ishitsuki
+    definition: Estilo plantado en roca. El árbol crece en una cavidad o grieta de la piedra, con las raíces sujetas a ella, sin llegar a la maceta. Se diferencia del seki-joju, en el que las raíces pasan por encima de la piedra hasta el sustrato.
+  related: [seki-joju, kusamono]
+
+jin:
+  japanese: Jin (神)
+  pt:
+    term: Jin
+    definition: Galho ou ponta de tronco morto, sem casca, mantido na árvore e clareado. Sugere idade e luta contra o clima.
+  en:
+    term: Jin
+    definition: A dead branch or trunk tip, stripped of bark and bleached, kept on the tree. It suggests age and a struggle against the elements.
+  es:
+    term: Jin
+    definition: Rama o punta del tronco muerta, sin corteza y blanqueada, que se conserva en el árbol. Sugiere edad y lucha contra la intemperie.
+  related: [shari, sabamiki, uro]
+
+kabudachi:
+  japanese: Kabudachi (株立ち)
+  pt:
+    term: Kabudachi
+    definition: Estilo touceira ou múltiplos troncos. Três ou mais troncos nascem de uma mesma raiz, formando um grupo que parece uma pequena mata.
+  en:
+    term: Kabudachi
+    definition: Clump or multi-trunk style. Three or more trunks rise from a single root base, forming a group that looks like a small grove.
+  es:
+    term: Kabudachi
+    definition: Estilo de tronco múltiple. Tres o más troncos nacen de una misma raíz y forman un grupo que parece un pequeño bosque.
+  related: [sokan, yose-ue, ikadabuki]
+
+kanuma:
+  japanese: Kanuma (鹿沼)
+  pt:
+    term: Kanuma
+    definition: Pedra-pomes japonesa amarelada e ácida, usada no substrato de azaleias e outras plantas que gostam de solo ácido.
+  en:
+    term: Kanuma
+    definition: Light yellow, acidic Japanese pumice used in the soil for azaleas and other acid-loving plants.
+  es:
+    term: Kanuma
+    definition: Piedra pómez japonesa amarillenta y ácida, usada en el sustrato de azaleas y otras plantas que prefieren suelo ácido.
+  related: [akadama, caqueira]
+
+kengai:
+  japanese: Kengai (懸崖)
+  pt:
+    term: Kengai
+    definition: Estilo cascata. O tronco desce para fora do vaso e passa abaixo da base dele, como uma árvore pendurada num penhasco. Pede vaso alto.
+  en:
+    term: Kengai
+    definition: Cascade style. The trunk falls out of the pot and below its base, like a tree hanging from a cliff. It needs a tall pot.
+  es:
+    term: Kengai
+    definition: Estilo cascada. El tronco cae fuera de la maceta y por debajo de su base, como un árbol colgado de un acantilado. Necesita maceta alta.
+  related: [han-kengai]
+
+kusamono:
+  japanese: Kusamono (草物)
+  pt:
+    term: Kusamono
+    definition: Composição de ervas, gramíneas ou flores silvestres em vaso, exposta como peça própria ou ao lado de um bonsai.
+  en:
+    term: Kusamono
+    definition: An arrangement of herbs, grasses or wildflowers in a pot, displayed on its own or beside a bonsai.
+  es:
+    term: Kusamono
+    definition: Composición de hierbas, gramíneas o flores silvestres en maceta, que se expone sola o junto a un bonsái.
+  related: [shitakusa, suiseki, tokonoma]
+
+mame:
+  japanese: Mame (豆)
+  pt:
+    term: Mame
+    definition: Bonsai miniatura, que cabe na palma da mão; em geral com menos de 10 a 15 cm, mas a faixa varia conforme a fonte. Seca muito rápido e exige rega frequente.
+  en:
+    term: Mame
+    definition: A miniature bonsai that fits in the palm of the hand, usually under 10 to 15 cm (4 to 6 in), though the range varies by source. It dries out very fast and needs frequent watering.
+  es:
+    term: Mame
+    definition: Bonsái miniatura que cabe en la palma de la mano; por lo general mide menos de 10 a 15 cm, aunque el rango varía según la fuente. Se seca muy rápido y exige riego frecuente.
+  related: [shohin]
+
+misho:
+  japanese: Misho (実生)
+  pt:
+    term: Misho
+    definition: Bonsai formado a partir de semente. Leva mais tempo, mas permite controlar o desenho do tronco e das raízes desde o início.
+  en:
+    term: Misho
+    definition: A bonsai grown from seed. It takes longer, but lets you shape the trunk and roots from the very start.
+  es:
+    term: Misho
+    definition: Bonsái obtenido a partir de semilla. Tarda más, pero permite controlar la forma del tronco y de las raíces desde el principio.
+  related: [cutting, air-layering, pre-bonsai]
+
+moyogi:
+  japanese: Moyogi (模様木)
+  pt:
+    term: Moyogi
+    definition: Estilo ereto informal. O tronco sobe com curvas suaves, mas o ápice fica alinhado com a base. É o estilo mais comum.
+  en:
+    term: Moyogi
+    definition: Informal upright style. The trunk rises in gentle curves, but the apex sits above the base. It is the most common style.
+  es:
+    term: Moyogi
+    definition: Estilo vertical informal. El tronco sube con curvas suaves, pero el ápice queda alineado con la base. Es el estilo más común.
+  related: [chokkan, shakan, bunjin]
+
+neagari:
+  japanese: Neagari (根上がり)
+  pt:
+    term: Neagari
+    definition: Estilo raiz exposta. Parte das raízes fica elevada acima do substrato e faz as vezes de tronco, como em árvores cuja terra foi levada pela erosão.
+  en:
+    term: Neagari
+    definition: Exposed-root style. Some of the roots are raised above the soil and act as part of the trunk, like a tree whose soil was washed away by erosion.
+  es:
+    term: Neagari
+    definition: Estilo de raíces expuestas. Parte de las raíces queda elevada sobre el sustrato y funciona como tronco, como en árboles cuya tierra se llevó la erosión.
+  related: [nebari, seki-joju]
+
 nebari:
   japanese: Nebari (根張り)
   pt:
@@ -12,3 +382,233 @@ nebari:
   es:
     term: Nebari
     definition: Raíces superficiales que se abren en la base del tronco y se ven por encima del sustrato. Dan al árbol sensación de estabilidad y edad.
+  related: [neagari, taper, root-pruning]
+
+pinching:
+  japanese: Me-tsumi (芽摘み)
+  pt:
+    term: Pinçamento
+    definition: Remoção, com os dedos ou tesoura, da ponta dos brotos novos. Controla o crescimento, estimula ramificação e mantém as folhas pequenas.
+  en:
+    term: Pinching
+    definition: Removing the tips of new shoots with your fingers or scissors. It controls growth, encourages branching and keeps leaves small.
+  es:
+    term: Pinzado
+    definition: Eliminación, con los dedos o con tijera, de la punta de los brotes nuevos. Controla el crecimiento, estimula la ramificación y mantiene las hojas pequeñas.
+  related: [defoliation, apex]
+
+pre-bonsai:
+  pt:
+    term: Pré-bonsai
+    definition: Planta jovem já trabalhada para virar bonsai (tronco, raízes ou primeiros galhos), mas que ainda não tem a forma final nem está em vaso de bonsai.
+  en:
+    term: Pre-bonsai
+    definition: A young plant already worked toward becoming a bonsai (trunk, roots or first branches) but not yet in its final shape or in a bonsai pot.
+  es:
+    term: Prebonsái
+    definition: Planta joven ya trabajada para convertirse en bonsái (tronco, raíces o primeras ramas), pero que aún no tiene la forma final ni está en maceta de bonsái.
+  related: [misho, yamadori, cutting]
+
+repotting:
+  pt:
+    term: Transplante
+    definition: Retirada da árvore do vaso para podar as raízes e trocar o substrato, devolvendo-a ao mesmo vaso ou a outro. Renova o solo e mantém as raízes ativas.
+  en:
+    term: Repotting
+    definition: Taking the tree out of its pot to prune the roots and replace the soil, then returning it to the same pot or a new one. It refreshes the soil and keeps the roots active.
+  es:
+    term: Trasplante
+    definition: Sacar el árbol de la maceta para podar las raíces y cambiar el sustrato, y volver a plantarlo en la misma maceta o en otra. Renueva el suelo y mantiene las raíces activas.
+  related: [root-pruning, akadama, caqueira]
+
+root-pruning:
+  pt:
+    term: Poda de raiz
+    definition: Corte de parte das raízes, geralmente no transplante, para caber no vaso e estimular raízes finas, que absorvem melhor água e nutrientes.
+  en:
+    term: Root pruning
+    definition: Cutting back part of the roots, usually when repotting, so the tree fits its pot and grows more fine roots, which take up water and nutrients better.
+  es:
+    term: Poda de raíces
+    definition: Corte de parte de las raíces, normalmente en el trasplante, para que el árbol quepa en la maceta y desarrolle raíces finas, que absorben mejor agua y nutrientes.
+  related: [repotting, nebari]
+
+sabamiki:
+  japanese: Sabamiki
+  pt:
+    term: Sabamiki
+    definition: Tronco rachado ou escavado, com uma parte aberta e sem casca, imitando a ação de raios ou apodrecimento. Dá aspecto de árvore muito velha.
+  en:
+    term: Sabamiki
+    definition: A split or hollowed trunk with an open, barkless section that imitates lightning damage or decay. It makes the tree look very old.
+  es:
+    term: Sabamiki
+    definition: Tronco rajado o ahuecado, con una parte abierta y sin corteza que imita el efecto de un rayo o de la pudrición. Da aspecto de árbol muy viejo.
+  related: [jin, shari, uro]
+
+seki-joju:
+  japanese: Seki-joju (石上樹)
+  pt:
+    term: Seki-joju
+    definition: Estilo raízes sobre a rocha. As raízes abraçam uma pedra e descem por ela até o substrato do vaso. Difere do ishitsuki, em que a árvore fica plantada na própria pedra.
+  en:
+    term: Seki-joju
+    definition: Root-over-rock style. The roots clasp a stone and run down over it into the soil in the pot. It differs from ishitsuki, where the tree is planted on the stone itself.
+  es:
+    term: Seki-joju
+    definition: Estilo raíces sobre roca. Las raíces abrazan una piedra y bajan por ella hasta el sustrato de la maceta. Se diferencia del ishitsuki, en el que el árbol está plantado en la propia piedra.
+  related: [ishitsuki, neagari, nebari]
+
+shakan:
+  japanese: Shakan (斜幹)
+  pt:
+    term: Shakan
+    definition: Estilo inclinado. O tronco cresce em ângulo, com o ápice deslocado para um lado da base, e as raízes do lado oposto parecem segurar a árvore.
+  en:
+    term: Shakan
+    definition: Slanting style. The trunk grows at an angle, with the apex off to one side of the base, and roots on the opposite side seem to anchor the tree.
+  es:
+    term: Shakan
+    definition: Estilo inclinado. El tronco crece en ángulo, con el ápice desplazado hacia un lado de la base, y las raíces del lado opuesto parecen sujetar el árbol.
+  related: [moyogi, fukinagashi, han-kengai]
+
+shari:
+  japanese: Shari (舎利)
+  pt:
+    term: Shari
+    definition: Faixa de madeira morta e sem casca ao longo do tronco, ao lado de veios vivos. Pode ser natural ou feita pelo bonsaísta, e costuma acompanhar os jins.
+  en:
+    term: Shari
+    definition: A strip of dead, barkless wood running along the trunk beside living veins. It can be natural or carved, and often goes with jin.
+  es:
+    term: Shari
+    definition: Franja de madera muerta y sin corteza a lo largo del tronco, junto a vetas vivas. Puede ser natural o hecha por el bonsaísta, y suele acompañar a los jin.
+  related: [jin, sabamiki, uro]
+
+shitakusa:
+  japanese: Shitakusa (下草)
+  pt:
+    term: Shitakusa
+    definition: Planta de acompanhamento, pequena, exposta ao lado de um bonsai para sugerir a estação ou o ambiente. O termo também é usado como sinônimo de kusamono.
+  en:
+    term: Shitakusa
+    definition: A small companion plant displayed beside a bonsai to suggest the season or setting. The word is also used as a synonym for kusamono.
+  es:
+    term: Shitakusa
+    definition: Pequeña planta de acompañamiento que se expone junto a un bonsái para sugerir la estación o el entorno. El término también se usa como sinónimo de kusamono.
+  related: [kusamono, tokonoma]
+
+shohin:
+  japanese: Shohin (小品)
+  pt:
+    term: Shohin
+    definition: Bonsai pequeno, que se carrega com uma mão; em geral até cerca de 20 a 25 cm de altura, mas a faixa varia conforme a fonte e a associação.
+  en:
+    term: Shohin
+    definition: A small bonsai that can be carried with one hand, usually up to about 20 to 25 cm (8 to 10 in) tall, though the range varies by source and club.
+  es:
+    term: Shohin
+    definition: Bonsái pequeño que se lleva con una mano; por lo general mide hasta unos 20 a 25 cm, aunque el rango varía según la fuente y la asociación.
+  related: [mame]
+
+sokan:
+  japanese: Sokan (双幹)
+  pt:
+    term: Sokan
+    definition: Estilo tronco duplo. Dois troncos saem da mesma base, um maior e outro menor, e formam uma copa única.
+  en:
+    term: Sokan
+    definition: Twin-trunk style. Two trunks rise from the same base, one larger and one smaller, and share a single canopy.
+  es:
+    term: Sokan
+    definition: Estilo de tronco doble. Dos troncos salen de la misma base, uno mayor y otro menor, y forman una sola copa.
+  related: [kabudachi, yose-ue]
+
+suiseki:
+  japanese: Suiseki (水石)
+  pt:
+    term: Suiseki
+    definition: Pedra natural, sem lapidação, escolhida porque lembra uma paisagem ou uma figura. É exposta numa base de madeira ou bandeja, muitas vezes junto com bonsai.
+  en:
+    term: Suiseki
+    definition: A natural, uncut stone chosen because it evokes a landscape or a figure. It is displayed on a wooden base or tray, often alongside bonsai.
+  es:
+    term: Suiseki
+    definition: Piedra natural, sin tallar, elegida porque evoca un paisaje o una figura. Se expone sobre una base de madera o una bandeja, a menudo junto a bonsáis.
+  related: [tokonoma, kusamono]
+
+taper:
+  pt:
+    term: Conicidade
+    definition: Afinamento gradual do tronco da base até o topo. Uma boa conicidade faz um bonsai pequeno parecer uma árvore grande e velha.
+  en:
+    term: Taper
+    definition: The gradual narrowing of the trunk from base to top. Good taper makes a small bonsai look like a large, old tree.
+  es:
+    term: Conicidad
+    definition: Estrechamiento gradual del tronco desde la base hasta la punta. Una buena conicidad hace que un bonsái pequeño parezca un árbol grande y viejo.
+  related: [nebari, apex, chokkan]
+
+tokonoma:
+  japanese: Tokonoma (床の間)
+  pt:
+    term: Tokonoma
+    definition: Nicho elevado da sala tradicional japonesa onde se expõem um rolo pintado, um bonsai ou um suiseki e uma planta de acompanhamento.
+  en:
+    term: Tokonoma
+    definition: A raised alcove in a traditional Japanese room used to display a hanging scroll, a bonsai or suiseki, and a companion plant.
+  es:
+    term: Tokonoma
+    definition: Nicho elevado de la sala tradicional japonesa donde se exponen un rollo pintado, un bonsái o un suiseki y una planta de acompañamiento.
+  related: [suiseki, kusamono, shitakusa]
+
+uro:
+  japanese: Uro (洞)
+  pt:
+    term: Uro
+    definition: Oco ou cavidade no tronco, onde a madeira apodreceu ou foi escavada. Bem trabalhado, reforça a impressão de idade.
+  en:
+    term: Uro
+    definition: A hollow or cavity in the trunk where the wood has rotted or been carved out. Well finished, it adds to the impression of age.
+  es:
+    term: Uro
+    definition: Hueco o cavidad en el tronco, donde la madera se pudrió o fue tallada. Bien trabajado, refuerza la impresión de edad.
+  related: [sabamiki, jin, shari]
+
+wiring:
+  pt:
+    term: Aramação
+    definition: Enrolar arame de cobre ou alumínio em galhos e tronco para dobrá-los e mantê-los na posição desejada. O arame deve sair antes de marcar a casca.
+  en:
+    term: Wiring
+    definition: Coiling copper or aluminium wire around branches and trunk to bend them and hold them in the desired position. Remove the wire before it bites into the bark.
+  es:
+    term: Alambrado
+    definition: Enrollar alambre de cobre o aluminio en ramas y tronco para doblarlos y mantenerlos en la posición deseada. Hay que retirarlo antes de que marque la corteza.
+  related: [guy-wire, back-branch]
+
+yamadori:
+  japanese: Yamadori (山取り)
+  pt:
+    term: Yamadori
+    definition: Árvore coletada na natureza, em geral já velha e com tronco interessante, para virar bonsai. Exige autorização e cuidado com espécies e áreas protegidas.
+  en:
+    term: Yamadori
+    definition: A tree collected from the wild, usually old and with an interesting trunk, to be trained as bonsai. It requires permission and care with protected species and areas.
+  es:
+    term: Yamadori
+    definition: Árbol recogido en la naturaleza, por lo general viejo y con un tronco interesante, para convertirlo en bonsái. Requiere permiso y cuidado con especies y áreas protegidas.
+  related: [pre-bonsai, misho]
+
+yose-ue:
+  japanese: Yose-ue (寄せ植え)
+  pt:
+    term: Yose-ue
+    definition: Estilo floresta. Várias árvores, em geral da mesma espécie e em número ímpar, plantadas juntas num vaso raso para sugerir um bosque.
+  en:
+    term: Yose-ue
+    definition: Forest style. Several trees, usually of the same species and in odd numbers, planted together in a shallow pot to suggest a woodland.
+  es:
+    term: Yose-ue
+    definition: Estilo bosque. Varios árboles, por lo general de la misma especie y en número impar, plantados juntos en una maceta baja para sugerir un bosque.
+  related: [kabudachi, ikadabuki, sokan]
