@@ -10,9 +10,11 @@ const pt = {
     species: 'especies',
     glossary: 'glossario',
     zones: 'zonas',
+    styles: 'estilos',
+    calendar: 'calendario',
   },
   messages: {
-    'site.name': 'Nebari Brasil',
+    'site.name': 'Nebari',
     'site.tagline': 'Bonsai do iniciante ao avançado, pensado para o clima brasileiro',
     'site.description':
       'Guia de bonsai em português: passo a passo do iniciante ao avançado, técnicas e espécies, com dicas baseadas no Brasil e fontes citadas.',
@@ -94,6 +96,37 @@ const pt = {
     'glossary.intro':
       'Termos japoneses e botânicos usados no site, com o equivalente em cada idioma.',
     'glossary.japanese': 'Japonês',
+    'nav.styles': 'Estilos',
+    'nav.calendar': 'Calendário',
+    'nav.zones': 'Zonas climáticas',
+    'styles.title': 'Estilos clássicos',
+    'styles.intro':
+      'Os estilos são nomes para formas que as árvores assumem na natureza. Servem de vocabulário e de ponto de partida, não de regra: o desenho nasce da árvore que você tem nas mãos.',
+    'styles.diagramNote': 'Diagramas esquemáticos desenhados para o site.',
+    'calendar.title': 'Calendário por zona',
+    'calendar.intro':
+      'O que fazer em cada estação, no hemisfério sul, para cada zona climática. É um guia geral: a espécie e o ritmo da sua árvore mandam mais que o calendário.',
+    'calendar.chooseZone': 'Mostrar a zona',
+    'season.spring': 'Primavera',
+    'season.summer': 'Verão',
+    'season.autumn': 'Outono',
+    'season.winter': 'Inverno',
+    'season.spring.months': 'set–nov',
+    'season.summer.months': 'dez–fev',
+    'season.autumn.months': 'mar–mai',
+    'season.winter.months': 'jun–ago',
+    'figure.generated': 'Ilustração gerada com IA para o Nebari',
+    'anatomy.alt':
+      'Ilustração de um bonsai num vaso raso, com o vaso em corte mostrando as camadas de substrato e a tela de drenagem.',
+    'anatomy.apex': 'Ápice',
+    'anatomy.branches': 'Galhos',
+    'anatomy.trunk': 'Tronco',
+    'anatomy.nebari': 'Nebari (raízes aparentes)',
+    'anatomy.soil': 'Substrato',
+    'anatomy.pot': 'Vaso raso',
+    'anatomy.drainage': 'Drenagem',
+    'home.imageAlt':
+      'Ilustração de uma jabuticabeira em bonsai, com frutos escuros brotando do tronco, num vaso marrom sobre uma bancada de madeira.',
   },
 };
 

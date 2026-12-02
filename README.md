@@ -1,4 +1,4 @@
-# Nebari Brasil
+# Nebari
 
 **Bonsai do iniciante ao avançado, pensado para o clima brasileiro.** Em português, inglês e espanhol.
 

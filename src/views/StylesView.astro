@@ -1,0 +1,101 @@
+---
+import StyleDiagram from '../components/StyleDiagram.astro';
+import SourceRefs from '../components/SourceRefs.astro';
+import { stylesFor } from '../lib/styles';
+import { glossaryAnchor, glossary } from '../lib/glossary';
+import { pageUrl } from '../i18n/routes';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const list = stylesFor(locale);
+const glossaryUrl = pageUrl(locale, 'glossary');
+---
+
+<div class="container">
+  <header class="prose page-top">
+    <h1>{t('styles.title')}</h1>
+    <p class="muted">{t('styles.intro')}</p>
+  </header>
+
+  <ul class="styles">
+    {list.map((s) => (
+      <li id={s.key}>
+        <div class="diagram">
+          <StyleDiagram style={s.key} size={110} title={s.name} />
+        </div>
+        <div>
+          <h2>{s.name}</h2>
+          <p class="jp">
+            {glossary[s.key] ? (
+              <a href={`${glossaryUrl}#${glossaryAnchor(s.key)}`}>{s.japanese}</a>
+            ) : (
+              s.japanese
+            )}
+          </p>
+          <p>{s.description}</p>
+          <SourceRefs refs={s.refs} />
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="muted note">{t('styles.diagramNote')}</p>
+</div>
+
+<style>
+  .styles {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr));
+    gap: 1.25rem;
+  }
+  .styles li {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .styles li:target {
+    border-color: var(--accent);
+  }
+  .diagram {
+    color: var(--primary);
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .jp {
+    margin: 0.1rem 0 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .jp a {
+    color: inherit;
+  }
+  p {
+    margin: 0 0 0.5rem;
+  }
+  .note {
+    font-size: 0.85rem;
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 34rem) {
+    .styles {
+      grid-template-columns: 1fr;
+    }
+    .styles li {
+      grid-template-columns: 80px 1fr;
+    }
+    .diagram :global(svg) {
+      width: 80px;
+      height: 80px;
+    }
+  }
+</style>

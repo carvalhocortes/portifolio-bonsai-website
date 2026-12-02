@@ -5,7 +5,10 @@
 import { describe, expect, it } from 'vitest';
 import { defaultLocale, localeCodes, locales } from '../src/i18n';
 import { pageSlugs } from '../src/i18n/routes';
-import { collections, localeFolderExists, readCollection, readGlossary } from './helpers';
+import { collections, localeFolderExists, readCollection, readGlossary, readYaml } from './helpers';
+import { styleKeys } from '../src/lib/styles';
+import { seasons } from '../src/lib/calendar';
+import { zones } from '../src/lib/taxonomy';
 
 const base = locales[defaultLocale];
 
@@ -100,6 +103,42 @@ describe('glossário', () => {
     for (const [key, entry] of Object.entries(glossary)) {
       for (const related of (entry.related as string[] | undefined) ?? []) {
         expect(glossary, `${key} → ${related}`).toHaveProperty(related);
+      }
+    }
+  });
+});
+
+describe('estilos', () => {
+  const styles = readYaml('styles.yaml');
+
+  it('todo estilo desenhado tem texto, e não há texto sem desenho', () => {
+    expect(Object.keys(styles).sort()).toEqual([...styleKeys].sort());
+  });
+
+  it.each([...styleKeys])('"%s" tem nome e descrição em todos os idiomas', (key) => {
+    for (const locale of localeCodes) {
+      const entry = styles[key]?.[locale] as { name?: string; description?: string } | undefined;
+      expect(entry?.name?.trim(), `${key}.${locale}.name`).toBeTruthy();
+      expect(entry?.description?.trim(), `${key}.${locale}.description`).toBeTruthy();
+    }
+  });
+});
+
+describe('calendário', () => {
+  const calendar = readYaml('calendar.yaml') as Record<string, Record<string, unknown[]>>;
+
+  it.each([...zones])('"%s" tem as quatro estações', (zone) => {
+    expect(Object.keys(calendar[zone] ?? {}).sort()).toEqual([...seasons].sort());
+  });
+
+  it('toda tarefa tem texto em todos os idiomas', () => {
+    for (const [zone, bySeason] of Object.entries(calendar)) {
+      for (const [season, tasks] of Object.entries(bySeason)) {
+        for (const task of (tasks ?? []) as Record<string, string>[]) {
+          for (const locale of localeCodes) {
+            expect(task[locale]?.trim(), `${zone}.${season}: ${task.pt}`).toBeTruthy();
+          }
+        }
       }
     }
   });

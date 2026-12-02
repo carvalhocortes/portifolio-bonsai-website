@@ -1,0 +1,133 @@
+---
+import Ref from '../components/Ref.astro';
+import RegionalNotice from '../components/RegionalNotice.astro';
+import { zones } from '../lib/taxonomy';
+import { seasons, tasksFor } from '../lib/calendar';
+import { pageUrl } from '../i18n/routes';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const zonesUrl = pageUrl(locale, 'zones');
+---
+
+<div class="container">
+  <header class="prose page-top">
+    <h1>{t('calendar.title')}</h1>
+    <p class="muted">{t('calendar.intro')}</p>
+    <RegionalNotice />
+  </header>
+
+  <form class="filters" data-calendar-filter>
+    <label>
+      {t('calendar.chooseZone')}
+      <select name="zone">
+        <option value="">{t('species.allZones')}</option>
+        {zones.map((z) => (
+          <option value={z}>{t(`zone.${z}` as MessageKey)}</option>
+        ))}
+      </select>
+    </label>
+  </form>
+
+  {zones.map((zone) => (
+    <section class="zone" data-zone={zone} id={zone}>
+      <h2>
+        <a href={`${zonesUrl}#${zone}`}>{t(`zone.${zone}` as MessageKey)}</a>
+      </h2>
+      <div class="seasons">
+        {seasons.map((season) => {
+          const tasks = tasksFor(zone, season, locale);
+          return (
+            <div class="season">
+              <h3>
+                {t(`season.${season}` as MessageKey)}{' '}
+                <span class="months">{t(`season.${season}.months` as MessageKey)}</span>
+              </h3>
+              <ul>
+                {tasks.map((task) => (
+                  <li>
+                    {task.text}
+                    {task.source && (
+                      <>
+                        {' '}
+                        <Ref source={task.source} page={task.page} />
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-calendar-filter]');
+  const sections = document.querySelectorAll<HTMLElement>('[data-zone]');
+  const KEY = 'nebari:zone';
+  function apply() {
+    if (!form) return;
+    const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
+    localStorage.setItem(KEY, zone);
+    sections.forEach((s) => (s.hidden = Boolean(zone) && s.dataset.zone !== zone));
+  }
+  if (form) {
+    const saved = localStorage.getItem(KEY);
+    if (saved) (form.elements.namedItem('zone') as HTMLSelectElement).value = saved;
+    form.addEventListener('change', apply);
+    apply();
+  }
+</script>
+
+<style>
+  .filters {
+    margin: 1rem 0 1.5rem;
+  }
+  select {
+    margin-left: 0.5rem;
+    font: inherit;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .zone h2 a {
+    color: inherit;
+    text-decoration-color: var(--accent);
+  }
+  .seasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+  }
+  .season {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+  }
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+  }
+  .months {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--primary);
+  }
+  ul {
+    padding-left: 1.1rem;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  li {
+    margin-bottom: 0.35rem;
+  }
+</style>

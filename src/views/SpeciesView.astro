@@ -1,5 +1,7 @@
 ---
 import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { speciesImage } from '../lib/speciesImages';
 import Comments from '../components/Comments.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
@@ -18,6 +20,7 @@ const { locale, species, isFallback } = Astro.props;
 const t = useTranslations(locale);
 const { Content } = await render(species);
 const d = species.data;
+const portrait = speciesImage(d.key);
 ---
 
 <article class="container">
@@ -34,6 +37,14 @@ const d = species.data;
   </header>
 
   <div class="prose">
+    {portrait && (
+      <figure class="portrait">
+        <Image src={portrait} alt={`${d.commonName} (${d.scientificName})`} width={720} />
+        <figcaption>
+          {t('figure.source')}: {t('figure.generated')}
+        </figcaption>
+      </figure>
+    )}
     <dl class="facts">
       <div>
         <dt>{t('species.family')}</dt>
@@ -89,6 +100,20 @@ const d = species.data;
 </article>
 
 <style>
+  .portrait {
+    margin: 0 0 1.5rem;
+  }
+  .portrait :global(img) {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+  }
+  .portrait figcaption {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+  }
   .eyebrow a {
     color: inherit;
   }

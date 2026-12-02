@@ -1,0 +1,26 @@
+---
+/** Lista compacta de referências: (NORONHA, 2010, p. 22; LEWIS, [s.d.]). */
+import Ref from './Ref.astro';
+import type { SourceRef } from '../lib/styles';
+
+interface Props {
+  refs: SourceRef[];
+}
+const { refs } = Astro.props;
+---
+
+{refs.length > 0 && (
+  <span class="source-refs">
+    {refs.map((r) => (
+      <Ref source={r.source} page={r.page} />
+    ))}
+  </span>
+)}
+
+<style>
+  .source-refs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+</style>

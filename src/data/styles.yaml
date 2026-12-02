@@ -1,0 +1,301 @@
+# Estilos clássicos. Uma entrada por estilo de src/lib/styles.ts (mesma chave), com nome e descrição nos três idiomas.
+# refs: obras de src/data/sources.yaml que embasam a descrição (página impressa opcional).
+# Nomes em português seguem Noronha (noronha2010, pp. 23-43) quando ele dá um nome.
+
+chokkan:
+  japanese: Chokkan (直幹)
+  refs:
+    - source: noronha2010
+      page: 23
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: 46
+    - source: morales2013
+      page: 29
+    - source: chaddad1999
+      page: '39-40'
+  pt:
+    name: Ereto
+    description: Também chamado de ereto formal, tem o tronco reto e vertical, afinando de forma regular da base ao ápice, com galhos alternados que encurtam e se aproximam à medida que sobem, e um galho para trás que dá profundidade. Na natureza, é a árvore que cresceu em campo aberto, sem vento forte nem disputa por luz, como muitos pinheiros e ciprestes. Combina com coníferas como pinheiros e juníperos; frutíferas e espécies de copa naturalmente irregular ficam forçadas nele. Parece o estilo mais fácil, mas exige simetria e conicidade quase perfeitas, e o erro mais comum é um tronco que não afina e fica com cara de poste.
+  en:
+    name: Formal upright
+    description: The trunk is straight and vertical, tapering evenly from base to apex, with alternating branches that get shorter and closer together as they rise, plus a back branch that gives depth. In nature, this is the tree that grew in the open, with no strong wind or competition for light, like many pines and cypresses. It suits conifers such as pines and junipers; fruit trees and species with a naturally irregular crown look forced in it. It seems like the easiest style, but it demands near-perfect symmetry and taper, and the most common mistake is a trunk that does not taper and ends up looking like a lamp post.
+  es:
+    name: Vertical formal
+    description: El tronco es recto y vertical y se afina de forma regular de la base al ápice, con ramas alternas que se acortan y se acercan a medida que suben, y una rama hacia atrás que da profundidad. En la naturaleza es el árbol que creció en campo abierto, sin viento fuerte ni competencia por la luz, como muchos pinos y cipreses. Va bien con coníferas como pinos y enebros; los frutales y las especies de copa naturalmente irregular quedan forzados. Parece el estilo más fácil, pero exige una simetría y una conicidad casi perfectas, y el error más común es un tronco que no se afina y parece un poste.
+
+moyogi:
+  japanese: Moyogi (模様木)
+  refs:
+    - source: noronha2010
+      page: '23-24'
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: 46
+    - source: morales2013
+      page: 30
+    - source: chaddad1999
+      page: 41
+  pt:
+    name: Ereto informal
+    description: O tronco é ereto no conjunto, mas tem curvas, e o ápice volta a ficar sobre a base, levemente inclinado para a frente. É a forma da maioria das árvores de praças, ruas e campos, que se curvam com o vento, a sombra e a disputa por luz. Serve para quase todas as espécies, Morales o considera o mais natural para as tropicais e Noronha o indica para quem está começando. Erro comum é deixar galhos nascerem do lado de dentro das curvas ou curvas apontadas para quem olha; os galhos devem sair do lado de fora de cada curva, e as curvas devem correr para os lados.
+  en:
+    name: Informal upright
+    description: The trunk is upright overall but has curves, and the apex comes back over the base, leaning slightly toward the viewer. It is the shape of most trees in parks, streets and fields, bent by wind, shade and competition for light. It suits almost every species; Morales considers it the most natural style for tropical trees, and Noronha recommends it for beginners. A common mistake is letting branches grow from the inside of the curves, or having curves that point at the viewer; branches should come from the outside of each curve, and the curves should run to the sides.
+  es:
+    name: Vertical informal
+    description: El tronco es erguido en conjunto, pero tiene curvas, y el ápice vuelve a quedar sobre la base, ligeramente inclinado hacia delante. Es la forma de la mayoría de los árboles de plazas, calles y campos, que se curvan por el viento, la sombra y la competencia por la luz. Sirve para casi todas las especies; Morales lo considera el más natural para las tropicales y Noronha lo recomienda para principiantes. Un error común es dejar ramas que salen del lado interior de las curvas o curvas que apuntan al observador; las ramas deben salir del lado exterior de cada curva, y las curvas deben ir hacia los lados.
+
+shakan:
+  japanese: Shakan (斜幹)
+  refs:
+    - source: noronha2010
+      page: 24
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: 47
+    - source: morales2013
+      page: '30-31'
+    - source: chaddad1999
+      page: 43
+  pt:
+    name: Inclinado
+    description: O tronco, reto ou com curvas suaves, inclina-se até cerca de 45° em relação à vertical, saindo de um lado do vaso em direção ao outro. Reproduz a árvore que cresceu empurrada pelo vento ou buscando luz fora da sombra, mas que continua firmemente ancorada no chão. Quase todas as espécies podem ser formadas assim. O erro mais comum é a árvore parecer que vai cair; raízes fortes do lado oposto à inclinação e um galho que contrabalança o peso dão a sensação de firmeza que o estilo pede.
+  en:
+    name: Slanting
+    description: The trunk, straight or gently curved, leans up to about 45° from vertical, starting at one side of the pot and heading toward the other. It depicts a tree pushed by the wind or reaching for light out of the shade, yet still firmly anchored in the ground. Almost any species can be trained this way. The most common mistake is a tree that looks about to fall over; strong roots on the side opposite the lean and a branch that counterbalances the weight give the sense of stability the style calls for.
+  es:
+    name: Inclinado
+    description: El tronco, recto o con curvas suaves, se inclina hasta unos 45° respecto a la vertical, saliendo de un lado de la maceta hacia el otro. Reproduce el árbol que creció empujado por el viento o buscando luz fuera de la sombra, pero que sigue firmemente anclado al suelo. Casi todas las especies pueden formarse así. El error más común es que el árbol parezca a punto de caerse; raíces fuertes en el lado opuesto a la inclinación y una rama que contrarresta el peso dan la sensación de firmeza que pide el estilo.
+
+fukinagashi:
+  japanese: Fukinagashi (吹き流し)
+  refs:
+    - source: noronha2010
+      page: 37
+    - source: lewis-styles
+    - source: morales2013
+      page: 33
+    - source: chaddad1999
+      page: 44
+  pt:
+    name: Varrido pelo vento
+    description: O tronco se inclina e todos os galhos apontam para o mesmo lado, como se um vento constante soprasse sobre a árvore. Imita árvores de topo de penhasco, de campos abertos e de costões à beira-mar, onde venta forte quase o ano inteiro. Noronha o vê como uma variação do inclinado sem os galhos que crescem contra a inclinação, e coníferas e espécies de ramos flexíveis ficam convincentes nele. O erro mais comum é fazer só uma árvore com galhos de um lado; o efeito do vento precisa aparecer em tudo, a começar pela base do tronco.
+  en:
+    name: Windswept
+    description: The trunk leans and every branch points the same way, as if a steady wind were blowing over the tree. It imitates trees on clifftops, open fields and rocky shores, where strong winds blow almost all year. Noronha sees it as a version of the slanting style without the branches that grow against the lean, and conifers and species with flexible branches look convincing in it. The most common mistake is making just a tree with branches on one side; the effect of the wind has to show in everything, starting at the base of the trunk.
+  es:
+    name: Barrido por el viento
+    description: El tronco se inclina y todas las ramas apuntan hacia el mismo lado, como si un viento constante soplara sobre el árbol. Imita árboles de lo alto de acantilados, de campos abiertos y de costas rocosas, donde el viento sopla fuerte casi todo el año. Noronha lo ve como una variante del inclinado sin las ramas que crecen contra la inclinación, y las coníferas y las especies de ramas flexibles resultan convincentes. El error más común es hacer solo un árbol con ramas de un lado; el efecto del viento tiene que verse en todo, empezando por la base del tronco.
+
+bunjin:
+  japanese: Bunjingi (文人木)
+  refs:
+    - source: noronha2010
+      page: 38
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: 48
+    - source: morales2013
+      page: 32
+    - source: chaddad1999
+      page: 46
+  pt:
+    name: Literato
+    description: Noronha o chama de estilo minimalista. Tem o tronco fino, longo e cheio de movimento, com pouca folhagem concentrada no alto e quase nenhum galho embaixo. Inspira-se nos pinheiros velhos que perderam os galhos baixos e nas árvores esguias das pinturas dos letrados chineses, de onde vem o nome. Combina com coníferas e com caducas de aspecto rústico, e vasos pequenos e redondos equilibram a copa rala. O erro mais comum é deixar a copa engrossar, porque massas de folhagem densas acabam com a leveza que define o estilo.
+  en:
+    name: Literati
+    description: The trunk is thin, long and full of movement, with a little foliage concentrated at the top and almost no branches below. It draws on old pines that have shed their lower branches and on the slender trees in the paintings of Chinese scholars, which give the style its name; Noronha calls it the minimalist style. It suits conifers and rugged deciduous trees, and small round pots balance the sparse crown. The most common mistake is letting the crown fill out, because dense foliage pads destroy the lightness that defines the style.
+  es:
+    name: Literato
+    description: El tronco es fino, largo y lleno de movimiento, con poco follaje concentrado arriba y casi ninguna rama abajo. Se inspira en los pinos viejos que perdieron las ramas bajas y en los árboles esbeltos de las pinturas de los letrados chinos, de donde viene el nombre; Noronha lo llama estilo minimalista. Va bien con coníferas y con caducifolios de aspecto rústico, y las macetas pequeñas y redondas equilibran la copa rala. El error más común es dejar que la copa se espese, porque las masas de follaje densas acaban con la ligereza que define el estilo.
+
+hokidachi:
+  japanese: Hokidachi (箒立ち)
+  refs:
+    - source: noronha2010
+      page: 37
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: 48
+    - source: morales2013
+      page: 33
+    - source: chaddad1999
+      page: 52
+  pt:
+    name: Vassoura
+    description: Tronco reto e sem curvas, de onde os galhos saem quase à mesma altura e se dividem em ramos cada vez mais finos até formar uma copa em cúpula, como uma vassoura virada. Vem do hábito natural da zelkova e de outras caducas de ramagem fina, como olmos e bordos, e Chaddad lembra opções brasileiras como jequitibá-rosa, ipês, jabuticabeira e uvaia. A copa simples e perfeita tem uma beleza discreta que o leigo às vezes acha sem graça. O erro mais comum é ter pressa, porque a passagem do tronco para os raminhos finos tem de ser gradual, e o arame costuma ser evitado para não marcar o tronco.
+  en:
+    name: Broom
+    description: A straight trunk with no curves, from which the branches emerge at about the same height and keep forking into ever finer twigs until they form a domed crown, like an upturned broom. It comes from the natural habit of the zelkova and other fine-twigged deciduous trees such as elms and maples, and Chaddad suggests Brazilian options such as jequitibá-rosa (Cariniana legalis), ipê (Handroanthus), jaboticaba and uvaia. The simple, perfect crown has a quiet beauty that newcomers sometimes find dull. The most common mistake is rushing it, because the transition from trunk to fine twigs must be gradual, and wire is usually avoided so it does not scar the trunk.
+  es:
+    name: Escoba
+    description: Tronco recto y sin curvas, del que las ramas salen casi a la misma altura y se dividen en ramitas cada vez más finas hasta formar una copa en cúpula, como una escoba invertida. Viene del hábito natural de la zelkova y de otros caducifolios de ramaje fino, como olmos y arces, y Chaddad sugiere opciones brasileñas como el jequitibá rosa (Cariniana legalis), los lapachos, la jaboticaba y la uvaia. La copa sencilla y perfecta tiene una belleza discreta que al profano a veces le parece sosa. El error más común es tener prisa, porque el paso del tronco a las ramitas finas debe ser gradual, y se suele evitar el alambre para no marcar el tronco.
+
+han-kengai:
+  japanese: Han-kengai (半懸崖)
+  refs:
+    - source: noronha2010
+      page: 24
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: 47
+    - source: morales2013
+      page: 31
+    - source: chaddad1999
+      page: 49
+  pt:
+    name: Queda parcial
+    description: Também chamado de semicascata, tem o tronco que cresce para o lado, quase na horizontal, e desce abaixo da borda do vaso, mas sem passar do fundo dele. Representa árvores de barrancos, paredões e margens de rios, curvadas pelo próprio peso e pela busca de luz. A maioria das espécies serve, menos as de crescimento muito ereto, como ginkgo e criptoméria. O erro mais comum é confundir com a cascata, porque se a ponta passa do fundo do vaso o estilo já é kengai.
+  en:
+    name: Semi-cascade
+    description: The trunk grows sideways, almost horizontally, and drops below the rim of the pot without going past its base. It depicts trees on banks, cliff faces and riversides, bent by their own weight and by the search for light. Most species work, except those with strongly upright growth, such as ginkgo and cryptomeria. The most common mistake is confusing it with the cascade, because once the tip goes below the base of the pot the style is kengai.
+  es:
+    name: Semicascada
+    description: El tronco crece hacia un lado, casi en horizontal, y baja por debajo del borde de la maceta sin pasar de su fondo. Representa árboles de taludes, paredes rocosas y orillas de ríos, doblados por su propio peso y por la búsqueda de luz. Sirve la mayoría de las especies, salvo las de crecimiento muy erguido, como el ginkgo y la criptomeria. El error más común es confundirlo con la cascada, porque si la punta pasa del fondo de la maceta el estilo ya es kengai.
+
+kengai:
+  japanese: Kengai (懸崖)
+  refs:
+    - source: noronha2010
+      page: 24
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: 47
+    - source: morales2013
+      page: 31
+    - source: chaddad1999
+      page: 51
+  pt:
+    name: Queda total
+    description: Também chamado de cascata, tem a maior parte da árvore pendendo para baixo, com a ponta abaixo do fundo do vaso, que é alto e de lados iguais. Lembra árvores agarradas a penhascos, dobradas por neve, vento e quedas de pedra. Juníperos, sobretudo os rasteiros, e outras espécies de folha miúda e ramos flexíveis são as mais indicadas. É dos estilos mais difíceis, porque a planta tende a crescer para cima e a enfraquecer a parte pendente; o ápice e os ramos de cima precisam ser contidos para que a força chegue à ponta.
+  en:
+    name: Cascade
+    description: Most of the tree hangs downward, with the tip below the base of the pot, which is tall and equal-sided. It recalls trees clinging to cliffs, bent by snow, wind and rockfalls. Junipers, especially creeping ones, and other small-leaved species with flexible branches are the best choices. It is one of the hardest styles, because the plant tends to grow upward and weaken the hanging part; the top and upper branches must be held back so that vigor reaches the tip.
+  es:
+    name: Cascada
+    description: La mayor parte del árbol cuelga hacia abajo, con la punta por debajo del fondo de la maceta, que es alta y de lados iguales. Recuerda a árboles aferrados a acantilados, doblados por la nieve, el viento y los desprendimientos de rocas. Los enebros, sobre todo los rastreros, y otras especies de hoja menuda y ramas flexibles son las más indicadas. Es uno de los estilos más difíciles, porque la planta tiende a crecer hacia arriba y a debilitar la parte colgante; hay que contener el ápice y las ramas altas para que el vigor llegue a la punta.
+
+sokan:
+  japanese: Sokan (双幹)
+  refs:
+    - source: noronha2010
+      page: 39
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: 49
+    - source: morales2013
+      page: '32-33'
+    - source: chaddad1999
+      page: 63
+  pt:
+    name: Troncos gêmeos
+    description: Dois troncos que nascem da mesma base, um claramente maior e mais grosso que o outro, numa forma também chamada de pai e filho. É comum na natureza quando um broto ou galho baixo se desenvolve como um segundo tronco. Serve para quase todas as espécies. Os erros mais comuns são troncos do mesmo tamanho, que formam um estilingue, e uma divisão alta demais; o menor deve ficar um pouco atrás ou à frente do maior, e a forquilha, junto ao solo.
+  en:
+    name: Twin trunk
+    description: Two trunks rising from the same base, one clearly taller and thicker than the other, a form also called father and son. It is common in nature when a shoot or low branch develops into a second trunk. Almost any species works. The most common mistakes are trunks of the same size, which look like a slingshot, and a fork that is too high; the smaller trunk should sit slightly behind or in front of the larger one, with the fork at soil level.
+  es:
+    name: Tronco doble
+    description: Dos troncos que nacen de la misma base, uno claramente más alto y grueso que el otro, en una forma también llamada padre e hijo. Es común en la naturaleza cuando un brote o una rama baja se desarrolla como segundo tronco. Sirve para casi todas las especies. Los errores más comunes son troncos del mismo tamaño, que forman un tirachinas, y una división demasiado alta; el menor debe quedar un poco detrás o delante del mayor, y la horquilla, a ras del suelo.
+
+kabudachi:
+  japanese: Kabudachi (株立ち)
+  refs:
+    - source: noronha2010
+      page: 39
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: 50
+    - source: chaddad1999
+      page: 65
+  pt:
+    name: Troncos múltiplos
+    description: Vários troncos, em geral em número ímpar, saindo de uma mesma raiz ou de um toco curto. Na natureza aparece quando uma árvore cortada ou quebrada rebrota da base, e Noronha o recomenda para mudas de tronco grosso, porque dá bom resultado em pouco tempo. Como todos os troncos dividem as mesmas raízes, não disputam água e adubo como numa floresta de árvores separadas. O erro mais comum é fazer troncos da mesma espessura e altura ou que se cruzam; eles devem variar de tamanho, ter movimento parecido e não esconder uns aos outros.
+  en:
+    name: Clump
+    description: Several trunks, usually an odd number, growing from the same roots or from a short stump. In nature it appears when a cut or broken tree resprouts from the base, and Noronha recommends it for thick-trunked nursery stock, because it gives good results quickly. Since all the trunks share the same roots, they do not compete for water and fertilizer as separate trees in a forest do. The most common mistake is making trunks of the same thickness and height, or trunks that cross; they should vary in size, share a similar movement and not hide one another.
+  es:
+    name: Multitronco
+    description: Varios troncos, en general en número impar, que salen de la misma raíz o de un tocón corto. En la naturaleza aparece cuando un árbol cortado o roto rebrota desde la base, y Noronha lo recomienda para plantas de tronco grueso, porque da buen resultado en poco tiempo. Como todos los troncos comparten las mismas raíces, no compiten por el agua y el abono como en un bosque de árboles separados. El error más común es hacer troncos del mismo grosor y altura o que se cruzan; deben variar de tamaño, tener un movimiento parecido y no taparse unos a otros.
+
+yose-ue:
+  japanese: Yose-ue (寄せ植え)
+  refs:
+    - source: noronha2010
+      page: 41
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: 51
+    - source: morales2013
+      page: '34-35'
+    - source: chaddad1999
+      page: '67-68'
+  pt:
+    name: Floresta
+    description: Várias árvores separadas, de preferência da mesma espécie e em número ímpar, plantadas juntas numa bandeja rasa para representar um bosque; Noronha chama de árvores em grupo os conjuntos de até nove e de floresta os maiores. A árvore mais alta e grossa fica perto do centro, as menores vão para trás e para as bordas, e os espaços entre elas são sempre diferentes. Espécies de folha pequena ficam mais convincentes, e árvores fracas sozinhas podem funcionar bem no grupo. O erro mais comum é plantar em fileira ou a distâncias iguais; vistos de frente, três troncos não devem ficar alinhados, nem um esconder o outro.
+  en:
+    name: Forest
+    description: Several separate trees, preferably of one species and in odd numbers, planted together in a shallow tray to represent a woodland; Noronha calls sets of up to nine a group planting and larger ones a forest. The tallest, thickest tree sits near the center, the smaller ones go toward the back and the edges, and the gaps between them are never equal. Small-leaved species look more convincing, and trees that are weak on their own can work well in a group. The most common mistake is planting in a row or at equal distances; seen from the front, no three trunks should line up and no trunk should hide another.
+  es:
+    name: Bosque
+    description: Varios árboles separados, de preferencia de la misma especie y en número impar, plantados juntos en una bandeja baja para representar un bosque; Noronha llama árboles en grupo a los conjuntos de hasta nueve y bosque a los mayores. El árbol más alto y grueso va cerca del centro, los menores hacia atrás y hacia los bordes, y los espacios entre ellos son siempre distintos. Las especies de hoja pequeña resultan más convincentes, y árboles flojos por sí solos pueden funcionar bien en grupo. El error más común es plantar en fila o a distancias iguales; vistos de frente, tres troncos no deben quedar alineados ni uno tapar a otro.
+
+ikadabuki:
+  japanese: Ikadabuki (筏吹き)
+  refs:
+    - source: noronha2010
+      page: '42-43'
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: 50
+    - source: chaddad1999
+      page: 66
+  pt:
+    name: Jangada
+    description: Noronha o chama de árvores interligadas; também se diz balsa. É uma árvore deitada de lado cujos galhos viram os troncos de um pequeno bosque, ligados pelo antigo tronco, enterrado ou parcialmente exposto; quando esse tronco deitado é sinuoso, o estilo se chama netsuranari. Imita a árvore que caiu e continuou viva, enraizando onde tocou o chão. É uma boa saída para um material com galhos só de um lado, e espécies que enraízam e rebrotam com facilidade são as mais fáceis. O erro mais comum é deixar os troncos enfileirados como uma cerca; trazer alguns galhos para a frente ou para trás antes de subi-los quebra essa linha.
+  en:
+    name: Raft
+    description: A tree laid on its side whose branches become the trunks of a small grove, joined by the old trunk, which is buried or partly exposed; when that horizontal trunk is sinuous, the style is called netsuranari. It imitates a tree that fell and kept growing, rooting wherever it touched the ground. It is a good use for material with branches on one side only, and species that root and resprout easily are the simplest to work with. The most common mistake is leaving the trunks lined up like a fence; bringing some branches forward or back before training them upward breaks that line.
+  es:
+    name: Balsa
+    description: Un árbol tumbado de lado cuyas ramas se convierten en los troncos de un pequeño bosque, unidos por el antiguo tronco, enterrado o en parte a la vista; cuando ese tronco tumbado es sinuoso, el estilo se llama netsuranari. Imita al árbol que cayó y siguió vivo, echando raíces donde tocó el suelo. Es una buena salida para un material con ramas de un solo lado, y las especies que enraízan y rebrotan con facilidad son las más sencillas. El error más común es dejar los troncos en fila como una cerca; llevar algunas ramas hacia delante o hacia atrás antes de subirlas rompe esa línea.
+
+ishitsuki:
+  japanese: Ishitsuki (石付き)
+  refs:
+    - source: noronha2010
+      page: '39-40'
+    - source: lewis-styles
+    - source: tomlinson1991
+      page: '48-49'
+    - source: morales2013
+      page: 35
+    - source: chaddad1999
+      page: 62
+  pt:
+    name: Árvore na rocha
+    description: A árvore cresce agarrada a uma pedra, que faz o papel de vaso, com as raízes em fendas e cavidades e sem chegar a outro substrato; a pedra costuma ficar numa bandeja rasa com areia ou água. Representa árvores de encostas e montanhas rochosas, e espécies de raízes fortes, que combinem com a pedra, são as mais indicadas. Quando as raízes abraçam a pedra e descem até o substrato do vaso, o estilo se chama sekijoju (raiz sobre rocha) e é mais fácil de manter. Com tão pouco substrato, a planta seca muito rápido no calor brasileiro, e Noronha o considera impróprio para iniciantes.
+  en:
+    name: Rock planting
+    description: The tree grows clinging to a rock that takes the place of the pot, with its roots in cracks and hollows and no other soil to reach; the rock is usually set in a shallow tray of sand or water. It depicts trees on rocky slopes and mountains, and species with strong roots that look natural on stone are the best choices. When the roots wrap over the rock and reach down into the soil of a pot, the style is called sekijoju (root over rock), which is easier to keep. With so little soil, the plant dries out very fast in hot climates, and Noronha considers it unsuitable for beginners.
+  es:
+    name: Plantado en roca
+    description: El árbol crece aferrado a una piedra que hace de maceta, con las raíces en grietas y huecos y sin llegar a otro sustrato; la piedra suele colocarse en una bandeja baja con arena o agua. Representa árboles de laderas y montañas rocosas, y las especies de raíces fuertes, que combinen con la piedra, son las más indicadas. Cuando las raíces abrazan la piedra y bajan hasta el sustrato de la maceta, el estilo se llama sekijoju (raíz sobre roca) y es más fácil de mantener. Con tan poco sustrato, la planta se seca muy rápido en climas cálidos, y Noronha lo considera impropio para principiantes.
+
+neagari:
+  japanese: Neagari (根上がり)
+  refs:
+    - source: noronha2010
+      page: 38
+    - source: lewis-styles
+    - source: chaddad1999
+      page: '54-55'
+  pt:
+    name: Raiz exposta
+    description: As raízes grossas ficam expostas acima do solo e erguem o tronco, como pernas. Imita árvores de barrancos e margens erodidas, ou de mangue, em que a terra foi levada e as raízes continuaram segurando a árvore. Ficus, jequitibá, paineira e schefflera estão entre as espécies que formam raízes expostas com mais facilidade. A exposição deve ser gradual, tirando um pouco de terra a cada ano; descobrir tudo de uma vez ou deixar uma copa pesada demais para as raízes são os erros mais comuns.
+  en:
+    name: Exposed root
+    description: Thick roots are exposed above the soil and lift the trunk like legs. It imitates trees on eroded banks or in mangroves, where the soil was washed away and the roots kept holding the tree up. Ficus, jequitibá (Cariniana), silk floss tree (Ceiba) and schefflera are among the species that form exposed roots most easily. Exposure should be gradual, removing a little soil each year; uncovering everything at once or leaving a crown too heavy for the roots are the most common mistakes.
+  es:
+    name: Raíces expuestas
+    description: Las raíces gruesas quedan expuestas sobre el suelo y levantan el tronco como si fueran piernas. Imita árboles de taludes y orillas erosionadas, o de manglar, donde la tierra fue arrastrada y las raíces siguieron sosteniendo el árbol. Ficus, jequitibá (Cariniana), palo borracho (Ceiba) y schefflera están entre las especies que forman raíces expuestas con más facilidad. La exposición debe ser gradual, quitando un poco de tierra cada año; descubrirlo todo de una vez o dejar una copa demasiado pesada para las raíces son los errores más comunes.

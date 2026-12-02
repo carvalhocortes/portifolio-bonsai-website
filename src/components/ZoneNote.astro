@@ -5,7 +5,7 @@
  */
 import { localeFromUrl } from '../config';
 import { useTranslations, type MessageKey } from '../i18n';
-import type { zones as allZones } from '../content.config';
+import type { zones as allZones } from '../lib/taxonomy';
 
 interface Props {
   zones: (typeof allZones)[number][];

@@ -1,7 +1,8 @@
 ---
-import Logo from '../components/Logo.astro';
+import { Image } from 'astro:assets';
+import hero from '../assets/generated/IMG-001.jpg';
 import RegionalNotice from '../components/RegionalNotice.astro';
-import { levels } from '../content.config';
+import { levels } from '../lib/taxonomy';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
 import { pageUrl } from '../i18n/routes';
 
@@ -14,16 +15,23 @@ const pathUrl = pageUrl(locale, 'path');
 ---
 
 <section class="container hero">
-  <div class="hero-logo">
-    <Logo size={160} />
-  </div>
-  <div>
+  <div class="hero-text">
     <h1>{t('home.title')}</h1>
     <p class="lead prose">{t('home.text')}</p>
     <a class="button" href={pathUrl}>
       {t('home.cta')} →
     </a>
   </div>
+  <figure class="hero-image">
+    <Image
+      src={hero}
+      alt={t('home.imageAlt')}
+      widths={[480, 800, 1200]}
+      sizes="(max-width: 48rem) 100vw, 50vw"
+      loading="eager"
+    />
+    <figcaption>{t('figure.generated')}</figcaption>
+  </figure>
 </section>
 
 <section class="container">
@@ -47,13 +55,25 @@ const pathUrl = pageUrl(locale, 'path');
 <style>
   .hero {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: 1fr 1.1fr;
     gap: 2.5rem;
     align-items: center;
     padding-block: 4rem 2rem;
   }
-  .hero-logo {
-    color: var(--primary);
+  .hero-image {
+    margin: 0;
+  }
+  .hero-image :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .hero-image figcaption {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+    text-align: right;
   }
   .button {
     display: inline-block;
@@ -106,9 +126,8 @@ const pathUrl = pageUrl(locale, 'path');
       grid-template-columns: 1fr;
       padding-top: 2rem;
     }
-    .hero-logo :global(svg) {
-      width: 96px;
-      height: 96px;
+    .hero-image {
+      order: -1;
     }
   }
 </style>
