@@ -11,7 +11,7 @@ const terms = glossaryFor(locale);
 const termByKey = Object.fromEntries(terms.map((x) => [x.key, x.term]));
 ---
 
-<div class="container prose">
+<div class="container prose" data-pagefind-body>
   <header class="page-top">
     <h1>{t('glossary.title')}</h1>
     <p class="muted">{t('glossary.intro')}</p>

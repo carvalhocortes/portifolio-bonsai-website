@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import AskForm from '../components/AskForm.astro';
 import Comments from '../components/Comments.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
@@ -21,7 +22,7 @@ const minutes = readingMinutes(lesson.body);
 const meta = ` · ${t('path.lesson')} ${order} · ${minutes} ${t('path.minutes')}`;
 ---
 
-<article class="container">
+<article class="container" data-pagefind-body>
   <header class="prose page-top">
     <!-- prettier-ignore -->
     <p class="eyebrow"><a href={`${pageUrl(locale, 'path')}#${level}`}>{t(`level.${level}` as MessageKey)}</a>{meta}</p>
@@ -33,6 +34,7 @@ const meta = ` · ${t('path.lesson')} ${order} · ${minutes} ${t('path.minutes')
     <RegionalNotice />
     <Content components={mdxComponents} />
     <Comments locale={locale} term={`lesson:${key}`} />
+    <AskForm locale={locale} subject={title} />
   </div>
 </article>
 

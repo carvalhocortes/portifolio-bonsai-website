@@ -12,6 +12,7 @@ const pt = {
     zones: 'zonas',
     styles: 'estilos',
     calendar: 'calendario',
+    search: 'buscar',
   },
   messages: {
     'site.name': 'Nebari',
@@ -128,6 +129,20 @@ const pt = {
     'anatomy.drainage': 'Drenagem',
     'home.imageAlt':
       'Ilustração de uma jabuticabeira em bonsai, com frutos escuros brotando do tronco, num vaso marrom sobre uma bancada de madeira.',
+    'social.readMore': 'Leia completo no site',
+    'social.basedOn': 'Baseado em',
+    'search.title': 'Buscar',
+    'search.intro': 'Procure por técnica, espécie ou termo em todo o site.',
+    'nav.search': 'Buscar',
+    'ask.title': 'Mande sua dúvida',
+    'ask.intro':
+      'Não tem conta no GitHub para comentar? Escreva aqui. A mensagem chega por e-mail e pode virar conteúdo do site.',
+    'ask.name': 'Seu nome',
+    'ask.email': 'Seu e-mail (para a resposta)',
+    'ask.message': 'Sua dúvida, com a espécie e a cidade onde você mora',
+    'ask.send': 'Enviar',
+    'ask.sent': 'Recebido! Obrigado pela mensagem.',
+    'ask.error': 'Não foi possível enviar agora. Tente de novo em alguns minutos.',
   },
 };
 

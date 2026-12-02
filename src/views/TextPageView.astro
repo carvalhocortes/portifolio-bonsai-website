@@ -14,7 +14,7 @@ const { locale, page, isFallback } = Astro.props;
 const { Content } = await render(page);
 ---
 
-<article class="container prose">
+<article class="container prose" data-pagefind-body>
   <header class="page-top">
     <h1>{page.data.title}</h1>
     {isFallback && <TranslationNotice locale={locale} />}

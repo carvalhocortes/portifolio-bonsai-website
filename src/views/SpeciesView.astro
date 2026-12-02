@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import { speciesImage } from '../lib/speciesImages';
+import AskForm from '../components/AskForm.astro';
 import Comments from '../components/Comments.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
@@ -23,7 +24,7 @@ const d = species.data;
 const portrait = speciesImage(d.key);
 ---
 
-<article class="container">
+<article class="container" data-pagefind-body>
   <header class="prose page-top">
     <p class="eyebrow">
       <a href={pageUrl(locale, 'species')}>{t('species.title')}</a>
@@ -96,6 +97,7 @@ const portrait = speciesImage(d.key);
     <RegionalNotice />
     <Content components={mdxComponents} />
     <Comments locale={locale} term={`species:${d.key}`} />
+    <AskForm locale={locale} subject={d.commonName} />
   </div>
 </article>
 

@@ -1,0 +1,51 @@
+---
+/**
+ * Busca com Pagefind. O índice é gerado depois do build (`pagefind --site dist`) e separado
+ * por idioma a partir do <html lang>, então cada idioma busca só nas próprias páginas.
+ * No servidor de desenvolvimento o índice não existe: a busca só funciona no build.
+ */
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const t = useTranslations(Astro.props.locale);
+---
+
+<div class="container prose">
+  <header class="page-top">
+    <h1>{t('search.title')}</h1>
+    <p class="muted">{t('search.intro')}</p>
+  </header>
+  <div id="search"></div>
+</div>
+
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!window.PagefindUI) return;
+    new window.PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+    const params = new URLSearchParams(location.search);
+    const q = params.get('q');
+    if (q) {
+      const input = document.querySelector('#search input');
+      if (input) {
+        input.value = q;
+        input.dispatchEvent(new Event('input'));
+      }
+    }
+  });
+</script>
+
+<style is:global>
+  #search {
+    --pagefind-ui-primary: var(--primary);
+    --pagefind-ui-text: var(--text);
+    --pagefind-ui-background: var(--bg);
+    --pagefind-ui-border: var(--line);
+    --pagefind-ui-tag: var(--bg-muted);
+    --pagefind-ui-font: var(--font-body);
+    --pagefind-ui-border-radius: 8px;
+  }
+</style>

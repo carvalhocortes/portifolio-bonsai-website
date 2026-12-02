@@ -14,6 +14,7 @@ const en: LocaleDefinition = {
     zones: 'zones',
     styles: 'styles',
     calendar: 'calendar',
+    search: 'search',
   },
   messages: {
     'site.name': 'Nebari',
@@ -131,6 +132,20 @@ const en: LocaleDefinition = {
     'anatomy.drainage': 'Drainage',
     'home.imageAlt':
       'Illustration of a jaboticaba bonsai with dark fruits growing from the trunk, in a brown pot on a wooden stand.',
+    'social.readMore': 'Read it all on the website',
+    'social.basedOn': 'Based on',
+    'search.title': 'Search',
+    'search.intro': 'Search for a technique, species or term across the site.',
+    'nav.search': 'Search',
+    'ask.title': 'Send us your question',
+    'ask.intro':
+      'No GitHub account to comment? Write here. Your message arrives by email and may become site content.',
+    'ask.name': 'Your name',
+    'ask.email': 'Your email (for the reply)',
+    'ask.message': 'Your question, with the species and the city where you live',
+    'ask.send': 'Send',
+    'ask.sent': 'Received! Thanks for your message.',
+    'ask.error': 'Could not send right now. Please try again in a few minutes.',
   },
 };
 

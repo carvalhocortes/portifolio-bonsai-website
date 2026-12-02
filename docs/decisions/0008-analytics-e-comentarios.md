@@ -8,7 +8,7 @@ Data: 2026-12-02 · Status: Aceito (configuração pendente)
   Instagram via `utm_source`. Ativado ao preencher `goatcounterCode` em `src/config.ts`.
 - **Giscus** (GitHub Discussions do repositório) nas lições, com uma discussão por `key`, compartilhada entre os idiomas.
   Ativado ao preencher `giscus.repoId` e `giscus.categoryId`.
-- **Planejado:** formulário "Mande sua dúvida" (Web3Forms + hCaptcha, como no portfólio) para quem não tem GitHub.
+- Formulário "Mande sua dúvida" (Web3Forms, com campo-armadilha contra robôs) para quem não tem GitHub, no fim das lições e fichas. Ativado ao preencher `web3formsKey`.
 
 ## Alternativas
 
