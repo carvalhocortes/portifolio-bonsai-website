@@ -54,21 +54,23 @@ A pasta `_acervo/` (texto extraído e OCR do acervo pessoal) fica só na máquin
 
 Precisa do Node.js 22.23 ou mais novo (veja `.nvmrc`).
 
-| Comando                      | Faz                                                 |
-| ---------------------------- | --------------------------------------------------- |
-| `npm run dev`                | Servidor local em http://localhost:4321             |
-| `npm test`                   | Testes de conteúdo, traduções e rotas (Vitest)      |
-| `npm run check:translations` | Só a paridade entre idiomas (também roda no deploy) |
-| `npm run build`              | Checagem de tipos e build em `dist/`                |
-| `npm run format`             | Prettier                                            |
+| Comando                                | Faz                                                                    |
+| -------------------------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`                          | Servidor local em http://localhost:4321                                |
+| `npm test`                             | Testes de conteúdo, traduções e rotas (Vitest)                         |
+| `npm run check:translations`           | Só a paridade entre idiomas (também roda no deploy)                    |
+| `npm run build`                        | Checagem de tipos, build em `dist/` e índice de busca (Pagefind)       |
+| `npm run social -- <key> [pt\|en\|es]` | Gera o carrossel do Instagram (PNG 1080×1350) e a legenda em `social/` |
+| `npm run format`                       | Prettier                                                               |
 
-**Tecnologias:** Astro, MDX, TypeScript e Vitest. Fontes Fraunces e Geist. Publicado no GitHub Pages a cada push na `main`.
+**Tecnologias:** Astro, MDX, TypeScript e Vitest; Pagefind (busca), Satori + resvg (imagens de compartilhamento e carrosséis). Fontes Fraunces e Geist. Publicado no GitHub Pages a cada push na `main`.
 
 ## Configuração pendente
 
 Em [`src/config.ts`](src/config.ts):
 
 - `goatcounterCode`: código da conta no [GoatCounter](https://www.goatcounter.com) (analytics sem cookies).
+- `web3formsKey`: chave do [Web3Forms](https://web3forms.com) para o formulário "Mande sua dúvida" (aparece no fim das lições e fichas).
 - `giscus.repoId` e `giscus.categoryId`: gerados em [giscus.app](https://giscus.app) depois de ativar Discussions no repositório.
 
 ## Licença
