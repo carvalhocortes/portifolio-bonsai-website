@@ -1,0 +1,53 @@
+# Prompts de imagem (Nano Banana)
+
+Ilustrações a gerar para o site. Para cada uma: gere a imagem, salve como `src/assets/generated/IMG-XXX.webp` (ou
+.png/.jpg) e avise. Eu coloco no lugar indicado com `<Figure credit="Ilustração: Nebari Brasil (IMG-XXX)" />`.
+
+**Regras para todas:** sem texto, letras ou marca d'água na imagem (os rótulos entram pelo site, em cada idioma);
+proporção 4:5 quando for para lição/ficha (serve também para o Instagram). Cole o **prefixo de estilo** antes de cada
+prompt para manter a identidade visual.
+
+## Prefixo de estilo
+
+> Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green,
+> bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no watermark, centered
+> subject with generous margin, consistent light from upper left, educational diagram style similar to a modern
+> horticulture handbook.
+
+## Página inicial e conceitos
+
+| ID      | Onde                          | Prompt                                                                                                                                                                                                                                                                          |
+| ------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| IMG-001 | Início (topo), 16:9           | A mature Brazilian jabuticaba bonsai (Plinia cauliflora) in an informal upright style, small dark purple fruits growing directly on the trunk, in a shallow unglazed brown rectangular pot, wide horizontal composition 16:9, subtle tropical garden blurred in the background. |
+| IMG-003 | Lição 1 (O que é bonsai), 1:1 | Side view of a bonsai tree in a pot with clear separate parts to be labeled later: apex, branches, trunk with taper, nebari (surface roots), pot, drainage holes, layered substrate visible in a cut-away section of the pot. Leave empty space around each part for labels.    |
+
+## Lições do iniciante
+
+| ID      | Onde                       | Prompt                                                                                                                                                                                                                                                                                                                           |
+| ------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| IMG-010 | Lição 2 (Ganhei um bonsai) | Close-up of hands gently rocking the trunk of a small bonsai in a shallow pot, one hand touching the soil with the back of the fingers, leaves showing their undersides, outdoor setting with morning sun.                                                                                                                       |
+| IMG-011 | Lição 4 (Ferramentas), 1:1 | Flat-lay on a rustic wooden table of beginner bonsai essentials: small watering can with a fine rose, small pruning scissors, tweezers, bamboo chopsticks, wire cutter, a coil of brown aluminum wire, squares of plastic mesh, and a cut plastic soda bottle used as a mini greenhouse with a cutting inside, natural daylight. |
+| IMG-012 | Lição 5 (Luz e local)      | Isometric illustration of a small apartment balcony in a southern-hemisphere city, a bonsai on a slatted wooden bench at the outer railing edge, the sun's arc crossing the northern sky, soft morning light on the east side, warm palette.                                                                                     |
+| IMG-005 | Lição 6 (Rega)             | Close-up of hands watering a small tropical bonsai in a shallow glazed pot with a fine-rose watering can, gentle water droplets, water draining from the pot's holes onto a slatted wooden bench, warm late-afternoon Brazilian light, lush background out of focus.                                                             |
+| IMG-013 | Lição 7 (Substrato)        | Overhead flat-lay of bonsai soil components in small separate piles on a wooden workbench: crushed orange roof-tile granules, coarse river sand, grey gravel, dark sieved compost, small charcoal pieces, and three stacked garden sieves of different mesh sizes, natural daylight.                                             |
+| IMG-014 | Lição 9 (Poda), 1:1        | A single leafy twig showing where to prune: a new shoot with several leaf pairs, a dashed cut line just above an outward-facing bud at a slight angle, and a smaller inset showing the twig weeks later with two new side shoots, no labels.                                                                                     |
+| IMG-015 | Lição 10 (Transplante)     | Hands lifting a small bonsai tree out of a shallow ceramic pot, the compact root ball half combed out with a wooden chopstick, about one third of the outer roots trimmed, fresh gritty soil and fine mesh over the drainage holes nearby, soft natural light.                                                                   |
+| IMG-004 | Lição 11 (Aramação), 1:1   | Close-up of a hand applying copper-colored wire to a young bonsai branch at a 45-degree angle, wire anchored around the trunk, evenly spaced coils not touching each other, a second inset showing a wrong example with wire biting into the bark.                                                                               |
+| IMG-016 | Lição 13 (Propagação)      | Air layering on a tree branch shown in three stages side by side: a ring of bark removed, the ring wrapped in moist sphagnum moss inside clear plastic, and the moss ball full of white new roots, tropical garden background softly blurred.                                                                                    |
+
+## Fichas de espécies (retratos, 4:5)
+
+| ID      | Espécie       | Prompt                                                                                                                                                                                                                                                                                                                                 |
+| ------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| IMG-101 | Jabuticabeira | A jaboticaba (Plinia cauliflora) bonsai in a shallow unglazed brown oval pot, broom-like rounded crown of small glossy green leaves with pinkish new growth, mottled peeling grey-tan bark, clusters of glossy black round fruits and a few white fluffy flowers growing directly on the trunk and thick branches, soft natural light. |
+| IMG-102 | Pitangueira   | A Surinam cherry (Eugenia uniflora) bonsai, informal upright style in a rectangular dark brown pot, smooth light-brown trunk with patches of peeling bark, dense glossy green foliage with reddish new leaves, small ribbed bright red fruits and a few small white flowers, soft daylight.                                            |
+| IMG-103 | Primavera     | A bougainvillea (Bougainvillea glabra) bonsai in semi-cascade style, thick gnarled twisting silver-grey trunk, deep glazed ceramic pot, branches covered in vivid magenta-pink papery bracts around tiny cream tubular flowers, some green leaves and small thorns visible, bright tropical sunlight.                                  |
+| IMG-104 | Caliandra     | A calliandra bonsai with a wide rounded canopy of fine feathery bipinnate leaves, several red powder-puff flowers with long stamens and a few pink-and-white ones, slender dark grey trunk with gentle movement, shallow oval pot, soft late-afternoon light.                                                                          |
+| IMG-105 | Ficus         | A Ficus microcarpa bonsai in banyan style, thick smooth grey trunk with pale speckles, several thin aerial roots descending from branches into the soil, dense canopy of small glossy oval dark-green leaves, wide shallow rectangular pot with exposed surface roots, humid tropical light.                                           |
+| IMG-106 | Serissa       | A serissa (Serissa japonica) bonsai in informal upright style, gnarled pale cracked bark, exposed thick roots over the soil, dense pads of tiny dark glossy leaves dotted with small white star-shaped flowers, shallow unglazed brown oval pot, soft natural daylight.                                                                |
+| IMG-107 | Carmona       | A Fukien tea (Carmona retusa) bonsai with rope-like roots clasping a dark rock, knobby trunk with fissured bark, clouds of small shiny dark green leaves, tiny white flowers and a few red berries, cream glazed rectangular pot, warm tropical daylight.                                                                              |
+| IMG-108 | Olmo-chinês   | A Chinese elm (Ulmus parvifolia) bonsai in broom style, corky grey-brown bark, very fine dense twig ramification, small serrated bright green leaves, shallow unglazed grey oval pot, soft morning light.                                                                                                                              |
+| IMG-109 | Junípero      | A shimpaku juniper (Juniperus chinensis) bonsai in informal upright style, twisting trunk with bleached white deadwood (jin and shari) contrasting with a cinnamon-red live vein, compact emerald-green scale-leaf foliage pads, unglazed brown rectangular pot, clear sunlight.                                                       |
+| IMG-110 | Azaleia       | A satsuki azalea (Rhododendron indicum) bonsai in full bloom, low spreading silhouette on a sturdy tapered trunk, canopy covered in large pink, white and bicolored flowers, small dark evergreen leaves, shallow unglazed grey oval pot, soft diffuse shade light.                                                                    |
+
+Os 14 estilos clássicos não precisam de imagem: são diagramas desenhados em SVG no próprio site.
