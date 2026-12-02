@@ -120,7 +120,6 @@ const pt = {
     'season.summer.months': 'dez–fev',
     'season.autumn.months': 'mar–mai',
     'season.winter.months': 'jun–ago',
-    'figure.generated': 'Ilustração gerada com IA para o Nebari',
     'anatomy.alt':
       'Ilustração de um bonsai num vaso raso, com o vaso em corte mostrando as camadas de substrato e a tela de drenagem.',
     'anatomy.apex': 'Ápice',

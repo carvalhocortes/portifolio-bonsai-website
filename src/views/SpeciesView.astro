@@ -41,9 +41,6 @@ const portrait = speciesImage(d.key);
     {portrait && (
       <figure class="portrait">
         <Image src={portrait} alt={`${d.commonName} (${d.scientificName})`} width={720} />
-        <figcaption>
-          {t('figure.source')}: {t('figure.generated')}
-        </figcaption>
       </figure>
     )}
     <dl class="facts">

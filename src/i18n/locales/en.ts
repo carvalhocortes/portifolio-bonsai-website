@@ -123,7 +123,6 @@ const en: LocaleDefinition = {
     'season.summer.months': 'Dec–Feb',
     'season.autumn.months': 'Mar–May',
     'season.winter.months': 'Jun–Aug',
-    'figure.generated': 'AI-generated illustration for Nebari',
     'anatomy.alt':
       'Illustration of a bonsai in a shallow pot, with the pot cut away to show the soil layers and the drainage mesh.',
     'anatomy.apex': 'Apex',

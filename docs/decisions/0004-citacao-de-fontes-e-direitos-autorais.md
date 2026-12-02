@@ -15,7 +15,8 @@ O conteúdo é escrito a partir de um acervo de livros e revistas protegidos por
 - Bibliografia única em `src/data/sources.yaml`; a página Referências lista as obras e onde cada uma é citada.
 - **Nenhum PDF** no site nem no repositório.
 - **Imagens:** preferência por ilustrações geradas e fotos próprias. Recortes de obras, em pequeno número, sempre ligados
-  ao texto e com crédito (art. 46, III, da Lei 9.610/98). `<Figure>` exige `credit` e os testes conferem.
+  ao texto e com crédito (art. 46, III, da Lei 9.610/98). Uma `<Figure>` com `source` exige `credit`, e os testes
+  conferem. As ilustrações próprias do site (inclusive as geradas a partir dos prompts) não levam legenda de crédito.
 
 ## Alternativas
 

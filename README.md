@@ -26,7 +26,7 @@ Componentes disponíveis em qualquer MDX, sem import:
 | ----------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | `<Ref source="noronha2010" page="15" />`                                      | Cita uma obra no padrão autor-data: (NORONHA, 2010, p. 15)            |
 | `<Quote source="…" page="…" translation="…">trecho curto no original</Quote>` | Citação literal curta, no idioma da obra, com tradução quando preciso |
-| `<Figure src={img} alt="…" credit="…" source="…" page="…" />`                 | Imagem com crédito obrigatório                                        |
+| `<Figure src={img} alt="…" credit="…" source="…" page="…" />`                 | Imagem; o crédito só é obrigatório para imagens de obras (`source`)   |
 | `<ZoneNote zones={['subtropical']}>…</ZoneNote>`                              | Trecho que vale só para algumas zonas climáticas                      |
 | `<RegionalNotice />`                                                          | O aviso "pensado para o Brasil"                                       |
 

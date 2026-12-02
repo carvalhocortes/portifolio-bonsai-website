@@ -31,9 +31,9 @@ describe.each(files.map((f) => [f.file, f] as const))('%s', (_, { body, frontmat
     for (const key of cited) expect(frontmatter.sources as string[]).toContain(key);
   });
 
-  it('toda figura tem crédito', () => {
+  it('toda imagem tirada de uma obra tem crédito', () => {
     for (const figure of body.match(/<Figure\b[^>]*>/g) ?? []) {
-      expect(figure).toMatch(/\bcredit="[^"]+"/);
+      if (/\bsource="/.test(figure)) expect(figure).toMatch(/\bcredit="[^"]+"/);
     }
   });
 
