@@ -12,12 +12,14 @@ interface Props {
 const t = useTranslations(Astro.props.locale);
 ---
 
-<div class="container prose">
-  <header class="page-top">
+<div class="container">
+  <header class="page-header">
     <h1>{t('search.title')}</h1>
-    <p class="muted">{t('search.intro')}</p>
+    <p>{t('search.intro')}</p>
   </header>
-  <div id="search"></div>
+  <div class="prose">
+    <div id="search"></div>
+  </div>
 </div>
 
 <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />

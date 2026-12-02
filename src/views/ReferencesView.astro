@@ -25,40 +25,42 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
 );
 ---
 
-<div class="container prose">
-  <header class="page-top">
+<div class="container">
+  <header class="page-header">
     <h1>{t('references.title')}</h1>
-    <p class="muted">{t('references.intro')}</p>
+    <p>{t('references.intro')}</p>
   </header>
-  <ul class="references">
-    {sorted.map(([key, source]) => {
-      const { author, title, imprint, note, url } = abntParts(source);
-      const citedIn = citing.filter((c) => c.sources.includes(key));
-      return (
-        <li id={sourceAnchor(key)}>
-          {author}. <strong>{title}</strong>. {imprint}
-          {note && <span class="muted"> {note}</span>}
-          {url && (
-            <span>
-              {' '}
-              {t('references.availableAt')} <a href={url}>{url}</a>.
-            </span>
-          )}
-          {citedIn.length > 0 && (
-            <p class="cited-in">
-              {t('references.citedIn')}:{' '}
-              {citedIn.map((l, i) => (
-                <>
-                  {i > 0 && ', '}
-                  <a href={l.url}>{l.title}</a>
-                </>
-              ))}
-            </p>
-          )}
-        </li>
-      );
-    })}
-  </ul>
+  <div class="prose">
+    <ul class="references">
+      {sorted.map(([key, source]) => {
+        const { author, title, imprint, note, url } = abntParts(source);
+        const citedIn = citing.filter((c) => c.sources.includes(key));
+        return (
+          <li id={sourceAnchor(key)}>
+            {author}. <strong>{title}</strong>. {imprint}
+            {note && <span class="muted"> {note}</span>}
+            {url && (
+              <span>
+                {' '}
+                {t('references.availableAt')} <a href={url}>{url}</a>.
+              </span>
+            )}
+            {citedIn.length > 0 && (
+              <p class="cited-in">
+                {t('references.citedIn')}:{' '}
+                {citedIn.map((l, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={l.url}>{l.title}</a>
+                  </>
+                ))}
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
 </div>
 
 <style>

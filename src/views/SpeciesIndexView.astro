@@ -3,6 +3,7 @@ import { zones } from '../lib/taxonomy';
 import { Image } from 'astro:assets';
 import { getSpecies } from '../lib/content';
 import { speciesImage } from '../lib/speciesImages';
+import Logo from '../components/Logo.astro';
 import { speciesUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
 
@@ -15,9 +16,9 @@ const list = await getSpecies(locale);
 ---
 
 <div class="container">
-  <header class="prose page-top">
+  <header class="page-header">
     <h1>{t('species.title')}</h1>
-    <p class="muted">{t('species.intro')}</p>
+    <p>{t('species.intro')}</p>
   </header>
 
   <form class="filters" data-species-filters>
@@ -45,6 +46,19 @@ const list = await getSpecies(locale);
           data-native={d.native ? 'true' : 'false'}
         >
           <a href={speciesUrl(locale, slug)}>
+            {speciesImage(d.key) ? (
+              <Image
+                class="thumb"
+                src={speciesImage(d.key)!}
+                alt=""
+                widths={[280, 420]}
+                sizes="(min-width: 64rem) 16vw, 45vw"
+              />
+            ) : (
+              <span class="thumb placeholder" aria-hidden="true">
+                <Logo size={56} />
+              </span>
+            )}
             <span class="name">{d.commonName}</span>
             <em class="muted">{d.scientificName}</em>
             <span class="meta">
@@ -118,7 +132,7 @@ const list = await getSpecies(locale);
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
     gap: 1rem;
   }
   .cards a {
@@ -126,25 +140,36 @@ const list = await getSpecies(locale);
     flex-direction: column;
     gap: 0.15rem;
     height: 100%;
-    padding: 1rem 1.2rem;
+    padding: 0.75rem 0.75rem 1rem;
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     color: var(--text);
     text-decoration: none;
   }
+  .cards a > :not(:global(.thumb)) {
+    padding-inline: 0.35rem;
+  }
   .cards a:hover {
-    border-color: var(--accent);
+    border-color: var(--primary);
   }
   .cards :global(.thumb) {
     width: 100%;
-    height: 9rem;
+    aspect-ratio: 4 / 3;
+    height: auto;
     object-fit: cover;
-    border-radius: 6px;
-    margin-bottom: 0.6rem;
+    border-radius: var(--radius-control);
+    margin-bottom: 0.7rem;
+  }
+  .placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--surface-muted);
+    color: var(--line);
   }
   .name {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
+    font-weight: 600;
+    font-size: 1.08rem;
   }
   .meta {
     font-size: 0.8rem;

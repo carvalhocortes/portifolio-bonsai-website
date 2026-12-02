@@ -24,7 +24,6 @@ const fontFile = (pkg: string, file: string) =>
 let fontsCache: Parameters<typeof satori>[1]['fonts'] | undefined;
 function fonts() {
   fontsCache ??= [
-    { name: 'Fraunces', data: fontFile('fraunces', 'fraunces-latin-600-normal.woff'), weight: 600 },
     {
       name: 'Geist',
       data: fontFile('geist-sans', 'geist-sans-latin-400-normal.woff'),
@@ -63,7 +62,17 @@ function brand(size: number) {
     'div',
     { alignItems: 'center', gap: size * 0.35 },
     img(logoUri, size),
-    h('div', { fontFamily: 'Fraunces', fontSize: size * 0.62, color: colors.ink }, 'Nebari'),
+    h(
+      'div',
+      {
+        fontFamily: 'Geist',
+        fontWeight: 600,
+        letterSpacing: -1,
+        fontSize: size * 0.62,
+        color: colors.ink,
+      },
+      'Nebari',
+    ),
   );
 }
 
@@ -141,7 +150,9 @@ export function ogCard(opts: { eyebrow?: string; title: string; description?: st
       h(
         'div',
         {
-          fontFamily: 'Fraunces',
+          fontFamily: 'Geist',
+          fontWeight: 600,
+          letterSpacing: -1,
           fontSize: opts.title.length > 50 ? 56 : 68,
           color: colors.ink,
           lineHeight: 1.1,
@@ -183,7 +194,13 @@ export function socialSlide(opts: {
     h(
       'div',
       { justifyContent: 'space-between', alignItems: 'center' },
-      isCover ? h('div', { fontFamily: 'Fraunces', fontSize: 44 }, 'Nebari') : brand(64),
+      isCover
+        ? h(
+            'div',
+            { fontFamily: 'Geist', fontWeight: 600, letterSpacing: -1, fontSize: 44 },
+            'Nebari',
+          )
+        : brand(64),
       h(
         'div',
         { fontSize: 28, color: isCover ? colors.line : colors.muted },
@@ -207,7 +224,9 @@ export function socialSlide(opts: {
       h(
         'div',
         {
-          fontFamily: 'Fraunces',
+          fontFamily: 'Geist',
+          fontWeight: 600,
+          letterSpacing: -1,
           fontSize: isCover ? 92 : opts.title.length > 40 ? 68 : 80,
           lineHeight: 1.08,
         },

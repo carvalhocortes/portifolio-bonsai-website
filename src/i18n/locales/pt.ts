@@ -164,6 +164,19 @@ const pt = {
     'home.ctaStart': 'Comece aqui',
     'nav.menu': 'Menu principal',
     'nav.footer': 'Links do rodapé',
+    'lesson.toc': 'Nesta lição',
+    'lesson.prev': 'Anterior',
+    'lesson.next': 'Próxima',
+    'lesson.levelLessons': 'Lições do nível',
+    'lesson.allLevels': 'Todos os níveis',
+    'page.toc': 'Nesta página',
+    'home.featuredSpecies': 'Espécies para começar',
+    'home.allSpecies': 'Ver todas as espécies',
+    'home.startTitle': 'Não sabe por onde começar?',
+    'home.startText':
+      'Responda duas perguntas e receba as espécies certas para o seu clima e as primeiras lições.',
+    'path.lessonsCount': 'lições',
+    'path.startLevel': 'Começar pelo nível',
   },
 };
 

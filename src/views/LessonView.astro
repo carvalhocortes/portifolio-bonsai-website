@@ -2,7 +2,10 @@
 import { render } from 'astro:content';
 import AskForm from '../components/AskForm.astro';
 import Comments from '../components/Comments.astro';
+import LessonNav from '../components/LessonNav.astro';
+import PrevNext from '../components/PrevNext.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
+import Toc from '../components/Toc.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
 import { mdxComponents } from '../components/mdx';
 import { readingMinutes, type Lesson } from '../lib/content';
@@ -16,30 +19,82 @@ interface Props {
 }
 const { locale, lesson, isFallback } = Astro.props;
 const t = useTranslations(locale);
-const { Content } = await render(lesson);
+const { Content, headings } = await render(lesson);
 const { level, order, title, description, key } = lesson.data;
 const minutes = readingMinutes(lesson.body);
-const meta = ` · ${t('path.lesson')} ${order} · ${minutes} ${t('path.minutes')}`;
+const levelName = t(`level.${level}` as MessageKey);
 ---
 
-<article class="container" data-pagefind-body>
-  <header class="prose page-top">
-    <!-- prettier-ignore -->
-    <p class="eyebrow"><a href={`${pageUrl(locale, 'path')}#${level}`}>{t(`level.${level}` as MessageKey)}</a>{meta}</p>
-    <h1>{title}</h1>
-    <p class="lead">{description}</p>
-    {isFallback && <TranslationNotice locale={locale} />}
-  </header>
-  <div class="prose">
+<div class="container with-sidebars lesson">
+  <aside class="nav-col">
+    <div class="sticky-aside">
+      <LessonNav locale={locale} level={level} currentKey={key} />
+    </div>
+  </aside>
+
+  <article data-pagefind-body>
+    <header class="lesson-header">
+      <ol class="crumbs">
+        <li>
+          <a href={pageUrl(locale, 'path')}>{t('nav.path')}</a>
+        </li>
+        <li>
+          <a href={`${pageUrl(locale, 'path')}#${level}`}>{levelName}</a>
+        </li>
+        <li aria-current="page">
+          {t('path.lesson')} {order}
+        </li>
+      </ol>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      <p class="meta">
+        {minutes} {t('path.minutes')}
+      </p>
+      {isFallback && <TranslationNotice locale={locale} />}
+    </header>
     <RegionalNotice />
-    <Content components={mdxComponents} />
+    <div class="body">
+      <Content components={mdxComponents} />
+    </div>
+    <PrevNext locale={locale} currentKey={key} />
     <Comments locale={locale} term={`lesson:${key}`} />
     <AskForm locale={locale} subject={title} />
-  </div>
-</article>
+  </article>
+
+  <aside class="toc-col">
+    <div class="sticky-aside">
+      <Toc headings={headings} label={t('lesson.toc')} />
+    </div>
+  </aside>
+</div>
 
 <style>
-  .eyebrow a {
-    color: inherit;
+  .lesson {
+    padding-top: clamp(1.5rem, 4vw, 3rem);
+  }
+  .lesson-header {
+    margin-bottom: 1.5rem;
+  }
+  .meta {
+    font-size: 0.9rem;
+    color: var(--text-faint);
+    margin: 0.5rem 0 0;
+  }
+  .toc-col {
+    display: none;
+  }
+  @media (min-width: 80rem) {
+    .toc-col {
+      display: block;
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .nav-col .sticky-aside {
+      position: static;
+      max-height: none;
+    }
+  }
+  .body :global(h2) {
+    padding-top: 0.5rem;
   }
 </style>
