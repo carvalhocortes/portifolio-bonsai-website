@@ -28,7 +28,7 @@ const menu: { page: Page; label: string }[] = [
       <Logo size={36} />
       <span>{t('site.name')}</span>
     </a>
-    <nav aria-label="Menu">
+    <nav aria-label={t('nav.menu')}>
       <ul>
         {menu.map(({ page, label }) => {
           const href = pageUrl(locale, page);

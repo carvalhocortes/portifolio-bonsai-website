@@ -1,0 +1,261 @@
+---
+/**
+ * "Comece aqui": duas perguntas (zona e experiência) e, a partir delas, espécies indicadas
+ * e as primeiras lições. Tudo roda no navegador com os dados embutidos na página;
+ * a zona escolhida é a mesma guardada pela lista de espécies e pelo calendário.
+ */
+import { zones } from '../lib/taxonomy';
+import { getLessons, getSpecies } from '../lib/content';
+import { lessonUrl, pageUrl, speciesUrl } from '../i18n/routes';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+/** Primeiras lições por experiência (chaves das lições). */
+const firstLessons = {
+  none: ['what-is-bonsai', 'choosing-species', 'light-and-placement', 'watering'],
+  have: ['first-weeks', 'watering', 'light-and-placement', 'soil'],
+  practice: ['maintenance-pruning', 'wiring', 'repotting', 'nursery-to-prebonsai'],
+} as const;
+type Experience = keyof typeof firstLessons;
+const experiences = Object.keys(firstLessons) as Experience[];
+
+const lessons = Object.fromEntries(
+  (await getLessons(locale)).map(({ lesson, slug }) => [
+    lesson.data.key,
+    { title: lesson.data.title, url: lessonUrl(locale, slug) },
+  ]),
+);
+const species = (await getSpecies(locale)).map(({ species: s, slug }) => ({
+  name: s.data.commonName,
+  scientific: s.data.scientificName,
+  url: speciesUrl(locale, slug),
+  good: s.data.zones.good,
+  careful: s.data.zones.careful,
+  difficulty: s.data.difficulty,
+  native: s.data.native,
+}));
+const data = {
+  species,
+  lessons: Object.fromEntries(
+    experiences.map((e) => [e, firstLessons[e].map((k) => lessons[k]).filter(Boolean)]),
+  ),
+  labels: {
+    native: t('species.native'),
+    easy: t('difficulty.easy'),
+    medium: t('difficulty.medium'),
+    hard: t('difficulty.hard'),
+  },
+};
+---
+
+<div class="container prose page-top">
+  <h1>{t('start.title')}</h1>
+  <p class="lead">{t('start.intro')}</p>
+
+  <form class="start" data-start>
+    <fieldset>
+      <legend>{t('start.q1')}</legend>
+      <div class="options">
+        {zones.map((z) => (
+          <label class="option">
+            <input type="radio" name="zone" value={z} />
+            <span>{t(`zone.${z}` as MessageKey)}</span>
+          </label>
+        ))}
+      </div>
+      <p class="help">
+        <a href={pageUrl(locale, 'zones')}>{t('start.q1help')}</a>
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>{t('start.q2')}</legend>
+      <div class="options">
+        {experiences.map((e) => (
+          <label class="option">
+            <input type="radio" name="experience" value={e} />
+            <span>{t(`start.exp.${e}` as MessageKey)}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="result" data-result hidden aria-live="polite">
+    <h2>{t('start.resultSpecies')}</h2>
+    <ul class="species" data-species></ul>
+    <h2>{t('start.resultLessons')}</h2>
+    <ol class="lessons" data-lessons></ol>
+  </section>
+
+  <noscript>
+    <p>{t('start.noscript')}</p>
+  </noscript>
+</div>
+
+<script type="application/json" id="start-data" set:html={JSON.stringify(data)} />
+<script>
+  type Sp = {
+    name: string;
+    scientific: string;
+    url: string;
+    good: string[];
+    careful: string[];
+    difficulty: 'easy' | 'medium' | 'hard';
+    native: boolean;
+  };
+  type Data = {
+    species: Sp[];
+    lessons: Record<string, { title: string; url: string }[]>;
+    labels: Record<string, string>;
+  };
+  const data: Data = JSON.parse(document.getElementById('start-data')!.textContent!);
+  const form = document.querySelector<HTMLFormElement>('[data-start]')!;
+  const result = document.querySelector<HTMLElement>('[data-result]')!;
+  const speciesList = document.querySelector<HTMLElement>('[data-species]')!;
+  const lessonsList = document.querySelector<HTMLElement>('[data-lessons]')!;
+  const KEY = 'nebari:zone';
+  const ease = { easy: 0, medium: 1, hard: 2 };
+
+  function el(tag: string, attrs: Record<string, string> = {}, text = '') {
+    const node = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function render() {
+    const zone = (form.elements.namedItem('zone') as RadioNodeList).value;
+    const exp = (form.elements.namedItem('experience') as RadioNodeList).value;
+    if (zone) localStorage.setItem(KEY, zone);
+    if (!zone || !exp) return;
+    // Iniciantes: só espécies que vão bem na zona; quem já pratica vê também as "com cuidados".
+    const fits = data.species.filter(
+      (s) => s.good.includes(zone) || (exp === 'practice' && s.careful.includes(zone)),
+    );
+    const ranked = fits
+      .filter((s) => exp === 'practice' || s.difficulty !== 'hard')
+      .sort(
+        (a, b) =>
+          Number(b.good.includes(zone)) - Number(a.good.includes(zone)) ||
+          ease[a.difficulty] - ease[b.difficulty] ||
+          Number(b.native) - Number(a.native),
+      )
+      .slice(0, 6);
+    speciesList.replaceChildren(
+      ...ranked.map((s) => {
+        const li = el('li');
+        const a = el('a', { href: s.url });
+        a.append(el('strong', {}, s.name), el('em', {}, s.scientific));
+        const meta = [data.labels[s.difficulty], s.native ? data.labels.native : '']
+          .filter(Boolean)
+          .join(' · ');
+        a.append(el('span', { class: 'meta' }, meta));
+        li.append(a);
+        return li;
+      }),
+    );
+    lessonsList.replaceChildren(
+      ...(data.lessons[exp] ?? []).map((l) => {
+        const li = el('li');
+        li.append(el('a', { href: l.url }, l.title));
+        return li;
+      }),
+    );
+    result.hidden = false;
+  }
+
+  const saved = localStorage.getItem(KEY);
+  if (saved) {
+    const input = form.querySelector<HTMLInputElement>(`input[name="zone"][value="${saved}"]`);
+    if (input) input.checked = true;
+  }
+  form.addEventListener('change', render);
+  render();
+</script>
+
+<style>
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.75rem;
+  }
+  legend {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    margin-bottom: 0.6rem;
+  }
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .option {
+    position: relative;
+  }
+  .option input {
+    position: absolute;
+    opacity: 0;
+  }
+  .option span {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .option input:checked + span {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--bg);
+  }
+  .option input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .help {
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0;
+  }
+  .result h2 {
+    font-size: 1.35rem;
+  }
+  .species {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 0.75rem;
+  }
+  .species :global(a) {
+    display: flex;
+    flex-direction: column;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .species :global(a:hover) {
+    border-color: var(--accent);
+  }
+  .species :global(strong) {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 1.15rem;
+  }
+  .species :global(em) {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .species :global(.meta) {
+    font-size: 0.8rem;
+    color: var(--primary);
+    margin-top: 0.25rem;
+  }
+</style>

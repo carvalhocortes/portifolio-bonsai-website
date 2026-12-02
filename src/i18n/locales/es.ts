@@ -16,6 +16,8 @@ const es: LocaleDefinition = {
     calendar: 'calendario',
     search: 'buscar',
     problems: 'problemas',
+    start: 'empieza-aqui',
+    faq: 'preguntas-frecuentes',
   },
   messages: {
     'site.name': 'Nebari',
@@ -147,6 +149,24 @@ const es: LocaleDefinition = {
     'ask.sent': '¡Recibido! Gracias por tu mensaje.',
     'ask.error': 'No se pudo enviar ahora. Inténtalo de nuevo en unos minutos.',
     'nav.problems': 'Problemas comunes',
+    'nav.start': 'Empieza aquí',
+    'nav.faq': 'Preguntas frecuentes',
+    'start.title': 'Empieza aquí',
+    'start.intro':
+      'Dos preguntas rápidas para indicarte las especies adecuadas para tu clima y por dónde empezar la ruta.',
+    'start.q1': '1. ¿Cuál es tu zona climática?',
+    'start.q1help': '¿Dudas? Consulta la página de zonas.',
+    'start.q2': '2. ¿Cuál es tu experiencia?',
+    'start.exp.none': 'Nunca he cultivado un bonsái',
+    'start.exp.have': 'Me regalaron o compré uno y quiero mantenerlo vivo',
+    'start.exp.practice': 'Ya cultivo y quiero formar mis árboles',
+    'start.resultSpecies': 'Especies para ti',
+    'start.resultLessons': 'Empieza por estas lecciones',
+    'start.noscript':
+      'Activa JavaScript para ver las sugerencias, o sigue la ruta desde la primera lección.',
+    'home.ctaStart': 'Empieza aquí',
+    'nav.menu': 'Menú principal',
+    'nav.footer': 'Enlaces del pie de página',
   },
 };
 
