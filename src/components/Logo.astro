@@ -1,7 +1,7 @@
 ---
 /**
- * Símbolo do Nebari (LOGO-A): árvore cujas raízes (o nebari) agarram a borda de um vaso baixo.
- * Traço único que herda a cor do texto. O desenho fica em src/assets/brand/logo-line.svg.
+ * Símbolo do Nebari (LOGO-A): o desenho original, vetorizado em src/assets/brand/logo-line.svg.
+ * Preenchido com currentColor, então herda a cor do texto.
  */
 import raw from '../assets/brand/logo-line.svg?raw';
 
@@ -10,18 +10,17 @@ interface Props {
   title?: string;
 }
 const { size = 40, title } = Astro.props;
-const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 64 64';
+const inner = raw
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replace(/<!--[\s\S]*?-->/g, '');
 ---
 
 <svg
   width={size}
   height={size}
-  viewBox="0 0 64 64"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2.2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+  viewBox={viewBox}
   role={title ? 'img' : undefined}
   aria-hidden={title ? undefined : 'true'}
 >
