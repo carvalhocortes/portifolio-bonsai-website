@@ -5,3 +5,6 @@ dist/
 .astro/
 .DS_Store
 .claude/
+
+# Carrosséis gerados por npm run social
+social/

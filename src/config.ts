@@ -13,6 +13,12 @@ export const siteConfig = {
   goatcounterCode: '',
 
   /**
+   * Web3Forms (formulário "Mande sua dúvida", para quem não tem GitHub): chave de acesso pública
+   * gerada em https://web3forms.com com o e-mail que vai receber as mensagens. Vazio = sem formulário.
+   */
+  web3formsKey: '',
+
+  /**
    * Giscus: depois de ativar Discussions no repositório, gere os ids em https://giscus.app.
    * Enquanto `repoId` estiver vazio, a seção de comentários não aparece.
    */
