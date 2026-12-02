@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collections, readCollection, readSources } from './helpers';
+import { collections, readCollection, readSources, readYaml } from './helpers';
 
 const sources = readSources();
 const files = collections.flatMap((c) => readCollection(c));
@@ -42,5 +42,23 @@ describe.each(files.map((f) => [f.file, f] as const))('%s', (_, { body, frontmat
     if (!social) return;
     expect(social.slides.length).toBeLessThanOrEqual(8);
     expect(social.caption.length).toBeLessThanOrEqual(2200);
+  });
+});
+
+describe('referências nos dados', () => {
+  it('estilos e calendário só citam obras cadastradas', () => {
+    const styles = readYaml('styles.yaml');
+    const calendar = readYaml('calendar.yaml') as Record<string, Record<string, unknown[]>>;
+    const keys = [
+      ...Object.values(styles).flatMap((s) =>
+        ((s.refs as { source: string }[]) ?? []).map((r) => r.source),
+      ),
+      ...Object.values(calendar).flatMap((bySeason) =>
+        Object.values(bySeason).flatMap((tasks) =>
+          ((tasks ?? []) as { source?: string }[]).map((t) => t.source).filter(Boolean),
+        ),
+      ),
+    ];
+    for (const key of keys) expect(sources, `obra "${key}"`).toHaveProperty(key as string);
   });
 });

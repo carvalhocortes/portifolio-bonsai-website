@@ -1,6 +1,8 @@
 ---
-import { zones } from '../content.config';
+import { zones } from '../lib/taxonomy';
+import { Image } from 'astro:assets';
 import { getSpecies } from '../lib/content';
+import { speciesImage } from '../lib/speciesImages';
 import { speciesUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
 
@@ -132,6 +134,13 @@ const list = await getSpecies(locale);
   }
   .cards a:hover {
     border-color: var(--accent);
+  }
+  .cards :global(.thumb) {
+    width: 100%;
+    height: 9rem;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
   }
   .name {
     font-family: var(--font-heading);

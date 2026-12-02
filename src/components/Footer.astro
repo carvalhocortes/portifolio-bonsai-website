@@ -1,15 +1,22 @@
 ---
 import { siteConfig } from '../config';
 import { useTranslations, type Locale } from '../i18n';
+import { pageUrl } from '../i18n/routes';
 
 interface Props {
   locale: Locale;
 }
-const t = useTranslations(Astro.props.locale);
+const { locale } = Astro.props;
+const t = useTranslations(locale);
 ---
 
 <footer class="site-footer">
   <div class="container">
+    <nav class="footer-nav" aria-label="Rodapé">
+      <a href={pageUrl(locale, 'zones')}>{t('nav.zones')}</a>
+      <a href={pageUrl(locale, 'references')}>{t('nav.references')}</a>
+      <a href={pageUrl(locale, 'about')}>{t('nav.about')}</a>
+    </nav>
     <p>
       {t('footer.madeBy')} <a href={siteConfig.authorUrl}>{siteConfig.author}</a> ·
       <a href={siteConfig.repository}>{t('footer.sourceCode')}</a>
@@ -27,5 +34,11 @@ const t = useTranslations(Astro.props.locale);
   }
   p {
     margin: 0.25rem 0;
+  }
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
   }
 </style>

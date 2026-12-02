@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { difficulties, levels, lights, zones } from './lib/taxonomy';
 
 /**
  * Cada arquivo fica em <coleção>/<idioma>/<slug>.mdx. O slug pode mudar de
@@ -18,9 +19,6 @@ const social = z
     hashtags: z.array(z.string()).default([]),
   })
   .optional();
-
-export const zones = ['equatorial', 'semiarid', 'coastal', 'highland', 'subtropical'] as const;
-export const levels = ['beginner', 'intermediate', 'advanced'] as const;
 
 const lessons = defineCollection({
   loader: glob({ base: './src/content/lessons', pattern: '**/*.mdx' }),
@@ -48,9 +46,6 @@ const pages = defineCollection({
     updated: z.coerce.date(),
   }),
 });
-
-export const lights = ['fullSun', 'sunOrPartialShade', 'partialShade'] as const;
-export const difficulties = ['easy', 'medium', 'hard'] as const;
 
 const zone = z.enum(zones);
 

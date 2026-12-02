@@ -13,6 +13,8 @@ import TextPageView from '../views/TextPageView.astro';
 import SpeciesIndexView from '../views/SpeciesIndexView.astro';
 import SpeciesView from '../views/SpeciesView.astro';
 import GlossaryView from '../views/GlossaryView.astro';
+import StylesView from '../views/StylesView.astro';
+import CalendarView from '../views/CalendarView.astro';
 import { localeCodes, useTranslations, type Locale, type MessageKey } from '../i18n';
 import { pageSlugs, pageUrl, lessonUrl, speciesUrl, type Page } from '../i18n/routes';
 import {
@@ -105,6 +107,8 @@ const titleKeys: Partial<Record<Page, MessageKey>> = {
   references: 'references.title',
   species: 'species.title',
   glossary: 'glossary.title',
+  styles: 'styles.title',
+  calendar: 'calendar.title',
 };
 
 let title: string | undefined;
@@ -140,6 +144,8 @@ const page = route.kind === 'page' ? route.page : undefined;
   {page === 'references' && <ReferencesView locale={locale} />}
   {page === 'species' && <SpeciesIndexView locale={locale} />}
   {page === 'glossary' && <GlossaryView locale={locale} />}
+  {page === 'styles' && <StylesView locale={locale} />}
+  {page === 'calendar' && <CalendarView locale={locale} />}
   {textPage && (
     <TextPageView locale={locale} page={textPage.page} isFallback={textPage.isFallback} />
   )}

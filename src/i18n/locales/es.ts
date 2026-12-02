@@ -12,6 +12,8 @@ const es: LocaleDefinition = {
     species: 'especies',
     glossary: 'glosario',
     zones: 'zonas',
+    styles: 'estilos',
+    calendar: 'calendario',
   },
   messages: {
     'site.name': 'Nebari Brasil',
@@ -96,6 +98,37 @@ const es: LocaleDefinition = {
     'glossary.intro':
       'Términos japoneses y botánicos usados en el sitio, con su equivalente en cada idioma.',
     'glossary.japanese': 'Japonés',
+    'nav.styles': 'Estilos',
+    'nav.calendar': 'Calendario',
+    'nav.zones': 'Zonas climáticas',
+    'styles.title': 'Estilos clásicos',
+    'styles.intro':
+      'Los estilos son nombres para formas que los árboles adoptan en la naturaleza. Son un vocabulario y un punto de partida, no reglas: el diseño nace del árbol que tienes en las manos.',
+    'styles.diagramNote': 'Diagramas esquemáticos dibujados para el sitio.',
+    'calendar.title': 'Calendario por zona',
+    'calendar.intro':
+      'Qué hacer en cada estación, en el hemisferio sur, para cada zona climática. Es una guía general: la especie y el ritmo de tu árbol importan más que el calendario.',
+    'calendar.chooseZone': 'Mostrar la zona',
+    'season.spring': 'Primavera',
+    'season.summer': 'Verano',
+    'season.autumn': 'Otoño',
+    'season.winter': 'Invierno',
+    'season.spring.months': 'sep–nov',
+    'season.summer.months': 'dic–feb',
+    'season.autumn.months': 'mar–may',
+    'season.winter.months': 'jun–ago',
+    'figure.generated': 'Ilustración generada con IA para Nebari Brasil',
+    'anatomy.alt':
+      'Ilustración de un bonsái en una maceta baja, con la maceta en corte que muestra las capas de sustrato y la malla de drenaje.',
+    'anatomy.apex': 'Ápice',
+    'anatomy.branches': 'Ramas',
+    'anatomy.trunk': 'Tronco',
+    'anatomy.nebari': 'Nebari (raíces visibles)',
+    'anatomy.soil': 'Sustrato',
+    'anatomy.pot': 'Maceta baja',
+    'anatomy.drainage': 'Drenaje',
+    'home.imageAlt':
+      'Ilustración de un bonsái de jaboticaba con frutos oscuros que brotan del tronco, en una maceta marrón sobre una mesa de madera.',
   },
 };
 

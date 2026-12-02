@@ -12,6 +12,8 @@ const en: LocaleDefinition = {
     species: 'species',
     glossary: 'glossary',
     zones: 'zones',
+    styles: 'styles',
+    calendar: 'calendar',
   },
   messages: {
     'site.name': 'Nebari Brasil',
@@ -97,6 +99,37 @@ const en: LocaleDefinition = {
     'glossary.intro':
       'Japanese and botanical terms used on this site, with their equivalents in each language.',
     'glossary.japanese': 'Japanese',
+    'nav.styles': 'Styles',
+    'nav.calendar': 'Calendar',
+    'nav.zones': 'Climate zones',
+    'styles.title': 'Classic styles',
+    'styles.intro':
+      'Styles are names for shapes trees take in nature. They are a vocabulary and a starting point, not rules: the design comes from the tree in your hands.',
+    'styles.diagramNote': 'Schematic diagrams drawn for this site.',
+    'calendar.title': 'Calendar by zone',
+    'calendar.intro':
+      'What to do in each season, in the Southern Hemisphere, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',
+    'calendar.chooseZone': 'Show zone',
+    'season.spring': 'Spring',
+    'season.summer': 'Summer',
+    'season.autumn': 'Autumn',
+    'season.winter': 'Winter',
+    'season.spring.months': 'Sep–Nov',
+    'season.summer.months': 'Dec–Feb',
+    'season.autumn.months': 'Mar–May',
+    'season.winter.months': 'Jun–Aug',
+    'figure.generated': 'AI-generated illustration for Nebari Brasil',
+    'anatomy.alt':
+      'Illustration of a bonsai in a shallow pot, with the pot cut away to show the soil layers and the drainage mesh.',
+    'anatomy.apex': 'Apex',
+    'anatomy.branches': 'Branches',
+    'anatomy.trunk': 'Trunk',
+    'anatomy.nebari': 'Nebari (surface roots)',
+    'anatomy.soil': 'Soil',
+    'anatomy.pot': 'Shallow pot',
+    'anatomy.drainage': 'Drainage',
+    'home.imageAlt':
+      'Illustration of a jaboticaba bonsai with dark fruits growing from the trunk, in a brown pot on a wooden stand.',
   },
 };
 

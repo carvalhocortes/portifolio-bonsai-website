@@ -1,0 +1,478 @@
+# Calendário por zona climática e estação do hemisfério sul.
+# Cada tarefa tem o texto em pt, en e es, e opcionalmente source (chave de sources.yaml) e page.
+# Toda zona precisa das quatro estações (os testes conferem).
+# Estações: spring = set–nov, summer = dez–fev, autumn = mar–mai, winter = jun–ago.
+# Tarefas sem source são orientações gerais e prudentes, coerentes com a página /zonas/; nenhuma obra do acervo
+# trata dessas zonas em detalhe.
+
+equatorial:
+  spring:
+    - pt: Programe transplantes e podas fortes para o período de chuvas, quando a planta brota com força; no calor mais seco, deixe-a descansar.
+      en: Schedule repotting and heavy pruning for the rainy period, when the plant pushes strong growth; in the hotter, drier stretch, let it rest.
+      es: Programe trasplantes y podas fuertes para la época de lluvias, cuando la planta brota con fuerza; en el calor más seco, déjela descansar.
+      source: casadois
+      page: 41
+    - pt: Nas semanas com menos chuva, confira os vasos todos os dias; os rasos podem precisar de mais de uma rega.
+      en: In weeks with less rain, check the pots every day; shallow ones may need watering more than once.
+      es: En las semanas con menos lluvia, revise las macetas todos los días; las poco profundas pueden necesitar más de un riego.
+    - pt: Pince os brotos novos com frequência, porque as tropicais crescem quase sem parar.
+      en: Pinch new shoots often, because tropical species grow almost nonstop.
+      es: Pince los brotes nuevos con frecuencia, porque las tropicales crecen casi sin parar.
+    - pt: Inspecione folhas e ramos toda semana; cochonilhas e fungos aparecem com facilidade no calor úmido.
+      en: Inspect leaves and branches every week; scale insects and fungi appear easily in humid heat.
+      es: Revise hojas y ramas cada semana; las cochinillas y los hongos aparecen con facilidad en el calor húmedo.
+  summer:
+    - pt: Se as chuvas já chegaram à sua região, é a melhor hora para transplantes e podas de formação.
+      en: If the rains have reached your area, this is the best time for repotting and structural pruning.
+      es: Si las lluvias ya llegaron a su región, es el mejor momento para trasplantes y podas de formación.
+      source: casadois
+      page: 41
+    - pt: Não adube no auge das chuvas, porque o adubo é lavado do vaso.
+      en: Do not fertilize at the peak of the rainy season, because the fertilizer washes out of the pot.
+      es: No abone en plena temporada de lluvias, porque el abono se lava de la maceta.
+      source: morales2013
+      page: 68
+    - pt: Evite podas drásticas nos meses mais quentes do ano.
+      en: Avoid drastic pruning in the hottest months of the year.
+      es: Evite las podas drásticas en los meses más calurosos del año.
+      source: morales2013
+      page: 55
+    - pt: Confira a drenagem depois dos temporais; substrato encharcado por dias seguidos apodrece raízes.
+      en: Check drainage after storms; soil that stays waterlogged for days rots the roots.
+      es: Revise el drenaje después de los temporales; un sustrato encharcado durante días pudre las raíces.
+    - pt: Deixe espaço entre os vasos e afaste-os das paredes para o ar circular e a folhagem secar.
+      en: Leave space between pots and keep them away from walls so air circulates and the foliage dries.
+      es: Deje espacio entre las macetas y apártelas de las paredes para que el aire circule y el follaje se seque.
+  autumn:
+    - pt: Enquanto durarem as chuvas, siga com transplantes e podas.
+      en: While the rains last, carry on with repotting and pruning.
+      es: Mientras duren las lluvias, siga con trasplantes y podas.
+      source: casadois
+      page: 41
+    - pt: Faça estacas e alporques, que enraízam bem no calor úmido.
+      en: Take cuttings and air layers, which root well in humid heat.
+      es: Haga esquejes y acodos, que enraízan bien en el calor húmedo.
+    - pt: Arame com cuidado e olhe o arame toda semana, porque no crescimento rápido ele marca a casca em pouco tempo.
+      en: Wire with care and check the wire every week, because with fast growth it scars the bark quickly.
+      es: Alambre con cuidado y revise el alambre cada semana, porque con el crecimiento rápido marca la corteza en poco tiempo.
+    - pt: Adube em doses pequenas nas semanas de menos chuva.
+      en: Fertilize in small doses during the weeks with less rain.
+      es: Abone en dosis pequeñas en las semanas con menos lluvia.
+    - pt: Retire folhas caídas e ervas do vaso para não acumular umidade e fungos.
+      en: Remove fallen leaves and weeds from the pot so moisture and fungi do not build up.
+      es: Retire las hojas caídas y las hierbas de la maceta para que no se acumulen humedad y hongos.
+  winter:
+    - pt: No período menos chuvoso, reforce a rega e não confie na umidade do ar; o vaso pequeno seca mesmo assim.
+      en: In the less rainy period, water more and do not rely on air humidity; small pots dry out anyway.
+      es: En la época menos lluviosa, refuerce el riego y no confíe en la humedad del aire; la maceta pequeña se seca igual.
+    - pt: Onde o calor apertar, deixe a planta descansar, só com podas leves e sem transplantes.
+      en: Where the heat is intense, let the plant rest, with only light pruning and no repotting.
+      es: Donde el calor apriete, deje descansar la planta, solo con podas ligeras y sin trasplantes.
+      source: casadois
+      page: 41
+    - pt: Adube pouco e de forma espaçada enquanto a árvore continuar brotando.
+      en: Fertilize lightly and at longer intervals while the tree keeps putting out new growth.
+      es: Abone poco y de forma espaciada mientras el árbol siga brotando.
+    - pt: Dê meia-sombra nas horas mais quentes aos vasos pequenos e às espécies mais sensíveis.
+      en: Give small pots and more sensitive species partial shade during the hottest hours.
+      es: Dé media sombra en las horas más calurosas a las macetas pequeñas y a las especies más sensibles.
+    - pt: Molhe a copa nas horas frescas e procure ácaros no verso das folhas.
+      en: Mist the foliage in the cool hours and look for spider mites under the leaves.
+      es: Moje la copa en las horas frescas y busque ácaros en el envés de las hojas.
+
+semiarid:
+  spring:
+    - pt: No auge da seca, regue de manhã cedo e no fim da tarde, mais de uma vez por dia se o vaso secar.
+      en: At the height of the dry season, water early in the morning and late in the afternoon, more than once a day if the pot dries out.
+      es: En plena sequía, riegue temprano por la mañana y al final de la tarde, más de una vez al día si la maceta se seca.
+    - pt: Dê meia-sombra nas horas mais quentes e prefira vasos claros, que esquentam menos que os escuros.
+      en: Provide partial shade in the hottest hours and choose light-colored pots, which heat up less than dark ones.
+      es: Dé media sombra en las horas más calurosas y prefiera macetas claras, que se calientan menos que las oscuras.
+      source: noronha2010
+      page: 114
+    - pt: Nos vasos pequenos, cubra o substrato com esfagno ou encaixe o vaso dentro de outro maior para segurar a umidade.
+      en: For small pots, cover the soil with sphagnum or set the pot inside a larger one to hold moisture.
+      es: En las macetas pequeñas, cubra el sustrato con esfagno o coloque la maceta dentro de otra mayor para retener la humedad.
+      source: magalhaes2002
+    - pt: Deixe as árvores descansarem no calor forte, só com pinçamentos e podas leves, sem transplantes.
+      en: Let the trees rest during the strong heat, with only pinching and light pruning and no repotting.
+      es: Deje descansar los árboles con el calor fuerte, solo con pinzados y podas ligeras, sin trasplantes.
+      source: casadois
+      page: 41
+    - pt: Reduza o adubo enquanto a planta estiver parada pelo calor.
+      en: Cut back on fertilizer while the plant is held back by the heat.
+      es: Reduzca el abono mientras la planta esté parada por el calor.
+    - pt: Molhe a copa nas horas frescas e procure ácaros no verso das folhas, porque o ar seco os favorece.
+      en: Mist the foliage in the cool hours and look for spider mites under the leaves, because dry air favors them.
+      es: Moje la copa en las horas frescas y busque ácaros en el envés de las hojas, porque el aire seco los favorece.
+  summer:
+    - pt: Quando as chuvas chegarem, aproveite para transplantes e podas fortes, porque a planta brota e se recupera depressa.
+      en: When the rains arrive, take the chance to repot and prune hard, because the plant sprouts and recovers quickly.
+      es: Cuando lleguen las lluvias, aproveche para trasplantes y podas fuertes, porque la planta brota y se recupera rápido.
+      source: casadois
+      page: 41
+    - pt: Retome a adubação com a brotação, em doses moderadas e frequentes.
+      en: Resume fertilizing when new growth starts, in moderate, frequent doses.
+      es: Retome el abonado con la brotación, en dosis moderadas y frecuentes.
+      source: noronha2010
+      page: 118
+    - pt: Faça estacas e alporques no período úmido, quando enraízam com mais facilidade.
+      en: Take cuttings and air layers during the wet period, when they root more easily.
+      es: Haga esquejes y acodos en la época húmeda, cuando enraízan con más facilidad.
+    - pt: Até as chuvas firmarem, mantenha a rega reforçada e a meia-sombra nas horas mais quentes.
+      en: Until the rains settle in, keep watering generously and keep partial shade in the hottest hours.
+      es: Hasta que las lluvias se asienten, mantenga el riego reforzado y la media sombra en las horas más calurosas.
+    - pt: Inspecione os brotos novos; lagartas e pulgões aparecem junto com a brotação.
+      en: Inspect new shoots; caterpillars and aphids show up along with the new growth.
+      es: Revise los brotes nuevos; las orugas y los pulgones aparecen junto con la brotación.
+  autumn:
+    - pt: Termine os transplantes enquanto ainda chove; com a seca chegando, a raiz cortada demora a se refazer.
+      en: Finish repotting while it is still raining; once the dry season comes, cut roots take a long time to recover.
+      es: Termine los trasplantes mientras todavía llueve; con la sequía llegando, la raíz cortada tarda en recuperarse.
+      source: casadois
+      page: 41
+    - pt: Arame e pince as árvores que brotaram com as chuvas, olhando o arame toda semana.
+      en: Wire and pinch the trees that grew during the rains, checking the wire every week.
+      es: Alambre y pince los árboles que brotaron con las lluvias, revisando el alambre cada semana.
+    - pt: Não adube nos dias de chuva forte, porque o adubo é lavado do vaso.
+      en: Do not fertilize on days of heavy rain, because the fertilizer washes out of the pot.
+      es: No abone en los días de lluvia fuerte, porque el abono se lava de la maceta.
+      source: morales2013
+      page: 68
+    - pt: À medida que as chuvas diminuem, volte a aumentar a rega antes que o substrato seque de vez.
+      en: As the rains taper off, step up watering again before the soil dries out completely.
+      es: A medida que disminuyen las lluvias, vuelva a aumentar el riego antes de que el sustrato se seque del todo.
+  winter:
+    - pt: Na seca, confira a rega todos os dias e não se engane com as noites mais frescas; os dias continuam quentes.
+      en: In the dry season, check watering every day and do not be fooled by cooler nights; the days are still hot.
+      es: En la sequía, revise el riego todos los días y no se deje engañar por las noches más frescas; los días siguen calurosos.
+    - pt: Faça só podas de manutenção e deixe os transplantes para as próximas chuvas.
+      en: Do only maintenance pruning and leave repotting for the next rains.
+      es: Haga solo podas de mantenimiento y deje los trasplantes para las próximas lluvias.
+      source: casadois
+      page: 41
+    - pt: Adube pouco, e só se a árvore estiver brotando.
+      en: Fertilize lightly, and only if the tree is putting out new growth.
+      es: Abone poco, y solo si el árbol está brotando.
+    - pt: Proteja do vento quente e seco as árvores recém-trabalhadas e os vasos pequenos.
+      en: Shield recently worked trees and small pots from hot, dry wind.
+      es: Proteja del viento caliente y seco los árboles recién trabajados y las macetas pequeñas.
+    - pt: Inspecione cochonilhas e ácaros, que se multiplicam em plantas enfraquecidas pela seca.
+      en: Check for scale insects and spider mites, which multiply on plants weakened by drought.
+      es: Revise cochinillas y ácaros, que se multiplican en plantas debilitadas por la sequía.
+
+coastal:
+  spring:
+    - pt: Comece os transplantes de tropicais e subtropicais; no Sudeste, a janela vai do início de setembro a meados de março.
+      en: Start repotting tropical and subtropical species; in Southeast Brazil, the window runs from early September to mid-March.
+      es: Comience los trasplantes de tropicales y subtropicales; en el Sudeste de Brasil, la ventana va de comienzos de septiembre a mediados de marzo.
+      source: noronha2010
+      page: 88
+    - pt: Retome a adubação com a brotação, em doses moderadas e intervalos curtos.
+      en: Resume fertilizing as new growth starts, in moderate doses at short intervals.
+      es: Retome el abonado con la brotación, en dosis moderadas y a intervalos cortos.
+      source: noronha2010
+      page: 118
+    - pt: Faça estacas e alporques; na maior parte do Brasil, as estacas pegam de setembro a abril.
+      en: Take cuttings and air layers; in most of Brazil, cuttings root from September to April.
+      es: Haga esquejes y acodos; en la mayor parte de Brasil, los esquejes prenden de septiembre a abril.
+      source: noronha2010
+      page: 55
+    - pt: Pince os brotos novos com frequência, porque no calor constante as tropicais crescem quase sem parar.
+      en: Pinch new shoots often, because in constant heat tropical species grow almost nonstop.
+      es: Pince los brotes nuevos con frecuencia, porque con el calor constante las tropicales crecen casi sin parar.
+    - pt: Inspecione folhas e ramos toda semana; cochonilhas e fungos aparecem com facilidade no calor úmido.
+      en: Inspect leaves and branches every week; scale insects and fungi appear easily in humid heat.
+      es: Revise hojas y ramas cada semana; las cochinillas y los hongos aparecen con facilidad en el calor húmedo.
+  summer:
+    - pt: Regue de manhã cedo ou no fim da tarde, nunca sob o sol a pino.
+      en: Water early in the morning or late in the afternoon, never under the midday sun.
+      es: Riegue temprano por la mañana o al final de la tarde, nunca bajo el sol del mediodía.
+      source: noronha2010
+      page: 112
+    - pt: Proteja do sol forte as espécies de clima frio, como bordo e azaleia, que queimam as folhas.
+      en: Shield cool-climate species such as maple and azalea from strong sun, which scorches their leaves.
+      es: Proteja del sol fuerte las especies de clima frío, como el arce y la azalea, que se queman las hojas.
+      source: casadois
+      page: 40
+    - pt: Transplante tropicais como jabuticabeira, ficus e primavera, que se recuperam bem no calor.
+      en: Repot tropical species such as jaboticaba, ficus and bougainvillea, which recover well in the heat.
+      es: Trasplante tropicales como la jaboticaba, el ficus y la buganvilla, que se recuperan bien con el calor.
+      source: casadois
+      page: 40
+    - pt: Desfolhe no início do verão só as árvores formadas e vigorosas, para renovar a folhagem ou reduzir as folhas.
+      en: In early summer, defoliate only well-developed, vigorous trees, to renew the foliage or reduce leaf size.
+      es: A comienzos del verano, deshoje solo los árboles formados y vigorosos, para renovar el follaje o reducir las hojas.
+      source: noronha2010
+      page: 78
+    - pt: Deixe espaço entre os vasos para o ar circular, porque com chuva e calor os fungos se espalham depressa.
+      en: Leave space between pots for air to circulate, because with rain and heat fungi spread quickly.
+      es: Deje espacio entre las macetas para que circule el aire, porque con lluvia y calor los hongos se propagan rápido.
+    - pt: Bem perto da praia, proteja as árvores do vento com sal, que queima a ponta das folhas.
+      en: Right by the beach, shelter the trees from salty wind, which burns the leaf tips.
+      es: Muy cerca de la playa, proteja los árboles del viento salino, que quema la punta de las hojas.
+  autumn:
+    - pt: Arame as tropicais, como primavera, jabuticabeira e ficus, agora que o crescimento desacelera.
+      en: Wire tropical species such as bougainvillea, jaboticaba and ficus, now that growth is slowing down.
+      es: Alambre las tropicales, como la buganvilla, la jaboticaba y el ficus, ahora que el crecimiento se frena.
+      source: casadois
+      page: 41
+    - pt: Adube com menos nitrogênio e mais fósforo e potássio.
+      en: Fertilize with less nitrogen and more phosphorus and potassium.
+      es: Abone con menos nitrógeno y más fósforo y potasio.
+      source: noronha2010
+      page: 119
+    - pt: Faça estacas basais no início do outono.
+      en: Take hardwood cuttings in early autumn.
+      es: Haga esquejes basales a comienzos del otoño.
+      source: noronha2010
+      page: 55
+    - pt: Sem frio para provocar dormência, as tropicais seguem crescendo; continue pinçando e podando os brotos longos.
+      en: With no cold to trigger dormancy, tropical species keep growing; keep pinching and trimming long shoots.
+      es: Sin frío que provoque el reposo, las tropicales siguen creciendo; siga pinzando y podando los brotes largos.
+  winter:
+    - pt: No Nordeste, onde as chuvas costumam ir de maio a agosto, aproveite esse período para podas e transplantes.
+      en: In Northeast Brazil, where the rains usually run from May to August, use this period for pruning and repotting.
+      es: En el Nordeste de Brasil, donde las lluvias suelen ir de mayo a agosto, aproveche ese período para podas y trasplantes.
+      source: casadois
+      page: 41
+    - pt: Onde chove forte nesta época, não adube durante os temporais, porque o adubo é lavado do vaso.
+      en: Where it rains hard at this time of year, do not fertilize during storms, because the fertilizer washes out of the pot.
+      es: Donde llueve fuerte en esta época, no abone durante los temporales, porque el abono se lava de la maceta.
+      source: morales2013
+      page: 68
+    - pt: Com o crescimento mais lento, arame e faça podas de estrutura; o arame demora mais a marcar.
+      en: With slower growth, wire and do structural pruning; the wire takes longer to scar the bark.
+      es: Con el crecimiento más lento, alambre y haga podas de estructura; el alambre tarda más en marcar.
+      source: casadois
+      page: 41
+    - pt: Adube de forma moderada, sem suspender, se a árvore continuar brotando.
+      en: Fertilize moderately, without stopping, if the tree keeps putting out new growth.
+      es: Abone de forma moderada, sin suspender, si el árbol sigue brotando.
+      source: casadois
+      page: 41
+    - pt: No litoral do Sudeste, onde o inverno é mais seco, não descuide da rega.
+      en: On the Southeast coast, where winter is drier, do not neglect watering.
+      es: En el litoral del Sudeste, donde el invierno es más seco, no descuide el riego.
+
+highland:
+  spring:
+    - pt: Transplante caducas de clima temperado e frutíferas adultas logo que as gemas incharem, antes das primeiras folhas.
+      en: Repot temperate deciduous trees and mature fruit trees as soon as the buds swell, before the first leaves.
+      es: Trasplante los caducifolios de clima templado y los frutales adultos en cuanto se hinchen las yemas, antes de las primeras hojas.
+      source: noronha2010
+      page: 88
+    - pt: Abra a temporada de transplante das tropicais e subtropicais, que vai do início de setembro a meados de março.
+      en: Open the repotting season for tropical and subtropical species, which runs from early September to mid-March.
+      es: Abra la temporada de trasplante de las tropicales y subtropicales, que va de comienzos de septiembre a mediados de marzo.
+      source: noronha2010
+      page: 88
+    - pt: Redobre a atenção com a rega em outubro e novembro, quando o calor volta antes das chuvas e mais se perde árvore por desidratação.
+      en: Pay extra attention to watering in October and November, when the heat returns before the rains and trees are most often lost to dehydration.
+      es: Preste el doble de atención al riego en octubre y noviembre, cuando el calor vuelve antes de las lluvias y más árboles se pierden por deshidratación.
+      source: noronha2010
+      page: 112
+    - pt: Retome a adubação com a brotação; nas floríferas, suspenda durante a floração.
+      en: Resume fertilizing as new growth starts; on flowering trees, stop while they are in bloom.
+      es: Retome el abonado con la brotación; en las especies de flor, suspéndalo durante la floración.
+      source: ratto-curso
+      page: 17
+    - pt: No fim da primavera, faça estacas de ponteiro em local sombreado e úmido.
+      en: In late spring, take softwood tip cuttings and keep them in a shaded, humid spot.
+      es: A finales de la primavera, haga esquejes de punta en un lugar sombreado y húmedo.
+      source: noronha2010
+      page: 55
+    - pt: Evite aramar agora, porque o crescimento rápido faz o arame marcar a casca.
+      en: Avoid wiring now, because fast growth makes the wire scar the bark.
+      es: Evite alambrar ahora, porque el crecimiento rápido hace que el alambre marque la corteza.
+      source: casadois
+      page: 40
+  summer:
+    - pt: Transplante as tropicais que ficaram para trás; para elas, o verão brasileiro é quase tão bom quanto o outono.
+      en: Repot any tropical trees still waiting; for them, the Brazilian summer is almost as good as autumn.
+      es: Trasplante las tropicales que quedaron pendientes; para ellas, el verano brasileño es casi tan bueno como el otoño.
+      source: noronha2010
+      page: '87-88'
+    - pt: Desfolhe no início do verão só as árvores formadas e vigorosas, para renovar a folhagem ou reduzir as folhas.
+      en: In early summer, defoliate only well-developed, vigorous trees, to renew the foliage or reduce leaf size.
+      es: A comienzos del verano, deshoje solo los árboles formados y vigorosos, para renovar el follaje o reducir las hojas.
+      source: noronha2010
+      page: 78
+    - pt: Faça estacas semilenhosas em meados de janeiro.
+      en: Take semi-hardwood cuttings in mid-January.
+      es: Haga esquejes semileñosos a mediados de enero.
+      source: noronha2010
+      page: 55
+    - pt: Pince e pode com frequência os brotos longos, porque com chuva e calor a árvore cresce muito rápido.
+      en: Pinch and trim long shoots often, because with rain and heat the tree grows very fast.
+      es: Pince y pode con frecuencia los brotes largos, porque con lluvia y calor el árbol crece muy rápido.
+    - pt: Se houver arame, olhe toda semana; no crescimento forte ele marca a casca em poucos dias.
+      en: If a tree is wired, check it every week; during strong growth the wire can scar the bark within days.
+      es: Si hay alambre, revíselo cada semana; con el crecimiento fuerte marca la corteza en pocos días.
+    - pt: Nos dias de chuva forte, confira se os vasos drenam bem, porque água parada favorece fungos e apodrece raízes.
+      en: On days of heavy rain, check that pots drain well, because standing water encourages fungi and rots roots.
+      es: En los días de lluvia fuerte, compruebe que las macetas drenen bien, porque el agua estancada favorece los hongos y pudre las raíces.
+  autumn:
+    - pt: Faça até meados de março os últimos transplantes de tropicais.
+      en: Finish the last repotting of tropical species by mid-March.
+      es: Haga hasta mediados de marzo los últimos trasplantes de tropicales.
+      source: noronha2010
+      page: 88
+    - pt: Adube com menos nitrogênio e mais fósforo e potássio, para a árvore guardar reservas.
+      en: Fertilize with less nitrogen and more phosphorus and potassium, so the tree can store reserves.
+      es: Abone con menos nitrógeno y más fósforo y potasio, para que el árbol acumule reservas.
+      source: noronha2010
+      page: 119
+    - pt: Arame as tropicais, como primavera, jabuticabeira e ficus.
+      en: Wire tropical species such as bougainvillea, jaboticaba and ficus.
+      es: Alambre las tropicales, como la buganvilla, la jaboticaba y el ficus.
+      source: casadois
+      page: 41
+    - pt: Faça estacas basais no início do outono.
+      en: Take hardwood cuttings in early autumn.
+      es: Haga esquejes basales a comienzos del otoño.
+      source: noronha2010
+      page: 55
+    - pt: Proteja do vento as árvores recém-transplantadas; no interior paulista, venta mais no fim de abril e em maio.
+      en: Shelter newly repotted trees from the wind; in inland São Paulo state, it is windiest in late April and May.
+      es: Proteja del viento los árboles recién trasplantados; en el interior de São Paulo sopla más a finales de abril y en mayo.
+      source: noronha2010
+      page: 115
+  winter:
+    - pt: Não descuide da rega, porque o tempo ameno engana e o ar seco pode matar um bonsai de sede em pleno julho.
+      en: Do not neglect watering, because the mild weather is deceptive and the dry air can kill a bonsai from thirst in midwinter.
+      es: No descuide el riego, porque el tiempo templado engaña y el aire seco puede matar de sed un bonsái en pleno julio.
+      source: noronha2010
+      page: 112
+    - pt: Nos dias mais frios, regue só pela manhã.
+      en: On the coldest days, water only in the morning.
+      es: En los días más fríos, riegue solo por la mañana.
+      source: noronha2010
+      page: 112
+    - pt: Para os bordos entrarem em dormência, reduza a água, sem deixar o torrão secar.
+      en: To help maples go dormant, cut back on water without letting the root ball dry out.
+      es: Para que los arces entren en reposo, reduzca el agua sin dejar que el cepellón se seque.
+      source: noronha2010
+      page: 117
+    - pt: Continue adubando de forma moderada se a árvore seguir brotando; se ela parou, pare também.
+      en: Keep fertilizing moderately if the tree is still growing; if it has stopped, stop too.
+      es: Siga abonando de forma moderada si el árbol continúa brotando; si se detuvo, deténgase también.
+      source: casadois
+      page: 41
+    - pt: Aproveite o crescimento lento para aramar e fazer podas de estrutura.
+      en: Take advantage of slow growth to wire and do structural pruning.
+      es: Aproveche el crecimiento lento para alambrar y hacer podas de estructura.
+      source: casadois
+      page: 41
+    - pt: Molhe a copa nas horas frescas e procure ácaros no verso das folhas, porque o ar seco os favorece.
+      en: Mist the foliage in the cool hours and look for spider mites under the leaves, because dry air favors them.
+      es: Moje la copa en las horas frescas y busque ácaros en el envés de las hojas, porque el aire seco los favorece.
+
+subtropical:
+  spring:
+    - pt: Transplante as espécies de clima temperado antes da brotação, com poda de raízes moderada.
+      en: Repot temperate species before the buds open, with moderate root pruning.
+      es: Trasplante las especies de clima templado antes de la brotación, con una poda de raíces moderada.
+      source: nowacki
+    - pt: Comece a adubação com a brotação; nas árvores recém-transplantadas, espere de 60 a 90 dias.
+      en: Start fertilizing when new growth appears; on freshly repotted trees, wait 60 to 90 days.
+      es: Empiece a abonar con la brotación; en los árboles recién trasplantados, espere de 60 a 90 días.
+      source: nowacki
+    - pt: Pince as pontas dos ramos e tire os brotos ladrões para manter a forma.
+      en: Pinch shoot tips and remove water sprouts to keep the shape.
+      es: Pince las puntas de las ramas y quite los chupones para mantener la forma.
+      source: nowacki
+    - pt: Faça estacas de ponteiro e alporques; separe o alporque com a planta em plena atividade.
+      en: Take tip cuttings and air layers; sever the air layer while the plant is actively growing.
+      es: Haga esquejes de punta y acodos; separe el acodo con la planta en plena actividad.
+      source: nowacki
+    - pt: Aumente a rega com o calor, mantendo o substrato úmido sem encharcar.
+      en: Water more as it warms up, keeping the soil moist but not soggy.
+      es: Aumente el riego con el calor, manteniendo el sustrato húmedo sin encharcarlo.
+      source: casadois
+      page: 40
+    - pt: Evite aramar agora, porque o crescimento rápido faz o arame marcar a casca.
+      en: Avoid wiring now, because fast growth makes the wire scar the bark.
+      es: Evite alambrar ahora, porque el crecimiento rápido hace que el alambre marque la corteza.
+      source: casadois
+      page: 40
+  summer:
+    - pt: Na segunda quinzena de janeiro, desfolhe só as caducas já formadas, para ter folhas menores ou novas no outono.
+      en: In the second half of January, defoliate only well-developed deciduous trees, to get smaller leaves or fresh foliage for autumn.
+      es: En la segunda quincena de enero, deshoje solo los caducifolios ya formados, para tener hojas más pequeñas o nuevas en otoño.
+      source: nowacki
+    - pt: Reduza a adubação no meio do verão, quando as folhas já amadureceram.
+      en: Reduce fertilizing in midsummer, once the leaves have matured.
+      es: Reduzca el abonado a mediados del verano, cuando las hojas ya maduraron.
+      source: nowacki
+    - pt: Regue de manhã cedo ou no fim da tarde e dê sombra à tarde para bordos e azaleias.
+      en: Water early in the morning or late in the afternoon, and give maples and azaleas afternoon shade.
+      es: Riegue temprano por la mañana o al final de la tarde, y dé sombra por la tarde a arces y azaleas.
+      source: casadois
+      page: 40
+    - pt: Faça estacas semilenhosas em meados de janeiro.
+      en: Take semi-hardwood cuttings in mid-January.
+      es: Haga esquejes semileñosos a mediados de enero.
+      source: noronha2010
+      page: 55
+    - pt: Aproveite a casca solta para trabalhar jin e shari, e não para aramar.
+      en: Take advantage of the loose bark to work on jin and shari, not to wire.
+      es: Aproveche que la corteza se suelta para trabajar jin y shari, no para alambrar.
+      source: nowacki
+    - pt: Inspecione os brotos toda semana; lagartas, pulgões e ácaros aparecem com o calor.
+      en: Inspect the shoots every week; caterpillars, aphids and spider mites appear with the heat.
+      es: Revise los brotes cada semana; las orugas, los pulgones y los ácaros aparecen con el calor.
+  autumn:
+    - pt: Adube com menos nitrogênio e mais fósforo e potássio, para a árvore guardar reservas para o inverno.
+      en: Fertilize with less nitrogen and more phosphorus and potassium, so the tree stores reserves for winter.
+      es: Abone con menos nitrógeno y más fósforo y potasio, para que el árbol acumule reservas para el invierno.
+      source: noronha2010
+      page: 119
+    - pt: Arame agora, porque com o crescimento lento o arame demora mais a marcar a casca.
+      en: Wire now, because with slower growth the wire takes longer to scar the bark.
+      es: Alambre ahora, porque con el crecimiento lento el alambre tarda más en marcar la corteza.
+      source: nowacki
+    - pt: Faça estacas basais no início do outono.
+      en: Take hardwood cuttings in early autumn.
+      es: Haga esquejes basales a comienzos del otoño.
+      source: noronha2010
+      page: 55
+    - pt: Transplante cítricos e frutíferas de flor, como ameixeira e pessegueiro, mas não as tropicais, com o frio chegando.
+      en: Repot citrus and flowering fruit trees such as plum and peach, but not tropical species, with the cold on its way.
+      es: Trasplante cítricos y frutales de flor, como el ciruelo y el melocotonero, pero no las tropicales, con el frío llegando.
+      source: nowacki
+    - pt: Diminua a rega com o tempo mais fresco, sem deixar o substrato secar.
+      en: Water less as the weather cools, without letting the soil dry out.
+      es: Disminuya el riego con el tiempo más fresco, sin dejar que el sustrato se seque.
+      source: casadois
+      page: 41
+  winter:
+    - pt: Abrigue as tropicais quando esfriar; o Ficus benjamina não gosta de menos de 16 °C e a primavera não tolera geada.
+      en: Bring tropical species under cover when it turns cold; Ficus benjamina dislikes temperatures below 16 °C and bougainvillea cannot take frost.
+      es: Resguarde las tropicales cuando haga frío; el Ficus benjamina no tolera menos de 16 °C y la buganvilla no soporta las heladas.
+      source: noronha2010
+      page: 115
+    - pt: Deixe caducas e coníferas de clima temperado ao ar livre; elas só precisam de abrigo abaixo de −5 °C.
+      en: Keep temperate deciduous trees and conifers outdoors; they only need shelter below −5 °C.
+      es: Deje los caducifolios y las coníferas de clima templado al aire libre; solo necesitan resguardo por debajo de −5 °C.
+      source: noronha2010
+      page: 116
+    - pt: Nos dias mais frios, regue só pela manhã e só se o substrato estiver secando.
+      en: On the coldest days, water only in the morning and only if the soil is drying out.
+      es: En los días más fríos, riegue solo por la mañana y solo si el sustrato se está secando.
+      source: noronha2010
+      page: 111
+    - pt: Suspenda a adubação, ou pelo menos o nitrogênio, enquanto a árvore estiver parada.
+      en: Stop fertilizing, or at least cut out nitrogen, while the tree is dormant.
+      es: Suspenda el abonado, o al menos el nitrógeno, mientras el árbol esté parado.
+      source: noronha2010
+      page: 119
+    - pt: Arame e faça podas de galhos grossos, sobretudo nas coníferas.
+      en: Wire and prune thick branches, especially on conifers.
+      es: Alambre y pode ramas gruesas, sobre todo en las coníferas.
+      source: nowacki
+    - pt: No fim do inverno, transplante juníperos e pinheiros-negros.
+      en: At the end of winter, repot junipers and Japanese black pines.
+      es: Al final del invierno, trasplante enebros y pinos negros japoneses.
+      source: casadois
+      page: 41

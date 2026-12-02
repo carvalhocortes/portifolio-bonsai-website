@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { levels } from '../content.config';
+import { levels } from './taxonomy';
 import { defaultLocale, localeCodes, type Locale } from '../i18n';
 
 /** "pt/o-que-e-bonsai" → { locale: 'pt', slug: 'o-que-e-bonsai' } */
