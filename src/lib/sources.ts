@@ -34,6 +34,7 @@ export function abntParts(s: Source) {
     title,
     imprint: s.edition ? `${s.edition} ${imprint}` : imprint,
     note: s.note,
+    url: s.url,
   };
 }
 
