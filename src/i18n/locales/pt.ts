@@ -51,7 +51,6 @@ const pt = {
     'references.title': 'Referências',
     'references.intro':
       'Obras consultadas para escrever o site. Os textos são nossos: quando uma ideia vem de uma obra, ela é citada no ponto em que aparece. Nenhuma obra é disponibilizada para download.',
-    'references.citedIn': 'Citada em',
     'references.availableAt': 'Disponível em:',
     'references.page': 'p.',
     'quote.translation': 'Tradução nossa',
@@ -81,6 +80,7 @@ const pt = {
     'species.exotic': 'Exótica',
     'species.empty': 'Nenhuma espécie com esses filtros.',
     'species.family': 'Família',
+    'species.bookPhoto': 'Foto publicada em',
     'species.synonyms': 'Sinônimos',
     'species.light': 'Luz',
     'species.difficulty': 'Dificuldade',

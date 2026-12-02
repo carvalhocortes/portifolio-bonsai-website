@@ -1,7 +1,5 @@
 ---
 import { sources, abntParts, authorParts, sourceAnchor, wikipediaUrl } from '../lib/sources';
-import { getLessons, getSpecies } from '../lib/content';
-import { lessonUrl, speciesUrl } from '../i18n/routes';
 import { useTranslations, type Locale } from '../i18n';
 
 interface Props {
@@ -9,17 +7,6 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const lessons = (await getLessons(locale)).map((l) => ({
-  title: l.lesson.data.title,
-  sources: l.lesson.data.sources,
-  url: lessonUrl(locale, l.slug),
-}));
-const species = (await getSpecies(locale)).map((s) => ({
-  title: s.species.data.commonName,
-  sources: s.species.data.sources,
-  url: speciesUrl(locale, s.slug),
-}));
-const citing = [...lessons, ...species];
 const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   a.author.localeCompare(b.author, 'pt'),
 );
@@ -35,7 +22,6 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
       {sorted.map(([key, source]) => {
         const { title, imprint, note, url } = abntParts(source);
         const titleWiki = wikipediaUrl(source.wikipedia?.title, locale);
-        const citedIn = citing.filter((c) => c.sources.includes(key));
         return (
           <li id={sourceAnchor(key)}>
             {authorParts(source, locale).map((p) =>
@@ -65,17 +51,6 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
                 {t('references.availableAt')} <a href={url}>{url}</a>.
               </span>
             )}
-            {citedIn.length > 0 && (
-              <p class="cited-in">
-                {t('references.citedIn')}:{' '}
-                {citedIn.map((l, i) => (
-                  <>
-                    {i > 0 && ', '}
-                    <a href={l.url}>{l.title}</a>
-                  </>
-                ))}
-              </p>
-            )}
           </li>
         );
       })}
@@ -97,10 +72,5 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   }
   strong {
     font-weight: 600;
-  }
-  .cited-in {
-    margin: 0.3rem 0 0;
-    font-size: 0.85rem;
-    color: var(--text-muted);
   }
 </style>

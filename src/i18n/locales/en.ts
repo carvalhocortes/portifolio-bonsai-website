@@ -54,7 +54,6 @@ const en: LocaleDefinition = {
     'references.title': 'References',
     'references.intro':
       'Works consulted to write this site. The texts are our own: when an idea comes from a work, it is cited where it appears. No work is offered for download.',
-    'references.citedIn': 'Cited in',
     'references.availableAt': 'Available at:',
     'references.page': 'p.',
     'quote.translation': 'Our translation',
@@ -84,6 +83,7 @@ const en: LocaleDefinition = {
     'species.exotic': 'Exotic',
     'species.empty': 'No species match these filters.',
     'species.family': 'Family',
+    'species.bookPhoto': 'Photo published in',
     'species.synonyms': 'Synonyms',
     'species.light': 'Light',
     'species.difficulty': 'Difficulty',
