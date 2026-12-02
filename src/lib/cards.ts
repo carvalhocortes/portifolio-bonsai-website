@@ -39,21 +39,12 @@ function fonts() {
   return fontsCache;
 }
 
-/** Símbolo do site (o mesmo de src/components/Logo.astro) como imagem. */
-const logoPaths = [
-  'M10 27c0-4 4-6 8-5 2-4 9-5 12-1 3-1 6 1 6 4 0 3-3 5-7 5H15c-3 0-5-1-5-3z',
-  'M33 17c0-3 3-5 6-4 2-3 8-3 10 1 3 0 5 2 5 4s-2 4-5 4H37c-2 0-4-2-4-5z',
-  'M23 11c0-3 3-4 5-3 2-2 6-2 7 1 2 0 3 1 3 3s-2 3-4 3h-8c-2 0-3-2-3-4z',
-  'M29 47c1-6-3-9-2-14 1-3 4-4 5-8',
-  'M35 47c-1-5 2-8 1-12-1-2-3-3-4-10',
-  'M31 33c3-2 6-6 8-11',
-  'M29 47c-3 0-7 0-10 1.5',
-  'M35 47c3 0 7 0 10 1.5',
-  'M8 48.5h48',
-  'M11 48.5l2 6h38l2-6',
-];
+/** Símbolo do site (LOGO-A, src/assets/brand/logo-line.svg) como imagem, na cor musgo. */
 const logoUri = `data:image/svg+xml;base64,${Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="${colors.moss}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${logoPaths.map((d) => `<path d="${d}"/>`).join('')}</svg>`,
+  readFileSync(join(process.cwd(), 'src/assets/brand/logo-line.svg'), 'utf8').replace(
+    /currentColor/g,
+    colors.moss,
+  ),
 ).toString('base64')}`;
 
 type Node = { type: string; props: Record<string, unknown> };

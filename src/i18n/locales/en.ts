@@ -15,6 +15,7 @@ const en: LocaleDefinition = {
     styles: 'styles',
     calendar: 'calendar',
     search: 'search',
+    problems: 'problems',
   },
   messages: {
     'site.name': 'Nebari',
@@ -146,6 +147,7 @@ const en: LocaleDefinition = {
     'ask.send': 'Send',
     'ask.sent': 'Received! Thanks for your message.',
     'ask.error': 'Could not send right now. Please try again in a few minutes.',
+    'nav.problems': 'Common problems',
   },
 };
 

@@ -13,6 +13,7 @@ const pt = {
     styles: 'estilos',
     calendar: 'calendario',
     search: 'buscar',
+    problems: 'problemas',
   },
   messages: {
     'site.name': 'Nebari',
@@ -143,6 +144,7 @@ const pt = {
     'ask.send': 'Enviar',
     'ask.sent': 'Recebido! Obrigado pela mensagem.',
     'ask.error': 'Não foi possível enviar agora. Tente de novo em alguns minutos.',
+    'nav.problems': 'Problemas comuns',
   },
 };
 
