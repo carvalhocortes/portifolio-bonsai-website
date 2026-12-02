@@ -218,7 +218,7 @@ Cada ficha diz em que zonas a espécie vai bem, vai com cuidado ou não vai.
 
 **Proposta de identidade (aguardando escolha)**
 
-- **Nome:** _Nebari — bonsai do Brasil_ (recomendado). Alternativas: _Pequeno Carvalho_ (Little Oak / Pequeño Roble), _Bonsai Tropical_.
+- **Nome:** **Nebari** (decidido em 2026-12-02; começou como "Nebari Brasil"). Hashtag própria no Instagram: `#nebaribonsai`.
 - **Paleta:**
   - musgo `#4F6B3A`
   - casca `#6B4A2F`

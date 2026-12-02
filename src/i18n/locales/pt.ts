@@ -14,7 +14,7 @@ const pt = {
     calendar: 'calendario',
   },
   messages: {
-    'site.name': 'Nebari Brasil',
+    'site.name': 'Nebari',
     'site.tagline': 'Bonsai do iniciante ao avançado, pensado para o clima brasileiro',
     'site.description':
       'Guia de bonsai em português: passo a passo do iniciante ao avançado, técnicas e espécies, com dicas baseadas no Brasil e fontes citadas.',
@@ -115,7 +115,7 @@ const pt = {
     'season.summer.months': 'dez–fev',
     'season.autumn.months': 'mar–mai',
     'season.winter.months': 'jun–ago',
-    'figure.generated': 'Ilustração gerada com IA para o Nebari Brasil',
+    'figure.generated': 'Ilustração gerada com IA para o Nebari',
     'anatomy.alt':
       'Ilustração de um bonsai num vaso raso, com o vaso em corte mostrando as camadas de substrato e a tela de drenagem.',
     'anatomy.apex': 'Ápice',

@@ -16,7 +16,7 @@ const es: LocaleDefinition = {
     calendar: 'calendario',
   },
   messages: {
-    'site.name': 'Nebari Brasil',
+    'site.name': 'Nebari',
     'site.tagline': 'Bonsái de principiante a avanzado, escrito desde Brasil',
     'site.description':
       'Guía de bonsái escrita en Brasil: paso a paso de principiante a avanzado, técnicas y especies, con fuentes citadas.',
@@ -117,7 +117,7 @@ const es: LocaleDefinition = {
     'season.summer.months': 'dic–feb',
     'season.autumn.months': 'mar–may',
     'season.winter.months': 'jun–ago',
-    'figure.generated': 'Ilustración generada con IA para Nebari Brasil',
+    'figure.generated': 'Ilustración generada con IA para Nebari',
     'anatomy.alt':
       'Ilustración de un bonsái en una maceta baja, con la maceta en corte que muestra las capas de sustrato y la malla de drenaje.',
     'anatomy.apex': 'Ápice',

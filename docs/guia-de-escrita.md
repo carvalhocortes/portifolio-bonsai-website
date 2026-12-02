@@ -1,4 +1,4 @@
-# Guia de escrita do Nebari Brasil
+# Guia de escrita do Nebari
 
 Regras para escrever lições, fichas de espécie e verbetes do glossário. Valem para quem escreve à mão e para
 agentes de IA. As decisões por trás delas estão em [`docs/decisions/`](decisions/) (sobretudo a 0004).
@@ -59,7 +59,7 @@ social:
     - title: …
       text: …
   caption: Legenda do post, com chamada para o site.
-  hashtags: [bonsai, bonsaibrasil, nebaribrasil]
+  hashtags: [bonsai, bonsaibrasil, nebaribonsai]
 ---
 
 ## Primeira seção
