@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import Lightbox from '../components/Lightbox.astro';
 import { siteConfig } from '../config';
 import { htmlLang, localeCodes, useTranslations, type Locale } from '../i18n';
 import { pageUrl } from '../i18n/routes';
@@ -78,5 +79,6 @@ const ogImage = absolute(`/og/${ogKey}.png`);
     <main id="content">
       <slot />
     </main>
+    <Lightbox locale={locale} />
   </body>
 </html>
