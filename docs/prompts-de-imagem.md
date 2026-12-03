@@ -233,4 +233,89 @@ Arquivo: `IMG-061.jpg` · Onde entra: Seção "Como avaliar a planta", acima da 
 
 ```
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no labels, no check marks, consistent light from upper left, educational style similar to a modern horticulture handbook. A two-by-two grid of four square vignettes with generous white space between them, each a close-up detail of the same healthy small broadleaf bonsai being examined before purchase. Top left: a hand gently turning a twig to show the underside of healthy green leaves, clean, with a fresh light green shoot. Top right: a hand holding the base of the trunk and gently rocking it, the tree firmly anchored in its pot. Bottom left: the tree eased out of its pot, showing a root ball with light-coloured, firm, fibrous roots held together by gritty substrate. Bottom right: an unglazed brown bonsai pot tilted to show its underside, with a large drainage hole covered by a small square of mesh and small feet. Same hands in every vignette, sleeves of a light linen shirt, no face. Real bonsai pots with solid side walls, no holes on the sides, no inscription or stamp. Portrait 4:5 aspect ratio.
+## Artes relacionadas (IMG-080 a IMG-089)
+
+Páginas `/artes-relacionadas/` (índice), `/artes-relacionadas/suiseki/`, `/artes-relacionadas/kusamono/` e
+`/artes-relacionadas/kokedama/`. Enquanto o arquivo não existir em `src/assets/generated/`, a página fica só com o texto
+e o diagrama em SVG; quando existir, eu coloco a imagem na seção indicada. A IMG-043 (suiseki na daiza e no suiban), do
+guia de exposição, também serve para a página de suiseki e não precisa ser refeita.
+
+### IMG-080 · As três artes ao redor do bonsai · 3:2
+
+Arquivo: `IMG-080.jpg` · Onde entra: Índice das artes relacionadas, logo abaixo da introdução.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. A calm still-life arrangement on a long low dark wooden board against a plain warm beige wall: on the left, a natural dark grey viewing stone shaped like a distant mountain range, set in a fitted carved dark wooden base; in the centre, a small accent plant arrangement of fine grass, a tiny white flower and a cushion of moss in a shallow rustic glazed dish; on the right, a kokedama moss ball tied with thin brown string, holding a small maidenhair fern, resting on a round unglazed clay saucer. Generous empty space between the three objects, asymmetric placement, soft contact shadows. No bonsai tree, no people, no other furniture. Landscape 3:2 aspect ratio.
+```
+
+### IMG-081 · Tipos de suiseki · 3:2
+
+Arquivo: `IMG-081.jpg` · Onde entra: Página de suiseki, seção "Tipos de pedra".
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Four natural uncarved viewing stones in a row on a plain paper background, each on its own simple fitted dark wooden base, evenly spaced, similar size: a distant-mountain stone with one main peak and lower ridges; a waterfall stone, dark with a thin pale quartz vein running down its face like falling water; a low flat plateau stone with a level top and a gentle slope; a stone with a small natural hollow on top holding a little water like a pond. Dark grey and black stones with subtle natural texture and patina, no polish, no cut marks. Soft contact shadows only, no plants, no tray, no table, no scenery. Landscape 3:2 aspect ratio.
+```
+
+### IMG-082 · Kusamono em três andares · 4:5
+
+Arquivo: `IMG-082.jpg` · Onde entra: Página de kusamono, seção "Que plantas servem".
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Close view of a single kusamono accent-plant arrangement in a shallow oval rustic stoneware dish with a matte dark brown glaze and no feet: at the back, a slender clump of fine upright grass; in the middle, a small maidenhair fern with delicate fan-shaped leaflets and one tiny pink oxalis flower; at the front, a low rounded cushion of bright green moss covering the soil. Three clear height levels, asymmetric, the tallest grass slightly off-centre. The dish sits on a thin round slab of dark wood. Plain paper background, soft contact shadow, no tree, no table with legs, no scenery. Portrait 4:5 aspect ratio.
+```
+
+### IMG-083 · Três jeitos de montar um kusamono · 3:2
+
+Arquivo: `IMG-083.jpg` · Onde entra: Página de kusamono, seção "Três jeitos de montar".
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Three small plant arrangements side by side on a plain paper background, evenly spaced: on the left, small grasses and a tiny flower planted in a shallow round glazed ceramic pot; in the centre, a low rounded mound of mixed small plants completely covered in green moss, sitting directly on a flat slate plate with no pot; on the right, a compact root ball of grass lifted out of its pot and set on a long shallow oval ceramic plate, its soil hidden under moss (nearai). Same soft daylight on all three, soft contact shadows, no tree, no people, no table. Landscape 3:2 aspect ratio.
+```
+
+### IMG-084 · Kokedama pronta · 4:5
+
+Arquivo: `IMG-084.jpg` · Onde entra: Topo da página de kokedama, logo abaixo da introdução.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. A single kokedama: a round ball about the size of a grapefruit, wrapped in fresh green sheet moss and tied with thin dark brown cotton string in a loose criss-cross pattern, holding a small Boston-type fern with arching fronds. The ball rests on a shallow round unglazed terracotta saucer with a few drops of water on the rim. Plain paper background, soft contact shadow, no pot, no table, no scenery, no people. Portrait 4:5 aspect ratio.
+```
+
+### IMG-085 · Kokedama: o material · 3:2
+
+Arquivo: `IMG-085.jpg` · Onde entra: Página de kokedama, seção "Material".
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Flat-lay view from above of the materials for making a kokedama, neatly spaced on a plain paper background: a small potted fern in a plastic nursery pot, a shallow bowl of dark potting mix mixed with small round orange-brown akadama granules, a flat sheet of green moss, a small ball of dark brown cotton string, a pair of small scissors and a shallow basin of clear water. Even soft light, soft shadows, no hands, no text, no labels on any item. Landscape 3:2 aspect ratio.
+```
+
+### IMG-086 · Kokedama: a bola e as raízes · 4:5
+
+Arquivo: `IMG-086.jpg` · Onde entra: Página de kokedama, seção "Passo a passo", junto dos passos 2 a 4.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Close view of two adult hands holding a firm ball of damp dark soil split into two halves, with the loosened roots of a small fern nestled into the hollow of the lower half, the upper half about to close around them. Light linen shirt cuffs visible at the lower edge, no face, no rings. A few crumbs of soil on the plain paper background, soft shadow under the hands, no pot, no table, no scenery. Portrait 4:5 aspect ratio.
+```
+
+### IMG-087 · Kokedama: musgo e barbante · 4:5
+
+Arquivo: `IMG-087.jpg` · Onde entra: Página de kokedama, seção "Passo a passo", junto do passo 5.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Close view of two adult hands wrapping a soil ball fully covered in green sheet moss with thin dark brown cotton string, the string already passing around the ball in several directions, one hand holding the ball and the other pulling the string taut. A small fern grows from the top of the ball. Light linen shirt cuffs visible at the lower edge, no face, no rings. Plain paper background, soft shadow, no pot, no table, no scenery. Portrait 4:5 aspect ratio.
+```
+
+### IMG-088 · Kokedama: rega por imersão · 4:5
+
+Arquivo: `IMG-088.jpg` · Onde entra: Página de kokedama, seção "Rega por imersão".
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Side view of a kokedama moss ball with a small fern, sitting submerged up to the base of the plant in a wide shallow glass bowl of clear water, a few small air bubbles rising from the moss. Next to the bowl, on the plain paper background, a round unglazed terracotta saucer waiting for the ball. Soft light, soft contact shadows, no hands, no tap, no sink, no scenery. Portrait 4:5 aspect ratio.
+```
+
+### IMG-089 · Kokedama não é bonsai · 3:2
+
+Arquivo: `IMG-089.jpg` · Onde entra: Página de kokedama, seção "Por que kokedama não é bonsai".
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Two plants side by side on a plain paper background, same scale, generous space between them: on the left, a kokedama moss ball tied with thin brown string holding a trailing pothos with heart-shaped leaves, resting on a round terracotta saucer; on the right, a small Chinese elm bonsai in informal upright style with a tapered aged trunk, visible surface roots and fine ramified branches, in a shallow unglazed red-brown rectangular bonsai pot with small feet, soil covered with moss. Soft contact shadows only, no table, no stand, no scenery, no people. Real bonsai pot with solid side walls, no holes on the sides, no inscription or stamp. Landscape 3:2 aspect ratio.
 ```
