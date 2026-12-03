@@ -156,7 +156,7 @@ img {
 }
 
 .prose {
-  max-width: var(--measure);
+  max-width: none;
 }
 
 .page-top {
@@ -167,7 +167,6 @@ img {
   font-size: 1.2rem;
   line-height: 1.55;
   color: var(--text-muted);
-  max-width: var(--measure);
 }
 
 .muted {
@@ -187,9 +186,24 @@ img {
 
 .page-header p {
   margin: 0;
-  max-width: var(--measure);
   color: var(--text-muted);
   font-size: 1.1rem;
+}
+
+/* Texto corrido justificado; a hifenização (pelo lang do <html>) evita buracos entre as palavras */
+.prose p,
+.prose li,
+.lead,
+.page-header p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+
+/* Recuo na primeira linha; o parágrafo logo após um título fica sem recuo */
+.prose p + p {
+  text-indent: 1.5em;
 }
 
 /* Trilha de navegação (breadcrumb) */
@@ -268,9 +282,12 @@ img {
 
 @media (min-width: 64rem) {
   .reading {
-    grid-template-columns: minmax(0, var(--measure)) var(--aside);
-    justify-content: space-between;
-    column-gap: 4rem;
+    grid-template-columns: minmax(0, 1fr) var(--aside);
+    column-gap: 3rem;
+  }
+  /* Sem barra lateral, o texto ocupa a largura toda */
+  .reading:not(:has(> aside)) {
+    grid-template-columns: minmax(0, 1fr);
   }
   .reading > aside {
     grid-column: 2;
