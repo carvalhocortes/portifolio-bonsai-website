@@ -4,10 +4,11 @@
 # ácer e resedá (nestes dois, o texto do livro contorna a árvore e não dá para recortar limpo).
 
 acerola:
-  source: lesniewicz-interieur
+  source: guia-definitivo
+  page: 104
 azalea:
-  source: callaham-satsuki
-  page: 14
+  source: liang
+  page: 34
 black-olive:
   source: morris-bbg
   page: 34
@@ -15,16 +16,17 @@ black-pine:
   source: schoech-pines
   page: 106
 bougainvillea:
-  source: morris-bbg
-  page: 33
+  source: degroot2015
+  page: 143
 boxwood:
-  source: morris-bbg
-  page: 38
+  source: liang
+  page: 26
 calliandra:
   source: casadois
   page: 79
 carmona:
   source: mistral-carmona
+  page: 4
 chinese-elm:
   source: morris-bbg
   page: 78
@@ -36,6 +38,7 @@ jaboticaba:
   page: 83
 juniper:
   source: schoech-junipers
+  page: 7
 olive:
   source: lewis-survival
   page: 120
@@ -43,14 +46,14 @@ orange-jasmine:
   source: lewis-survival
   page: 114
 pomegranate:
-  source: lewis-survival
-  page: 138
+  source: busch
+  page: 99
 portulacaria:
   source: busch
   page: 41
 privet:
-  source: lewis-survival
-  page: 110
+  source: prescott
+  page: 150
 rio-grande-cherry:
   source: noronha2010
   page: 164
@@ -58,7 +61,8 @@ sageretia:
   source: lewis-survival
   page: 144
 serissa:
-  source: mistral-serissa
+  source: lesniewicz
+  page: 167
 surinam-cherry:
-  source: leal2012
-  page: 45
+  source: guia-definitivo
+  page: 21

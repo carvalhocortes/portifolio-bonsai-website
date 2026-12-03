@@ -26,7 +26,13 @@ const { Content } = await render(species);
 const d = species.data;
 const portrait = speciesImage(d.key);
 const fromBook = bookPhoto(d.key);
-const bookTitle = fromBook ? getSource(fromBook.source).title : '';
+const bookSource = fromBook ? getSource(fromBook.source) : undefined;
+// Obras sem autor (apostilas, revistas-guia) entram pelo título, guardado em `author`; `title` é só o subtítulo.
+const bookTitle = !bookSource
+  ? ''
+  : /^[a-z[]/.test(bookSource.title)
+    ? bookSource.author
+    : bookSource.title;
 ---
 
 <div class="container species">
