@@ -204,6 +204,7 @@ Cada ficha diz em que zonas a espécie vai bem, vai com cuidado ou não vai.
 | **1 — Comece aqui**   | Home, "Comece aqui", aviso regional, 13 lições do Iniciante, 10 fichas de espécies, glossário inicial — PT, EN, ES                  |
 | **2 — Intermediário** | 8 lições, +10 fichas, página de Estilos com diagramas, Calendário por zona                                                          |
 | **3 — Avançado**      | 7 lições, legislação de coleta, galeria de seus bonsais                                                                             |
+| **4 — Descoberta**    | Guia de compra, identificador de árvore, inspiração por espécie, artes relacionadas, diretório de clubes, diários de projeto — ver [docs/plano-descoberta-e-inspiracao.md](docs/plano-descoberta-e-inspiracao.md) |
 | **Contínuo**          | Fotos próprias substituindo ilustrações, revisão de traduções, novas espécies                                                       |
 
 ## 12. Decisões
