@@ -1,16 +1,13 @@
 # Fotos das espécies tiradas das obras do acervo (uma por espécie), recortadas da página citada.
 # A imagem fica em src/assets/book-photos/<key>.jpg; `source` é uma chave de sources.yaml e `page` a página impressa.
-# Sem foto aproveitável nas obras: aroeira, figueira-branca, ipê, juazeiro, pau-ferro, pithecellobium, tamarindo,
-# ácer e resedá (nestes dois, o texto do livro contorna a árvore e não dá para recortar limpo).
+# Sem foto aproveitável nas obras: aroeira, bucida, figueira-branca, ipê, juazeiro, pau-ferro, pithecellobium,
+# pitangueira, tamarindo, ácer e resedá.
 
 acerola:
-  source: guia-definitivo
-  page: 104
+  source: lesniewicz-interieur
+  page: 60
 azalea:
   source: liang
-  page: 34
-black-olive:
-  source: morris-bbg
   page: 34
 black-pine:
   source: schoech-pines
@@ -63,6 +60,3 @@ sageretia:
 serissa:
   source: lesniewicz
   page: 167
-surinam-cherry:
-  source: guia-definitivo
-  page: 21
