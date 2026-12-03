@@ -104,6 +104,7 @@ const t = useTranslations(locale);
 
 /** Páginas fixas cujo texto vem da coleção `pages` (key = nome da página). */
 const textPages: Page[] = ['about', 'zones', 'problems', 'display', 'faq'];
+textPages.push('arts', 'suiseki', 'kusamono', 'kokedama'); // artes
 /** Páginas fixas cujo título vem dos textos de interface. */
 const titleKeys: Partial<Record<Page, MessageKey>> = {
   path: 'path.title',

@@ -20,6 +20,7 @@ const keyOf = (url: string) => url.replace(/^\/|\/$/g, '') || 'index';
 export const getStaticPaths = (async () => {
   const paths: { params: { path: string }; props: Card }[] = [];
   const textPages: Page[] = ['about', 'zones', 'problems', 'display', 'faq'];
+  textPages.push('arts', 'suiseki', 'kusamono', 'kokedama'); // artes
   const titleKeys: Partial<Record<Page, MessageKey>> = {
     path: 'path.title',
     references: 'references.title',

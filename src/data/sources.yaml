@@ -640,3 +640,39 @@ lei-12651-2012:
   year: 2012
   language: pt
   url: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm
+
+# --- Artes relacionadas (suiseki, kusamono, kokedama) ---
+
+concha-suiseki:
+  citation: CONCHA MACÍAS, 2010
+  author: CONCHA MACÍAS, J. Carlos de la
+  title: Anexo al libro de suisekis
+  year: 2010
+  language: es
+  note: 'Apostila complementar da série Bonsái, arte viviente. Usada só para suiseki (ver ressalva no PLANO.md).'
+
+plantas-acompanhamento:
+  citation: PLANTAS…, [s.d.]
+  author: PLANTAS
+  title: de acompanhamento ou kusamono
+  language: pt
+  note: 'Texto sem autor identificado, em português de Portugal.'
+
+haag2022:
+  citation: HAAG, 2022
+  author: HAAG, Brittnay
+  title: Give houseplants new life with DIY kokedama moss balls
+  place: Urbana
+  publisher: University of Illinois Extension
+  year: 2022
+  language: en
+  url: https://extension.illinois.edu/news-releases/give-houseplants-new-life-diy-kokedama-moss-balls
+
+papas2026:
+  citation: PAPAS, 2026
+  author: PAPAS, Carol
+  title: The art of kokedama
+  publisher: Penn State Extension
+  year: 2026
+  language: en
+  url: https://extension.psu.edu/the-art-of-kokedama

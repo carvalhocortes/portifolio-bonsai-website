@@ -18,6 +18,11 @@ const pt = {
     display: 'como-expor',
     start: 'comece-aqui',
     faq: 'perguntas-frequentes',
+    // artes
+    arts: 'artes-relacionadas',
+    suiseki: 'artes-relacionadas/suiseki',
+    kusamono: 'artes-relacionadas/kusamono',
+    kokedama: 'artes-relacionadas/kokedama',
   },
   messages: {
     'site.name': 'Nebari',

@@ -20,6 +20,11 @@ const en: LocaleDefinition = {
     display: 'display',
     start: 'start-here',
     faq: 'faq',
+    // artes
+    arts: 'related-arts',
+    suiseki: 'related-arts/suiseki',
+    kusamono: 'related-arts/kusamono',
+    kokedama: 'related-arts/kokedama',
   },
   messages: {
     'site.name': 'Nebari',

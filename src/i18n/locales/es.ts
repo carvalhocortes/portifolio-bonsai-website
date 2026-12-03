@@ -20,6 +20,11 @@ const es: LocaleDefinition = {
     display: 'como-exponer',
     start: 'empieza-aqui',
     faq: 'preguntas-frecuentes',
+    // artes
+    arts: 'artes-afines',
+    suiseki: 'artes-afines/suiseki',
+    kusamono: 'artes-afines/kusamono',
+    kokedama: 'artes-afines/kokedama',
   },
   messages: {
     'site.name': 'Nebari',
