@@ -39,10 +39,6 @@ export function localeFolderExists(collection: string, locale: string) {
   return existsSync(join(root, 'src/content', collection, locale));
 }
 
-export function readGlossary(): Record<string, Record<string, unknown>> {
-  return parse(readFileSync(join(root, 'src/data/glossary.yaml'), 'utf8'));
-}
-
 export function readYaml(file: string): Record<string, Record<string, unknown>> {
   return parse(readFileSync(join(root, 'src/data', file), 'utf8'));
 }

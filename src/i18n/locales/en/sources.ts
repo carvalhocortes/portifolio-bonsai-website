@@ -1,0 +1,23 @@
+import type { LocaleDefinition } from '../../types';
+
+/** Note shown after each work on the References page (keys from src/data/sources.yaml). */
+const sources: LocaleDefinition['sources'] = {
+  'seto-historia': 'Text published on the Atelier do Bonsai website.',
+  casadois: 'Guide magazine with no individual author; interviews bonsai growers from MG and RJ.',
+  enebro2004: 'Collective work by the publisher Jardín Press.',
+  'guia-definitivo': 'Anonymous handout, with no publisher or date, with care sheets by species.',
+  prescott: 'Portuguese edition; uses Northern Hemisphere months.',
+  'bonsai-today': 'Magazine; the issue number is given with the page (e.g. "n. 2, p. 16").',
+  'bonsai-pasion': 'Magazine; the issue number is given with the page.',
+  'esprit-bonsai': 'Magazine; the issue number is given with the page.',
+  'france-bonsai': 'Magazine; the issue number is given with the page.',
+  'mistral-digital2009': 'Newsletter; the issue number is given with the page (e.g. "n. 5, p. 3").',
+  'atelier-bonsai':
+    'Series of articles (Como começar; Ganhei um bonsai, o que fazer; Ferramentas e materiais; Prevenção; Caminhos para se chegar a um bonsai).',
+  magalhaes2002: 'Article in three parts.',
+  'agua-como-molhar': 'Text with no identified author (Ribeirão Preto, SP).',
+  'lewis-styles': 'Chapter of The bonsai handbook.',
+  'naka-shari': 'Translated article, in two parts.',
+};
+
+export default sources;

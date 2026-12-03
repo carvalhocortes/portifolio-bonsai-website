@@ -1,0 +1,24 @@
+---
+/**
+ * Logotipo em letra do Nebari: vetorizado de docs/marca/WORDMARK-referencia.png em src/assets/brand/wordmark.svg.
+ * Preenchido com currentColor, então herda a cor do texto. As raízes do N descem abaixo da linha de base,
+ * por isso a altura total é cerca de 1,5 vez a altura das maiúsculas.
+ */
+import raw from '../assets/brand/wordmark.svg?raw';
+
+interface Props {
+  height?: number;
+}
+const { height = 34 } = Astro.props;
+const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 100 34';
+const [, , w, h] = viewBox.split(/\s+/).map(Number);
+const width = Math.round((height * w) / h);
+const inner = raw
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replace(/<!--[\s\S]*?-->/g, '');
+---
+
+<svg class="wordmark" width={width} height={height} viewBox={viewBox} aria-hidden="true">
+  <Fragment set:html={inner} />
+</svg>

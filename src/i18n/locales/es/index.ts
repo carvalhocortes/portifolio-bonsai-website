@@ -1,4 +1,9 @@
-import type { LocaleDefinition } from '../types';
+import type { LocaleDefinition } from '../../types';
+import glossary from './glossary';
+import styles from './styles';
+import sizes from './sizes';
+import calendar from './calendar';
+import sources from './sources';
 
 /** Espanhol. Precisa ter exatamente as mesmas chaves e rotas do português. */
 const es: LocaleDefinition = {
@@ -386,6 +391,11 @@ const es: LocaleDefinition = {
     'projects.pathCta':
       '¿Quieres ver las técnicas aplicadas a un solo árbol, de principio a fin? Mira los diarios de proyecto.',
   },
+  glossary,
+  styles,
+  sizes,
+  calendar,
+  sources,
 };
 
 export default es;

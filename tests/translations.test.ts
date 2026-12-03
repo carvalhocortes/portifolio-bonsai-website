@@ -5,10 +5,9 @@
 import { describe, expect, it } from 'vitest';
 import { defaultLocale, localeCodes, locales } from '../src/i18n';
 import { pageSlugs } from '../src/i18n/routes';
-import { collections, localeFolderExists, readCollection, readGlossary, readYaml } from './helpers';
-import { readFileSync } from 'node:fs'; // projetos
-import { join } from 'node:path'; // projetos
-import { root } from './helpers'; // projetos
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { collections, localeFolderExists, readCollection, readYaml, root } from './helpers';
 import { styleKeys } from '../src/lib/styles';
 import { sizeKeys } from '../src/lib/sizes';
 import { seasons } from '../src/lib/calendar';
@@ -107,76 +106,123 @@ describe.each(collections)('conteúdo: %s', (collection) => {
   });
 });
 
-describe('glossário', () => {
-  const glossary = readGlossary();
+/** Todas as folhas de texto de um objeto, com o caminho (ex.: "glossary.akadama.term"). */
+function leaves(value: unknown, path = ''): [string, unknown][] {
+  if (value && typeof value === 'object')
+    return Object.entries(value).flatMap(([k, v]) => leaves(v, path ? `${path}.${k}` : k));
+  return [[path, value]];
+}
 
-  it.each(Object.keys(glossary))('"%s" tem termo e definição em todos os idiomas', (key) => {
-    for (const locale of localeCodes) {
-      const entry = glossary[key][locale] as { term?: string; definition?: string } | undefined;
-      expect(entry?.term?.trim(), `${key}.${locale}.term`).toBeTruthy();
-      expect(entry?.definition?.trim(), `${key}.${locale}.definition`).toBeTruthy();
+describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes)', () => {
+  const sections = ['glossary', 'styles', 'sizes', 'calendar', 'sources'] as const;
+
+  it.each(localeCodes)('"%s" tem exatamente os mesmos textos que o português', (locale) => {
+    for (const section of sections) {
+      const own = leaves(locales[locale][section], section).map(([p]) => p);
+      const original = leaves(base[section], section).map(([p]) => p);
+      expect(
+        own.filter((p) => !original.includes(p)),
+        `${locale}: sobrando`,
+      ).toEqual([]);
+      expect(
+        original.filter((p) => !own.includes(p)),
+        `${locale}: faltando`,
+      ).toEqual([]);
     }
   });
 
+  it.each(localeCodes)('"%s" não tem texto de dados vazio', (locale) => {
+    const empty = sections
+      .flatMap((section) => leaves(locales[locale][section], section))
+      .filter(([, text]) => typeof text !== 'string' || !text.trim())
+      .map(([path]) => path);
+    expect(empty).toEqual([]);
+  });
+
+  it('src/data não guarda texto traduzido (ele fica em src/i18n/locales)', () => {
+    const translated = new Set([
+      ...localeCodes,
+      'term',
+      'definition',
+      'name',
+      'description',
+      'height',
+      'handling',
+      'alt',
+      'note',
+    ]);
+    for (const file of [
+      'glossary.yaml',
+      'styles.yaml',
+      'sizes.yaml',
+      'calendar.yaml',
+      'sources.yaml',
+    ]) {
+      const found = leaves(readYaml(file))
+        .map(([path]) => path)
+        // Links da Wikipédia por idioma são endereços, não tradução.
+        .filter((path) => !path.includes('.wikipedia.'))
+        .filter((path) => path.split('.').some((part) => translated.has(part)));
+      expect(found, file).toEqual([]);
+    }
+  });
+});
+
+describe('glossário', () => {
+  const facts = readYaml('glossary.yaml');
+  const keys = Object.keys(base.glossary);
+
+  it('os fatos de src/data/glossary.yaml são de termos que existem', () => {
+    expect(Object.keys(facts).filter((k) => !keys.includes(k))).toEqual([]);
+  });
+
   it('termos relacionados existem', () => {
-    for (const [key, entry] of Object.entries(glossary)) {
+    for (const [key, entry] of Object.entries(facts)) {
       for (const related of (entry.related as string[] | undefined) ?? []) {
-        expect(glossary, `${key} → ${related}`).toHaveProperty(related);
+        expect(keys, `${key} → ${related}`).toContain(related);
       }
     }
   });
 });
 
 describe('estilos', () => {
-  const styles = readYaml('styles.yaml');
-
-  it('todo estilo desenhado tem texto, e não há texto sem desenho', () => {
-    expect(Object.keys(styles).sort()).toEqual([...styleKeys].sort());
-  });
-
-  it.each([...styleKeys])('"%s" tem nome e descrição em todos os idiomas', (key) => {
-    for (const locale of localeCodes) {
-      const entry = styles[key]?.[locale] as { name?: string; description?: string } | undefined;
-      expect(entry?.name?.trim(), `${key}.${locale}.name`).toBeTruthy();
-      expect(entry?.description?.trim(), `${key}.${locale}.description`).toBeTruthy();
-    }
+  it('todo estilo desenhado tem dados e texto, e não há sobra', () => {
+    expect(Object.keys(readYaml('styles.yaml')).sort()).toEqual([...styleKeys].sort());
+    expect(Object.keys(base.styles).sort()).toEqual([...styleKeys].sort());
   });
 });
 
 describe('tamanhos', () => {
-  const sizes = readYaml('sizes.yaml');
-
-  it('toda classe da lista tem texto, e não há texto sem classe', () => {
-    expect(Object.keys(sizes).sort()).toEqual([...sizeKeys].sort());
-  });
-
-  it.each([...sizeKeys])('"%s" tem todos os campos em todos os idiomas', (key) => {
-    for (const locale of localeCodes) {
-      const entry = sizes[key]?.[locale] as Record<string, string | undefined> | undefined;
-      for (const field of ['name', 'height', 'handling', 'alt', 'description']) {
-        expect(entry?.[field]?.trim(), `${key}.${locale}.${field}`).toBeTruthy();
-      }
-    }
+  it('toda classe da lista tem dados e texto, e não há sobra', () => {
+    expect(Object.keys(readYaml('sizes.yaml')).sort()).toEqual([...sizeKeys].sort());
+    expect(Object.keys(base.sizes).sort()).toEqual([...sizeKeys].sort());
   });
 });
 
 describe('calendário', () => {
-  const calendar = readYaml('calendar.yaml') as Record<string, Record<string, unknown[]>>;
+  const calendar = readYaml('calendar.yaml') as Record<string, Record<string, { id: string }[]>>;
+  const ids = Object.values(calendar).flatMap((bySeason) =>
+    Object.values(bySeason).flatMap((tasks) => (tasks ?? []).map((t) => t.id)),
+  );
 
   it.each([...zones])('"%s" tem as quatro estações', (zone) => {
     expect(Object.keys(calendar[zone] ?? {}).sort()).toEqual([...seasons].sort());
   });
 
-  it('toda tarefa tem texto em todos os idiomas', () => {
-    for (const [zone, bySeason] of Object.entries(calendar)) {
-      for (const [season, tasks] of Object.entries(bySeason)) {
-        for (const task of (tasks ?? []) as Record<string, string>[]) {
-          for (const locale of localeCodes) {
-            expect(task[locale]?.trim(), `${zone}.${season}: ${task.pt}`).toBeTruthy();
-          }
-        }
-      }
-    }
+  it('toda tarefa tem id único', () => {
+    expect(ids.filter((id) => !id)).toEqual([]);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('toda tarefa tem texto, e não há texto sem tarefa', () => {
+    expect([...ids].sort()).toEqual(Object.keys(base.calendar).sort());
+  });
+});
+
+describe('fontes', () => {
+  it('observações são de obras cadastradas em src/data/sources.yaml', () => {
+    const sources = readYaml('sources.yaml');
+    for (const key of Object.keys(base.sources)) expect(sources, key).toHaveProperty(key);
   });
 });
 

@@ -34,11 +34,13 @@ As obras ficam em [`src/data/sources.yaml`](src/data/sources.yaml).
 
 ## Idiomas
 
-Cada idioma é um arquivo em [`src/i18n/locales/`](src/i18n/locales/), com os textos da interface e o caminho das
-páginas. Para criar um idioma novo:
+Cada idioma é uma pasta em [`src/i18n/locales/`](src/i18n/locales/) com **todo** o texto traduzível que não é lição,
+espécie ou página: interface e caminhos (`index.ts`), glossário, estilos, tamanhos, calendário e notas das fontes.
+Os YAML de [`src/data/`](src/data/) guardam só fatos (obras, páginas, imagens, grafia japonesa), sem texto por idioma
+([ADR 0014](docs/decisions/0014-todo-texto-traduzivel-em-locales.md)). Para criar um idioma novo:
 
-1. copie `src/i18n/locales/en.ts` para `src/i18n/locales/<código>.ts` e traduza;
-2. registre o arquivo em [`src/i18n/index.ts`](src/i18n/index.ts);
+1. copie a pasta `src/i18n/locales/en/` para `src/i18n/locales/<código>/` e traduza todos os arquivos;
+2. registre a pasta em [`src/i18n/index.ts`](src/i18n/index.ts);
 3. crie `src/content/lessons/<código>/` e `src/content/pages/<código>/` com todas as traduções.
 
 > [!IMPORTANT]

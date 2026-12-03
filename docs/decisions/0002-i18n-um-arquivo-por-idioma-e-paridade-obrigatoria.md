@@ -1,6 +1,7 @@
 # 0002. i18n: um arquivo por idioma e paridade obrigatória no deploy
 
-Data: 2026-12-02 · Status: Aceito
+Data: 2026-12-02 · Status: Aceito, com o arquivo por idioma trocado por uma pasta por idioma na
+[0014](0014-todo-texto-traduzivel-em-locales.md)
 
 ## Contexto
 
