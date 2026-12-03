@@ -53,7 +53,8 @@ depois. Use o prompt de uma espécie parecida em `git log -p docs/prompts-de-ima
 
 Logo: LOGO-A (traço), LOGO-B (círculo) e o logotipo em letra (`wordmark.svg`), vetorizados dos originais em `src/assets/brand/`.
 
-IMG-001 (início), IMG-003 (anatomia), IMG-004 (aramação), IMG-005 (rega), IMG-010 (primeiros dias), IMG-011 (ferramentas), IMG-012 (luz e local), IMG-013 (substrato), IMG-015 (transplante), IMG-016 (propagação; versão 1:1 em `src/assets/generated/IMG-016-1x1.jpg` para o Instagram) IMG-014 (poda), IMG-020 a IMG-025 (intermediário), IMG-030 a IMG-035 (avançado) e os retratos das 73 espécies no padrão novo (refeitos em 2026-12-02; azevinho, teixo, tsuga, rosa-do-deserto e zelkova em 2026-12-03). IMG-040 (problemas comuns). IMG-041 a IMG-044 (como expor) e IMG-050 a IMG-057 (tamanhos), em 2026-12-03.
+IMG-001 (início), IMG-003 (anatomia), IMG-004 (aramação), IMG-005 (rega), IMG-010 (primeiros dias), IMG-011 (ferramentas), IMG-012 (luz e local), IMG-013 (substrato), IMG-015 (transplante), IMG-016 (propagação; versão 1:1 em `src/assets/generated/IMG-016-1x1.jpg` para o Instagram) IMG-014 (poda), IMG-020 a IMG-025 (intermediário), IMG-030 a IMG-035 (avançado) e os retratos das 73 espécies no padrão novo (refeitos em 2026-12-02; azevinho, teixo, tsuga, rosa-do-deserto e zelkova em 2026-12-03). IMG-040 (problemas comuns). IMG-041 a IMG-044 (como expor) e IMG-050 a IMG-057 (tamanhos), em 2026-12-03. IMG-060 e IMG-061 (guia de compra), IMG-070 e IMG-071 (identificador), IMG-080 a IMG-088 (artes
+relacionadas), IMG-110 a IMG-119 (junípero de viveiro) e IMG-120 a IMG-126 (ficus de estaca), também em 2026-12-03.
 
 Os 14 estilos clássicos não precisam de imagem: são diagramas desenhados em SVG no próprio site.
 
@@ -65,21 +66,6 @@ Lição `/trilha/comprando-um-bonsai/` (trilha Iniciante). Os rótulos ("evite",
 pelo site, em cada idioma, nunca desenhados. Quando o arquivo existir em `src/assets/generated/`, eu coloco a imagem na
 seção indicada. IMG-062 a IMG-069 ficam reservadas para esta lição.
 
-### IMG-060 · Bonsai de shopping com pedras coladas × planta saudável · 3:2
-
-Arquivo: `IMG-060.jpg` · Onde entra: Seção "Armadilhas", no topo.
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no labels, no price tags, consistent light from upper left, educational style similar to a modern horticulture handbook. Two small trees side by side on a plain background, same size, clearly separated by empty space. On the left, a typical mass-market "bonsai": a thin straight juniper seedling with a few pale yellowing tips, in a cheap shiny glazed pot, the whole soil surface hidden under a hard crust of small coloured pebbles glued together, a tiny ceramic figurine stuck beside the trunk, no visible roots. On the right, a healthy young bonsai of a small-leaved broadleaf species: dense deep green foliage, new light green shoots also on the lower branches, a trunk that flares at the base into visible spreading surface roots, firm in an unglazed brown pot, soil surface of loose granular substrate partly covered with fresh green moss. Real bonsai pots with solid side walls and small feet, no holes on the sides, no inscription or stamp. Soft contact shadows only, no table, no people, no scenery. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 3:2 aspect ratio.
-```
-
-### IMG-061 · Checklist visual: folha, tronco, raiz, vaso · 4:5
-
-Arquivo: `IMG-061.jpg` · Onde entra: Seção "Como avaliar a planta", acima da lista.
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no labels, no check marks, consistent light from upper left, educational style similar to a modern horticulture handbook. A two-by-two grid of four square vignettes with generous white space between them, each a close-up detail of the same healthy small broadleaf bonsai being examined before purchase. Top left: a hand gently turning a twig to show the underside of healthy green leaves, clean, with a fresh light green shoot. Top right: a hand holding the base of the trunk and gently rocking it, the tree firmly anchored in its pot. Bottom left: the tree eased out of its pot, showing a root ball with light-coloured, firm, fibrous roots held together by gritty substrate. Bottom right: an unglazed brown bonsai pot tilted to show its underside, with a large drainage hole covered by a small square of mesh and small feet. Same hands in every vignette, sleeves of a light linen shirt, no face. Real bonsai pots with solid side walls, no holes on the sides, no inscription or stamp. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
 ## Identificador de árvore (IMG-070 a IMG-079)
 
 Página `/identificar/` (view `src/views/IdentifyView.astro`). Cada imagem aparece sozinha na página quando o arquivo
@@ -89,102 +75,12 @@ reaproveitam as ilustrações das categorias da lista de espécies, em
 de cada espécie, do mesmo arquivo. Enquanto nada disso existir, a página mostra o retrato da espécie. Usados até aqui:
 IMG-070 e IMG-071; IMG-072 a IMG-079 ficam livres para o identificador.
 
-### IMG-070 · Cartão "Suculentas" do passo 1 · 4:3
-
-Arquivo: `IMG-070.jpg`. Enquanto não existir, o cartão mostra o retrato da planta-jade.
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Two cut sprigs of succulent plants overlapping slightly: a short thick sprig of jade plant (Crassula ovata) with plump, glossy, oval grey-green leaves in opposite pairs, a few with thin red edges, and beside it a slender reddish-brown stem of elephant bush (Portulacaria afra) with small round fleshy bright green leaves in opposite pairs, centred and isolated on the plain paper background, with generous empty margin and only a soft contact shadow, drawn in the manner of a classic herbarium specimen. No pot, no tree, no hand, no scenery. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 4:3 aspect ratio.
-
-```
-
-### IMG-071 · Topo da página: comparando a folha · 3:2
-
-Arquivo: `IMG-071.jpg`. Enquanto não existir, a página abre direto no passo 1.
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A small unnamed broadleaf bonsai in informal upright style, in a plain unglazed brown oval pot, on the left; on the right an adult hand, light linen shirt cuff visible, holds a single detached leaf up to a round hand lens, the leaf's toothed edge and veins clearly visible and enlarged inside the lens. Next to the pot lie three more detached leaves for comparison on the paper: a smooth oval leaf, a deeply lobed maple-like leaf and a compound leaf with small paired leaflets. No face, no rings, no book, no labels. Plain paper background, soft shadows, no table, no scenery. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 3:2 aspect ratio.
-
 ## Artes relacionadas (IMG-080 a IMG-089)
 
 Páginas `/artes-relacionadas/` (índice), `/artes-relacionadas/suiseki/`, `/artes-relacionadas/kusamono/` e
 `/artes-relacionadas/kokedama/`. Enquanto o arquivo não existir em `src/assets/generated/`, a página fica só com o texto
 e o diagrama em SVG; quando existir, eu coloco a imagem na seção indicada. A IMG-043 (suiseki na daiza e no suiban), do
 guia de exposição, também serve para a página de suiseki e não precisa ser refeita.
-
-### IMG-080 · As três artes ao redor do bonsai · 3:2
-
-Arquivo: `IMG-080.jpg` · Onde entra: Índice das artes relacionadas, logo abaixo da introdução.
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. A calm still-life arrangement on a long low dark wooden board against a plain warm beige wall: on the left, a natural dark grey viewing stone shaped like a distant mountain range, set in a fitted carved dark wooden base; in the centre, a small accent plant arrangement of fine grass, a tiny white flower and a cushion of moss in a shallow rustic glazed dish; on the right, a kokedama moss ball tied with thin brown string, holding a small maidenhair fern, resting on a round unglazed clay saucer. Generous empty space between the three objects, asymmetric placement, soft contact shadows. No bonsai tree, no people, no other furniture. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 3:2 aspect ratio.
-```
-
-### IMG-081 · Tipos de suiseki · 3:2
-
-Arquivo: `IMG-081.jpg` · Onde entra: Página de suiseki, seção "Tipos de pedra".
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Four natural uncarved viewing stones in a row on a plain paper background, each on its own simple fitted dark wooden base, evenly spaced, similar size: a distant-mountain stone with one main peak and lower ridges; a waterfall stone, dark with a thin pale quartz vein running down its face like falling water; a low flat plateau stone with a level top and a gentle slope; a stone with a small natural hollow on top holding a little water like a pond. Dark grey and black stones with subtle natural texture and patina, no polish, no cut marks. Soft contact shadows only, no plants, no tray, no table, no scenery. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 3:2 aspect ratio.
-```
-
-### IMG-082 · Kusamono em três andares · 4:5
-
-Arquivo: `IMG-082.jpg` · Onde entra: Página de kusamono, seção "Que plantas servem".
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Close view of a single kusamono accent-plant arrangement in a shallow oval rustic stoneware dish with a matte dark brown glaze and no feet: at the back, a slender clump of fine upright grass; in the middle, a small maidenhair fern with delicate fan-shaped leaflets and one tiny pink oxalis flower; at the front, a low rounded cushion of bright green moss covering the soil. Three clear height levels, asymmetric, the tallest grass slightly off-centre. The dish sits on a thin round slab of dark wood. Plain paper background, soft contact shadow, no tree, no table with legs, no scenery. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-```
-
-### IMG-083 · Três jeitos de montar um kusamono · 3:2
-
-Arquivo: `IMG-083.jpg` · Onde entra: Página de kusamono, seção "Três jeitos de montar".
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Three small plant arrangements side by side on a plain paper background, evenly spaced: on the left, small grasses and a tiny flower planted in a shallow round glazed ceramic pot; in the centre, a low rounded mound of mixed small plants completely covered in green moss, sitting directly on a flat slate plate with no pot; on the right, a compact root ball of grass lifted out of its pot and set on a long shallow oval ceramic plate, its soil hidden under moss (nearai). Same soft daylight on all three, soft contact shadows, no tree, no people, no table. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 3:2 aspect ratio.
-```
-
-### IMG-084 · Kokedama pronta · 4:5
-
-Arquivo: `IMG-084.jpg` · Onde entra: Topo da página de kokedama, logo abaixo da introdução.
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. A single kokedama: a round ball about the size of a grapefruit, wrapped in fresh green sheet moss and tied with thin dark brown cotton string in a loose criss-cross pattern, holding a small Boston-type fern with arching fronds. The ball rests on a shallow round unglazed terracotta saucer with a few drops of water on the rim. Plain paper background, soft contact shadow, no pot, no table, no scenery, no people. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-```
-
-### IMG-085 · Kokedama: o material · 3:2
-
-Arquivo: `IMG-085.jpg` · Onde entra: Página de kokedama, seção "Material".
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Flat-lay view from above of the materials for making a kokedama, neatly spaced on a plain paper background: a small potted fern in a plastic nursery pot, a shallow bowl of dark potting mix mixed with small round orange-brown akadama granules, a flat sheet of green moss, a small ball of dark brown cotton string, a pair of small scissors and a shallow basin of clear water. Even soft light, soft shadows, no hands, no text, no labels on any item. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 3:2 aspect ratio.
-```
-
-### IMG-086 · Kokedama: a bola e as raízes · 4:5
-
-Arquivo: `IMG-086.jpg` · Onde entra: Página de kokedama, seção "Passo a passo", junto dos passos 2 a 4.
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Close view of two adult hands holding a firm ball of damp dark soil split into two halves, with the loosened roots of a small fern nestled into the hollow of the lower half, the upper half about to close around them. Light linen shirt cuffs visible at the lower edge, no face, no rings. A few crumbs of soil on the plain paper background, soft shadow under the hands, no pot, no table, no scenery. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-```
-
-### IMG-087 · Kokedama: musgo e barbante · 4:5
-
-Arquivo: `IMG-087.jpg` · Onde entra: Página de kokedama, seção "Passo a passo", junto do passo 5.
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Close view of two adult hands wrapping a soil ball fully covered in green sheet moss with thin dark brown cotton string, the string already passing around the ball in several directions, one hand holding the ball and the other pulling the string taut. A small fern grows from the top of the ball. Light linen shirt cuffs visible at the lower edge, no face, no rings. Plain paper background, soft shadow, no pot, no table, no scenery. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-```
-
-### IMG-088 · Kokedama: rega por imersão · 4:5
-
-Arquivo: `IMG-088.jpg` · Onde entra: Página de kokedama, seção "Rega por imersão".
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Side view of a kokedama moss ball with a small fern, sitting submerged up to the base of the plant in a wide shallow glass bowl of clear water, a few small air bubbles rising from the moss. Next to the bowl, on the plain paper background, a round unglazed terracotta saucer waiting for the ball. Soft light, soft contact shadows, no hands, no tap, no sink, no scenery. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-```
 
 ### IMG-089 · Kokedama não é bonsai · 3:2
 
@@ -197,183 +93,9 @@ Clean botanical instructional illustration, soft watercolor and fine ink line, m
 
 Páginas `/projetos/<slug>/`. Cada projeto é uma **árvore imaginária** acompanhada de etapa em etapa, por isso os prompts de um mesmo projeto repetem a mesma descrição da árvore: gere-os em sequência, na mesma conversa do Nano Banana, e use a imagem anterior como referência para manter tronco, casca, vaso e luz. Nada de texto, números ou setas na imagem. Basta salvar o arquivo em `src/assets/generated/` com o nome indicado: ele aparece sozinho na etapa (e o último de cada projeto vira a capa no índice). IDs de IMG-159 a IMG-169 ficam livres para projetos novos.
 
-**Junípero de viveiro** · `/projetos/junipero-de-viveiro/`
-
-Identidade da árvore: junípero-chinês de folhagem em escama, tronco com curva suave para a esquerda na base e uma raiz grossa à direita; vaso plástico preto de viveiro, depois vaso de treino marrom sem esmalte.
-
-### IMG-110 · Muda no viveiro · 4:5
-
-Arquivo: `IMG-110.jpg` · Onde entra: Junípero de viveiro, etapa 1 (Escolha da muda).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Chinese juniper (Juniperus chinensis) with soft scale-like bright green foliage, a trunk about two fingers thick that curves gently to the left just above the soil, then rises with one more soft bend, and one visibly thick surface root on the right side of the base. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. Nursery scene: the juniper as a bushy, untrained shrub about 60 cm tall in a black plastic nursery pot, crowded foliage hiding the trunk, standing among two or three similar out-of-focus nursery plants on a simple wooden bench. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-111 · Mãos revelando a base · 4:5
-
-Arquivo: `IMG-111.jpg` · Onde entra: Junípero de viveiro, etapa 1 (Escolha da muda).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Chinese juniper (Juniperus chinensis) with soft scale-like bright green foliage, a trunk about two fingers thick that curves gently to the left just above the soil, then rises with one more soft bend, and one visibly thick surface root on the right side of the base. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. Close-up of two hands scraping away the top soil at the base of the juniper in its black plastic nursery pot, revealing the thick surface root on the right and the gentle leftward curve of the trunk; one hand parts the dense foliage to show the lower trunk. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-112 · Depois da primeira poda · 4:5
-
-Arquivo: `IMG-112.jpg` · Onde entra: Junípero de viveiro, etapa 2 (Primeira poda e limpeza da base).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Chinese juniper (Juniperus chinensis) with soft scale-like bright green foliage, a trunk about two fingers thick that curves gently to the left just above the soil, then rises with one more soft bend, and one visibly thick surface root on the right side of the base. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The same juniper after its first light pruning, still in the black plastic nursery pot: interior and downward-hanging foliage removed, the curving trunk now visible, two short stubs of cut thicker branches left on the trunk, about two thirds of the foliage kept, top soil lowered to show the root flare. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-113 · Recuperação ao sol · 4:5
-
-Arquivo: `IMG-113.jpg` · Onde entra: Junípero de viveiro, etapa 3 (Deixar a árvore se recuperar).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Chinese juniper (Juniperus chinensis) with soft scale-like bright green foliage, a trunk about two fingers thick that curves gently to the left just above the soil, then rises with one more soft bend, and one visibly thick surface root on the right side of the base. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The same juniper in its black plastic pot in full summer sun on a garden bench, a fine mist of water from a hand sprayer over the foliage, small fresh light-green shoots appearing near the trunk. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-114 · Árvore aramada · 4:5
-
-Arquivo: `IMG-114.jpg` · Onde entra: Junípero de viveiro, etapa 4 (Primeira aramação).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Chinese juniper (Juniperus chinensis) with soft scale-like bright green foliage, a trunk about two fingers thick that curves gently to the left just above the soil, then rises with one more soft bend, and one visibly thick surface root on the right side of the base. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The same juniper just after wiring, still in the black plastic pot: copper-coloured wire spiralling along the trunk's upper part and every main branch, lower branches slightly lowered, branch tips turned upward, sub-branches spread like the fingers of an open hand. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-115 · Detalhe do arame · 4:5
-
-Arquivo: `IMG-115.jpg` · Onde entra: Junípero de viveiro, etapa 4 (Primeira aramação).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Chinese juniper (Juniperus chinensis) with soft scale-like bright green foliage, a trunk about two fingers thick that curves gently to the left just above the soil, then rises with one more soft bend, and one visibly thick surface root on the right side of the base. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. Close-up of one wired branch of the same juniper: copper-coloured wire at about 45 degrees, evenly spaced coils not touching each other, anchored around the trunk, with a hand gently bending the branch downward. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-116 · Jin e shari · 4:5
-
-Arquivo: `IMG-116.jpg` · Onde entra: Junípero de viveiro, etapa 5 (Jin e shari no repouso).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Chinese juniper (Juniperus chinensis) with soft scale-like bright green foliage, a trunk about two fingers thick that curves gently to the left just above the soil, then rises with one more soft bend, and one visibly thick surface root on the right side of the base. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The same juniper in winter light: the two former stubs are now short stripped silver-white jin, and a narrow stripped strip of deadwood (shari) runs up the front of the trunk beside a clear living vein of reddish-brown bark; a small carving knife and jin pliers lie beside the pot. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-117 · Vaso de treino · 4:5
-
-Arquivo: `IMG-117.jpg` · Onde entra: Junípero de viveiro, etapa 6 (Vaso de treino).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Chinese juniper (Juniperus chinensis) with soft scale-like bright green foliage, a trunk about two fingers thick that curves gently to the left just above the soil, then rises with one more soft bend, and one visibly thick surface root on the right side of the base. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The same juniper transplanted into a wider, shallower unglazed brown rectangular training pot with simple feet, gritty orange-brown soil of crushed roof tile, the thick right root and the root flare visible at the surface, the tree tilted slightly so the trunk curve reads well. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-118 · Forma inicial · 4:5
-
-Arquivo: `IMG-118.jpg` · Onde entra: Junípero de viveiro, etapa 7 (Forma inicial).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Chinese juniper (Juniperus chinensis) with soft scale-like bright green foliage, a trunk about two fingers thick that curves gently to the left just above the soil, then rises with one more soft bend, and one visibly thick surface root on the right side of the base. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The same juniper three years after purchase, in the brown training pot: a moving trunk with the silver jin and shari, a new apex, low branches defined in compact green pads with space between them, no wire left, healthy dense foliage. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-119 · Antes e depois · 3:2
-
-Arquivo: `IMG-119.jpg` · Onde entra: Junípero de viveiro, etapa 7 (Forma inicial).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Chinese juniper (Juniperus chinensis) with soft scale-like bright green foliage, a trunk about two fingers thick that curves gently to the left just above the soil, then rises with one more soft bend, and one visibly thick surface root on the right side of the base. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. Side-by-side comparison on the same baseline: on the left the bushy untrained juniper in the black plastic nursery pot; on the right the same tree three years later as a pre-bonsai in the brown training pot, with jin, shari and defined branch pads. Two clearly separated trees. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 3:2 aspect ratio.
-
-```
-
 **Ficus de estaca** · `/projetos/ficus-de-estaca/`
 
 Identidade da árvore: Ficus microcarpa de casca cinza-clara lisa, folhas pequenas verde-escuras brilhantes; tronco que nasce de uma estaca grossa e se abre em raízes em leque.
-
-### IMG-120 · A estaca · 4:5
-
-Arquivo: `IMG-120.jpg` · Onde entra: Ficus de estaca, etapa 1 (A estaca).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Ficus microcarpa with smooth pale grey bark, small glossy dark green oval leaves, grown from a finger-thick cutting; its base flares into radial surface roots. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. Close-up of hands preparing a finger-thick woody ficus branch about 25 cm long as a cutting: lower leaves removed, upper leaves cut in half with scissors, a clean angled cut just below a node; beside it a pot of washed sand with three bent wires and a clear plastic bag ready to cover it. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-121 · Enraizada · 4:5
-
-Arquivo: `IMG-121.jpg` · Onde entra: Ficus de estaca, etapa 2 (Raízes e brotos).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Ficus microcarpa with smooth pale grey bark, small glossy dark green oval leaves, grown from a finger-thick cutting; its base flares into radial surface roots. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The same ficus cutting a few weeks later in its pot, the clear plastic tent opened at one side, fresh glossy shoots at the top, and in a small cut-away of the pot white new roots growing in the sand. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-122 · Raízes em leque sobre a telha · 4:5
-
-Arquivo: `IMG-122.jpg` · Onde entra: Ficus de estaca, etapa 3 (Raízes em leque, direto no chão).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Ficus microcarpa with smooth pale grey bark, small glossy dark green oval leaves, grown from a finger-thick cutting; its base flares into radial surface roots. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The young ficus lifted out of its pot, its washed roots spread out flat like a fan over an old curved terracotta roof tile, the downward roots cut off, ready to be planted in a garden bed; a trowel and dark soil nearby. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-123 · Crescimento livre · 4:5
-
-Arquivo: `IMG-123.jpg` · Onde entra: Ficus de estaca, etapa 4 (Crescimento livre).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Ficus microcarpa with smooth pale grey bark, small glossy dark green oval leaves, grown from a finger-thick cutting; its base flares into radial surface roots. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The ficus growing freely in a sunny garden bed, now about 1.2 m tall, trunk thickening at the base, one long low sacrifice branch growing out unchecked to the side, lush glossy foliage, a terracotta tile edge just showing at the soil line. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-124 · Corte de redução · 4:5
-
-Arquivo: `IMG-124.jpg` · Onde entra: Ficus de estaca, etapa 5 (Corte de redução).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Ficus microcarpa with smooth pale grey bark, small glossy dark green oval leaves, grown from a finger-thick cutting; its base flares into radial surface roots. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The ficus after the trunk chop, still in the ground: a thick tapering grey trunk about 25 cm tall, cut at an angle at the back just above a young branch that becomes the new leader, the sacrifice branch removed, a little white latex and dark cut paste on the wounds. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-125 · Vaso de treino · 4:5
-
-Arquivo: `IMG-125.jpg` · Onde entra: Ficus de estaca, etapa 6 (Do chão para o vaso de treino).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Ficus microcarpa with smooth pale grey bark, small glossy dark green oval leaves, grown from a finger-thick cutting; its base flares into radial surface roots. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The chopped ficus moved into a wide, shallow unglazed brown training pot: radial surface roots spread evenly from the base, fresh shoots sprouting around the top of the trunk, gritty soil. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
-
-### IMG-126 · Galhos novos e raízes aéreas · 4:5
-
-Arquivo: `IMG-126.jpg` · Onde entra: Ficus de estaca, etapa 7 (Galhos novos e raízes aéreas).
-
-```
-
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The tree: a Ficus microcarpa with smooth pale grey bark, small glossy dark green oval leaves, grown from a finger-thick cutting; its base flares into radial surface roots. Same imaginary tree as the other images of this series, drawn with the same features so it reads as one tree evolving over the years. The same ficus in summer: new branches wired with thin aluminium wire, one or two thin aerial roots hanging from a branch towards the soil, glossy dense leaves, humid atmosphere suggested by a soft light. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
-
-```
 
 ### IMG-127 · Desfolha · 4:5
 
