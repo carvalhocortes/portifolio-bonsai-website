@@ -1,0 +1,559 @@
+---
+/**
+ * Identificador de árvore: o leitor diz como é a folhagem (passo 1) e o que vê numa folha
+ * (passo 2), e a lista (passo 3) mostra as espécies que combinam. O filtro roda no navegador,
+ * como o da lista de espécies. Sem JavaScript, a lista inteira aparece agrupada pela folhagem,
+ * com os traços de cada espécie, e funciona como uma chave impressa.
+ */
+import { Image } from 'astro:assets';
+import Logo from '../components/Logo.astro';
+import LeafGlyph from '../components/LeafGlyph.astro';
+import { getSpecies } from '../lib/content';
+import { speciesImage } from '../lib/speciesImages';
+import { botanyPlate, foliageImage } from '../lib/botanyImages';
+import { generatedImage } from '../lib/sizes';
+import { howToTell, lookalikeText } from '../lib/identify';
+import {
+  foliages,
+  leafArrangements,
+  leafMargins,
+  leafSizes,
+  leafTypes,
+  marks,
+  type Foliage,
+} from '../lib/taxonomy';
+import { pageUrl, speciesUrl } from '../i18n/routes';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const list = await getSpecies(locale);
+const byKey = new Map(
+  list.map(({ species, slug }) => [
+    species.data.key,
+    { name: species.data.commonName, url: speciesUrl(locale, slug) },
+  ]),
+);
+
+/** Passo 1: as três categorias da lista de espécies e as suculentas (um sinal, não uma categoria). */
+type Step1 = Foliage | 'succulent';
+const step1: Step1[] = [...foliages, 'succulent'];
+/** Enquanto a ilustração não existe, mostra o retrato de uma espécie típica. */
+const standIn: Record<Step1, string> = {
+  deciduous: 'maple',
+  broadleafEvergreen: 'ficus-microcarpa',
+  conifer: 'black-pine',
+  succulent: 'jade-plant',
+};
+const step1Image = (o: Step1) =>
+  (o === 'succulent' ? generatedImage('IMG-070') : foliageImage(o)) ?? speciesImage(standIn[o]);
+const step1Name = (o: Step1) =>
+  o === 'succulent' ? t('identify.succulent') : t(`foliage.${o}` as MessageKey);
+const step1Hint = (o: Step1) =>
+  o === 'succulent' ? t('identify.succulentHint') : t(`foliage.${o}Hint` as MessageKey);
+const hero = generatedImage('IMG-071');
+
+const questions = [
+  { name: 'type', label: 'identify.qType', values: leafTypes, glyph: true },
+  { name: 'arrangement', label: 'identify.qArrangement', values: leafArrangements, glyph: true },
+  {
+    name: 'size',
+    label: 'identify.qSize',
+    values: leafSizes,
+    glyph: false,
+    help: 'identify.qSizeHint',
+  },
+  { name: 'margin', label: 'identify.qMargin', values: leafMargins, glyph: true },
+] as const;
+
+const label = (field: string, value: string) => t(`leaf.${field}.${value}` as MessageKey);
+const traits = (values: readonly string[], field: string) =>
+  values.map((v) => label(field, v)).join(' / ');
+const groups = foliages.map((f) => ({
+  foliage: f,
+  items: list.filter(({ species }) => species.data.foliage === f),
+}));
+---
+
+<div class="container identify">
+  <header class="page-header">
+    <h1>{t('identify.title')}</h1>
+    <p>{t('identify.intro')}</p>
+  </header>
+
+  {hero && (
+    <Image
+      class="hero"
+      src={hero}
+      alt=""
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 64rem) 40rem, 100vw"
+    />
+  )}
+
+  <form class="steps" data-identify hidden>
+    <fieldset class="step">
+      <legend class="step-title">{t('identify.step1')}</legend>
+      <div class="foliage-options">
+        {step1.map((o) => {
+          const img = step1Image(o);
+          return (
+            <label class="foliage-option">
+              <input type="radio" name="foliage" value={o} />
+              {img && (
+                <Image
+                  class="foliage-img"
+                  src={img}
+                  alt=""
+                  widths={[240, 360, 480]}
+                  sizes="(min-width: 48rem) 14rem, 45vw"
+                />
+              )}
+              <span class="option-name">{step1Name(o)}</span>
+              <span class="option-hint">{step1Hint(o)}</span>
+            </label>
+          );
+        })}
+      </div>
+      <label class="pill">
+        <input type="radio" name="foliage" value="" checked />
+        {t('identify.unsure')}
+      </label>
+      <p class="hint">{t('identify.step1Hint')}</p>
+    </fieldset>
+
+    <div class="step">
+      <h2 class="step-title">{t('identify.step2')}</h2>
+      <p class="hint">{t('identify.step2Hint')}</p>
+      <div class="questions">
+        {questions.map((q) => (
+          <fieldset class="question">
+            <legend>{t(q.label)}</legend>
+            {'help' in q && <p class="hint">{t(q.help)}</p>}
+            <div class="choices">
+              <label class="choice unsure">
+                <input type="radio" name={q.name} value="" checked />
+                <span class="choice-name">{t('identify.unsure')}</span>
+              </label>
+              {q.values.map((v) => (
+                <label class="choice">
+                  <input type="radio" name={q.name} value={v} />
+                  {q.glyph && <LeafGlyph name={`${q.name}-${v}`} />}
+                  <span class="choice-name">{label(q.name, v)}</span>
+                  {q.glyph && (
+                    <span class="choice-hint">{t(`leaf.${q.name}.${v}Hint` as MessageKey)}</span>
+                  )}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <fieldset class="question">
+          <legend>{t('identify.qMarks')}</legend>
+          <p class="hint">{t('identify.qMarksHint')}</p>
+          <div class="marks">
+            {marks.map((m) => (
+              <label class="pill">
+                <input type="checkbox" name="marks" value={m} />
+                {t(`mark.${m}` as MessageKey)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <button type="reset" class="reset">
+        {t('identify.reset')}
+      </button>
+    </div>
+  </form>
+
+  <section class="step results" aria-labelledby="identify-results">
+    <h2 class="step-title" id="identify-results">
+      {t('identify.step3')}
+      <span class="count" data-count aria-live="polite"></span>
+    </h2>
+    <noscript>
+      <p class="hint">{t('identify.noscript')}</p>
+    </noscript>
+    <p class="hint">{t('identify.caveat')}</p>
+    <p class="empty" data-empty hidden>
+      {t('identify.none')} <a href={pageUrl(locale, 'species')}>{t('species.title')}</a>
+    </p>
+
+    {groups.map((g) => (
+      <section class="group" data-group>
+        <h3>{t(`foliage.${g.foliage}` as MessageKey)}</h3>
+        <ul class="cards">
+          {g.items.map(({ species, slug }) => {
+            const d = species.data;
+            const img = botanyPlate(d.key) ?? speciesImage(d.key);
+            const url = speciesUrl(locale, slug);
+            return (
+              <li
+                data-foliage={d.foliage}
+                data-type={d.leaf.type.join(' ')}
+                data-arrangement={d.leaf.arrangement.join(' ')}
+                data-size={d.leaf.size.join(' ')}
+                data-margin={d.leaf.margin.join(' ')}
+                data-marks={d.marks.join(' ')}
+              >
+                <article class="card">
+                  <a class="card-link" href={url}>
+                    {img ? (
+                      <Image
+                        class="thumb"
+                        src={img}
+                        alt=""
+                        widths={[280, 420, 560]}
+                        sizes="(min-width: 64rem) 18rem, 90vw"
+                      />
+                    ) : (
+                      <span class="thumb placeholder" aria-hidden="true">
+                        <Logo size={56} />
+                      </span>
+                    )}
+                    <span class="name">{d.commonName}</span>
+                    <em class="muted">{d.scientificName}</em>
+                  </a>
+                  <p class="how">{howToTell(d.key, locale)}</p>
+                  <dl class="traits">
+                    <div>
+                      <dt>{t('identify.leaf')}</dt>
+                      <dd>
+                        {[
+                          traits(d.leaf.type, 'type'),
+                          traits(d.leaf.arrangement, 'arrangement'),
+                          traits(d.leaf.size, 'size'),
+                          traits(d.leaf.margin, 'margin'),
+                        ].join(' · ')}
+                      </dd>
+                    </div>
+                    {d.marks.length > 0 && (
+                      <div>
+                        <dt>{t('identify.marks')}</dt>
+                        <dd>{d.marks.map((m) => t(`mark.${m}` as MessageKey)).join(', ')}</dd>
+                      </div>
+                    )}
+                  </dl>
+                  {d.lookalikes.length > 0 && (
+                    <details class="lookalikes">
+                      <summary>
+                        {t('identify.lookalikes')}{' '}
+                        {d.lookalikes
+                          .map((k) => byKey.get(k)?.name)
+                          .filter(Boolean)
+                          .join(', ')}
+                      </summary>
+                      <ul>
+                        {d.lookalikes.map((k) => {
+                          const other = byKey.get(k);
+                          return (
+                            other && (
+                              <li>
+                                <a href={other.url}>{other.name}</a>:{' '}
+                                {lookalikeText(d.key, k, locale)}
+                              </li>
+                            )
+                          );
+                        })}
+                      </ul>
+                    </details>
+                  )}
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </section>
+</div>
+
+<script define:vars={{ one: t('identify.matchesOne'), many: t('identify.matchesMany') }}>
+  const form = document.querySelector('[data-identify]');
+  const items = document.querySelectorAll('.results .cards > li');
+  const groups = document.querySelectorAll('[data-group]');
+  const count = document.querySelector('[data-count]');
+  const empty = document.querySelector('[data-empty]');
+  const fields = ['type', 'arrangement', 'size', 'margin'];
+
+  function apply() {
+    if (!form) return;
+    const value = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value ?? '';
+    const foliage = value('foliage');
+    const wanted = Object.fromEntries(fields.map((f) => [f, value(f)]));
+    const marks = [...form.querySelectorAll('input[name="marks"]:checked')].map((i) => i.value);
+    if (foliage === 'succulent' && !marks.includes('succulent')) marks.push('succulent');
+    const list = (li, f) => (li.dataset[f] ?? '').split(' ').filter(Boolean);
+    let visible = 0;
+    items.forEach((li) => {
+      const show =
+        (!foliage || foliage === 'succulent' || li.dataset.foliage === foliage) &&
+        fields.every((f) => !wanted[f] || list(li, f).includes(wanted[f])) &&
+        marks.every((m) => list(li, 'marks').includes(m));
+      li.hidden = !show;
+      if (show) visible++;
+    });
+    groups.forEach((g) => {
+      g.hidden = !g.querySelector('.cards > li:not([hidden])');
+    });
+    if (count) count.textContent = `· ${visible} ${visible === 1 ? one : many}`;
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  if (form) form.hidden = false;
+  form?.addEventListener('change', apply);
+  form?.addEventListener('reset', () => setTimeout(apply));
+  apply();
+</script>
+
+<style>
+  .identify {
+    padding-bottom: 3rem;
+  }
+  .hero {
+    width: 100%;
+    max-width: 40rem;
+    height: auto;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+  }
+  .step {
+    border: 0;
+    padding: 0;
+    margin: 0 0 2.5rem;
+  }
+  .step-title {
+    font-family: var(--font-heading, inherit);
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+  }
+  .count {
+    margin-left: 0.35rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+  .hint {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+  }
+  input[type='radio'],
+  input[type='checkbox'] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  label:has(input:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .foliage-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.5rem, 2vw, 1.25rem);
+  }
+  @media (max-width: 40rem) {
+    .foliage-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .foliage-option,
+  .choice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.5rem 0.5rem 0.75rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .foliage-option:hover,
+  .choice:hover {
+    border-color: var(--line);
+  }
+  .foliage-option:has(input:checked),
+  .choice:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--surface);
+  }
+  .foliage-option :global(.foliage-img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-control);
+    margin-bottom: 0.5rem;
+  }
+  .option-name,
+  .choice-name {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .option-hint,
+  .choice-hint {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  .pill {
+    display: inline-block;
+    margin: 0.75rem 0.4rem 0 0;
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .pill:has(input:checked) {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .questions {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .question {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem 1rem;
+    margin: 0;
+    background: var(--bg);
+  }
+  .question legend {
+    font-weight: 600;
+    padding: 0 0.35rem;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+    gap: 0.5rem;
+  }
+  .choice {
+    border-color: var(--line);
+    border-width: 1px;
+    align-items: flex-start;
+  }
+  .choice :global(.leaf-glyph) {
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+  .choice.unsure {
+    justify-content: center;
+  }
+  .reset {
+    margin-top: 1rem;
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .reset:hover {
+    border-color: var(--primary);
+  }
+  .group h3 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.75rem;
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 0.75rem 0.85rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+  }
+  .card-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .card-link:hover .name {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  .card :global(.thumb) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-control);
+    margin-bottom: 0.5rem;
+  }
+  .placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--surface-muted);
+    color: var(--line);
+  }
+  .name {
+    font-weight: 600;
+    font-size: 1.08rem;
+  }
+  .how {
+    margin: 0;
+    line-height: 1.45;
+  }
+  .traits {
+    margin: 0;
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .traits dt {
+    display: inline;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .traits dt::after {
+    content: ': ';
+  }
+  .traits dd {
+    display: inline;
+    margin: 0;
+  }
+  .lookalikes {
+    font-size: 0.82rem;
+    margin-top: auto;
+  }
+  .lookalikes summary {
+    cursor: pointer;
+    color: var(--link);
+  }
+  .lookalikes ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .empty {
+    padding: 1rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+  }
+</style>

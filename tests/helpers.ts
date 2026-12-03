@@ -3,7 +3,13 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 
 export const root = join(import.meta.dirname, '..');
-export const collections = ['lessons', 'pages', 'species'] as const;
+export const collections = [
+  'lessons',
+  'pages',
+  'species',
+  // projetos
+  'projects',
+] as const;
 
 export interface ContentFile {
   collection: string;

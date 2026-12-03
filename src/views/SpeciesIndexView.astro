@@ -6,6 +6,8 @@ import { getSpecies } from '../lib/content';
 import { speciesImage } from '../lib/speciesImages';
 import Logo from '../components/Logo.astro';
 import { speciesUrl } from '../i18n/routes';
+// identificador
+import { pageUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
 
 interface Props {
@@ -26,6 +28,10 @@ const standIn: Record<Foliage, string> = {
   <header class="page-header">
     <h1>{t('species.title')}</h1>
     <p>{t('species.intro')}</p>
+    {/* identificador */}
+    <p class="identify-link">
+      <a href={pageUrl(locale, 'identify')}>{t('identify.cta')}</a>
+    </p>
   </header>
 
   <form class="filters" data-species-filters>
@@ -295,5 +301,10 @@ const standIn: Record<Foliage, string> = {
     font-size: 0.8rem;
     color: var(--primary);
     margin-top: 0.3rem;
+  }
+  /* identificador */
+  .identify-link {
+    margin-top: 0.75rem;
+    font-size: 1rem;
   }
 </style>

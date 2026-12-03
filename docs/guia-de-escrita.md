@@ -136,3 +136,40 @@ source ~/.nvm/nvm.sh && nvm use 26 && npx vitest run
 ```
 
 Os testes falham se faltar um idioma, se uma `<Ref>` apontar para obra inexistente ou se os dados factuais diferirem.
+
+## Formato de um diário de projeto
+
+Arquivo: `src/content/projects/<idioma>/<slug>.mdx`. São projetos-modelo: a página já mostra o aviso de exemplo
+didático, mas o texto também não deve fingir que a árvore existe ("este projeto acompanha…", não "comprei").
+
+```mdx
+---
+key: juniper-from-nursery # em inglês, igual nos três idiomas
+title: Junípero de viveiro
+description: Uma frase com o ponto de partida, o resultado e o prazo.
+species: juniper # key da ficha
+zone: highland # clima em que o exemplo se passa
+stages: # 5 a 8 etapas, em ordem; o ano começa na primavera (setembro)
+  - year: 1
+    season: spring # spring | summer | autumn | winter (hemisfério sul)
+    title: Escolha da muda
+    lessons: [nursery-to-prebonsai] # keys das lições da técnica
+    images: [IMG-110, IMG-111] # ilustrações em src/assets/generated/, com prompt em docs/prompts-de-imagem.md
+sources: [] # obras citadas, na ordem em que aparecem
+updated: 2026-12-02
+social: … # igual ao da lição
+---
+
+Introdução: a árvore, o clima, por que esta espécie.
+
+<Stage n={1} of={frontmatter}>
+O que se fez nesta etapa, quando e por quê, com `<Ref>` para técnica e prazo.
+</Stage>
+
+## Para levar deste projeto (en: "Key takeaways"; es: "Para llevarte de este proyecto")
+```
+
+- Cada etapa do frontmatter tem um `<Stage n={…}>` no corpo, na mesma ordem. Ano, estação, lições e imagens são
+  iguais nas três línguas; os testes conferem.
+- Prazos e técnicas coerentes com as lições e a ficha da espécie, e com a zona do projeto.
+- Prompts das imagens de um mesmo projeto repetem a descrição da árvore, para ela parecer a mesma em todas as etapas.

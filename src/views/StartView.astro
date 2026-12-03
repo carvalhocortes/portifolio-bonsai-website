@@ -17,7 +17,13 @@ const t = useTranslations(locale);
 
 /** Primeiras lições por experiência (chaves das lições). */
 const firstLessons = {
-  none: ['what-is-bonsai', 'choosing-species', 'light-and-placement', 'watering'],
+  none: [
+    'what-is-bonsai',
+    'choosing-species',
+    'buying-a-bonsai',
+    'light-and-placement',
+    'watering',
+  ],
   have: ['first-weeks', 'watering', 'light-and-placement', 'soil'],
   practice: ['maintenance-pruning', 'wiring', 'repotting', 'nursery-to-prebonsai'],
 } as const;
@@ -57,6 +63,10 @@ const data = {
   <header class="page-header">
     <h1>{t('start.title')}</h1>
     <p>{t('start.intro')}</p>
+    {/* identificador */}
+    <p class="identify-link">
+      <a href={pageUrl(locale, 'identify')}>{t('identify.cta')}</a>
+    </p>
   </header>
 
   <form class="start" data-start>
@@ -98,6 +108,11 @@ const data = {
   <noscript>
     <p>{t('start.noscript')}</p>
   </noscript>
+
+  {/* locais */}
+  <p class="places-link">
+    <a href={pageUrl(locale, 'places')}>{t('start.places')}</a>
+  </p>
 </div>
 
 <script type="application/json" id="start-data" set:html={JSON.stringify(data)} />
@@ -259,5 +274,10 @@ const data = {
     font-size: 0.8rem;
     color: var(--primary);
     margin-top: 0.25rem;
+  }
+  /* identificador */
+  .identify-link {
+    margin-top: 0.75rem;
+    font-size: 1rem;
   }
 </style>

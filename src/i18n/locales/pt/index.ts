@@ -3,6 +3,8 @@ import styles from './styles';
 import sizes from './sizes';
 import calendar from './calendar';
 import sources from './sources';
+import identify from './identify';
+import places from './places';
 
 /**
  * Português (original). As chaves deste arquivo (e dos arquivos ao lado) definem o que todo
@@ -27,6 +29,17 @@ const pt = {
     display: 'como-expor',
     start: 'comece-aqui',
     faq: 'perguntas-frequentes',
+    // artes
+    arts: 'artes-relacionadas',
+    suiseki: 'artes-relacionadas/suiseki',
+    kusamono: 'artes-relacionadas/kusamono',
+    kokedama: 'artes-relacionadas/kokedama',
+    // locais
+    places: 'perto-de-voce',
+    // identificador
+    identify: 'identificar',
+    // projetos
+    projects: 'projetos',
   },
   messages: {
     'site.name': 'Nebari',
@@ -64,6 +77,9 @@ const pt = {
       'Obras consultadas para escrever o site. Os textos são nossos: quando uma ideia vem de uma obra, ela é citada no ponto em que aparece. Nenhuma obra é disponibilizada para download.',
     'references.availableAt': 'Disponível em:',
     'references.page': 'p.',
+    'references.photos': 'Fotos',
+    'references.photosIntro':
+      'Autores e sites das fotos de exemplares e detalhes das espécies que aparecem nas fichas, com as licenças. Na ficha, a legenda traz o autor, que leva para cá, e o link da foto original.',
     'quote.translation': 'Tradução nossa',
     'figure.source': 'Fonte',
     'figure.enlarge': 'Ampliar imagem',
@@ -96,7 +112,6 @@ const pt = {
     'species.bookPhoto': 'Foto publicada em',
     'species.specimens': 'Exemplares em coleções',
     'species.photoBy': 'Foto',
-    'species.withPermission': 'usada com permissão',
     'species.synonyms': 'Sinônimos',
     'species.light': 'Luz',
     'species.difficulty': 'Dificuldade',
@@ -250,12 +265,141 @@ const pt = {
       'Responda duas perguntas e receba as espécies certas para o seu clima e as primeiras lições.',
     'path.lessonsCount': 'lições',
     'path.startLevel': 'Começar pelo nível',
+    // locais
+    'places.title': 'Bonsai perto de você',
+    'places.intro':
+      'Associações, clubes, viveiros, lojas e escolas de bonsai no Brasil, por estado. A lista está em ordem alfabética, sem ranking e sem nada pago: cada lugar foi conferido no site ou perfil oficial na data indicada.',
+    'places.filterState': 'Estado',
+    'places.allStates': 'Todos os estados',
+    'places.filterKind': 'Tipo',
+    'places.allKinds': 'Todos os tipos',
+    'places.empty': 'Nenhum lugar com esses filtros. Tente outro estado ou tipo.',
+    'places.kind.association': 'Associação',
+    'places.kind.club': 'Clube',
+    'places.kind.nursery': 'Viveiro',
+    'places.kind.shop': 'Loja',
+    'places.kind.school': 'Escola ou curso',
+    'places.meetings': 'Encontros',
+    'places.checked': 'Conferido em',
+    'places.website': 'Site',
+    'places.email': 'E-mail',
+    'places.before':
+      'Antes de ir, confirme horários e endereço no site ou perfil do lugar: a lista mostra só o que cada um publica.',
+    'places.policy': 'Como um lugar entra na lista',
+    'places.askTitle': 'Peça uma inclusão ou correção',
+    'places.askIntro':
+      'Conhece um clube, associação, viveiro ou loja especializada que falta aqui, ou viu um dado errado? Mande o nome, a cidade e o site ou Instagram oficial. A inclusão segue a política da página Sobre.',
+    'places.askSubject': 'inclusão ou correção em Perto de você',
+    'start.places':
+      'Quer aprender com outras pessoas? Veja clubes, associações e viveiros perto de você.',
+    // inspiracao
+    'inspiration.title': 'Inspiração',
+    'inspiration.style': 'Estilo',
+    'inspiration.size': 'Tamanho',
+    'inspiration.progressions': 'A mesma árvore ao longo dos anos',
+    'inspiration.progressionsIntro':
+      'Fotos da mesma árvore em anos diferentes mostram como o desenho amadurece com poda, aramação e tempo.',
+    'inspiration.details': 'A espécie fora do vaso',
+    'inspiration.detailsIntro':
+      'Flores, folhas, brotos e árvores adultas ajudam a reconhecer a espécie e a entender o que o bonsai imita.',
+    // identificador
+    'identify.title': 'Que árvore é esta?',
+    'identify.intro':
+      'Ganhou um bonsai sem nome? Responda o que você vê nas folhas e nos galhos. Aparecem as espécies do site que combinam, com o que diferencia cada uma.',
+    'identify.step1': '1. Como é a folhagem?',
+    'identify.step1Hint':
+      'Não sabe se a árvore perde as folhas? Escolha "Não sei" e siga para os detalhes.',
+    'identify.step2': '2. Olhe uma folha de perto',
+    'identify.step2Hint': 'Responda só o que tiver certeza: todas as perguntas são opcionais.',
+    'identify.step3': '3. Espécies que combinam',
+    'identify.unsure': 'Não sei',
+    'identify.succulent': 'Suculentas',
+    'identify.succulentHint': 'Folhas ou tronco grossos e carnudos, que guardam água',
+    'identify.qType': 'Tipo de folha',
+    'identify.qArrangement': 'Como as folhas saem do galho',
+    'identify.qSize': 'Tamanho da folha',
+    'identify.qSizeHint':
+      'Nas folhas compostas, meça um folíolo. Em bonsai as folhas costumam ser menores que na árvore do campo.',
+    'identify.qMargin': 'Borda da folha',
+    'identify.qMarks': 'Sinais marcantes',
+    'identify.qMarksHint': 'Marque só o que você vê na sua árvore.',
+    'leaf.type.simple': 'Simples',
+    'leaf.type.simpleHint': 'Uma lâmina em cada cabo',
+    'leaf.type.compound': 'Composta',
+    'leaf.type.compoundHint': 'Vários folíolos no mesmo cabo',
+    'leaf.type.needle': 'Agulha',
+    'leaf.type.needleHint': 'Fina e comprida, como a do pinheiro',
+    'leaf.type.scale': 'Escama',
+    'leaf.type.scaleHint': 'Miúda e colada ao raminho',
+    'leaf.arrangement.alternate': 'Alternadas',
+    'leaf.arrangement.alternateHint': 'Uma de cada vez, em lados alternados',
+    'leaf.arrangement.opposite': 'Opostas',
+    'leaf.arrangement.oppositeHint': 'Aos pares, uma de frente para a outra',
+    'leaf.arrangement.whorled': 'Em roda',
+    'leaf.arrangement.whorledHint': 'Três ou mais no mesmo ponto do galho',
+    'leaf.arrangement.clustered': 'Em tufos',
+    'leaf.arrangement.clusteredHint': 'Em tufos, feixes ou juntas na ponta dos ramos',
+    'leaf.size.tiny': 'Menos de 1 cm',
+    'leaf.size.small': '1 a 3 cm',
+    'leaf.size.medium': '3 a 7 cm',
+    'leaf.size.large': 'Mais de 7 cm',
+    'leaf.margin.entire': 'Lisa',
+    'leaf.margin.entireHint': 'Sem dentes nem recortes',
+    'leaf.margin.toothed': 'Serrilhada',
+    'leaf.margin.toothedHint': 'Com dentinhos, como uma serra',
+    'leaf.margin.lobed': 'Lobada',
+    'leaf.margin.lobedHint': 'Recortada em lobos, como uma mão',
+    'mark.flowers': 'Flores vistosas',
+    'mark.fruit': 'Frutos',
+    'mark.aerialRoots': 'Raízes aéreas',
+    'mark.thorns': 'Espinhos',
+    'mark.latex': 'Seiva leitosa no corte',
+    'mark.peelingBark': 'Casca que se solta',
+    'mark.aromatic': 'Folha com cheiro ao amassar',
+    'mark.succulent': 'Folha ou tronco carnudo',
+    'identify.matchesOne': 'espécie combina',
+    'identify.matchesMany': 'espécies combinam',
+    'identify.none':
+      'Nenhuma espécie do site combina com essas respostas. Desmarque um detalhe ou veja a lista de espécies.',
+    'identify.reset': 'Limpar respostas',
+    'identify.leaf': 'Folha',
+    'identify.marks': 'Sinais',
+    'identify.lookalikes': 'Não confunda com',
+    'identify.noscript':
+      'Sem JavaScript, a lista abaixo funciona como uma chave impressa: as espécies estão agrupadas pela folhagem, com os traços de cada uma.',
+    'identify.cta': 'Não sabe que árvore é a sua? Use o identificador.',
+    'identify.caveat':
+      'O identificador só conhece as espécies que têm ficha no site. Na dúvida, compare com as fotos da ficha e pergunte a quem vendeu a árvore.',
+    // projetos
+    'projects.title': 'Diários de projeto',
+    'projects.intro':
+      'Uma árvore acompanhada da matéria-prima até a forma inicial, etapa por etapa, com o que foi feito, quando e por quê. Cada etapa leva à lição da técnica usada.',
+    'projects.exampleTitle': 'Projeto-modelo',
+    'projects.exampleText':
+      'Este é um exemplo didático, não uma árvore real acompanhada. As etapas e os prazos mostram um caminho típico para o clima indicado, montado a partir das fontes citadas; as ilustrações imaginam a mesma árvore em cada fase. A sua árvore vai ter outro ritmo: observe-a.',
+    'projects.timeline': 'Linha do tempo',
+    'projects.year': 'Ano',
+    'projects.stage': 'Etapa',
+    'projects.stages': 'etapas',
+    'projects.years': 'anos',
+    'projects.species': 'Espécie',
+    'projects.zone': 'Clima do exemplo',
+    'projects.duration': 'Duração',
+    'projects.stageLessons': 'Para aprender a técnica',
+    'projects.forSpecies': 'Projetos-modelo com esta espécie',
+    'projects.all': 'Ver todos os diários de projeto',
+    'projects.illustrationNote':
+      'Ilustrações geradas para o site, imaginando a mesma árvore em cada etapa.',
+    'projects.pathCta':
+      'Quer ver as técnicas aplicadas numa árvore só, do começo ao fim? Veja os diários de projeto.',
   },
   glossary,
   styles,
   sizes,
   calendar,
   sources,
+  identify,
+  places,
 };
 
 export default pt;

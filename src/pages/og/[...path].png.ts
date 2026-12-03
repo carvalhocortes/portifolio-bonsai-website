@@ -7,6 +7,9 @@ import { ogCard } from '../../lib/cards';
 import { localeCodes, messages, type Locale, type MessageKey } from '../../i18n';
 import { pageSlugs, pageUrl, lessonUrl, speciesUrl, type Page } from '../../i18n/routes';
 import { getLessons, getSpecies, getContentPage } from '../../lib/content';
+// projetos
+import { getProjects } from '../../lib/projects';
+import { projectUrl } from '../../i18n/routes';
 
 type Card = {
   eyebrow?: string;
@@ -20,6 +23,7 @@ const keyOf = (url: string) => url.replace(/^\/|\/$/g, '') || 'index';
 export const getStaticPaths = (async () => {
   const paths: { params: { path: string }; props: Card }[] = [];
   const textPages: Page[] = ['about', 'zones', 'problems', 'display', 'faq'];
+  textPages.push('arts', 'suiseki', 'kusamono', 'kokedama'); // artes
   const titleKeys: Partial<Record<Page, MessageKey>> = {
     path: 'path.title',
     references: 'references.title',
@@ -30,6 +34,12 @@ export const getStaticPaths = (async () => {
     calendar: 'calendar.title',
     search: 'search.title',
     start: 'start.title',
+    // locais
+    places: 'places.title',
+    // identificador
+    identify: 'identify.title',
+    // projetos
+    projects: 'projects.title',
   };
   for (const locale of localeCodes) {
     const t = (k: MessageKey) => messages[locale as Locale][k];
@@ -59,6 +69,17 @@ export const getStaticPaths = (async () => {
           eyebrow: `${t('species.title')} · ${species.data.scientificName}`,
           title: species.data.commonName,
           description: species.data.description,
+        },
+      });
+    }
+    // projetos
+    for (const { project, slug } of await getProjects(locale)) {
+      paths.push({
+        params: { path: keyOf(projectUrl(locale, slug)) },
+        props: {
+          eyebrow: `${t('projects.title')} · ${t('projects.exampleTitle')}`,
+          title: project.data.title,
+          description: project.data.description,
         },
       });
     }
