@@ -331,4 +331,27 @@ Arquivo: `IMG-090.jpg`
 
 ```
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A quiet bonsai exhibition gallery seen from the front: a long low wooden display bench with four bonsai of different species spaced apart, from left to right a Japanese black pine in informal upright style with layered needle pads, a satsuki azalea covered in white and pink flowers, a jaboticaba with a smooth mottled trunk and dark purple fruits on the trunk, and a small-leaved Chinese elm forest planting in a shallow oval tray. Each tree sits on its own small stand, in real bonsai pots with solid side walls and feet, soil covered with moss. On the plain pale wall behind, three simple empty wooden frames hang at different heights, suggesting a photo gallery, with no pictures, words or labels inside them. No people. Soft daylight. Landscape 3:2 aspect ratio.
+## Identificador de árvore (IMG-070 a IMG-079)
+
+Página `/identificar/` (view `src/views/IdentifyView.astro`). Cada imagem aparece sozinha na página quando o arquivo
+existir em `src/assets/generated/`. Os três primeiros cartões do passo 1 (decíduas, perenes de folhas largas e coníferas)
+reaproveitam as ilustrações das categorias da lista de espécies, em
+[prompts-folha-flor-fruto.md](prompts-folha-flor-fruto.md); os cartões de resultado usam a prancha de folha, flor e fruto
+de cada espécie, do mesmo arquivo. Enquanto nada disso existir, a página mostra o retrato da espécie. Usados até aqui:
+IMG-070 e IMG-071; IMG-072 a IMG-079 ficam livres para o identificador.
+
+### IMG-070 · Cartão "Suculentas" do passo 1 · 4:3
+
+Arquivo: `IMG-070.jpg`. Enquanto não existir, o cartão mostra o retrato da planta-jade.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Two cut sprigs of succulent plants overlapping slightly: a short thick sprig of jade plant (Crassula ovata) with plump, glossy, oval grey-green leaves in opposite pairs, a few with thin red edges, and beside it a slender reddish-brown stem of elephant bush (Portulacaria afra) with small round fleshy bright green leaves in opposite pairs, centred and isolated on the plain paper background, with generous empty margin and only a soft contact shadow, drawn in the manner of a classic herbarium specimen. No pot, no tree, no hand, no scenery. Landscape 4:3 aspect ratio.
+```
+
+### IMG-071 · Topo da página: comparando a folha · 3:2
+
+Arquivo: `IMG-071.jpg`. Enquanto não existir, a página abre direto no passo 1.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A small unnamed broadleaf bonsai in informal upright style, in a plain unglazed brown oval pot, on the left; on the right an adult hand, light linen shirt cuff visible, holds a single detached leaf up to a round hand lens, the leaf's toothed edge and veins clearly visible and enlarged inside the lens. Next to the pot lie three more detached leaves for comparison on the paper: a smooth oval leaf, a deeply lobed maple-like leaf and a compound leaf with small paired leaflets. No face, no rings, no book, no labels. Plain paper background, soft shadows, no table, no scenery. Landscape 3:2 aspect ratio.
 ```
