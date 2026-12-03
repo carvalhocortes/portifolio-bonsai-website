@@ -36,3 +36,9 @@ export function lessonUrl(locale: Locale, slug: string): string {
 export function speciesUrl(locale: Locale, slug: string): string {
   return buildPath(locale, `${pageSlugs.species[locale]}/${slug}`);
 }
+
+// inspiracao
+/** Galeria de inspiração de uma espécie: /inspiracao/<slug-da-ficha>/, /en/inspiration/<slug>/ … */
+export function inspirationUrl(locale: Locale, slug: string): string {
+  return buildPath(locale, `${pageSlugs.inspiration[locale]}/${slug}`);
+}

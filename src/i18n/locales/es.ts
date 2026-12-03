@@ -27,6 +27,8 @@ const es: LocaleDefinition = {
     kokedama: 'artes-afines/kokedama',
     // locais
     places: 'bonsai-en-brasil',
+    // inspiracao
+    inspiration: 'inspiracion',
   },
   messages: {
     'site.name': 'Nebari',
@@ -279,6 +281,28 @@ const es: LocaleDefinition = {
     'places.askSubject': 'inclusión o corrección en Bonsái en Brasil',
     'start.places':
       '¿Quieres aprender con otras personas? Mira clubes, asociaciones y viveros en Brasil.',
+    // inspiracao
+    'nav.inspiration': 'Inspiración',
+    'inspiration.title': 'Inspiración',
+    'inspiration.intro':
+      'Bonsáis de colecciones y exposiciones, separados por especie. Elige una especie para ver sus fotos, con el crédito de cada autor.',
+    'inspiration.photo': 'foto',
+    'inspiration.photos': 'fotos',
+    'inspiration.empty': 'Ninguna especie con fotos con estos filtros.',
+    'inspiration.speciesIntro':
+      'Ejemplares fotografiados en colecciones, museos y exposiciones. Toca una foto para ampliarla. El estilo y la colección aparecen cuando se pueden afirmar.',
+    'inspiration.style': 'Estilo',
+    'inspiration.size': 'Tamaño',
+    'inspiration.progressions': 'El mismo árbol a lo largo de los años',
+    'inspiration.progressionsIntro':
+      'Las fotos del mismo árbol en años distintos muestran cómo madura el diseño con poda, alambrado y tiempo.',
+    'inspiration.next': 'Sigue por aquí',
+    'inspiration.seeSpecies': 'Ficha de cultivo',
+    'inspiration.seeStyles': 'Los estilos clásicos',
+    'inspiration.seePhoto': 'Ver la foto de inspiración',
+    'inspiration.seePhotos': 'Ver las {n} fotos de inspiración',
+    'inspiration.imageAlt':
+      'Ilustración de una galería con bonsáis de varias especies sobre mesas de exposición, con cuadros de fotos en la pared.',
   },
 };
 

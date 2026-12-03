@@ -27,6 +27,8 @@ const en: LocaleDefinition = {
     kokedama: 'related-arts/kokedama',
     // locais
     places: 'bonsai-in-brazil',
+    // inspiracao
+    inspiration: 'inspiration',
   },
   messages: {
     'site.name': 'Nebari',
@@ -278,6 +280,28 @@ const en: LocaleDefinition = {
     'places.askSubject': 'addition or correction to Bonsai in Brazil',
     'start.places':
       'Want to learn with other people? See clubs, associations and nurseries in Brazil.',
+    // inspiracao
+    'nav.inspiration': 'Inspiration',
+    'inspiration.title': 'Inspiration',
+    'inspiration.intro':
+      'Bonsai from collections and exhibitions, grouped by species. Choose a species to see its photos, each credited to its author.',
+    'inspiration.photo': 'photo',
+    'inspiration.photos': 'photos',
+    'inspiration.empty': 'No species with photos for these filters.',
+    'inspiration.speciesIntro':
+      'Trees photographed in collections, museums and exhibitions. Tap a photo to enlarge it. Style and collection are shown when they can be stated with confidence.',
+    'inspiration.style': 'Style',
+    'inspiration.size': 'Size',
+    'inspiration.progressions': 'The same tree over the years',
+    'inspiration.progressionsIntro':
+      'Photos of the same tree in different years show how the design matures with pruning, wiring and time.',
+    'inspiration.next': 'Keep going',
+    'inspiration.seeSpecies': 'Care sheet',
+    'inspiration.seeStyles': 'The classic styles',
+    'inspiration.seePhoto': 'See the inspiration photo',
+    'inspiration.seePhotos': 'See the {n} inspiration photos',
+    'inspiration.imageAlt':
+      'Illustration of a gallery with bonsai of several species on display tables, with framed photos on the wall.',
   },
 };
 

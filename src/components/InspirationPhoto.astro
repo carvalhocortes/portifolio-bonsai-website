@@ -1,0 +1,113 @@
+---
+/**
+ * Uma foto da galeria de inspiração: imagem ampliável (Lightbox) e legenda com estilo, tamanho,
+ * coleção e ano quando conhecidos, mais o crédito e a licença (ou a autorização do dono).
+ */
+import { Image } from 'astro:assets';
+import { styles } from '../lib/styles';
+import { sizes } from '../lib/sizes';
+import type { WebPhoto } from '../lib/webPhotos';
+import { pageUrl } from '../i18n/routes';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  photo: WebPhoto;
+  alt: string;
+  /** Mostra o ano em destaque (nas progressões). */
+  showYear?: boolean;
+}
+const { locale, photo: p, alt, showYear = false } = Astro.props;
+const t = useTranslations(locale);
+const style = p.style ? styles[p.style][locale].name : undefined;
+const size = p.size ? sizes[p.size][locale].name : undefined;
+const where = [p.collection, showYear ? undefined : p.year].filter(Boolean).join(', ');
+---
+
+<figure class="photo">
+  {showYear && p.year && <p class="year">{p.year}</p>}
+  <Image
+    src={p.image}
+    alt={style ? `${alt}, ${style}` : alt}
+    widths={[360, 720, 1200]}
+    sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw"
+    data-zoom
+  />
+  <figcaption>
+    {(style || size) && (
+      <span class="tags">
+        {style && (
+          <>
+            {t('inspiration.style')}:{' '}
+            <a href={`${pageUrl(locale, 'styles')}#${p.style}`}>{style}</a>
+          </>
+        )}
+        {style && size && ' · '}
+        {size && (
+          <>
+            {t('inspiration.size')}: <a href={`${pageUrl(locale, 'sizes')}#${p.size}`}>{size}</a>
+          </>
+        )}
+      </span>
+    )}
+    {where && <span>{where}</span>}
+    <span>
+      {t('species.photoBy')}: {p.author}
+      {p.license ? (
+        <>
+          ,{' '}
+          {p.licenseUrl ? (
+            <a href={p.licenseUrl} rel="license noopener" target="_blank">
+              {p.license}
+            </a>
+          ) : (
+            p.license
+          )}
+        </>
+      ) : (
+        <>, {t('species.withPermission')}</>
+      )}
+      {' · '}
+      <a href={p.url} rel="noopener" target="_blank">
+        {p.source}
+      </a>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .photo {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    border-radius: var(--radius);
+    background: var(--surface-muted);
+  }
+  .year {
+    margin: 0;
+    font-weight: 650;
+    font-size: 1.05rem;
+    color: var(--primary);
+  }
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+  .tags {
+    color: var(--text);
+    font-weight: 500;
+  }
+</style>

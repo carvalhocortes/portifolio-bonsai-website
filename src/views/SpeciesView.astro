@@ -12,6 +12,7 @@ import Comments from '../components/Comments.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
 import ZoneBadges from '../components/ZoneBadges.astro';
+import InspirationLink from '../components/InspirationLink.astro'; // inspiracao
 import { mdxComponents } from '../components/mdx';
 import type { Species } from '../lib/content';
 import { pageUrl } from '../i18n/routes';
@@ -194,6 +195,8 @@ const bookTitle = !bookSource
           </div>
         </section>
       )}
+      {/* inspiracao */}
+      <InspirationLink locale={locale} species={species} />
       <Comments locale={locale} term={`species:${d.key}`} />
       <AskForm locale={locale} subject={d.commonName} />
     </article>

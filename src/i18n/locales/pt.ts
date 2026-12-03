@@ -25,6 +25,8 @@ const pt = {
     kokedama: 'artes-relacionadas/kokedama',
     // locais
     places: 'perto-de-voce',
+    // inspiracao
+    inspiration: 'inspiracao',
   },
   messages: {
     'site.name': 'Nebari',
@@ -275,6 +277,28 @@ const pt = {
     'places.askSubject': 'inclusão ou correção em Perto de você',
     'start.places':
       'Quer aprender com outras pessoas? Veja clubes, associações e viveiros perto de você.',
+    // inspiracao
+    'nav.inspiration': 'Inspiração',
+    'inspiration.title': 'Inspiração',
+    'inspiration.intro':
+      'Bonsais de coleções e exposições, separados por espécie. Escolha uma espécie para ver as fotos, com o crédito de cada autor.',
+    'inspiration.photo': 'foto',
+    'inspiration.photos': 'fotos',
+    'inspiration.empty': 'Nenhuma espécie com fotos nesses filtros.',
+    'inspiration.speciesIntro':
+      'Exemplares fotografados em coleções, museus e exposições. Toque numa foto para ampliar. Estilo e coleção aparecem quando dá para afirmar.',
+    'inspiration.style': 'Estilo',
+    'inspiration.size': 'Tamanho',
+    'inspiration.progressions': 'A mesma árvore ao longo dos anos',
+    'inspiration.progressionsIntro':
+      'Fotos da mesma árvore em anos diferentes mostram como o desenho amadurece com poda, aramação e tempo.',
+    'inspiration.next': 'Continue daqui',
+    'inspiration.seeSpecies': 'Ficha de cultivo',
+    'inspiration.seeStyles': 'Os estilos clássicos',
+    'inspiration.seePhoto': 'Ver a foto de inspiração',
+    'inspiration.seePhotos': 'Ver as {n} fotos de inspiração',
+    'inspiration.imageAlt':
+      'Ilustração de uma galeria com bonsais de várias espécies em mesas de exposição, com quadros de fotos na parede.',
   },
 };
 

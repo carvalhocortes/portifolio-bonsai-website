@@ -20,6 +20,11 @@ import SearchView from '../views/SearchView.astro';
 import StartView from '../views/StartView.astro';
 // locais
 import PlacesView from '../views/PlacesView.astro';
+// inspiracao
+import InspirationIndexView from '../views/InspirationIndexView.astro';
+import InspirationView from '../views/InspirationView.astro';
+import { inspirationUrl } from '../i18n/routes';
+import { webPhotos } from '../lib/webPhotos';
 import { localeCodes, useTranslations, type Locale, type MessageKey } from '../i18n';
 import { pageSlugs, pageUrl, lessonUrl, speciesUrl, type Page } from '../i18n/routes';
 import {
@@ -39,6 +44,15 @@ type Route =
       kind: 'species';
       locale: Locale;
       species: Species;
+      isFallback: boolean;
+      alternates: Alternates;
+    }
+  // inspiracao: galeria de uma espécie que tem fotos
+  | {
+      kind: 'inspiration';
+      locale: Locale;
+      species: Species;
+      slug: string;
       isFallback: boolean;
       alternates: Alternates;
     };
@@ -95,6 +109,21 @@ export const getStaticPaths = (async () => {
         },
       });
     }
+    // inspiracao
+    for (const { species, slug, isFallback, versions } of await getSpecies(locale)) {
+      if (webPhotos(species.data.key).length === 0) continue;
+      routes.push({
+        params: { path: toParam(inspirationUrl(locale, slug)) },
+        props: {
+          kind: 'inspiration',
+          locale,
+          species,
+          slug,
+          isFallback,
+          alternates: alternatesOf(versions, inspirationUrl),
+        },
+      });
+    }
   }
 
   return routes;
@@ -120,6 +149,8 @@ const titleKeys: Partial<Record<Page, MessageKey>> = {
   start: 'start.title',
   // locais
   places: 'places.title',
+  // inspiracao
+  inspiration: 'inspiration.title',
 };
 
 let title: string | undefined;
@@ -132,6 +163,10 @@ if (route.kind === 'lesson') {
 } else if (route.kind === 'species') {
   title = `${route.species.data.commonName} (${route.species.data.scientificName})`;
   description = route.species.data.description;
+} else if (route.kind === 'inspiration') {
+  // inspiracao
+  title = `${t('inspiration.title')}: ${route.species.data.commonName} (${route.species.data.scientificName})`;
+  description = `${t('inspiration.title')}: ${route.species.data.commonName}. ${t('inspiration.speciesIntro')}`;
 } else if (textPages.includes(route.page)) {
   textPage = await getContentPage(route.page, locale);
   title = textPage.page.data.title;
@@ -162,6 +197,16 @@ const page = route.kind === 'page' ? route.page : undefined;
   {page === 'start' && <StartView locale={locale} />}
   {/* locais */}
   {page === 'places' && <PlacesView locale={locale} />}
+  {/* inspiracao */}
+  {page === 'inspiration' && <InspirationIndexView locale={locale} />}
+  {route.kind === 'inspiration' && (
+    <InspirationView
+      locale={locale}
+      species={route.species}
+      slug={route.slug}
+      isFallback={route.isFallback}
+    />
+  )}
   {textPage && (
     <TextPageView locale={locale} page={textPage.page} isFallback={textPage.isFallback} />
   )}

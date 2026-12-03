@@ -1,0 +1,238 @@
+---
+/**
+ * Inspiração: uma capa por espécie que tem fotos publicáveis, com filtro por zona e por folhagem.
+ * Espécies sem foto não aparecem.
+ */
+import { Image } from 'astro:assets';
+import { foliages, zones } from '../lib/taxonomy';
+import { getSpecies } from '../lib/content';
+import { speciesWithPhotos } from '../lib/webPhotos';
+import { generatedImage } from '../lib/sizes';
+import { inspirationUrl } from '../i18n/routes';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const withPhotos = speciesWithPhotos();
+const list = (await getSpecies(locale)).filter(({ species }) => withPhotos[species.data.key]);
+/** Capa da seção (IMG-090): aparece quando o arquivo existir em src/assets/generated/. */
+const cover = generatedImage('IMG-090');
+---
+
+<div class="container">
+  <header class="page-header">
+    <h1>{t('inspiration.title')}</h1>
+    <p>{t('inspiration.intro')}</p>
+  </header>
+
+  {cover && (
+    <figure class="cover">
+      <Image src={cover} alt={t('inspiration.imageAlt')} width={1200} />
+    </figure>
+  )}
+
+  <form class="filters" data-inspiration-filters>
+    <fieldset class="pills">
+      <legend>{t('species.foliage')}</legend>
+      <label>
+        <input type="radio" name="foliage" value="" checked />
+        {t('species.allFoliage')}
+      </label>
+      {foliages.map((f) => (
+        <label>
+          <input type="radio" name="foliage" value={f} />
+          {t(`foliage.${f}` as MessageKey)}
+        </label>
+      ))}
+    </fieldset>
+    <label>
+      {t('species.filterZone')}
+      <select name="zone">
+        <option value="">{t('species.allZones')}</option>
+        {zones.map((z) => (
+          <option value={z}>{t(`zone.${z}` as MessageKey)}</option>
+        ))}
+      </select>
+    </label>
+  </form>
+
+  <ul class="cards" data-inspiration-list>
+    {list.map(({ species, slug }) => {
+      const d = species.data;
+      const photos = withPhotos[d.key];
+      return (
+        <li data-zones={[...d.zones.good, ...d.zones.careful].join(' ')} data-foliage={d.foliage}>
+          <a href={inspirationUrl(locale, slug)}>
+            <Image
+              class="thumb"
+              src={photos[0].image}
+              alt=""
+              widths={[280, 420, 640]}
+              sizes="(min-width: 64rem) 22vw, 45vw"
+            />
+            <span class="name">{d.commonName}</span>
+            <em class="muted">{d.scientificName}</em>
+            <span class="meta">
+              {photos.length}{' '}
+              {photos.length === 1 ? t('inspiration.photo') : t('inspiration.photos')}
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="muted" data-inspiration-empty hidden>
+    {t('inspiration.empty')}
+  </p>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-inspiration-filters]');
+  const items = document.querySelectorAll<HTMLLIElement>('[data-inspiration-list] li');
+  const empty = document.querySelector<HTMLElement>('[data-inspiration-empty]');
+  /** Mesma chave da lista de espécies: a zona escolhida vale para o site todo. */
+  const KEY = 'nebari:zone';
+
+  function apply() {
+    if (!form) return;
+    const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
+    const foliage =
+      form.querySelector<HTMLInputElement>('input[name="foliage"]:checked')?.value ?? '';
+    try {
+      localStorage.setItem(KEY, zone);
+    } catch {
+      /* sem armazenamento local: o filtro vale só nesta visita */
+    }
+    let visible = 0;
+    items.forEach((li) => {
+      const show =
+        (!zone || (li.dataset.zones ?? '').split(' ').includes(zone)) &&
+        (!foliage || li.dataset.foliage === foliage);
+      li.hidden = !show;
+      if (show) visible++;
+    });
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  if (form) {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(KEY);
+    } catch {
+      /* idem */
+    }
+    if (saved) (form.elements.namedItem('zone') as HTMLSelectElement).value = saved;
+    form.addEventListener('change', apply);
+    apply();
+  }
+</script>
+
+<style>
+  .cover {
+    margin: 0 0 2rem;
+  }
+  .cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .pills legend {
+    float: left;
+    margin-right: 0.5rem;
+    padding: 0;
+  }
+  .pills label {
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .pills label:has(input:checked) {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--surface);
+  }
+  .pills label:has(input:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .pills input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  select {
+    margin-left: 0.5rem;
+    font: inherit;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+  .cards a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    height: 100%;
+    padding: 0.75rem 0.75rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .cards a > :not(:global(.thumb)) {
+    padding-inline: 0.35rem;
+  }
+  .cards a:hover {
+    border-color: var(--primary);
+  }
+  .cards :global(.thumb) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-control);
+    margin-bottom: 0.7rem;
+    background: var(--surface-muted);
+  }
+  .name {
+    font-weight: 600;
+    font-size: 1.08rem;
+  }
+  .meta {
+    font-size: 0.8rem;
+    color: var(--primary);
+    margin-top: 0.3rem;
+  }
+</style>
