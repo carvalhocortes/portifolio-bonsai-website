@@ -1,0 +1,171 @@
+# Clubes, associações, viveiros, lojas e escolas de bonsai no Brasil (página "Perto de você").
+#
+# Regras (política completa na página Sobre):
+# - Só organizações com dados públicos: site, Instagram e e-mail institucional. Nada de celular pessoal.
+#   Professor ou especialista pessoa física só com consentimento por escrito.
+# - Nada pago, nada de ranking. A página ordena por estado e, dentro dele, por nome.
+# - `checked` é a data em que o site ou perfil foi conferido e estava ativo. Item com mais de 12 meses
+#   sem conferência sai da página (o build avisa).
+#
+# Campos: id (kebab-case, termina na UF), name, kind (association | club | nursery | shop | school),
+# state (UF), city, zone (src/lib/taxonomy.ts), url e/ou instagram (sem @), email (opcional),
+# meetings (opcional, com pt/en/es), checked (AAAA-MM-DD).
+
+- id: associacao-uniao-bonsai-rj
+  name: Associação União Bonsai
+  kind: association
+  state: RJ
+  city: Rio de Janeiro
+  zone: coastal
+  instagram: uniaobonsai
+  checked: 2026-12-02
+
+- id: belem-bonsai-pa
+  name: Belém Bonsai
+  kind: shop
+  state: PA
+  city: Belém
+  zone: equatorial
+  url: https://loja.infinitepay.io/belembonsai
+  instagram: belem.bonsai
+  checked: 2026-12-02
+
+- id: bonsai-bh-mg
+  name: Bonsai BH
+  kind: nursery
+  state: MG
+  city: Belo Horizonte
+  zone: highland
+  instagram: bonsaibh
+  checked: 2026-12-02
+
+- id: bonsai-borussia-rs
+  name: Bonsai Borússia
+  kind: shop
+  state: RS
+  city: Osório
+  zone: subtropical
+  instagram: bonsaiborussia
+  checked: 2026-12-02
+
+- id: bonsai-design-sp
+  name: Bonsai Design
+  kind: shop
+  state: SP
+  city: Campinas
+  zone: highland
+  instagram: bonsaidesigncampinas
+  checked: 2026-12-02
+
+- id: bonsai-do-campo-pr
+  name: Bonsai do Campo
+  kind: nursery
+  state: PR
+  city: Porto Amazonas
+  zone: subtropical
+  url: https://www.bonsaidocampo.com.br
+  instagram: bonsaidocampo
+  email: contato@bonsaidocampo.com.br
+  checked: 2026-12-02
+
+- id: bonsai-ise-sc
+  name: Bonsai Ise
+  kind: shop
+  state: SC
+  city: Gaspar
+  zone: subtropical
+  url: https://www.bonsaiise.com.br
+  instagram: bonsaiise
+  checked: 2026-12-02
+
+- id: bonsai-life-sc
+  name: Bonsai Life
+  kind: shop
+  state: SC
+  city: Joinville
+  zone: subtropical
+  instagram: bonsai.life1
+  checked: 2026-12-02
+
+- id: bonsai-morro-velho-mg
+  name: Bonsai Morro Velho
+  kind: shop
+  state: MG
+  city: Lagoa Santa
+  zone: highland
+  url: https://www.bonsaimorrovelho.com.br
+  instagram: bonsaimorrovelho
+  checked: 2026-12-02
+
+- id: caminho-do-bonsai-pr
+  name: Caminho do Bonsai
+  kind: shop
+  state: PR
+  city: Maringá
+  zone: subtropical
+  instagram: caminhodobonsai
+  checked: 2026-12-02
+
+- id: confraria-bonsai-de-brasilia-df
+  name: Confraria Bonsai de Brasília
+  kind: club
+  state: DF
+  city: Brasília
+  zone: highland
+  instagram: confrariabonsaibrasilia
+  meetings:
+    pt: encontros mensais, abertos a todos
+    en: monthly meetings, open to everyone
+    es: encuentros mensuales, abiertos a todos
+  checked: 2026-12-02
+
+- id: ishiyama-bonsai-studio-pr
+  name: Ishiyama Bonsai Studio
+  kind: shop
+  state: PR
+  city: Curitiba
+  zone: subtropical
+  url: https://www.ishiyamabonsai.com.br/loja
+  instagram: ishiyamabonsai
+  checked: 2026-12-02
+
+- id: oficina-de-bonsai-umapaz-sp
+  name: Oficina de Bonsai Permanente (UMAPAZ, Prefeitura de São Paulo)
+  kind: school
+  state: SP
+  city: São Paulo
+  zone: highland
+  url: https://prefeitura.sp.gov.br/web/meio_ambiente/w/oficina-de-bonsai-permanente
+  meetings:
+    pt: uma quarta-feira por mês; confira as datas na página da prefeitura
+    en: one Wednesday a month; check the dates on the city hall page
+    es: un miércoles al mes; consulta las fechas en la página del ayuntamiento
+  checked: 2026-12-02
+
+- id: santo-bonsai-pr
+  name: Santo Bonsai
+  kind: shop
+  state: PR
+  city: Curitiba
+  zone: subtropical
+  url: https://santobonsai.com.br
+  instagram: santobonsai
+  checked: 2026-12-02
+
+- id: siara-bonsai-ce
+  name: Siará Bonsai
+  kind: shop
+  state: CE
+  city: Fortaleza
+  zone: coastal
+  instagram: siarabonsai
+  checked: 2026-12-02
+
+- id: viva-bonsai-rs
+  name: Viva Bonsai
+  kind: school
+  state: RS
+  city: Porto Alegre
+  zone: subtropical
+  instagram: vivabonsai_valdoir
+  checked: 2026-12-02

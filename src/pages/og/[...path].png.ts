@@ -31,6 +31,8 @@ export const getStaticPaths = (async () => {
     calendar: 'calendar.title',
     search: 'search.title',
     start: 'start.title',
+    // locais
+    places: 'places.title',
   };
   for (const locale of localeCodes) {
     const t = (k: MessageKey) => messages[locale as Locale][k];

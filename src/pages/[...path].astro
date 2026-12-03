@@ -18,6 +18,8 @@ import SizesView from '../views/SizesView.astro';
 import CalendarView from '../views/CalendarView.astro';
 import SearchView from '../views/SearchView.astro';
 import StartView from '../views/StartView.astro';
+// locais
+import PlacesView from '../views/PlacesView.astro';
 import { localeCodes, useTranslations, type Locale, type MessageKey } from '../i18n';
 import { pageSlugs, pageUrl, lessonUrl, speciesUrl, type Page } from '../i18n/routes';
 import {
@@ -116,6 +118,8 @@ const titleKeys: Partial<Record<Page, MessageKey>> = {
   calendar: 'calendar.title',
   search: 'search.title',
   start: 'start.title',
+  // locais
+  places: 'places.title',
 };
 
 let title: string | undefined;
@@ -156,6 +160,8 @@ const page = route.kind === 'page' ? route.page : undefined;
   {page === 'calendar' && <CalendarView locale={locale} />}
   {page === 'search' && <SearchView locale={locale} />}
   {page === 'start' && <StartView locale={locale} />}
+  {/* locais */}
+  {page === 'places' && <PlacesView locale={locale} />}
   {textPage && (
     <TextPageView locale={locale} page={textPage.page} isFallback={textPage.isFallback} />
   )}

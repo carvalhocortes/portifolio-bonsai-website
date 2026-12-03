@@ -25,6 +25,8 @@ const en: LocaleDefinition = {
     suiseki: 'related-arts/suiseki',
     kusamono: 'related-arts/kusamono',
     kokedama: 'related-arts/kokedama',
+    // locais
+    places: 'bonsai-in-brazil',
   },
   messages: {
     'site.name': 'Nebari',
@@ -249,6 +251,33 @@ const en: LocaleDefinition = {
       'Answer two questions and get the right species for your climate and the first lessons.',
     'path.lessonsCount': 'lessons',
     'path.startLevel': 'Start this level',
+    // locais
+    'places.title': 'Bonsai in Brazil',
+    'places.intro':
+      'Bonsai associations, clubs, nurseries, shops and schools in Brazil, by state. The list is alphabetical, with no ranking and nothing paid: each place was checked on its official website or profile on the date shown.',
+    'places.filterState': 'State',
+    'places.allStates': 'All states',
+    'places.filterKind': 'Type',
+    'places.allKinds': 'All types',
+    'places.empty': 'No places match these filters. Try another state or type.',
+    'places.kind.association': 'Association',
+    'places.kind.club': 'Club',
+    'places.kind.nursery': 'Nursery',
+    'places.kind.shop': 'Shop',
+    'places.kind.school': 'School or course',
+    'places.meetings': 'Meetings',
+    'places.checked': 'Checked on',
+    'places.website': 'Website',
+    'places.email': 'Email',
+    'places.before':
+      "Before you go, confirm opening hours and address on the place's website or profile: the list only shows what each one publishes. Most pages are in Portuguese.",
+    'places.policy': 'How a place gets on the list',
+    'places.askTitle': 'Ask for an addition or correction',
+    'places.askIntro':
+      'Do you know a club, association, nursery or specialist shop that is missing here, or did you spot a wrong detail? Send the name, the city and the official website or Instagram. Additions follow the policy on the About page.',
+    'places.askSubject': 'addition or correction to Bonsai in Brazil',
+    'start.places':
+      'Want to learn with other people? See clubs, associations and nurseries in Brazil.',
   },
 };
 

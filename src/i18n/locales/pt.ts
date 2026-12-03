@@ -23,6 +23,8 @@ const pt = {
     suiseki: 'artes-relacionadas/suiseki',
     kusamono: 'artes-relacionadas/kusamono',
     kokedama: 'artes-relacionadas/kokedama',
+    // locais
+    places: 'perto-de-voce',
   },
   messages: {
     'site.name': 'Nebari',
@@ -246,6 +248,33 @@ const pt = {
       'Responda duas perguntas e receba as espécies certas para o seu clima e as primeiras lições.',
     'path.lessonsCount': 'lições',
     'path.startLevel': 'Começar pelo nível',
+    // locais
+    'places.title': 'Bonsai perto de você',
+    'places.intro':
+      'Associações, clubes, viveiros, lojas e escolas de bonsai no Brasil, por estado. A lista está em ordem alfabética, sem ranking e sem nada pago: cada lugar foi conferido no site ou perfil oficial na data indicada.',
+    'places.filterState': 'Estado',
+    'places.allStates': 'Todos os estados',
+    'places.filterKind': 'Tipo',
+    'places.allKinds': 'Todos os tipos',
+    'places.empty': 'Nenhum lugar com esses filtros. Tente outro estado ou tipo.',
+    'places.kind.association': 'Associação',
+    'places.kind.club': 'Clube',
+    'places.kind.nursery': 'Viveiro',
+    'places.kind.shop': 'Loja',
+    'places.kind.school': 'Escola ou curso',
+    'places.meetings': 'Encontros',
+    'places.checked': 'Conferido em',
+    'places.website': 'Site',
+    'places.email': 'E-mail',
+    'places.before':
+      'Antes de ir, confirme horários e endereço no site ou perfil do lugar: a lista mostra só o que cada um publica.',
+    'places.policy': 'Como um lugar entra na lista',
+    'places.askTitle': 'Peça uma inclusão ou correção',
+    'places.askIntro':
+      'Conhece um clube, associação, viveiro ou loja especializada que falta aqui, ou viu um dado errado? Mande o nome, a cidade e o site ou Instagram oficial. A inclusão segue a política da página Sobre.',
+    'places.askSubject': 'inclusão ou correção em Perto de você',
+    'start.places':
+      'Quer aprender com outras pessoas? Veja clubes, associações e viveiros perto de você.',
   },
 };
 

@@ -25,6 +25,8 @@ const es: LocaleDefinition = {
     suiseki: 'artes-afines/suiseki',
     kusamono: 'artes-afines/kusamono',
     kokedama: 'artes-afines/kokedama',
+    // locais
+    places: 'bonsai-en-brasil',
   },
   messages: {
     'site.name': 'Nebari',
@@ -250,6 +252,33 @@ const es: LocaleDefinition = {
       'Responde dos preguntas y recibe las especies adecuadas para tu clima y las primeras lecciones.',
     'path.lessonsCount': 'lecciones',
     'path.startLevel': 'Empezar el nivel',
+    // locais
+    'places.title': 'Bonsái en Brasil',
+    'places.intro':
+      'Asociaciones, clubes, viveros, tiendas y escuelas de bonsái en Brasil, por estado. La lista está en orden alfabético, sin ranking y sin nada pagado: cada lugar se comprobó en su sitio o perfil oficial en la fecha indicada.',
+    'places.filterState': 'Estado',
+    'places.allStates': 'Todos los estados',
+    'places.filterKind': 'Tipo',
+    'places.allKinds': 'Todos los tipos',
+    'places.empty': 'Ningún lugar con esos filtros. Prueba otro estado o tipo.',
+    'places.kind.association': 'Asociación',
+    'places.kind.club': 'Club',
+    'places.kind.nursery': 'Vivero',
+    'places.kind.shop': 'Tienda',
+    'places.kind.school': 'Escuela o curso',
+    'places.meetings': 'Encuentros',
+    'places.checked': 'Comprobado el',
+    'places.website': 'Sitio web',
+    'places.email': 'Correo',
+    'places.before':
+      'Antes de ir, confirma horarios y dirección en el sitio o perfil del lugar: la lista muestra solo lo que cada uno publica. La mayoría de las páginas está en portugués.',
+    'places.policy': 'Cómo entra un lugar en la lista',
+    'places.askTitle': 'Pide una inclusión o corrección',
+    'places.askIntro':
+      '¿Conoces un club, asociación, vivero o tienda especializada que falta aquí, o viste un dato incorrecto? Envía el nombre, la ciudad y el sitio o Instagram oficial. La inclusión sigue la política de la página Acerca de.',
+    'places.askSubject': 'inclusión o corrección en Bonsái en Brasil',
+    'start.places':
+      '¿Quieres aprender con otras personas? Mira clubes, asociaciones y viveros en Brasil.',
   },
 };
 
