@@ -1,6 +1,8 @@
 import type { ImageMetadata } from 'astro';
 import { parse } from 'yaml';
 import raw from '../data/web-photos.yaml?raw';
+import type { StyleKey } from './styles';
+import type { SizeKey } from './sizes';
 
 /** Foto de um exemplar de outra fonte (Commons, Flickr, sites), com crédito ao autor. */
 export interface WebPhoto {
@@ -13,6 +15,17 @@ export interface WebPhoto {
   license?: string;
   licenseUrl?: string;
   permission?: 'granted' | 'pending';
+  // inspiracao: campos opcionais, preenchidos só quando dá para afirmar.
+  /** Estilo clássico (key de styles.yaml). */
+  style?: StyleKey;
+  /** Classe de tamanho (key de sizes.yaml). */
+  size?: SizeKey;
+  /** Coleção ou exposição onde a árvore estava. */
+  collection?: string;
+  /** Ano da foto. */
+  year?: number;
+  /** Agrupa fotos da mesma árvore em anos diferentes. */
+  progression?: string;
 }
 
 type Entry = Omit<WebPhoto, 'image'>;
@@ -35,4 +48,33 @@ export function webPhotos(key: string): WebPhoto[] {
   return (entries[key] ?? [])
     .filter((e) => e.license || e.permission === 'granted')
     .flatMap((e) => (byId[e.id] ? [{ ...e, image: byId[e.id] }] : []));
+}
+
+// inspiracao
+/** Espécies (key) que têm pelo menos uma foto publicável, com as fotos. */
+export function speciesWithPhotos(): Record<string, WebPhoto[]> {
+  return Object.fromEntries(
+    Object.keys(entries)
+      .map((key) => [key, webPhotos(key)] as const)
+      .filter(([, photos]) => photos.length > 0),
+  );
+}
+
+/**
+ * Separa as fotos de uma espécie em avulsas e progressões (a mesma árvore em anos diferentes,
+ * em ordem cronológica). Uma progressão só vale com duas fotos ou mais; com uma só, a foto volta
+ * para as avulsas.
+ */
+export function splitProgressions<T extends Pick<WebPhoto, 'progression' | 'year'>>(
+  photos: T[],
+): { single: T[]; progressions: { id: string; photos: T[] }[] } {
+  const groups = new Map<string, T[]>();
+  for (const p of photos) {
+    if (p.progression) groups.set(p.progression, [...(groups.get(p.progression) ?? []), p]);
+  }
+  const progressions = [...groups]
+    .filter(([, list]) => list.length >= 2)
+    .map(([id, list]) => ({ id, photos: [...list].sort((a, b) => (a.year ?? 0) - (b.year ?? 0)) }));
+  const inProgression = new Set(progressions.flatMap((g) => g.photos));
+  return { single: photos.filter((p) => !inProgression.has(p)), progressions };
 }

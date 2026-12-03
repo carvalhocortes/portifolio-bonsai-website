@@ -1,6 +1,10 @@
 # Fotos de exemplares de outras fontes (Wikimedia Commons, Flickr, sites), escolhidas na revisão de 2026-12-02.
 # A imagem fica em src/assets/web-photos/<id>.jpg. O site só mostra as de licença livre (`license` preenchida)
 # e as marcadas com `permission: granted` (autorizadas pelo dono em 2026-12-02). `pending` = ainda sem autorização.
+# Campos opcionais da seção Inspiração (só quando dá para afirmar pela foto ou pela página de origem):
+#   style: key de styles.yaml · size: key de sizes.yaml · collection: coleção ou exposição · year: ano da foto
+#   progression: id que agrupa fotos da mesma árvore em anos diferentes (pelo menos duas, todas com `year`)
+# Candidatas ainda não baixadas: docs/inspiracao-candidatas.md.
 
 acerola:
   - id: acerola-1
@@ -9,6 +13,7 @@ acerola:
     url: 'https://www.bonsaiempire.com.br/especies/acerola'
     permission: granted
     contact: 'https://www.bonsaiempire.com.br/contato'
+    style: moyogi
 azalea:
   - id: azalea-1
     author: 'Sarah Stierch'
@@ -16,18 +21,21 @@ azalea:
     url: 'https://commons.wikimedia.org/wiki/File:Satsuki_Azalea,_Curator%27s_Collection_2,_May_29_2011_-_Stierch.jpg'
     license: 'CC BY 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
+    year: 2011
   - id: azalea-2
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Satsuki_Azalea_(Rhododendron_indicum)_Asahi-no-izumi_(3561668592).jpg'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+    style: shakan
   - id: azalea-3
     author: 'Shisma'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Satzuki_Azalee_Bonsai.png'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+    style: moyogi
 black-olive:
   - id: black-olive-1
     author: 'kodachi ken senshi'
@@ -48,18 +56,23 @@ black-pine:
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Black_Pine_(Pinus_thunbergii)_(3509422908).jpg'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+    style: moyogi
   - id: black-pine-2
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Black_Pine_bonsai,_2011-05-29.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+    style: moyogi
+    year: 2011
   - id: black-pine-3
     author: 'APK'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_black_pine,_United_States_National_Bonsai_%26_Penjing_Museum.jpg'
     license: 'CC BY 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
+    style: moyogi
+    collection: 'National Bonsai & Penjing Museum'
 bougainvillea:
   - id: bougainvillea-1
     author: 'Chris Light'
@@ -67,6 +80,7 @@ bougainvillea:
     url: 'https://commons.wikimedia.org/wiki/File:Bouganvillia_2015-06_101.jpg'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+    style: moyogi
   - id: bougainvillea-2
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
@@ -86,6 +100,7 @@ boxwood:
     url: 'https://commons.wikimedia.org/wiki/File:Buxus_microphylla_%27Compacta%27_bonsai_-_Dawes_Arboretum_-_DSC03005.JPG'
     license: 'CC0'
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en'
+    collection: 'Dawes Arboretum'
   - id: boxwood-2
     author: 'Ryan Somma from Occoquan, USA'
     source: 'Wikimedia Commons'
@@ -98,6 +113,7 @@ boxwood:
     url: 'https://commons.wikimedia.org/wiki/File:Compact_Littleleaf_Boxwood_(Buxus_microphylla)_%22Compacta%22_(3501619643).jpg'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+    style: moyogi
 brazilian-peppertree:
   - id: brazilian-peppertree-1
     author: 'Sage Ross'
@@ -105,18 +121,22 @@ brazilian-peppertree:
     url: 'https://commons.wikimedia.org/wiki/File:Christmas_Berry_bonsai_260,_October_10,_2008.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
+    year: 2008
   - id: brazilian-peppertree-2
     author: 'Ragesoss'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Christmas_Berry,_1973-2007.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+    style: moyogi
+    year: 2007
   - id: brazilian-peppertree-3
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Christmas_Berry_(Schinus_terebinthifolius)_(3509559544).jpg'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+    style: moyogi
 brazilian-raintree:
   - id: brazilian-raintree-1
     author: 'Daderot'
@@ -124,6 +144,8 @@ brazilian-raintree:
     url: 'https://commons.wikimedia.org/wiki/File:Chloroleucon_tortum_-_Marie_Selby_Botanical_Gardens_-_Sarasota,_Florida_-_DSC01059.jpg'
     license: 'CC0'
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en'
+    style: moyogi
+    collection: 'Marie Selby Botanical Gardens'
   - id: brazilian-raintree-2
     author: 'Bonsai Empire'
     source: 'Bonsai Empire'
@@ -150,18 +172,22 @@ carmona:
     url: 'https://commons.wikimedia.org/wiki/File:Ehretia_microphylla_-_Marie_Selby_Botanical_Gardens_-_Sarasota,_Florida_-_DSC01071.jpg'
     license: 'CC0'
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en'
+    style: moyogi
+    collection: 'Marie Selby Botanical Gardens'
   - id: carmona-2
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Fukien_Tea_(Carmona_retusa)_(3509560490).jpg'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+    style: moyogi
   - id: carmona-3
     author: 'Jennifer'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Fukien_Tea.jpg'
     license: 'CC BY-SA 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0'
+    style: moyogi
 chinese-elm:
   - id: chinese-elm-1
     author: 'Sailko'
@@ -169,18 +195,23 @@ chinese-elm:
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_ulmus_parvifolia,_stile_moyogi_(eretto_informale),_dalla_cina,_circa_80_anni.jpg'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+    style: moyogi
+    collection: 'Museo del Bonsai de Pescia'
   - id: chinese-elm-2
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Elm_(Ulmus_parvifolia)_(3563766578).jpg'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+    style: shakan
   - id: chinese-elm-3
     author: 'Ragesoss'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Ulmus_parvifolia_bonsai_at_the_BBG,_August_2,_2008.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+    collection: 'Brooklyn Botanic Garden'
+    year: 2008
 crape-myrtle:
   - id: crape-myrtle-1
     author: 'Sandstein'
@@ -188,6 +219,7 @@ crape-myrtle:
     url: 'https://commons.wikimedia.org/wiki/File:Lagerstroemia_indica_bonsai,_JBM.jpg'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+    style: moyogi
   - id: crape-myrtle-2
     author: 'Mark Pellegrini'
     source: 'Wikimedia Commons'
@@ -207,12 +239,14 @@ ficus-microcarpa:
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Banyan,_1906-2007.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+    year: 2007
   - id: ficus-microcarpa-2
     author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Banyan_-_National_Bonsai_%26_Penjing_Museum_-_Washington,_D.C._-_Sarah_Stierch.jpg'
     license: 'CC BY 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
+    collection: 'National Bonsai & Penjing Museum'
   - id: ficus-microcarpa-3
     author: 'Krzysztof Ziarnek, Kenraiz'
     source: 'Wikimedia Commons'
@@ -226,6 +260,7 @@ jaboticaba:
     url: 'https://commons.wikimedia.org/wiki/File:Jaboticaba,_United_States_National_Bonsai_%26_Penjing_Museum.jpg'
     license: 'CC BY 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
+    collection: 'National Bonsai & Penjing Museum'
   - id: jaboticaba-2
     author: 'Bonsai Empire'
     source: 'Bonsai Empire'
@@ -238,6 +273,7 @@ jaboticaba:
     url: 'https://commons.wikimedia.org/wiki/File:Jaboticaba_bonsai,_June_7,_2008.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+    year: 2008
 juniper:
   - id: juniper-1
     author: 'Peter coxhead'
@@ -245,12 +281,15 @@ juniper:
     url: 'https://commons.wikimedia.org/wiki/File:Juniperus_chinensis_bonsai.jpg'
     license: 'CC0'
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en'
+    style: moyogi
   - id: juniper-2
     author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Dwarf_Japanese_Juniper_-_National_Bonsai_%26_Penjing_Museum_-_Washington,_D.C._-_Sarah_Stierch.jpg'
     license: 'CC BY 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
+    style: moyogi
+    collection: 'National Bonsai & Penjing Museum'
   - id: juniper-3
     author: 'DC Gardens'
     source: 'Wikimedia Commons'
@@ -264,18 +303,22 @@ maple:
     url: 'https://commons.wikimedia.org/wiki/File:Trident_Maple_bonsai_52,_October_10,_2008.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
+    year: 2008
   - id: maple-2
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Trident_Maple_bonsai_202,_October_10,_2008.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
+    style: chokkan
+    year: 2008
   - id: maple-3
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Maple_bonsai,_2011-05-29.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+    year: 2011
 olive:
   - id: olive-1
     author: 'Escuadro'
@@ -283,18 +326,22 @@ olive:
     url: 'https://commons.wikimedia.org/wiki/File:Mallorca_Wild_Olive.jpg'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+    style: moyogi
   - id: olive-2
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:European_Olive_(Olea_europea)_(3505821009).jpg'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+    style: moyogi
   - id: olive-3
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Common_Olive,_GSBF-CN_175,_September_12,_2008.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
+    collection: 'Golden State Bonsai Federation'
+    year: 2008
 orange-jasmine:
   - id: orange-jasmine-1
     author: 'Sandstein'
@@ -308,6 +355,8 @@ orange-jasmine:
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_murraya_paniculata,_stile_moyogi_(eretto_informale),_dalla_cina,_circa_150_anni.jpg'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+    style: moyogi
+    collection: 'Museo del Bonsai de Pescia'
 pomegranate:
   - id: pomegranate-1
     author: 'Krzysztof Ziarnek, Kenraiz'
@@ -315,18 +364,22 @@ pomegranate:
     url: 'https://commons.wikimedia.org/wiki/File:Punica_granatum_kz3.jpg'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+    style: moyogi
   - id: pomegranate-2
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_punica_granatum,_stile_moyogi_(eretto_informale),_dal_giappone,_circa_50_anni.jpg'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+    style: moyogi
+    collection: 'Museo del Bonsai de Pescia'
   - id: pomegranate-3
     author: 'APK'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pomegranate,_United_States_National_Bonsai_%26_Penjing_Museum.jpg'
     license: 'CC BY 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
+    collection: 'National Bonsai & Penjing Museum'
 privet:
   - id: privet-1
     author: 'Cephas'
@@ -346,6 +399,8 @@ privet:
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Privet_at_GSBF_Collection_North,_number_236,_September_12,_2008.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+    collection: 'Golden State Bonsai Federation'
+    year: 2008
 sageretia:
   - id: sageretia-1
     author: 'Sage Ross'
@@ -353,18 +408,22 @@ sageretia:
     url: 'https://commons.wikimedia.org/wiki/File:Pauper%27s_Tea_bonsai_115,_October_10,_2008.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
+    style: moyogi
+    year: 2008
   - id: sageretia-2
     author: 'Cephas'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Sageretia_thea_JB.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+    style: shakan
   - id: sageretia-3
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Paupers_Tea_(Sageretia_thea)_(3563792264).jpg'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+    style: moyogi
 serissa:
   - id: serissa-1
     author: 'Ragesoss'
@@ -372,18 +431,22 @@ serissa:
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Boxthorn,_1951-2007.jpg'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+    style: yose-ue
+    year: 2007
   - id: serissa-2
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Boxthorn_(Serissa_japonica)_(3562958141).jpg'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+    style: yose-ue
   - id: serissa-3
     author: 'Bonsai Empire'
     source: 'Bonsai Empire'
     url: 'https://www.bonsaiempire.com.br/especies/serissa'
     permission: granted
     contact: 'https://www.bonsaiempire.com.br/contato'
+    style: yose-ue
 surinam-cherry:
   - id: surinam-cherry-1
     author: 'Bonsai Empire'
@@ -398,6 +461,7 @@ tamarind:
     url: 'https://commons.wikimedia.org/wiki/File:Tamarindus_indica_-_Morikami_Museum_and_Japanese_Gardens_-_Palm_Beach_County,_Florida_-_DSC03480.jpg'
     license: 'CC0'
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en'
+    collection: 'Morikami Museum and Japanese Gardens'
   - id: tamarind-2
     author: 'Mmrsafy'
     source: 'Wikimedia Commons'
@@ -410,3 +474,4 @@ tamarind:
     url: 'https://commons.wikimedia.org/wiki/File:Sarasota_FL_Selby_Gardens_bonsai_tamarindus_i01.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+    collection: 'Marie Selby Botanical Gardens'
