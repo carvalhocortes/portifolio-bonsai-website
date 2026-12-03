@@ -1,8 +1,8 @@
 ---
 /**
  * Uma foto da galeria de inspiração: imagem ampliável (Lightbox) e legenda com estilo, tamanho,
- * coleção e ano quando conhecidos, e o autor. Site de origem e licença ficam nos créditos das
- * Referências, para onde o nome do autor leva.
+ * coleção e ano quando conhecidos, o autor (que leva aos créditos nas Referências, onde fica a
+ * licença) e o site de origem, com link para a foto original.
  */
 import { Image } from 'astro:assets';
 import { styles } from '../lib/styles';
@@ -54,7 +54,15 @@ const where = [p.collection, showYear ? undefined : p.year].filter(Boolean).join
     {where && <span>{where}</span>}
     <span>
       {t('species.photoBy')}:{' '}
-      <a href={`${pageUrl(locale, 'references')}#${photoAnchor(p.id)}`}>{p.author}</a>
+      {p.author !== p.source && (
+        <>
+          <a href={`${pageUrl(locale, 'references')}#${photoAnchor(p.author)}`}>{p.author}</a>
+          {' · '}
+        </>
+      )}
+      <a href={p.url} rel="noopener" target="_blank">
+        {p.source}
+      </a>
     </span>
   </figcaption>
 </figure>

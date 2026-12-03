@@ -70,8 +70,7 @@ const es: LocaleDefinition = {
     'references.page': 'p.',
     'references.photos': 'Fotos',
     'references.photosIntro':
-      'Fotos de ejemplares y detalles de las especies que aparecen en las fichas, por sitio y autor, con la licencia de cada una. En la ficha, el pie de foto muestra solo el autor y trae aquí.',
-    'references.original': 'foto original',
+      'Autores y sitios de las fotos de ejemplares y detalles de las especies que aparecen en las fichas, con sus licencias. En la ficha, el pie de foto muestra el autor, que trae aquí, y el enlace a la foto original.',
     'quote.translation': 'Traducción nuestra',
     'figure.source': 'Fuente',
     'figure.enlarge': 'Ampliar imagen',
@@ -104,7 +103,6 @@ const es: LocaleDefinition = {
     'species.bookPhoto': 'Foto publicada en',
     'species.specimens': 'Ejemplares en colecciones',
     'species.photoBy': 'Foto',
-    'species.withPermission': 'usada con permiso',
     'species.synonyms': 'Sinónimos',
     'species.light': 'Luz',
     'species.difficulty': 'Dificultad',

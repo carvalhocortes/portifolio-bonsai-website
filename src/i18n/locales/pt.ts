@@ -68,8 +68,7 @@ const pt = {
     'references.page': 'p.',
     'references.photos': 'Fotos',
     'references.photosIntro':
-      'Fotos de exemplares e detalhes das espécies que aparecem nas fichas, por site e autor, com a licença de cada uma. Na ficha, a legenda traz só o autor e leva para cá.',
-    'references.original': 'foto original',
+      'Autores e sites das fotos de exemplares e detalhes das espécies que aparecem nas fichas, com as licenças. Na ficha, a legenda traz o autor, que leva para cá, e o link da foto original.',
     'quote.translation': 'Tradução nossa',
     'figure.source': 'Fonte',
     'figure.enlarge': 'Ampliar imagem',
@@ -102,7 +101,6 @@ const pt = {
     'species.bookPhoto': 'Foto publicada em',
     'species.specimens': 'Exemplares em coleções',
     'species.photoBy': 'Foto',
-    'species.withPermission': 'usada com permissão',
     'species.synonyms': 'Sinônimos',
     'species.light': 'Luz',
     'species.difficulty': 'Dificuldade',

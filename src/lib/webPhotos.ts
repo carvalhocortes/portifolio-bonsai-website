@@ -61,8 +61,14 @@ export function allWebPhotos(): (Entry & { species: string })[] {
   );
 }
 
-/** Âncora do crédito de uma foto na página de Referências. */
-export const photoAnchor = (id: string) => `foto-${id}`;
+/** Âncora do crédito de um autor de fotos na página de Referências. */
+export const photoAnchor = (author: string) =>
+  `foto-${author
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')}`;
 
 /** Só entram fotos de licença livre ou autorizadas pelo dono. */
 export function webPhotos(key: string): WebPhoto[] {

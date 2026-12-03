@@ -71,8 +71,7 @@ const en: LocaleDefinition = {
     'references.page': 'p.',
     'references.photos': 'Photos',
     'references.photosIntro':
-      'Photos of specimens and species details shown on the species pages, by site and author, with the license of each. On the species page the caption shows only the author and links here.',
-    'references.original': 'original photo',
+      'Authors and sites of the specimen and species-detail photos shown on the species pages, with their licenses. On the species page the caption shows the author, linking here, and a link to the original photo.',
     'quote.translation': 'Our translation',
     'figure.source': 'Source',
     'figure.enlarge': 'Enlarge image',
@@ -105,7 +104,6 @@ const en: LocaleDefinition = {
     'species.bookPhoto': 'Photo published in',
     'species.specimens': 'Specimens in collections',
     'species.photoBy': 'Photo',
-    'species.withPermission': 'used with permission',
     'species.synonyms': 'Synonyms',
     'species.light': 'Light',
     'species.difficulty': 'Difficulty',
