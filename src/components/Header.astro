@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import Wordmark from './Wordmark.astro';
 import { htmlLang, localeCodes, localeName, useTranslations, type Locale } from '../i18n';
 import { pageUrl, type Page } from '../i18n/routes';
 
@@ -37,7 +38,7 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
   <div class="container bar">
     <a class="brand" href={pageUrl(locale, 'home')} aria-label={t('site.name')}>
       <Logo size={30} />
-      <span>{t('site.name')}</span>
+      <Wordmark />
     </a>
 
     <nav class="main-nav" aria-label={t('nav.menu')}>
@@ -173,8 +174,10 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
     font-size: 1.15rem;
     letter-spacing: -0.02em;
   }
-  .brand span {
+  .brand :global(.wordmark) {
     color: var(--text);
+    /* as raízes do N descem abaixo da linha de base: desce a palavra para alinhar as letras ao centro do símbolo */
+    margin-top: 0.35rem;
   }
   ul {
     display: flex;
