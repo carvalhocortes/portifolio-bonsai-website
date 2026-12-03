@@ -1,0 +1,158 @@
+---
+/**
+ * Uma etapa de um diário de projeto, usada no MDX do projeto:
+ *   <Stage n={1} of={frontmatter}>Texto da etapa…</Stage>
+ * O título, a época, as ilustrações e as lições vêm de `stages[n-1]` no frontmatter; o texto
+ * (com <Ref>) vem do corpo. Ilustração ainda não gerada simplesmente não aparece.
+ */
+import { Image } from 'astro:assets';
+import { localeFromUrl } from '../config';
+import { useTranslations, type MessageKey } from '../i18n';
+import { lessonUrl } from '../i18n/routes';
+import { getLessons } from '../lib/content';
+import { stageImages, type Stage } from '../lib/projects';
+
+interface Props {
+  /** Número da etapa, a partir de 1. */
+  n: number;
+  /** O frontmatter do projeto (`frontmatter` no MDX). */
+  of: { stages: Stage[] };
+}
+
+const { n, of } = Astro.props;
+const stage = of.stages[n - 1];
+if (!stage) throw new Error(`Etapa ${n} não existe no frontmatter do projeto.`);
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const lessons = await getLessons(locale);
+const links = (stage.lessons ?? []).map((key) => {
+  const found = lessons.find((l) => l.lesson.data.key === key);
+  if (!found) throw new Error(`Etapa ${n}: lição "${key}" não existe.`);
+  return { href: lessonUrl(locale, found.slug), title: found.lesson.data.title };
+});
+const pictures = stageImages(stage.images ?? []);
+const season = t(`season.${stage.season}` as MessageKey);
+const months = t(`season.${stage.season}.months` as MessageKey);
+---
+
+<section class="stage" id={`stage-${n}`} aria-labelledby={`stage-${n}-title`}>
+  <span class="dot" aria-hidden="true">
+    {n}
+  </span>
+  <p class="when">
+    {`${t('projects.year')} ${stage.year} · ${season} `}
+    <span>({months})</span>
+  </p>
+  <h2 id={`stage-${n}-title`}>{stage.title}</h2>
+  {pictures.length > 0 && (
+    <div class:list={['pictures', { many: pictures.length > 1 }]}>
+      {pictures.map(({ id, image }) => (
+        <Image
+          src={image}
+          alt={`${t('projects.stage')} ${n}: ${stage.title}`}
+          widths={[480, 800, 1200]}
+          sizes={
+            pictures.length > 1
+              ? '(min-width: 48rem) 22rem, 100vw'
+              : '(min-width: 48rem) 44rem, 100vw'
+          }
+          data-zoom
+          data-image-id={id}
+        />
+      ))}
+    </div>
+  )}
+  <div class="text">
+    <slot />
+  </div>
+  {links.length > 0 && (
+    <p class="lessons">
+      <strong>{t('projects.stageLessons')}:</strong>{' '}
+      {links.map((l, i) => (
+        <>
+          {i > 0 && ' · '}
+          <a href={l.href}>{l.title}</a>
+        </>
+      ))}
+    </p>
+  )}
+</section>
+
+<style>
+  .stage {
+    position: relative;
+    padding: 0 0 2.5rem 2.75rem;
+    border-left: 2px solid var(--line);
+    margin-left: 0.9rem;
+  }
+  .stage:last-of-type {
+    border-left-color: transparent;
+  }
+  .dot {
+    position: absolute;
+    left: -0.95rem;
+    top: 0;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .when {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .when span {
+    font-weight: 400;
+    color: var(--text-faint);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  h2 {
+    margin: 0.2rem 0 1rem;
+    padding-top: 0;
+  }
+  .pictures {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+  }
+  .pictures.many {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+  .pictures :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    background: var(--surface-muted);
+  }
+  .text > :global(:first-child) {
+    margin-top: 0;
+  }
+  .lessons {
+    margin: 1rem 0 0;
+    padding: 0.7rem 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    font-size: 0.92rem;
+    text-align: left;
+    text-indent: 0;
+  }
+  @media (max-width: 40rem) {
+    .stage {
+      padding-left: 1.75rem;
+      margin-left: 0.9rem;
+    }
+  }
+</style>

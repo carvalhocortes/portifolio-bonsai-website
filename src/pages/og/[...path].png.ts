@@ -10,6 +10,9 @@ import { getLessons, getSpecies, getContentPage } from '../../lib/content';
 // inspiracao
 import { inspirationUrl } from '../../i18n/routes';
 import { webPhotos } from '../../lib/webPhotos';
+// projetos
+import { getProjects } from '../../lib/projects';
+import { projectUrl } from '../../i18n/routes';
 
 type Card = {
   eyebrow?: string;
@@ -40,6 +43,8 @@ export const getStaticPaths = (async () => {
     inspiration: 'inspiration.title',
     // identificador
     identify: 'identify.title',
+    // projetos
+    projects: 'projects.title',
   };
   for (const locale of localeCodes) {
     const t = (k: MessageKey) => messages[locale as Locale][k];
@@ -81,6 +86,17 @@ export const getStaticPaths = (async () => {
           eyebrow: `${t('inspiration.title')} · ${species.data.scientificName}`,
           title: species.data.commonName,
           description: t('inspiration.speciesIntro'),
+        },
+      });
+    }
+    // projetos
+    for (const { project, slug } of await getProjects(locale)) {
+      paths.push({
+        params: { path: keyOf(projectUrl(locale, slug)) },
+        props: {
+          eyebrow: `${t('projects.title')} · ${t('projects.exampleTitle')}`,
+          title: project.data.title,
+          description: project.data.description,
         },
       });
     }

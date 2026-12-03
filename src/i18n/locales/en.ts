@@ -31,6 +31,8 @@ const en: LocaleDefinition = {
     inspiration: 'inspiration',
     // identificador
     identify: 'identify',
+    // projetos
+    projects: 'projects',
   },
   messages: {
     'site.name': 'Nebari',
@@ -372,6 +374,28 @@ const en: LocaleDefinition = {
     'identify.cta': 'Not sure what your tree is? Use the tree identifier.',
     'identify.caveat':
       'The identifier only knows the species that have a profile on this site. If in doubt, compare with the photos in the profile and ask whoever sold you the tree.',
+    // projetos
+    'projects.title': 'Project diaries',
+    'projects.intro':
+      'One tree followed from raw material to its first shape, stage by stage, with what was done, when and why. Each stage links to the lesson on the technique used.',
+    'projects.exampleTitle': 'Model project',
+    'projects.exampleText':
+      'This is a teaching example, not a real tree that was followed. The stages and timings show a typical path for the climate indicated, put together from the cited sources; the illustrations imagine the same tree at each stage. Your tree will keep its own pace: watch it.',
+    'projects.timeline': 'Timeline',
+    'projects.year': 'Year',
+    'projects.stage': 'Stage',
+    'projects.stages': 'stages',
+    'projects.years': 'years',
+    'projects.species': 'Species',
+    'projects.zone': 'Climate of the example',
+    'projects.duration': 'Duration',
+    'projects.stageLessons': 'Learn the technique',
+    'projects.forSpecies': 'Model projects with this species',
+    'projects.all': 'See all project diaries',
+    'projects.illustrationNote':
+      'Illustrations generated for the site, imagining the same tree at each stage.',
+    'projects.pathCta':
+      'Want to see the techniques applied to a single tree, from start to finish? See the project diaries.',
   },
 };
 

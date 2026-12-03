@@ -2,6 +2,7 @@
 import { levels } from '../lib/taxonomy';
 import { getLessons } from '../lib/content';
 import { lessonUrl } from '../i18n/routes';
+import { pageUrl } from '../i18n/routes'; // projetos
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
 
 interface Props {
@@ -56,6 +57,11 @@ const lessons = await getLessons(locale);
       </section>
     );
   })}
+
+  {/* projetos */}
+  <p class="projects-cta">
+    <a href={pageUrl(locale, 'projects')}>{t('projects.pathCta')}</a>
+  </p>
 </div>
 
 <style>
@@ -145,5 +151,12 @@ const lessons = await getLessons(locale);
     margin-top: 0.6rem;
     font-size: 0.82rem;
     color: var(--text-faint);
+  }
+  /* projetos */
+  .projects-cta {
+    margin: 2.5rem 0 0;
+    padding: 1rem 1.2rem;
+    background: var(--primary-soft);
+    border-radius: var(--radius);
   }
 </style>

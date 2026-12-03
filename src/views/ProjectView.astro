@@ -1,0 +1,189 @@
+---
+import { render } from 'astro:content';
+import AskForm from '../components/AskForm.astro';
+import Comments from '../components/Comments.astro';
+import ProjectStage from '../components/ProjectStage.astro';
+import RegionalNotice from '../components/RegionalNotice.astro';
+import TranslationNotice from '../components/TranslationNotice.astro';
+import ZoneBadges from '../components/ZoneBadges.astro';
+import { mdxComponents } from '../components/mdx';
+import { getSpecies } from '../lib/content';
+import { projectYears, stageImages, type Project } from '../lib/projects';
+import { pageUrl, speciesUrl } from '../i18n/routes';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+  isFallback: boolean;
+}
+const { locale, project, isFallback } = Astro.props;
+const t = useTranslations(locale);
+const { Content } = await render(project);
+const d = project.data;
+const species = (await getSpecies(locale)).find((s) => s.species.data.key === d.species);
+if (!species) throw new Error(`Projeto "${d.key}": espécie "${d.species}" não existe.`);
+const years = projectYears(project);
+const hasImages = stageImages(d.stages.flatMap((s) => s.images)).length > 0;
+---
+
+<div class="container reading project">
+  <article data-pagefind-body>
+    <header class="project-header">
+      <ol class="crumbs">
+        <li>
+          <a href={pageUrl(locale, 'projects')}>{t('projects.title')}</a>
+        </li>
+        <li aria-current="page">{species.species.data.commonName}</li>
+      </ol>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.description}</p>
+      {isFallback && <TranslationNotice locale={locale} />}
+    </header>
+
+    <aside class="example" role="note">
+      <strong>{t('projects.exampleTitle')}.</strong> {t('projects.exampleText')}
+    </aside>
+
+    <RegionalNotice />
+    <div class="body prose">
+      <Content components={{ ...mdxComponents, Stage: ProjectStage }} />
+    </div>
+    {hasImages && <p class="illustration-note">{t('projects.illustrationNote')}</p>}
+    <p class="back">
+      <a href={pageUrl(locale, 'projects')}>{t('projects.all')}</a>
+    </p>
+    <Comments locale={locale} term={`project:${d.key}`} />
+    <AskForm locale={locale} subject={d.title} />
+  </article>
+
+  <aside class="side">
+    <div class="sticky-aside">
+      <dl class="facts">
+        <div>
+          <dt>{t('projects.species')}</dt>
+          <dd>
+            <a href={speciesUrl(locale, species.slug)}>{species.species.data.commonName}</a>
+            <em>{species.species.data.scientificName}</em>
+          </dd>
+        </div>
+        <div>
+          <dt>{t('projects.duration')}</dt>
+          <dd>{`${years} ${t('projects.years')} · ${d.stages.length} ${t('projects.stages')}`}</dd>
+        </div>
+        <div>
+          <dt>{t('projects.zone')}</dt>
+          <dd>
+            <ZoneBadges locale={locale} zones={[d.zone]} />
+          </dd>
+        </div>
+      </dl>
+      <nav class="timeline" aria-labelledby="timeline-title">
+        <h2 id="timeline-title">{t('projects.timeline')}</h2>
+        <ol>
+          {d.stages.map((s, i) => (
+            <li>
+              <a href={`#stage-${i + 1}`}>
+                <span class="when">
+                  {t('projects.year')} {s.year} · {t(`season.${s.season}` as MessageKey)}
+                </span>
+                <span>{s.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </aside>
+</div>
+
+<style>
+  .project {
+    padding-top: clamp(1.5rem, 4vw, 3rem);
+  }
+  .project-header {
+    margin-bottom: 1.25rem;
+  }
+  .example {
+    margin: 0 0 1.25rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--primary);
+    border-left-width: 4px;
+    border-radius: var(--radius-control);
+    background: var(--primary-soft);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .body {
+    margin-top: 2rem;
+  }
+  .illustration-note,
+  .back {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .facts {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  dt {
+    font-size: 0.8rem;
+    color: var(--text-faint);
+  }
+  dd {
+    margin: 0.1rem 0 0;
+    font-weight: 500;
+  }
+  dd em {
+    display: block;
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .timeline h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+    margin: 0 0 0.6rem;
+  }
+  .timeline ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    counter-reset: stage;
+  }
+  .timeline a {
+    display: grid;
+    gap: 0.1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+  .timeline a:hover span:last-child {
+    color: var(--link);
+    text-decoration: underline;
+  }
+  .timeline .when {
+    font-size: 0.75rem;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  @media (max-width: 63.99rem) {
+    .side {
+      order: -1;
+    }
+    .side .sticky-aside {
+      position: static;
+      max-height: none;
+    }
+  }
+</style>

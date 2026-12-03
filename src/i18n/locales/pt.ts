@@ -29,6 +29,8 @@ const pt = {
     inspiration: 'inspiracao',
     // identificador
     identify: 'identificar',
+    // projetos
+    projects: 'projetos',
   },
   messages: {
     'site.name': 'Nebari',
@@ -369,6 +371,28 @@ const pt = {
     'identify.cta': 'Não sabe que árvore é a sua? Use o identificador.',
     'identify.caveat':
       'O identificador só conhece as espécies que têm ficha no site. Na dúvida, compare com as fotos da ficha e pergunte a quem vendeu a árvore.',
+    // projetos
+    'projects.title': 'Diários de projeto',
+    'projects.intro':
+      'Uma árvore acompanhada da matéria-prima até a forma inicial, etapa por etapa, com o que foi feito, quando e por quê. Cada etapa leva à lição da técnica usada.',
+    'projects.exampleTitle': 'Projeto-modelo',
+    'projects.exampleText':
+      'Este é um exemplo didático, não uma árvore real acompanhada. As etapas e os prazos mostram um caminho típico para o clima indicado, montado a partir das fontes citadas; as ilustrações imaginam a mesma árvore em cada fase. A sua árvore vai ter outro ritmo: observe-a.',
+    'projects.timeline': 'Linha do tempo',
+    'projects.year': 'Ano',
+    'projects.stage': 'Etapa',
+    'projects.stages': 'etapas',
+    'projects.years': 'anos',
+    'projects.species': 'Espécie',
+    'projects.zone': 'Clima do exemplo',
+    'projects.duration': 'Duração',
+    'projects.stageLessons': 'Para aprender a técnica',
+    'projects.forSpecies': 'Projetos-modelo com esta espécie',
+    'projects.all': 'Ver todos os diários de projeto',
+    'projects.illustrationNote':
+      'Ilustrações geradas para o site, imaginando a mesma árvore em cada etapa.',
+    'projects.pathCta':
+      'Quer ver as técnicas aplicadas numa árvore só, do começo ao fim? Veja os diários de projeto.',
   },
 };
 

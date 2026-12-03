@@ -6,6 +6,9 @@ import { describe, expect, it } from 'vitest';
 import { defaultLocale, localeCodes, locales } from '../src/i18n';
 import { pageSlugs } from '../src/i18n/routes';
 import { collections, localeFolderExists, readCollection, readGlossary, readYaml } from './helpers';
+import { readFileSync } from 'node:fs'; // projetos
+import { join } from 'node:path'; // projetos
+import { root } from './helpers'; // projetos
 import { styleKeys } from '../src/lib/styles';
 import { sizeKeys } from '../src/lib/sizes';
 import { seasons } from '../src/lib/calendar';
@@ -85,6 +88,8 @@ describe.each(collections)('conteúdo: %s', (collection) => {
       'marks',
       'lookalikes',
     ],
+    // projetos
+    projects: ['species', 'zone', 'sources'],
   };
 
   it('traduções mantêm os mesmos dados factuais do original', () => {
@@ -171,6 +176,47 @@ describe('calendário', () => {
           }
         }
       }
+    }
+  });
+});
+
+// projetos
+describe('diários de projeto', () => {
+  const projects = readCollection('projects');
+  const lessonKeys = new Set(readCollection('lessons').map((f) => f.frontmatter.key));
+  const speciesKeys = new Set(readCollection('species').map((f) => f.frontmatter.key));
+  const prompts = readFileSync(join(root, 'docs/prompts-de-imagem.md'), 'utf8');
+  type Stage = { year: number; season: string; lessons?: string[]; images?: string[] };
+  /** O que é fato numa etapa (o título é texto e se traduz). */
+  const skeleton = (stages: Stage[]) =>
+    stages.map(({ year, season, lessons, images }) => ({ year, season, lessons, images }));
+
+  it.each(projects.map((f) => [f.file, f] as const))('%s', (_, f) => {
+    const stages = f.frontmatter.stages as Stage[];
+    expect(speciesKeys, `${f.file}: espécie`).toContain(f.frontmatter.species);
+    for (const [i, s] of stages.entries()) {
+      for (const key of s.lessons ?? []) expect(lessonKeys, `etapa ${i + 1}`).toContain(key);
+      for (const id of s.images ?? []) {
+        expect(prompts, `${id} sem prompt em docs/prompts-de-imagem.md`).toContain(`### ${id} `);
+      }
+      // Cada etapa do frontmatter tem o seu <Stage n={…}> no corpo, e vice-versa.
+      expect(f.body, `etapa ${i + 1} sem <Stage>`).toContain(
+        `<Stage n={${i + 1}} of={frontmatter}>`,
+      );
+    }
+    expect(f.body.match(/<Stage\b/g)?.length, 'número de <Stage>').toBe(stages.length);
+    // As etapas andam para a frente no tempo.
+    const order = (s: Stage) => s.year * 4 + seasons.indexOf(s.season as (typeof seasons)[number]);
+    for (let i = 1; i < stages.length; i++) {
+      expect(order(stages[i]), `etapa ${i + 1} antes da anterior`).toBeGreaterThanOrEqual(
+        order(stages[i - 1]),
+      );
+    }
+    if (f.locale !== defaultLocale) {
+      const original = projects.find(
+        (o) => o.locale === defaultLocale && o.frontmatter.key === f.frontmatter.key,
+      )!;
+      expect(skeleton(stages)).toEqual(skeleton(original.frontmatter.stages as Stage[]));
     }
   });
 });

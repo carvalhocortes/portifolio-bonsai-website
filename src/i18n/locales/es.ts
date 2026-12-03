@@ -31,6 +31,8 @@ const es: LocaleDefinition = {
     inspiration: 'inspiracion',
     // identificador
     identify: 'identificar',
+    // projetos
+    projects: 'proyectos',
   },
   messages: {
     'site.name': 'Nebari',
@@ -373,6 +375,28 @@ const es: LocaleDefinition = {
     'identify.cta': '¿No sabes qué árbol es el tuyo? Usa el identificador.',
     'identify.caveat':
       'El identificador solo conoce las especies que tienen ficha en el sitio. Si dudas, compara con las fotos de la ficha y pregunta a quien te vendió el árbol.',
+    // projetos
+    'projects.title': 'Diarios de proyecto',
+    'projects.intro':
+      'Un árbol acompañado desde la materia prima hasta su forma inicial, etapa por etapa, con lo que se hizo, cuándo y por qué. Cada etapa lleva a la lección de la técnica usada.',
+    'projects.exampleTitle': 'Proyecto modelo',
+    'projects.exampleText':
+      'Este es un ejemplo didáctico, no un árbol real acompañado. Las etapas y los plazos muestran un camino típico para el clima indicado, armado a partir de las fuentes citadas; las ilustraciones imaginan el mismo árbol en cada fase. Tu árbol tendrá su propio ritmo: obsérvalo.',
+    'projects.timeline': 'Línea de tiempo',
+    'projects.year': 'Año',
+    'projects.stage': 'Etapa',
+    'projects.stages': 'etapas',
+    'projects.years': 'años',
+    'projects.species': 'Especie',
+    'projects.zone': 'Clima del ejemplo',
+    'projects.duration': 'Duración',
+    'projects.stageLessons': 'Para aprender la técnica',
+    'projects.forSpecies': 'Proyectos modelo con esta especie',
+    'projects.all': 'Ver todos los diarios de proyecto',
+    'projects.illustrationNote':
+      'Ilustraciones generadas para el sitio, que imaginan el mismo árbol en cada etapa.',
+    'projects.pathCta':
+      '¿Quieres ver las técnicas aplicadas a un solo árbol, de principio a fin? Mira los diarios de proyecto.',
   },
 };
 

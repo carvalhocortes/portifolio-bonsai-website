@@ -1,0 +1,67 @@
+---
+/** Lista, na ficha da espécie, os diários de projeto com ela. Sem projeto, não mostra nada. */
+import { projectsOfSpecies, projectYears } from '../lib/projects';
+import { pageUrl, projectUrl } from '../i18n/routes';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  speciesKey: string;
+}
+const { locale, speciesKey } = Astro.props;
+const t = useTranslations(locale);
+const projects = await projectsOfSpecies(locale, speciesKey);
+---
+
+{projects.length > 0 && (
+  <section class="species-projects" aria-labelledby="species-projects-title">
+    <h2 id="species-projects-title">{t('projects.forSpecies')}</h2>
+    <ul>
+      {projects.map(({ project, slug }) => (
+        <li>
+          <a href={projectUrl(locale, slug)}>{project.data.title}</a>
+          <span>
+            {`${project.data.description} (${projectYears(project)} ${t('projects.years')}, ${project.data.stages.length} ${t('projects.stages')})`}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p class="all">
+      <a href={pageUrl(locale, 'projects')}>{t('projects.all')}</a>
+    </p>
+  </section>
+)}
+
+<style>
+  .species-projects {
+    margin-top: 3rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  li {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.8rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    text-align: left;
+    text-indent: 0;
+  }
+  li a {
+    font-weight: 600;
+  }
+  li span {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .all {
+    font-size: 0.9rem;
+    text-indent: 0;
+  }
+</style>

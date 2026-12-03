@@ -27,6 +27,11 @@ import { inspirationUrl } from '../i18n/routes';
 import { webPhotos } from '../lib/webPhotos';
 // identificador
 import IdentifyView from '../views/IdentifyView.astro';
+// projetos
+import ProjectsIndexView from '../views/ProjectsIndexView.astro';
+import ProjectView from '../views/ProjectView.astro';
+import { getProjects, type Project } from '../lib/projects';
+import { projectUrl } from '../i18n/routes';
 import { localeCodes, useTranslations, type Locale, type MessageKey } from '../i18n';
 import { pageSlugs, pageUrl, lessonUrl, speciesUrl, type Page } from '../i18n/routes';
 import {
@@ -55,6 +60,14 @@ type Route =
       locale: Locale;
       species: Species;
       slug: string;
+      isFallback: boolean;
+      alternates: Alternates;
+    }
+  // projetos
+  | {
+      kind: 'project';
+      locale: Locale;
+      project: Project;
       isFallback: boolean;
       alternates: Alternates;
     };
@@ -126,6 +139,19 @@ export const getStaticPaths = (async () => {
         },
       });
     }
+    // projetos
+    for (const { project, slug, isFallback, versions } of await getProjects(locale)) {
+      routes.push({
+        params: { path: toParam(projectUrl(locale, slug)) },
+        props: {
+          kind: 'project',
+          locale,
+          project,
+          isFallback,
+          alternates: alternatesOf(versions, projectUrl),
+        },
+      });
+    }
   }
 
   return routes;
@@ -155,6 +181,8 @@ const titleKeys: Partial<Record<Page, MessageKey>> = {
   inspiration: 'inspiration.title',
   // identificador
   identify: 'identify.title',
+  // projetos
+  projects: 'projects.title',
 };
 
 let title: string | undefined;
@@ -171,6 +199,10 @@ if (route.kind === 'lesson') {
   // inspiracao
   title = `${t('inspiration.title')}: ${route.species.data.commonName} (${route.species.data.scientificName})`;
   description = `${t('inspiration.title')}: ${route.species.data.commonName}. ${t('inspiration.speciesIntro')}`;
+} else if (route.kind === 'project') {
+  // projetos
+  title = route.project.data.title;
+  description = route.project.data.description;
 } else if (textPages.includes(route.page)) {
   textPage = await getContentPage(route.page, locale);
   title = textPage.page.data.title;
@@ -213,6 +245,11 @@ const page = route.kind === 'page' ? route.page : undefined;
   )}
   {/* identificador */}
   {page === 'identify' && <IdentifyView locale={locale} />}
+  {/* projetos */}
+  {page === 'projects' && <ProjectsIndexView locale={locale} />}
+  {route.kind === 'project' && (
+    <ProjectView locale={locale} project={route.project} isFallback={route.isFallback} />
+  )}
   {textPage && (
     <TextPageView locale={locale} page={textPage.page} isFallback={textPage.isFallback} />
   )}

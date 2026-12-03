@@ -19,6 +19,7 @@ import { pageUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
 // identificador
 import LookalikesBox from '../components/LookalikesBox.astro';
+import SpeciesProjects from '../components/SpeciesProjects.astro'; // projetos
 
 interface Props {
   locale: Locale;
@@ -201,6 +202,7 @@ const bookTitle = !bookSource
       )}
       {/* inspiracao */}
       <InspirationLink locale={locale} species={species} />
+      <SpeciesProjects locale={locale} speciesKey={d.key} />
       <Comments locale={locale} term={`species:${d.key}`} />
       <AskForm locale={locale} subject={d.commonName} />
     </article>

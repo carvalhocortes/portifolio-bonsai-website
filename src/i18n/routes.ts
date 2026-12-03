@@ -42,3 +42,9 @@ export function speciesUrl(locale: Locale, slug: string): string {
 export function inspirationUrl(locale: Locale, slug: string): string {
   return buildPath(locale, `${pageSlugs.inspiration[locale]}/${slug}`);
 }
+
+// projetos
+/** Diários de projeto: /projetos/<slug>/, /en/projects/<slug>/ … */
+export function projectUrl(locale: Locale, slug: string): string {
+  return buildPath(locale, `${pageSlugs.projects[locale]}/${slug}`);
+}
