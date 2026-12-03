@@ -190,6 +190,22 @@ img {
   font-size: 1.1rem;
 }
 
+/* Texto corrido justificado; a hifenização (pelo lang do <html>) evita buracos entre as palavras */
+.prose p,
+.prose li,
+.lead,
+.page-header p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+
+/* Recuo na primeira linha; o parágrafo logo após um título fica sem recuo */
+.prose p + p {
+  text-indent: 1.5em;
+}
+
 /* Trilha de navegação (breadcrumb) */
 .crumbs {
   display: flex;
