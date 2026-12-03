@@ -21,14 +21,14 @@ ficha, nos três idiomas, assim que o arquivo existir. Se preferir, deixe em Dow
   descartadas. Por isso todo prompt termina com a frase "The image is completely wordless…"; não a apague. Os rótulos também vinham do próprio prompt: ele dizia "Left, the leaves: … Centre, the flower: … Right, the fruit:", e o modelo copiava "LEAVES / FLOWER / FRUIT" embaixo dos estudos (aconteceu com o ginkgo). Agora os estudos são descritos só pela posição ("On the left, …") e uma frase pede o papel vazio embaixo de cada estudo. A primeira versão dessa frase listava as palavras proibidas ("leaves", "flower", "cone"…), e a metassequoia veio justamente com "leaves / flower / cone" escrito: citar a palavra, mesmo para proibir, faz o modelo escrevê-la. Pelo mesmo motivo saiu "Flowers and fruits shown enlarged", que virou "Enlarged view: tiny flowers" embaixo da zelkova. Não cite no prompt nenhuma palavra que não deva aparecer na imagem. Se vier
   qualquer letra, número, seta ou moldura, gere de novo.
 
-**Já no site** (em 2026-12-03), e por isso fora deste arquivo: as três ilustrações das categorias e 71 das 73 pranchas de espécie. Os prompts usados estão no histórico do git; as versões alternativas e as descartadas ficam no acervo.
+**Já no site** (em 2026-12-03), e por isso fora deste arquivo: as três ilustrações das categorias e 71 das 73 pranchas de espécie. Sete delas (cipreste, hinoki, os três ficus, ligustro e sageretia) ficaram parecidas demais umas com as outras e vão ser refeitas: os prompts novos estão aqui, marcados com **Refazer**, e a versão atual fica no site até chegar a nova. Os prompts usados estão no histórico do git; as versões alternativas e as descartadas ficam no acervo.
 
 As espécies estão agrupadas pelas categorias da lista de espécies. Para mudar a categoria de uma espécie, edite o
 campo `foliage` da ficha nos três idiomas.
 
 ---
 
-## Árvores decíduas (falta 1)
+## Árvores decíduas
 
 ### Zelkova · _Zelkova serrata_
 
@@ -40,7 +40,81 @@ Clean botanical instructional illustration, soft watercolor and fine ink line, m
 
 ---
 
-## Pinheiros e coníferas (falta 1)
+## Perenes de folhas largas
+
+### Laurel-da-índia (ficus) · _Ficus microcarpa_
+
+Arquivo: `ficus-microcarpa.jpg` · Mostra: Chinese banyan (Ficus microcarpa)
+
+**Refazer:** os três ficus saíram com o mesmo figo cortado no meio. O prompt agora dá a cada um um figo de tamanho e cor próprios (aqui, do tamanho de uma ervilha e roxo-escuro) e folhas bem diferentes (aqui, pequenas, grossas e arredondadas, com raízes aéreas).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of Chinese banyan (Ficus microcarpa) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. The flowers, cones and fruits are drawn larger than life so their shape is easy to see. On the left, a short shoot with small, very thick, glossy dark green leaves, broad and rounded at the tip like a spoon, each only about the length of a thumb, with several thin brown aerial roots hanging from the stem below the leaves. In the middle, a tiny fig the size of a pea with dark purple skin, cut in half to show the cream-coloured flowers lining the inside (the flowers of a fig are hidden inside it); this fig is drawn small. On the right, pea-sized figs with no stalk sitting in pairs in the leaf axils, from green to pink to dark purple-black. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is a picture, not a labelled chart: the paper under, above and beside each study stays empty, with no word, caption or label of any kind, in any language, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
+```
+
+### Figueira-branca · _Ficus guaranitica_
+
+Arquivo: `ficus-guaranitica.jpg` · Mostra: white fig (Ficus guaranitica)
+
+**Refazer:** os três ficus saíram com o mesmo figo cortado no meio. O prompt agora dá a cada um um figo de tamanho e cor próprios (aqui, do tamanho de uma cereja, verde com pintas brancas) e folhas bem diferentes (aqui, grandes e compridas, com a nervura central clara).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of white fig (Ficus guaranitica) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. The flowers, cones and fruits are drawn larger than life so their shape is easy to see. On the left, a shoot with large, long elliptic leaves, mid green and only slightly glossy, with a bold pale yellow-white midrib and pale side veins running in parallel towards the edge, each leaf two or three times longer than a thumb. In the middle, a round green fig the size of a cherry, its green skin dotted with small white spots, cut in half to show the cream-coloured flowers lining the inside (the flowers of a fig are hidden inside it). On the right, round green figs dotted with white spots, on short stalks, in pairs in the leaf axils, staying green and never ripening dark. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is a picture, not a labelled chart: the paper under, above and beside each study stays empty, with no word, caption or label of any kind, in any language, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
+```
+
+### Ficus-benjamina · _Ficus benjamina_
+
+Arquivo: `weeping-fig.jpg` · Mostra: weeping fig (Ficus benjamina)
+
+**Refazer:** os três ficus saíram com o mesmo figo cortado no meio. O prompt agora dá a cada um um figo de tamanho e cor próprios (aqui, pequeno e vermelho-alaranjado) e folhas bem diferentes (aqui, finas, pendentes, com a ponta comprida).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of weeping fig (Ficus benjamina) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. The flowers, cones and fruits are drawn larger than life so their shape is easy to see. On the left, a long arching twig hanging downward, with thin, glossy, slightly wavy-edged oval leaves that narrow into a long slender drip tip, all leaves pointing down. In the middle, a small fig the size of a pea with orange-red skin, cut in half to show the cream-coloured flowers lining the inside (the flowers of a fig are hidden inside it). On the right, small figs in pairs in the leaf axils, ripening from yellow to orange to deep red, never purple. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is a picture, not a labelled chart: the paper under, above and beside each study stays empty, with no word, caption or label of any kind, in any language, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
+```
+
+### Ligustro · _Ligustrum sinense_
+
+Arquivo: `privet.jpg` · Mostra: Chinese privet (Ligustrum sinense)
+
+**Refazer:** o ligustro e a sageretia saíram quase iguais (cacho de flores brancas e bolinhas azul-escuras). O prompt agora pede o cacho de flores grande e em cone, como o de um lilás, e as frutas num cacho pesado, como de uva.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of Chinese privet (Ligustrum sinense) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. The flowers, cones and fruits are drawn larger than life so their shape is easy to see. On the left, a shoot with opposite, smooth-edged, matte light green elliptic leaves, each about the length of a thumb, with no teeth, no thorns and no red tint. In the middle, a large, dense, cone-shaped cluster of tiny pure white four-petalled flowers with protruding stamens, like a small lilac bloom, at the end of the shoot. On the right, a heavy hanging bunch of many oval matte blue-black berries with a dusty bloom, packed tightly like a small bunch of grapes. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is a picture, not a labelled chart: the paper under, above and beside each study stays empty, with no word, caption or label of any kind, in any language, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
+```
+
+### Sageretia · _Sageretia thea_
+
+Arquivo: `sageretia.jpg` · Mostra: sageretia (Sageretia thea)
+
+**Refazer:** a sageretia e o ligustro saíram quase iguais (cacho de flores brancas e bolinhas azul-escuras). O prompt agora pede folhas minúsculas com a ponta da brotação vermelha e um espinho, flores espaçadas em espigas finas e frutinhas soltas, nunca em cacho.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of sageretia (Sageretia thea) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. The flowers, cones and fruits are drawn larger than life so their shape is easy to see. On the left, a thin zigzag twig with tiny glossy dark green oval leaves, finely toothed, each about the size of a fingernail, set in near-opposite pairs; the newest leaves at the tip are bronze-red and the twig ends in a sharp thorn. In the middle, long, very slender, sparse spikes of minute greenish-cream flowers spaced out along a thin stalk, nothing like a dense round cluster. On the right, a thin twig with a few small round glossy dark purple fruits scattered along it one by one, never in a bunch. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is a picture, not a labelled chart: the paper under, above and beside each study stays empty, with no word, caption or label of any kind, in any language, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
+```
+
+---
+
+## Pinheiros e coníferas
+
+### Cipreste · _Cupressus spp._
+
+Arquivo: `cypress.jpg` · Mostra: Italian cypress (Cupressus sempervirens)
+
+**Refazer:** as folhagens do cipreste, do hinoki e do junípero saíram quase iguais. O prompt agora descreve a do cipreste como ramos redondos, em cordão, apontando para todos os lados, e os cones grandes como nozes.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of Italian cypress (Cupressus sempervirens) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. The flowers, cones and fruits are drawn larger than life so their shape is easy to see. On the left, an upright, bushy spray of Italian cypress foliage: the twigs are thin, round and cord-like, covered in tiny dark green scales pressed tightly against them, and they point in every direction like a small bottle brush; nothing in it is flat. In the middle, tiny yellow-green male pollen cones at the tips of those cord-like twigs. On the right, two large round woody seed cones, as big as walnuts and grey-brown, each made of about ten shield-shaped scales with a small central point, cracked open along the seams. The foliage is dark, dense and three-dimensional, never a flat fern-like spray. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is a picture, not a labelled chart: the paper under, above and beside each study stays empty, with no word, caption or label of any kind, in any language, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
+```
+
+### Hinoki · _Chamaecyparis obtusa_
+
+Arquivo: `hinoki.jpg` · Mostra: hinoki cypress (Chamaecyparis obtusa)
+
+**Refazer:** as folhagens do hinoki, do cipreste e do junípero saíram quase iguais. O prompt agora pede a folhagem achatada como uma samambaia prensada, com o verso à mostra e as marcas brancas em Y bem visíveis, e os cones pequenos como ervilhas.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of hinoki cypress (Chamaecyparis obtusa) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. The flowers, cones and fruits are drawn larger than life so their shape is easy to see. On the left, two sprays of hinoki foliage drawn flat, every twig lying in one plane like a pressed fern frond or a piece of coral, made of soft bright green rounded scales; the second spray is turned over and its underside shows bold, clearly visible white Y-shaped marks on every scale. In the middle, one small flat spray with tiny dark red male pollen cones at the very tips. On the right, three small round seed cones the size of peas, orange-brown, clustered at a twig tip, each made of eight to ten shield-shaped scales. The foliage is flat and fan-shaped, never bushy or rounded like a bottle brush. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is a picture, not a labelled chart: the paper under, above and beside each study stays empty, with no word, caption or label of any kind, in any language, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
+```
 
 ### Metassequoia · _Metasequoia glyptostroboides_
 
