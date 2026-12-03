@@ -1,9 +1,8 @@
-/** Seção Inspiração: dados das fotos por espécie e URLs. */
+/** Inspiração na ficha da espécie: dados das fotos em web-photos.yaml. */
 import { describe, expect, it } from 'vitest';
 import { readYaml } from './helpers';
 import { styleKeys } from '../src/lib/styles';
 import { sizeKeys } from '../src/lib/sizes';
-import { inspirationUrl, pageUrl } from '../src/i18n/routes';
 
 interface Entry {
   id: string;
@@ -12,6 +11,7 @@ interface Entry {
   collection?: string;
   year?: number;
   progression?: string;
+  kind?: string;
 }
 
 const photos = readYaml('web-photos.yaml') as unknown as Record<string, Entry[]>;
@@ -63,12 +63,8 @@ describe('campos de inspiração em web-photos.yaml', () => {
   );
 });
 
-describe('rotas da inspiração', () => {
-  it('a galeria de cada espécie fica dentro da seção, com o slug da ficha', () => {
-    expect(pageUrl('pt', 'inspiration')).toBe('/inspiracao/');
-    expect(pageUrl('en', 'inspiration')).toBe('/en/inspiration/');
-    expect(pageUrl('es', 'inspiration')).toBe('/es/inspiracion/');
-    expect(inspirationUrl('pt', 'junipero')).toBe('/inspiracao/junipero/');
-    expect(inspirationUrl('en', 'juniper')).toBe('/en/inspiration/juniper/');
+describe('tipo da foto', () => {
+  it('kind, quando existe, é "detail" (sem o campo, a foto é de um bonsai)', () => {
+    for (const p of all) if ('kind' in p) expect(p.kind, p.id).toBe('detail');
   });
 });

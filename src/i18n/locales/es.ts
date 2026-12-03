@@ -27,8 +27,6 @@ const es: LocaleDefinition = {
     kokedama: 'artes-afines/kokedama',
     // locais
     places: 'bonsai-en-brasil',
-    // inspiracao
-    inspiration: 'inspiracion',
     // identificador
     identify: 'identificar',
     // projetos
@@ -70,6 +68,10 @@ const es: LocaleDefinition = {
       'Obras consultadas para escribir el sitio. Los textos son nuestros: cuando una idea viene de una obra, se cita donde aparece. Ninguna obra se ofrece para descargar.',
     'references.availableAt': 'Disponible en:',
     'references.page': 'p.',
+    'references.photos': 'Fotos',
+    'references.photosIntro':
+      'Fotos de ejemplares y detalles de las especies que aparecen en las fichas, por sitio y autor, con la licencia de cada una. En la ficha, el pie de foto muestra solo el autor y trae aquí.',
+    'references.original': 'foto original',
     'quote.translation': 'Traducción nuestra',
     'figure.source': 'Fuente',
     'figure.enlarge': 'Ampliar imagen',
@@ -286,15 +288,7 @@ const es: LocaleDefinition = {
     'start.places':
       '¿Quieres aprender con otras personas? Mira clubes, asociaciones y viveros en Brasil.',
     // inspiracao
-    'nav.inspiration': 'Inspiración',
     'inspiration.title': 'Inspiración',
-    'inspiration.intro':
-      'Bonsáis de colecciones y exposiciones, separados por especie. Elige una especie para ver sus fotos, con el crédito de cada autor.',
-    'inspiration.photo': 'foto',
-    'inspiration.photos': 'fotos',
-    'inspiration.empty': 'Ninguna especie con fotos con estos filtros.',
-    'inspiration.speciesIntro':
-      'Ejemplares fotografiados en colecciones, museos y exposiciones. Toca una foto para ampliarla. El estilo y la colección aparecen cuando se pueden afirmar.',
     'inspiration.style': 'Estilo',
     'inspiration.size': 'Tamaño',
     'inspiration.progressions': 'El mismo árbol a lo largo de los años',
@@ -303,13 +297,6 @@ const es: LocaleDefinition = {
     'inspiration.details': 'La especie fuera de la maceta',
     'inspiration.detailsIntro':
       'Flores, hojas, brotes y árboles adultos ayudan a reconocer la especie y a entender lo que imita el bonsái.',
-    'inspiration.next': 'Sigue por aquí',
-    'inspiration.seeSpecies': 'Ficha de cultivo',
-    'inspiration.seeStyles': 'Los estilos clásicos',
-    'inspiration.seePhoto': 'Ver la foto de inspiración',
-    'inspiration.seePhotos': 'Ver las {n} fotos de inspiración',
-    'inspiration.imageAlt':
-      'Ilustración de una galería con bonsáis de varias especies sobre mesas de exposición, con cuadros de fotos en la pared.',
     // identificador
     'identify.title': '¿Qué árbol es este?',
     'identify.intro':

@@ -51,21 +51,24 @@ const byId = Object.fromEntries(
   ]),
 );
 
+const publishable = (e: Entry) =>
+  Boolean(e.license || e.permission === 'granted') && Boolean(byId[e.id]);
+
+/** Todas as fotos publicáveis, com a espécie (key), para os créditos nas Referências. */
+export function allWebPhotos(): (Entry & { species: string })[] {
+  return Object.entries(entries).flatMap(([species, list]) =>
+    list.filter(publishable).map((e) => ({ ...e, species })),
+  );
+}
+
+/** Âncora do crédito de uma foto na página de Referências. */
+export const photoAnchor = (id: string) => `foto-${id}`;
+
 /** Só entram fotos de licença livre ou autorizadas pelo dono. */
 export function webPhotos(key: string): WebPhoto[] {
   return (entries[key] ?? [])
     .filter((e) => e.license || e.permission === 'granted')
     .flatMap((e) => (byId[e.id] ? [{ ...e, image: byId[e.id] }] : []));
-}
-
-// inspiracao
-/** Espécies (key) que têm pelo menos uma foto publicável, com as fotos. */
-export function speciesWithPhotos(): Record<string, WebPhoto[]> {
-  return Object.fromEntries(
-    Object.keys(entries)
-      .map((key) => [key, webPhotos(key)] as const)
-      .filter(([, photos]) => photos.length > 0),
-  );
 }
 
 /**

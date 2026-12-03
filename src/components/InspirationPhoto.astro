@@ -1,12 +1,13 @@
 ---
 /**
  * Uma foto da galeria de inspiração: imagem ampliável (Lightbox) e legenda com estilo, tamanho,
- * coleção e ano quando conhecidos, mais o crédito e a licença (ou a autorização do dono).
+ * coleção e ano quando conhecidos, e o autor. Site de origem e licença ficam nos créditos das
+ * Referências, para onde o nome do autor leva.
  */
 import { Image } from 'astro:assets';
 import { styles } from '../lib/styles';
 import { sizes } from '../lib/sizes';
-import type { WebPhoto } from '../lib/webPhotos';
+import { photoAnchor, type WebPhoto } from '../lib/webPhotos';
 import { pageUrl } from '../i18n/routes';
 import { useTranslations, type Locale } from '../i18n';
 
@@ -52,25 +53,8 @@ const where = [p.collection, showYear ? undefined : p.year].filter(Boolean).join
     )}
     {where && <span>{where}</span>}
     <span>
-      {t('species.photoBy')}: {p.author}
-      {p.license ? (
-        <>
-          ,{' '}
-          {p.licenseUrl ? (
-            <a href={p.licenseUrl} rel="license noopener" target="_blank">
-              {p.license}
-            </a>
-          ) : (
-            p.license
-          )}
-        </>
-      ) : (
-        <>, {t('species.withPermission')}</>
-      )}
-      {' · '}
-      <a href={p.url} rel="noopener" target="_blank">
-        {p.source}
-      </a>
+      {t('species.photoBy')}:{' '}
+      <a href={`${pageUrl(locale, 'references')}#${photoAnchor(p.id)}`}>{p.author}</a>
     </span>
   </figcaption>
 </figure>

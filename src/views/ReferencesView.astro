@@ -1,12 +1,40 @@
 ---
 import { sources, abntParts, authorParts, sourceAnchor, wikipediaUrl } from '../lib/sources';
 import { useTranslations, type Locale } from '../i18n';
+import { allWebPhotos, photoAnchor } from '../lib/webPhotos';
+import { getSpecies } from '../lib/content';
+import { speciesUrl } from '../i18n/routes';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+// Créditos das fotos: agrupadas por site e autor; a legenda na ficha só traz o autor.
+const speciesByKey = Object.fromEntries(
+  (await getSpecies(locale)).map(({ species, slug }) => [
+    species.data.key,
+    { name: species.data.commonName, url: speciesUrl(locale, slug) },
+  ]),
+);
+const siteHome: Record<string, string> = {
+  'Wikimedia Commons': 'https://commons.wikimedia.org/',
+  Flickr: 'https://www.flickr.com/',
+  'Bonsai Empire': 'https://www.bonsaiempire.com.br/',
+};
+/** Perfil do autor no Flickr, a partir do link da foto. */
+const flickrProfile = (url: string) =>
+  url.match(/^https:\/\/www\.flickr\.com\/photos\/[^/]+\//)?.[0];
+const photoGroups = Object.values(
+  allWebPhotos().reduce<Record<string, ReturnType<typeof allWebPhotos>>>((acc, p) => {
+    (acc[`${p.source}|${p.author}`] ??= []).push(p);
+    return acc;
+  }, {}),
+).sort((a, b) =>
+  `${a[0].source} ${a[0].author}`.localeCompare(`${b[0].source} ${b[0].author}`, 'pt'),
+);
+const licenseOf = (p: ReturnType<typeof allWebPhotos>[number]) =>
+  p.license ?? t('species.withPermission');
 const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   a.author.localeCompare(b.author, 'pt'),
 );
@@ -55,6 +83,69 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
         );
       })}
     </ul>
+    <h2 id="fotos">{t('references.photos')}</h2>
+    <p>{t('references.photosIntro')}</p>
+    <ul class="references">
+      {photoGroups.map((group) => {
+        const first = group[0];
+        const profile = first.source === 'Flickr' ? flickrProfile(first.url) : undefined;
+        const home = profile ?? siteHome[first.source];
+        const licenses = [...new Set(group.map(licenseOf))];
+        const shared = licenses.length === 1 ? group[0] : undefined;
+        return (
+          <li>
+            {first.author === first.source && home ? (
+              <strong>
+                <a href={home}>{first.author}</a>
+              </strong>
+            ) : (
+              <>
+                <strong>{first.author}</strong>.{' '}
+                {home ? <a href={home}>{first.source}</a> : first.source}
+              </>
+            )}
+            {shared && (
+              <>
+                .{' '}
+                {shared.licenseUrl ? (
+                  <a href={shared.licenseUrl} rel="license">
+                    {licenseOf(shared)}
+                  </a>
+                ) : (
+                  licenseOf(shared)
+                )}
+              </>
+            )}
+            .
+            <ul class="photo-credits">
+              {group.map((p) => (
+                <li id={photoAnchor(p.id)}>
+                  {speciesByKey[p.species] ? (
+                    <a href={speciesByKey[p.species].url}>{speciesByKey[p.species].name}</a>
+                  ) : (
+                    p.species
+                  )}
+                  {' · '}
+                  <a href={p.url}>{t('references.original')}</a>
+                  {!shared && (
+                    <>
+                      {' · '}
+                      {p.licenseUrl ? (
+                        <a href={p.licenseUrl} rel="license">
+                          {licenseOf(p)}
+                        </a>
+                      ) : (
+                        licenseOf(p)
+                      )}
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
+    </ul>
   </div>
 </div>
 
@@ -72,5 +163,21 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   }
   strong {
     font-weight: 600;
+  }
+  .photo-credits {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: 0.85rem;
+  }
+  .photo-credits li {
+    padding: 0;
+    border: 0;
+  }
+  .photo-credits li:target {
+    background: var(--bg-muted);
   }
 </style>

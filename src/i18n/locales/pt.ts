@@ -25,8 +25,6 @@ const pt = {
     kokedama: 'artes-relacionadas/kokedama',
     // locais
     places: 'perto-de-voce',
-    // inspiracao
-    inspiration: 'inspiracao',
     // identificador
     identify: 'identificar',
     // projetos
@@ -68,6 +66,10 @@ const pt = {
       'Obras consultadas para escrever o site. Os textos são nossos: quando uma ideia vem de uma obra, ela é citada no ponto em que aparece. Nenhuma obra é disponibilizada para download.',
     'references.availableAt': 'Disponível em:',
     'references.page': 'p.',
+    'references.photos': 'Fotos',
+    'references.photosIntro':
+      'Fotos de exemplares e detalhes das espécies que aparecem nas fichas, por site e autor, com a licença de cada uma. Na ficha, a legenda traz só o autor e leva para cá.',
+    'references.original': 'foto original',
     'quote.translation': 'Tradução nossa',
     'figure.source': 'Fonte',
     'figure.enlarge': 'Ampliar imagem',
@@ -282,15 +284,7 @@ const pt = {
     'start.places':
       'Quer aprender com outras pessoas? Veja clubes, associações e viveiros perto de você.',
     // inspiracao
-    'nav.inspiration': 'Inspiração',
     'inspiration.title': 'Inspiração',
-    'inspiration.intro':
-      'Bonsais de coleções e exposições, separados por espécie. Escolha uma espécie para ver as fotos, com o crédito de cada autor.',
-    'inspiration.photo': 'foto',
-    'inspiration.photos': 'fotos',
-    'inspiration.empty': 'Nenhuma espécie com fotos nesses filtros.',
-    'inspiration.speciesIntro':
-      'Exemplares fotografados em coleções, museus e exposições. Toque numa foto para ampliar. Estilo e coleção aparecem quando dá para afirmar.',
     'inspiration.style': 'Estilo',
     'inspiration.size': 'Tamanho',
     'inspiration.progressions': 'A mesma árvore ao longo dos anos',
@@ -299,13 +293,6 @@ const pt = {
     'inspiration.details': 'A espécie fora do vaso',
     'inspiration.detailsIntro':
       'Flores, folhas, brotos e árvores adultas ajudam a reconhecer a espécie e a entender o que o bonsai imita.',
-    'inspiration.next': 'Continue daqui',
-    'inspiration.seeSpecies': 'Ficha de cultivo',
-    'inspiration.seeStyles': 'Os estilos clássicos',
-    'inspiration.seePhoto': 'Ver a foto de inspiração',
-    'inspiration.seePhotos': 'Ver as {n} fotos de inspiração',
-    'inspiration.imageAlt':
-      'Ilustração de uma galeria com bonsais de várias espécies em mesas de exposição, com quadros de fotos na parede.',
     // identificador
     'identify.title': 'Que árvore é esta?',
     'identify.intro':

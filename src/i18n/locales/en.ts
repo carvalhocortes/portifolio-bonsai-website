@@ -27,8 +27,6 @@ const en: LocaleDefinition = {
     kokedama: 'related-arts/kokedama',
     // locais
     places: 'bonsai-in-brazil',
-    // inspiracao
-    inspiration: 'inspiration',
     // identificador
     identify: 'identify',
     // projetos
@@ -71,6 +69,10 @@ const en: LocaleDefinition = {
       'Works consulted to write this site. The texts are our own: when an idea comes from a work, it is cited where it appears. No work is offered for download.',
     'references.availableAt': 'Available at:',
     'references.page': 'p.',
+    'references.photos': 'Photos',
+    'references.photosIntro':
+      'Photos of specimens and species details shown on the species pages, by site and author, with the license of each. On the species page the caption shows only the author and links here.',
+    'references.original': 'original photo',
     'quote.translation': 'Our translation',
     'figure.source': 'Source',
     'figure.enlarge': 'Enlarge image',
@@ -285,15 +287,7 @@ const en: LocaleDefinition = {
     'start.places':
       'Want to learn with other people? See clubs, associations and nurseries in Brazil.',
     // inspiracao
-    'nav.inspiration': 'Inspiration',
     'inspiration.title': 'Inspiration',
-    'inspiration.intro':
-      'Bonsai from collections and exhibitions, grouped by species. Choose a species to see its photos, each credited to its author.',
-    'inspiration.photo': 'photo',
-    'inspiration.photos': 'photos',
-    'inspiration.empty': 'No species with photos for these filters.',
-    'inspiration.speciesIntro':
-      'Trees photographed in collections, museums and exhibitions. Tap a photo to enlarge it. Style and collection are shown when they can be stated with confidence.',
     'inspiration.style': 'Style',
     'inspiration.size': 'Size',
     'inspiration.progressions': 'The same tree over the years',
@@ -302,13 +296,6 @@ const en: LocaleDefinition = {
     'inspiration.details': 'The species outside the pot',
     'inspiration.detailsIntro':
       'Flowers, leaves, buds and full-grown trees help you recognize the species and see what the bonsai imitates.',
-    'inspiration.next': 'Keep going',
-    'inspiration.seeSpecies': 'Care sheet',
-    'inspiration.seeStyles': 'The classic styles',
-    'inspiration.seePhoto': 'See the inspiration photo',
-    'inspiration.seePhotos': 'See the {n} inspiration photos',
-    'inspiration.imageAlt':
-      'Illustration of a gallery with bonsai of several species on display tables, with framed photos on the wall.',
     // identificador
     'identify.title': 'What tree is this?',
     'identify.intro':
