@@ -238,6 +238,17 @@ fotos próprias de eventos. Um calendário de exposições brasileiras pode sair
 2. **ADR 0014:** registrar as estruturas novas (campos de identificação, `places.yaml`, coleção `projects`, metadados
    de inspiração) antes de implementar o item 1.
 
+### Decidido na implementação (projetos)
+
+- **Imagens:** opção (b). Cinco projetos-modelo ilustrados, com aviso fixo no topo de cada página e no índice de que é
+  um exemplo didático, não uma árvore real acompanhada. Prompts IMG-110 a IMG-158 em `docs/prompts-de-imagem.md`.
+- **Tempo relativo em vez de datas:** cada etapa tem `year` (1, 2…) e `season` (estação do hemisfério sul), não
+  `date`. Um projeto-modelo não aconteceu num ano real, e "ano 2, primavera" vale para qualquer leitor. O ano do
+  projeto começa na primavera (setembro), com a estação de crescimento; o `start` do esboço acima saiu.
+- **Etapas:** `stages[]` com `title`, `lessons` (keys) e `images` (ids). O texto de cada etapa fica no corpo, em
+  `<Stage n={1} of={frontmatter}>…</Stage>`, para poder usar `<Ref>`. Os testes conferem que cada etapa tem o seu
+  `<Stage>`, que as lições e a espécie existem, que toda imagem tem prompt e que as traduções têm as mesmas etapas.
+
 ---
 
 ## Navegação
