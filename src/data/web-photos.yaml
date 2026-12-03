@@ -202,7 +202,7 @@ black-pine:
     style: moyogi
     collection: 'National Bonsai & Penjing Museum'
   - id: black-pine-4
-    author: 'Wikimedia Commons'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Black_Pine,_1936-2007.jpg'
     license: 'CC BY-SA 4.0'
@@ -210,7 +210,7 @@ black-pine:
     year: 2007
     progression: black-pine-wu-1936
   - id: black-pine-5
-    author: 'Wikimedia Commons'
+    author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Black_Pine_bonsai_-_National_Bonsai_&_Penjing_Museum_-_Washington,_D.C._-_Stierch.jpg'
     license: 'CC BY 4.0'
@@ -254,7 +254,7 @@ boxwood:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en'
     collection: 'Dawes Arboretum'
   - id: boxwood-2
-    author: 'Ryan Somma from Occoquan, USA'
+    author: 'Ryan Somma'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bonzai_Dwarf_Boxwood_(3889156411).jpg'
     license: 'CC BY-SA 2.0'
@@ -275,7 +275,7 @@ brazilian-peppertree:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2008
   - id: brazilian-peppertree-2
-    author: 'Ragesoss'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Christmas_Berry,_1973-2007.jpg'
     license: 'CC BY-SA 3.0'
@@ -430,7 +430,7 @@ chinese-elm:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
     style: shakan
   - id: chinese-elm-3
-    author: 'Ragesoss'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Ulmus_parvifolia_bonsai_at_the_BBG,_August_2,_2008.jpg'
     license: 'CC BY-SA 3.0'
@@ -438,14 +438,14 @@ chinese-elm:
     collection: 'Brooklyn Botanic Garden'
     year: 2008
   - id: chinese-elm-4
-    author: 'Wikimedia Commons'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Elm_bonsai_110,_December_24,_2008.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2008
   - id: chinese-elm-5
-    author: 'Ragesoss'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Elm_clinging_to_Ying_Tak_Stone,_1961-2007.jpg'
     license: 'CC BY-SA 3.0'
@@ -515,7 +515,7 @@ crape-myrtle:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
 cryptomeria:
   - id: cryptomeria-1
-    author: 'Cliff'
+    author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Cedar_(Cryptomeria_japonica)_(3505588924).jpg'
     license: 'CC BY 2.0'
@@ -591,7 +591,7 @@ desert-rose:
     year: 2016
 ficus-microcarpa:
   - id: ficus-microcarpa-1
-    author: 'Ragesoss'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Banyan,_1906-2007.jpg'
     license: 'CC BY-SA 3.0'
@@ -611,7 +611,7 @@ ficus-microcarpa:
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
   - id: ficus-microcarpa-4
-    author: 'Wikimedia Commons'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Banyan,_1971-2007.jpg'
     license: 'CC BY-SA 3.0'
@@ -619,7 +619,7 @@ ficus-microcarpa:
     year: 2007
     progression: ficus-uyeno-1971
   - id: ficus-microcarpa-5
-    author: 'Wikimedia Commons'
+    author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Banyan_-_National_Bonsai_&_Penjing_Museum_-_Washington,_D.C._-_Sarah_Stierch.jpg'
     license: 'CC BY 4.0'
@@ -740,7 +740,7 @@ hackberry:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2012
   - id: hackberry-2
-    author: 'Cliff'
+    author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Hackenberry_(Celtis_sinensis)_(3506628762).jpg'
     license: 'CC BY 2.0'
@@ -825,7 +825,7 @@ hornbeam:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     year: 2007
   - id: hornbeam-4
-    author: 'Ragesoss'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Carpinus_japonica_bonsai_at_the_BBG,_August_2,_2008.jpg'
     license: 'CC BY-SA 3.0'
@@ -847,7 +847,7 @@ jaboticaba:
     permission: granted
     contact: 'https://www.bonsaiempire.com.br/contato'
   - id: jaboticaba-3
-    author: 'Ragesoss'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Jaboticaba_bonsai,_June_7,_2008.jpg'
     license: 'CC BY-SA 3.0'
@@ -911,7 +911,7 @@ japanese-white-pine:
     year: 2018
 jasmine:
   - id: jasmine-1
-    author: 'Cliff (Arlington, VA)'
+    author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Jasmine_(Jasminum_odoratissimum)_(3504773944).jpg'
     license: 'CC BY 2.0'
@@ -948,7 +948,7 @@ juniper:
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
   - id: juniper-4
-    author: 'Wikimedia Commons'
+    author: 'The National Bonsai Foundation'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Naka-with-goshin.jpg'
     license: 'CC BY-SA 3.0'
@@ -957,7 +957,7 @@ juniper:
     year: 2004
     progression: juniper-goshin
   - id: juniper-5
-    author: 'Wikimedia Commons'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: "https://commons.wikimedia.org/wiki/File:John_Naka's_Goshin,_October_10,_2008.jpg"
     license: 'CC BY-SA 3.0'
@@ -965,7 +965,7 @@ juniper:
     year: 2008
     progression: juniper-goshin
   - id: juniper-6
-    author: 'Wikimedia Commons'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Goshin,_30_April_2012.JPG'
     license: 'CC BY-SA 3.0'
@@ -973,7 +973,7 @@ juniper:
     year: 2012
     progression: juniper-goshin
   - id: juniper-7
-    author: 'Wikimedia Commons'
+    author: 'APK'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Goshin.jpg'
     license: 'CC BY 4.0'
@@ -981,7 +981,7 @@ juniper:
     year: 2026
     progression: juniper-goshin
   - id: juniper-8
-    author: 'Ragesoss'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Goshin,_2007.jpg'
     license: 'CC BY-SA 3.0'
@@ -1122,7 +1122,7 @@ podocarpus:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
     year: 2017
   - id: podocarpus-3
-    author: 'Cliff'
+    author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Buddhist_Pine_(Podocarpus_macrophyllus)_(3563769064).jpg'
     license: 'CC BY 2.0'
@@ -1174,7 +1174,7 @@ privet:
     permission: granted
     contact: 'https://www.bonsaiempire.com.br/contato'
   - id: privet-3
-    author: 'Ragesoss'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Privet_at_GSBF_Collection_North,_number_236,_September_12,_2008.jpg'
     license: 'CC BY-SA 3.0'
@@ -1238,7 +1238,7 @@ schefflera:
     year: 2014
 serissa:
   - id: serissa-1
-    author: 'Ragesoss'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Boxthorn,_1951-2007.jpg'
     license: 'CC BY-SA 4.0'
@@ -1269,7 +1269,7 @@ spruce:
     collection: 'National Bonsai & Penjing Museum'
     year: 2011
   - id: spruce-2
-    author: 'Ragesoss'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Ezo_Spruce,_1925-2007.jpg'
     license: 'CC BY-SA 4.0'
@@ -1350,7 +1350,7 @@ weeping-fig:
     year: 2022
 wisteria:
   - id: wisteria-1
-    author: 'Ragesoss'
+    author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Wisteria,_1925-2007.jpg'
     license: 'CC BY-SA 3.0'
@@ -1364,7 +1364,7 @@ wisteria:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
     year: 2022
   - id: wisteria-3
-    author: 'Cliff'
+    author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Wisteria_(Wisteria_floribunda)_(3503528270).jpg'
     license: 'CC BY 2.0'
