@@ -318,4 +318,17 @@ Arquivo: `IMG-089.jpg` · Onde entra: Página de kokedama, seção "Por que koke
 
 ```
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no calligraphy, consistent light from upper left, educational style similar to a modern horticulture handbook. Two plants side by side on a plain paper background, same scale, generous space between them: on the left, a kokedama moss ball tied with thin brown string holding a trailing pothos with heart-shaped leaves, resting on a round terracotta saucer; on the right, a small Chinese elm bonsai in informal upright style with a tapered aged trunk, visible surface roots and fine ramified branches, in a shallow unglazed red-brown rectangular bonsai pot with small feet, soil covered with moss. Soft contact shadows only, no table, no stand, no scenery, no people. Real bonsai pot with solid side walls, no holes on the sides, no inscription or stamp. Landscape 3:2 aspect ratio.
+## Inspiração (IMG-090 a IMG-099)
+
+Seção `/inspiracao/` (EN `/inspiration/`, ES `/inspiracion/`). As fotos das espécies vêm de outras fontes, com crédito
+(`src/data/web-photos.yaml`); a única imagem gerada é a capa da seção, que aparece no topo da página quando o arquivo
+existir em `src/assets/generated/`. O texto alternativo está em `inspiration.imageAlt`. IMG-091 a IMG-099 ficam
+reservadas para a seção.
+
+### IMG-090 · Capa da seção Inspiração · 3:2
+
+Arquivo: `IMG-090.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A quiet bonsai exhibition gallery seen from the front: a long low wooden display bench with four bonsai of different species spaced apart, from left to right a Japanese black pine in informal upright style with layered needle pads, a satsuki azalea covered in white and pink flowers, a jaboticaba with a smooth mottled trunk and dark purple fruits on the trunk, and a small-leaved Chinese elm forest planting in a shallow oval tray. Each tree sits on its own small stand, in real bonsai pots with solid side walls and feet, soil covered with moss. On the plain pale wall behind, three simple empty wooden frames hang at different heights, suggesting a photo gallery, with no pictures, words or labels inside them. No people. Soft daylight. Landscape 3:2 aspect ratio.
 ```
