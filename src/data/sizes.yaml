@@ -2,6 +2,7 @@
 # A altura é a da árvore, do nível da terra ao ápice, sem o vaso (Naka, naka-tecnicas1, p. 121).
 # image: ilustração em src/assets/generated/<image>.jpg (prompts em docs/prompts-de-imagem.md); aparece sozinha quando o arquivo existir.
 # refs: obras de src/data/sources.yaml que embasam a descrição (página impressa opcional).
+# Nome, altura, manuseio, texto alternativo e descrição ficam em src/i18n/locales/<idioma>/sizes.ts (ADR 0014).
 
 keshitsubu:
   japanese: Keshitsubu (芥子粒)
@@ -12,24 +13,6 @@ keshitsubu:
     - source: coussins2001
     - source: naka-tecnicas1
       page: 122
-  pt:
-    name: Semente de papoula
-    height: até uns 5 cm
-    handling: na ponta do dedo
-    alt: Ponta de um dedo indicador segurando um vaso do tamanho de um dedal com uma arvorezinha de poucos centímetros.
-    description: O nome quer dizer semente de papoula. DeGroot põe o limite em uns 5 cm, num vaso do tamanho de um dedal; Coussins, em 2,5 cm. Naka recomenda semear direto no vasinho. É mais curiosidade de coleção que bonsai de exposição, porque com tão pouca terra a árvore seca em poucas horas.
-  en:
-    name: Poppy seed
-    height: up to about 5 cm (2 in)
-    handling: on a fingertip
-    alt: The tip of an index finger holding a thimble-sized pot with a tree only a few centimetres tall.
-    description: The name means poppy seed. DeGroot sets the limit at about 5 cm, in a thimble-sized pot; Coussins sets it at 2.5 cm. Naka advises sowing the seed straight into the tiny pot. It is more a collector's curiosity than a display bonsai, because with so little soil the tree dries out in a few hours.
-  es:
-    name: Semilla de amapola
-    height: hasta unos 5 cm
-    handling: en la punta del dedo
-    alt: La punta de un dedo índice sosteniendo una maceta del tamaño de un dedal con un arbolito de pocos centímetros.
-    description: El nombre significa semilla de amapola. DeGroot pone el límite en unos 5 cm, en una maceta del tamaño de un dedal; Coussins, en 2,5 cm. Naka recomienda sembrar directamente en la macetita. Es más una curiosidad de colección que un bonsái de exposición, porque con tan poca tierra el árbol se seca en pocas horas.
 
 mame:
   japanese: Mame (豆)
@@ -41,24 +24,6 @@ mame:
       page: 102
     - source: albek
       page: 7
-  pt:
-    name: Feijão
-    height: até uns 10 cm
-    handling: três ou quatro numa mão
-    alt: Mão aberta segurando três bonsais minúsculos em vasinhos esmaltados, um junípero, uma serissa florida e um olmo.
-    description: Mame quer dizer feijão. Naka diz que três ou quatro devem caber numa mão; DeGroot fala em dois ou três. Albek coloca o mame entre 7 e 10 cm e chama de mini o que fica abaixo disso. É o tamanho mais difícil de manter vivo no verão brasileiro e de detalhar, porque não cabem muitos galhos num tronco da grossura de um dedo.
-  en:
-    name: Bean
-    height: up to about 10 cm (4 in)
-    handling: three or four in one hand
-    alt: An open hand holding three tiny bonsai in small glazed pots, a juniper, a flowering serissa and an elm.
-    description: Mame means bean. Naka says three or four should fit in one hand; DeGroot says two or three. Albek places mame between 7 and 10 cm and calls anything smaller mini. It is the hardest size to keep alive through a hot summer and to refine, because a trunk as thick as a finger has room for only a few branches.
-  es:
-    name: Frijol
-    height: hasta unos 10 cm
-    handling: tres o cuatro en una mano
-    alt: Una mano abierta sosteniendo tres bonsáis diminutos en macetitas esmaltadas, un enebro, una serissa en flor y un olmo.
-    description: Mame significa frijol. Naka dice que deben caber tres o cuatro en una mano; DeGroot habla de dos o tres. Albek sitúa el mame entre 7 y 10 cm y llama mini a lo que queda por debajo. Es el tamaño más difícil de mantener vivo en un verano caluroso y de detallar, porque en un tronco del grosor de un dedo caben pocas ramas.
 
 shohin:
   japanese: Shohin (小品) · komono (小物)
@@ -72,24 +37,6 @@ shohin:
       page: 30
     - source: naka-tecnicas1
       page: '121-122'
-  pt:
-    name: Pequeno
-    height: de 10 a 20 cm (alguns aceitam até 25)
-    handling: cabe na palma da mão
-    alt: Mão segurando na palma uma romãzeira anã em vaso oval creme, com flores laranja e um fruto pequeno.
-    description: Shohin quer dizer coisa pequena. Para DeGroot vai até uns 20 cm, com vaso do tamanho da palma; Albek aceita de 10 a 25 cm, e Callaham registra azaleias satsuki de até 30 cm. Naka chama esta faixa de komono, de 12 a 18 cm, e acha difícil reproduzir nela todos os detalhes de uma árvore; olmo e cotoneaster, de ramificação fina, saem bem. É o tamanho das estantes de shohin.
-  en:
-    name: Small
-    height: 10 to 20 cm, 4 to 8 in (some allow up to 25 cm)
-    handling: fits in the palm of a hand
-    alt: A hand holding a dwarf pomegranate on its palm, in a cream oval pot, with orange flowers and a small fruit.
-    description: Shohin means small thing. For DeGroot it goes up to about 20 cm, with a palm-sized pot; Albek accepts 10 to 25 cm, and Callaham records satsuki azaleas up to 30 cm. Naka calls this range komono, 12 to 18 cm, and finds it hard to fit all the details of a tree into it; elm and cotoneaster, with their fine ramification, do well. This is the size of shohin display stands.
-  es:
-    name: Pequeño
-    height: de 10 a 20 cm (algunos aceptan hasta 25)
-    handling: cabe en la palma de la mano
-    alt: Una mano sosteniendo en la palma un granado enano en maceta oval crema, con flores naranjas y un fruto pequeño.
-    description: Shohin significa cosa pequeña. Para DeGroot llega hasta unos 20 cm, con maceta del tamaño de la palma; Albek acepta de 10 a 25 cm, y Callaham registra azaleas satsuki de hasta 30 cm. Naka llama komono a esta franja, de 12 a 18 cm, y considera difícil reproducir en ella todos los detalles de un árbol; el olmo y el cotoneaster, de ramificación fina, quedan bien. Es el tamaño de los estantes de shohin.
 
 katade-mochi:
   japanese: Katade-mochi (片手持ち) · kifu
@@ -101,24 +48,6 @@ katade-mochi:
       page: 102
     - source: albek
       page: 7
-  pt:
-    name: De uma mão
-    height: de 20 a 40 cm
-    handling: levanta-se com uma mão
-    alt: Pessoa de avental levantando com uma mão, pela borda do vaso, um olmo-chinês em vaso retangular de barro.
-    description: Katade-mochi é o bonsai que se levanta com uma mão. Naka dá de 20 a 40 cm, conforme o estilo, e diz que é o tamanho preferido de quem cultiva; DeGroot põe o limite em 30 cm. O kifu, nome usado em exposições, fica nessa faixa, de 25 a 35 cm para Albek. É um bom tamanho para começar, porque o vaso já guarda mais água que o de um shohin e a árvore ainda cabe numa varanda.
-  en:
-    name: One-hand
-    height: 20 to 40 cm, 8 to 16 in
-    handling: lifted with one hand
-    alt: A person in an apron lifting a Chinese elm in a clay rectangular pot with one hand, by the rim of the pot.
-    description: Katade-mochi is the bonsai you lift with one hand. Naka gives 20 to 40 cm, depending on the style, and says it is the size growers like best; DeGroot puts the limit at 30 cm. Kifu, a name used at shows, falls in this range, 25 to 35 cm for Albek. It is a good size to start with, because the pot holds more water than a shohin pot and the tree still fits on a balcony.
-  es:
-    name: De una mano
-    height: de 20 a 40 cm
-    handling: se levanta con una mano
-    alt: Una persona con delantal levantando con una mano, por el borde de la maceta, un olmo chino en maceta rectangular de barro.
-    description: Katade-mochi es el bonsái que se levanta con una mano. Naka da de 20 a 40 cm, según el estilo, y dice que es el tamaño preferido de los aficionados; DeGroot pone el límite en 30 cm. El kifu, nombre usado en exposiciones, entra en esta franja, de 25 a 35 cm para Albek. Es un buen tamaño para empezar, porque la maceta ya guarda más agua que la de un shohin y el árbol todavía cabe en un balcón.
 
 chumono:
   japanese: Chumono (中物) · chuhin (中品)
@@ -130,24 +59,6 @@ chumono:
       page: 7
     - source: degroot2015
       page: 102
-  pt:
-    name: Médio
-    height: de 40 a 90 cm
-    handling: uma pessoa carrega com as duas mãos
-    alt: Pessoa de avental carregando à frente do corpo, com as duas mãos sob o vaso, uma figueira em vaso oval creme.
-    description: Chumono, ou chuhin, é o tamanho médio, que uma pessoa carrega com as duas mãos. Naka dá de 45 a 90 cm e diz que é o mais eficaz para expor sem deixar de ser fácil de manejar. Albek chama de chuhin a árvore de 30 a 60 cm, e DeGroot também para nos 60 cm. É o tamanho de muitas árvores de coleta e de exposição.
-  en:
-    name: Medium
-    height: 40 to 90 cm, 16 to 36 in
-    handling: one person carries it with both hands
-    alt: A person in an apron carrying a fig bonsai in a cream oval pot in front of the body, both hands under the pot.
-    description: Chumono, or chuhin, is the medium size that one person carries with both hands. Naka gives 45 to 90 cm and says it is the most effective for display while still easy to handle. Albek calls a tree of 30 to 60 cm chuhin, and DeGroot also stops at 60 cm. Many collected and show trees are this size.
-  es:
-    name: Mediano
-    height: de 40 a 90 cm
-    handling: una persona lo lleva con las dos manos
-    alt: Una persona con delantal llevando delante del cuerpo, con las dos manos bajo la maceta, un ficus en maceta oval crema.
-    description: Chumono, o chuhin, es el tamaño mediano, que una persona lleva con las dos manos. Naka da de 45 a 90 cm y dice que es el más eficaz para exponer sin dejar de ser fácil de manejar. Albek llama chuhin al árbol de 30 a 60 cm, y DeGroot también se detiene en 60 cm. Es el tamaño de muchos árboles de recolección y de exposición.
 
 omono:
   japanese: Omono (大物) · dai (大)
@@ -159,24 +70,6 @@ omono:
       page: 121
     - source: callaham2012
       page: 30
-  pt:
-    name: Grande
-    height: de 60 a 130 cm
-    handling: duas ou mais pessoas
-    alt: Duas pessoas de avental levantando juntas, pelo vaso, um pinheiro-negro grande em vaso retangular marrom.
-    description: Omono, ou dai, é o bonsai grande. DeGroot o põe entre 60 e 120 cm; Naka vai até uns 130 cm sem o vaso e conta que os japoneses medem essas árvores pelo número de pessoas que as levantam, de duas a quatro. Pede bancada firme, espaço e ajuda em cada transplante.
-  en:
-    name: Large
-    height: 60 to 130 cm, 2 to 4 ft
-    handling: two or more people
-    alt: Two people in aprons lifting a large Japanese black pine together by its brown rectangular pot.
-    description: Omono, or dai, is the large bonsai. DeGroot places it between 60 and 120 cm; Naka goes up to about 130 cm without the pot and explains that the Japanese size these trees by how many people it takes to lift them, two to four. It needs a sturdy bench, room, and help at every repotting.
-  es:
-    name: Grande
-    height: de 60 a 130 cm
-    handling: dos o más personas
-    alt: Dos personas con delantal levantando juntas, por la maceta, un pino negro grande en maceta rectangular marrón.
-    description: Omono, o dai, es el bonsái grande. DeGroot lo sitúa entre 60 y 120 cm; Naka llega hasta unos 130 cm sin la maceta y cuenta que los japoneses miden estos árboles por el número de personas que hacen falta para levantarlos, de dos a cuatro. Pide un banco firme, espacio y ayuda en cada trasplante.
 
 hachi-uye:
   japanese: Hachi-uye (鉢植え)
@@ -186,21 +79,3 @@ hachi-uye:
       page: 121
     - source: callaham2012
       page: 31
-  pt:
-    name: De pátio
-    height: acima de uns 130 cm
-    handling: fica no lugar, no pátio
-    alt: Jabuticabeira enorme em vaso oval baixo sobre um pátio de pedra, da altura da pessoa de avental ao lado.
-    description: Acima de uns 130 cm, Naka fala em hachi-uye, árvore em vaso exposta num pátio ou num salão grande. Callaham registra o termo para árvores de mais de 1,2 m, que ele já não conta como bonsai. Uma árvore conduzida no chão do jardim já não é bonsai, mesmo que seja pequena; os japoneses a chamam de niwaki.
-  en:
-    name: Patio
-    height: over about 130 cm (4 ft)
-    handling: stays put, on a patio
-    alt: A huge jaboticaba in a low oval pot on a stone patio, as tall as the person in an apron standing beside it.
-    description: Above about 130 cm, Naka speaks of hachi-uye, a potted tree displayed on a patio or in a large hall. Callaham records the term for trees over four feet, which he no longer counts as bonsai. A trained tree growing in the garden ground is no longer bonsai, however small; the Japanese call it niwaki.
-  es:
-    name: De patio
-    height: más de unos 130 cm
-    handling: se queda en su sitio, en el patio
-    alt: Una jaboticaba enorme en maceta oval baja sobre un patio de piedra, de la altura de la persona con delantal que está al lado.
-    description: Por encima de unos 130 cm, Naka habla de hachi-uye, un árbol en maceta expuesto en un patio o en un salón grande. Callaham registra el término para árboles de más de 1,2 m, que él ya no cuenta como bonsái. Un árbol formado en el suelo del jardín ya no es bonsái, aunque sea pequeño; los japoneses lo llaman niwaki.

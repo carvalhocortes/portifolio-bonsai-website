@@ -1,6 +1,6 @@
 import { parse } from 'yaml';
 import raw from '../data/styles.yaml?raw';
-import type { Locale } from '../i18n';
+import { locales, type Locale } from '../i18n';
 
 /** Estilos clássicos na ordem em que aparecem na página de estilos. */
 export const styleKeys = [
@@ -21,23 +21,16 @@ export const styleKeys = [
 ] as const;
 export type StyleKey = (typeof styleKeys)[number];
 
-interface StyleText {
-  name: string;
-  description: string;
-}
-
 /** Uma referência a uma obra de src/data/sources.yaml, com página opcional. */
 export interface SourceRef {
   source: string;
   page?: string | number;
 }
 
+/** Fatos de cada estilo; nome e descrição ficam em src/i18n/locales/<idioma>/styles.ts. */
 export interface StyleEntry {
   japanese: string;
   refs?: SourceRef[];
-  pt: StyleText;
-  en: StyleText;
-  es: StyleText;
 }
 
 export const styles: Record<StyleKey, StyleEntry> = parse(raw);
@@ -47,6 +40,6 @@ export function stylesFor(locale: Locale) {
     key,
     japanese: styles[key].japanese,
     refs: styles[key].refs ?? [],
-    ...styles[key][locale],
+    ...locales[locale].styles[key],
   }));
 }

@@ -1,5 +1,6 @@
 import { parse } from 'yaml';
 import raw from '../data/sources.yaml?raw';
+import { locales, type Locale } from '../i18n';
 
 export interface Source {
   citation: string;
@@ -11,7 +12,6 @@ export interface Source {
   publisher?: string;
   year?: number;
   language: 'pt' | 'en' | 'es' | 'fr' | 'it';
-  note?: string;
   url?: string;
   /**
    * Artigos da Wikipédia, por idioma (título do artigo, como aparece na URL).
@@ -59,7 +59,8 @@ export function getSource(key: string): Source {
 }
 
 /** Referência no padrão ABNT, em partes (o título vai em negrito no HTML). */
-export function abntParts(s: Source) {
+export function abntParts(key: string, locale: Locale) {
+  const s = getSource(key);
   const title = s.subtitle ? `${s.title}: ${s.subtitle}` : s.title;
   // Ex.: "6. ed. São Paulo: Escrituras, 2010."
   const imprint = `${s.place ?? '[S. l.]'}: ${s.publisher ?? '[s. n.]'}, ${s.year ?? '[s. d.]'}.`;
@@ -67,7 +68,7 @@ export function abntParts(s: Source) {
     author: s.author,
     title,
     imprint: s.edition ? `${s.edition} ${imprint}` : imprint,
-    note: s.note,
+    note: (locales[locale].sources as Record<string, string>)[key],
     url: s.url,
   };
 }

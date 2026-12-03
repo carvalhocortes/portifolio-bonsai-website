@@ -20,7 +20,7 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   <div class="prose">
     <ul class="references">
       {sorted.map(([key, source]) => {
-        const { title, imprint, note, url } = abntParts(source);
+        const { title, imprint, note, url } = abntParts(key, locale);
         const titleWiki = wikipediaUrl(source.wikipedia?.title, locale);
         return (
           <li id={sourceAnchor(key)}>
