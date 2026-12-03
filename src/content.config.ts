@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { difficulties, levels, lights, zones } from './lib/taxonomy';
+import { difficulties, foliages, levels, lights, zones } from './lib/taxonomy';
 
 /**
  * Cada arquivo fica em <coleção>/<idioma>/<slug>.mdx. O slug pode mudar de
@@ -66,6 +66,8 @@ const species = defineCollection({
     }),
     light: z.enum(lights),
     difficulty: z.enum(difficulties),
+    /** Decídua, perene de folha larga ou conífera (as decíduas de agulha, como o lariço, contam como coníferas). */
+    foliage: z.enum(foliages),
     description: z.string(),
     sources: z.array(z.string()).default([]),
     translatedFrom: z.coerce.date().optional(),
