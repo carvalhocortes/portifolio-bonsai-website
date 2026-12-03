@@ -1,4 +1,4 @@
-# 0014. Dados da fase de descoberta e inspiração
+# 0015. Dados da fase de descoberta e inspiração
 
 Data: 2026-12-02 · Status: Aceito
 
@@ -13,7 +13,7 @@ uma precisava de um lugar para os dados e de uma regra de tradução, sem quebra
 - **Identificador:** as fichas ganham `leaf` (type, arrangement, size, margin; cada um é uma lista, porque gêneros
   variam), `marks` e `lookalikes`. Como o `foliage`, os campos se repetem nos três idiomas, e
   `tests/translations.test.ts` confere que batem com o PT. Os textos "como reconhecer" e a diferença de cada par
-  parecido ficam em `src/data/identify.yaml`, com os três idiomas lado a lado. Suculenta é um `mark`, não uma
+  parecido ficam em `src/i18n/locales/<idioma>/identify.ts`. Suculenta é um `mark`, não uma
   categoria de `foliage`.
 - **Inspiração:** fica dentro da ficha da espécie, numa seção "Inspiração" com exemplares, progressões e "a espécie
   fora do vaso" (fotos com `kind: detail`: flor, folha, broto, árvore adulta). Não há seção nem rota própria. Os dados
@@ -26,6 +26,9 @@ uma precisava de um lugar para os dados e de uma regra de tradução, sem quebra
   página e gera aviso no build. Telefone e WhatsApp são barrados pelo teste.
 - **Projetos:** coleção nova `projects` (MDX por idioma, ligada por `key`, como lições e fichas). As etapas usam tempo
   relativo (`year` + `season` do hemisfério sul) porque são projetos-modelo ilustrados, não árvores reais.
+- **Textos em locales:** conforme a ADR 0014, os textos do identificador (`identify.ts`), os encontros dos lugares
+  (`places.ts`, pelo `id` do lugar) e os termos e notas de fontes que esta fase acrescentou ficam em
+  `src/i18n/locales/<idioma>/`; os YAML de `src/data` guardam só os fatos.
 - **Artes relacionadas:** páginas comuns da coleção `pages`, sem estrutura nova.
 - **Imagens:** toda ilustração nova tem prompt em `docs/prompts-de-imagem.md` (IMG-060 a IMG-169) e a página funciona
   sem ela até o arquivo existir.

@@ -19,4 +19,4 @@ Para mudar uma decisão, crie um ADR novo que a substitua e marque o antigo como
 | [0012](0012-sistema-visual.md)                                    | Sistema visual: largura única, só Geist e navegação no nível      | Aceito                      |
 | [0013](0013-grade-de-leitura-menu-e-logo.md)                      | Grade de leitura única, menu no topo e logo original              | Aceito                      |
 | [0014](0014-todo-texto-traduzivel-em-locales.md)                  | Todo texto traduzível em `src/i18n/locales`, uma pasta por idioma | Aceito                      |
-| [0014](0014-dados-de-descoberta-e-inspiracao.md)                  | Dados do identificador, inspiração, lugares e projetos            | Aceito                      |
+| [0015](0015-dados-de-descoberta-e-inspiracao.md)                  | Dados do identificador, inspiração, lugares e projetos            | Aceito                      |

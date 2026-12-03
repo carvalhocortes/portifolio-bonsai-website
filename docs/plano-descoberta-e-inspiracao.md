@@ -13,14 +13,14 @@ Regras que valem para tudo abaixo (do PLANO.md e dos ADRs):
 
 ## Ordem recomendada
 
-| Ordem | Item                         | Por quê agora                                               | Esforço             |
-| ----- | ---------------------------- | ----------------------------------------------------------- | ------------------- |
-| 1     | 6 — Guia de compra           | Só texto, o acervo já cobre, ajuda quem está começando      | Baixo               |
-| 2     | 1 — Identificador de árvore  | Maior ganho para iniciante; usa dados que as fichas já têm  | Médio               |
-| 3     | 2 — Inspiração por espécie   | Aproveita as 64 fotos já autorizadas; cresce aos poucos     | Médio (curadoria)   |
-| 4     | 5 — Artes relacionadas       | Só texto + 3 ou 4 ilustrações                               | Baixo               |
-| 5     | 4 — Bonsai perto de você     | Pesquisa externa e manutenção contínua                      | Médio (pesquisa)    |
-| 6     | 3 — Diários de projeto       | Depende de decisão sobre fotos (ver "Decisões pendentes")   | Alto                |
+| Ordem | Item                        | Por quê agora                                              | Esforço           |
+| ----- | --------------------------- | ---------------------------------------------------------- | ----------------- |
+| 1     | 6 — Guia de compra          | Só texto, o acervo já cobre, ajuda quem está começando     | Baixo             |
+| 2     | 1 — Identificador de árvore | Maior ganho para iniciante; usa dados que as fichas já têm | Médio             |
+| 3     | 2 — Inspiração por espécie  | Aproveita as 64 fotos já autorizadas; cresce aos poucos    | Médio (curadoria) |
+| 4     | 5 — Artes relacionadas      | Só texto + 3 ou 4 ilustrações                              | Baixo             |
+| 5     | 4 — Bonsai perto de você    | Pesquisa externa e manutenção contínua                     | Médio (pesquisa)  |
+| 6     | 3 — Diários de projeto      | Depende de decisão sobre fotos (ver "Decisões pendentes")  | Alto              |
 
 ---
 
@@ -235,7 +235,7 @@ fotos próprias de eventos. Um calendário de exposições brasileiras pode sair
    - (c) Séries de terceiros com autorização, como nas progressões do item 2.
    - **Recomendação:** começar com (b) para dois projetos e abrir (a) quando houver árvores suas; (c) quando surgir uma
      autorização.
-2. **ADR 0014:** registrar as estruturas novas (campos de identificação, `places.yaml`, coleção `projects`, metadados
+2. **ADR 0015:** registrar as estruturas novas (campos de identificação, `places.yaml`, coleção `projects`, metadados
    de inspiração) antes de implementar o item 1.
 
 ### Decidido na implementação (projetos)
