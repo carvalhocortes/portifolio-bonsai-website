@@ -80,6 +80,10 @@ describe.each(collections)('conteúdo: %s', (collection) => {
       'difficulty',
       'foliage',
       'sources',
+      // identificador
+      'leaf',
+      'marks',
+      'lookalikes',
     ],
   };
 

@@ -2,6 +2,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { difficulties, foliages, levels, lights, zones } from './lib/taxonomy';
+// identificador
+import { leafArrangements, leafMargins, leafSizes, leafTypes, marks } from './lib/taxonomy';
 
 /**
  * Cada arquivo fica em <coleção>/<idioma>/<slug>.mdx. O slug pode mudar de
@@ -73,6 +75,18 @@ const species = defineCollection({
     translatedFrom: z.coerce.date().optional(),
     updated: z.coerce.date(),
     social,
+    // identificador
+    /** Como é a folha. Cada traço é uma lista: vale mais de um valor quando a espécie (ou o gênero) varia. */
+    leaf: z.object({
+      type: z.array(z.enum(leafTypes)).min(1),
+      arrangement: z.array(z.enum(leafArrangements)).min(1),
+      size: z.array(z.enum(leafSizes)).min(1),
+      margin: z.array(z.enum(leafMargins)).min(1),
+    }),
+    /** Sinais marcantes (flor, fruto, espinho, látex...). */
+    marks: z.array(z.enum(marks)).default([]),
+    /** Keys de fichas parecidas; a frase de diferença de cada par fica em src/data/identify.yaml. */
+    lookalikes: z.array(z.string()).default([]),
   }),
 });
 
