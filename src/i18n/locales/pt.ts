@@ -11,6 +11,7 @@ const pt = {
     glossary: 'glossario',
     zones: 'zonas',
     styles: 'estilos',
+    sizes: 'tamanhos',
     calendar: 'calendario',
     search: 'buscar',
     problems: 'problemas',
@@ -104,12 +105,22 @@ const pt = {
       'Termos japoneses e botânicos usados no site, com o equivalente em cada idioma.',
     'glossary.japanese': 'Japonês',
     'nav.styles': 'Estilos',
+    'nav.sizes': 'Tamanhos',
     'nav.calendar': 'Calendário',
     'nav.zones': 'Zonas climáticas',
     'styles.title': 'Estilos clássicos',
     'styles.intro':
       'Os estilos são nomes para formas que as árvores assumem na natureza. Servem de vocabulário e de ponto de partida, não de regra: o desenho nasce da árvore que você tem nas mãos.',
     'styles.diagramNote': 'Diagramas esquemáticos desenhados para o site.',
+    'sizes.title': 'Tamanhos de bonsai',
+    'sizes.intro':
+      'Os nomes japoneses de tamanho dizem, antes de tudo, como a árvore é carregada: na ponta do dedo, na palma, com uma mão, nos braços ou por duas pessoas. As medidas mudam de autor para autor; leia-as como faixas, não como regra.',
+    'sizes.measure':
+      'Mede-se a altura da árvore do nível da terra até o ápice, sem contar o vaso. Onde as fontes discordam, cada classe mostra as posições.',
+    'sizes.overviewAlt':
+      'Seis bonsais lado a lado, do minúsculo ao maior que uma pessoa, com uma pessoa em pé à direita para dar a escala.',
+    'sizes.height': 'Altura',
+    'sizes.handling': 'Como se carrega',
     'calendar.title': 'Calendário por zona',
     'calendar.intro':
       'O que fazer em cada estação, no hemisfério sul, para cada zona climática. É um guia geral: a espécie e o ritmo da sua árvore mandam mais que o calendário.',

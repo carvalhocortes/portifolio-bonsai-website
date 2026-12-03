@@ -79,6 +79,9 @@ Arquivo: `zelkova.jpg` · Vaso: oval raso (vassoura); cinza neutro (p. 145)
 
 ```
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A Japanese zelkova (Zelkova serrata) bonsai in classic broom style, a clean straight grey trunk with smooth pale-grey bark and a wide even nebari, branches fanning upward from one point into a dense dome of very fine twigs, small serrated oval leaves turning yellow, orange and russet in autumn. Pot: shallow oval with thin walls and soft lines, unglazed light grey clay, length about two thirds of the tree height. The pot is a real bonsai pot: solid, continuous side walls with no holes, slits, vents or openings on the sides or front (drainage holes exist only underneath and are not visible), small feet visible under it, no inscription, stamp or chop mark, soil just below the rim and covered with fine moss. The bonsai stands alone, directly on the plain paper background, with only a soft contact shadow under the pot: no display table, no wooden stand, no mat, no stone or rock beside it, no suiseki, no accent plant, no figurine, no scenery, no background foliage, no inset or detail callout. Straight front view with the eye level at the pot rim; the whole tree and the whole pot are visible, centered, with generous empty margin on all sides; the tree is about three quarters of the image height. Square 1:1 aspect ratio.
+```
+
+---
 
 ## Como expor (IMG-041 a IMG-044)
 
@@ -127,6 +130,84 @@ Clean botanical instructional illustration, soft watercolor and fine ink line, m
 
 ---
 
+## Tamanhos de bonsai (IMG-050 a IMG-057)
+
+Página `/tamanhos/` (dados em `src/data/sizes.yaml`). Uma imagem geral no topo e uma por classe, mostrando a árvore na
+mão ou ao lado de uma pessoa. Cada imagem aparece sozinha na página quando o arquivo existir em `src/assets/generated/`.
+As classes seguem Naka (_Técnicas del bonsái I_, p. 121–122) e DeGroot (p. 102), que definem o tamanho pelo jeito de
+carregar a árvore: o keshitsubu fica na ponta do dedo, o mame cabe três ou quatro numa mão, o katade-mochi se levanta
+com uma mão, o chumono uma pessoa carrega, o omono precisa de duas ou mais pessoas. As medidas (altura da árvore, sem o
+vaso) entram como texto pelo site, nunca desenhadas.
+
+A mesma pessoa aparece em todas: adulto de altura média, camisa de linho clara, avental de lona marrom, rosto fora do
+quadro ou de costas/perfil sem detalhe, para a imagem não parecer retrato de ninguém.
+
+### IMG-050 · Comparação dos tamanhos · 3:2
+
+Arquivo: `IMG-050.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no ruler, no scale bar, consistent light from upper left, educational diagram style similar to a modern horticulture handbook. A size comparison lineup of six bonsai trees standing side by side on one common ground line, ordered from smallest on the left to largest on the right, with generous even spacing: a tiny mame bonsai in a thimble-sized pot, a small shohin bonsai with a few red fruits in a small pot, a one-hand bonsai in a small rectangular pot, a medium bonsai in an oval pot, a large black pine bonsai in a big rectangular pot, and a very large broadleaf bonsai in a massive pot whose tree is about as tall as an adult. On the far right, a simplified standing adult figure of average height in a light linen shirt and a brown canvas apron, seen in profile, face without detail, for scale. All objects drawn to true relative scale, real bonsai pots with solid side walls and small feet, no table, no stand, no scenery, only soft contact shadows. Landscape 3:2 aspect ratio.
+```
+
+### IMG-057 · Keshitsubu (na ponta do dedo) · 4:5
+
+Arquivo: `IMG-057.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Macro close view of the tip of an adult index finger, held horizontally, with a thimble-sized round glazed bonsai pot in pale celadon balanced on the fingertip, and in it a tiny seedling tree only a few centimetres tall: a short thickened trunk, three or four miniature branches and a few tiny green leaves, soil covered with a pinch of fine moss. The thumb steadies the pot from the side; light linen shirt cuff barely visible at the edge, no face, no rings. Real bonsai pot with solid side walls and tiny feet. Plain paper background, soft shadow, no table, no scenery. Portrait 4:5 aspect ratio.
+```
+
+### IMG-051 · Mame (cabe na palma) · 4:5
+
+Arquivo: `IMG-051.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Close view of an open adult hand, palm up, holding three tiny mame bonsai at once: a juniper with dense green foliage, a serissa with tiny white flowers and a small-leaved elm, each tree only a few centimetres tall in a thimble-sized glazed pot (one cream, one deep blue, one red-brown), soil covered with fine moss. The hand comes from the lower edge, light linen shirt cuff visible, no face, no rings. Real bonsai pots with solid side walls and tiny feet. Plain paper background, soft shadow under the hand, no table, no scenery. Portrait 4:5 aspect ratio.
+```
+
+### IMG-052 · Shohin / komono (na mão) · 4:5
+
+Arquivo: `IMG-052.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. An adult hand holding a small shohin bonsai on the open palm, the pot resting on the palm and the fingers just reaching its edges: a dwarf pomegranate in informal upright style with a short thick aged trunk, small glossy leaves, two orange-red flowers and one small fruit, the tree about as tall as the hand is long, in a small oval pot with matte cream glaze. Light linen shirt cuff visible, no face. Real bonsai pot with solid side walls and small feet, soil covered with fine moss. Plain paper background, soft shadow, no table, no scenery. Portrait 4:5 aspect ratio.
+```
+
+### IMG-053 · Katade-mochi (levanta com uma mão) · 4:5
+
+Arquivo: `IMG-053.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Waist-height view of an adult in a light linen shirt and brown canvas apron lifting a bonsai with one hand, fingers under the rim of the pot, arm slightly bent, easily carried: a Chinese elm bonsai in informal upright style, about the length of a forearm tall, fine twigs and small green leaves, in a shallow unglazed red-brown rectangular pot. Only the torso, arm and hand are in frame, no face. Real bonsai pot with solid side walls and small feet, soil covered with moss. Plain paper background, soft shadow, no table, no scenery. Portrait 4:5 aspect ratio.
+```
+
+### IMG-054 · Chumono (uma pessoa carrega) · 4:5
+
+Arquivo: `IMG-054.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. An adult in a light linen shirt and brown canvas apron carrying a medium-size bonsai in front of the body with both hands under the pot, elbows bent, the canopy reaching from the waist to about the chin: a fig (Ficus) bonsai in informal upright style with a thick pale grey trunk, visible surface roots and dense glossy green foliage, in an oval pot with matte cream glaze. The figure is seen from the side three-quarters, cropped from the knees up, head turned away or cut by the foliage so no face detail is visible. Real bonsai pot with solid side walls and feet, soil covered with moss. Plain paper background, soft shadow, no scenery. Portrait 4:5 aspect ratio.
+```
+
+### IMG-055 · Omono (duas pessoas carregam) · 3:2
+
+Arquivo: `IMG-055.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Two adults in light linen shirts and brown canvas aprons, one on each side, lifting a large bonsai together by the pot, knees slightly bent, careful posture: a Japanese black pine bonsai in informal upright style with a thick plated dark bark trunk and layered needle pads, the tree reaching about the chest of the people, in a large deep unglazed dark brown rectangular pot with strong feet. Full figures visible, seen from the front three-quarters, faces simplified and turned toward the tree with no detail. Real bonsai pot with solid side walls. Plain paper background, soft shadows on the ground, no scenery. Landscape 3:2 aspect ratio.
+```
+
+### IMG-056 · Hachi-uye (bonsai de pátio) · 4:5
+
+Arquivo: `IMG-056.jpg`
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A very large bonsai standing on a stone-paved patio with an adult in a light linen shirt and brown canvas apron standing beside it, the tree about as tall as the person: a jabuticaba (Plinia cauliflora) bonsai with a massive smooth mottled trunk and dark purple fruits growing directly on the trunk and thick branches, dense small dark green leaves, in a massive low wide oval pot of unglazed grey-brown clay on the ground. The person is seen in profile from a short distance, one hand resting on the pot rim, face without detail. Real bonsai pot with solid side walls and feet. Pale paper-toned background above the patio, no buildings, no other plants. Portrait 4:5 aspect ratio.
+```
+
+---
+
 ## Já no site
 
 Logo: LOGO-A (traço) e LOGO-B (círculo), vetorizados dos originais em `src/assets/brand/`.
@@ -134,4 +215,3 @@ Logo: LOGO-A (traço) e LOGO-B (círculo), vetorizados dos originais em `src/ass
 IMG-001 (início), IMG-003 (anatomia), IMG-004 (aramação), IMG-005 (rega), IMG-010 (primeiros dias), IMG-011 (ferramentas), IMG-012 (luz e local), IMG-013 (substrato), IMG-015 (transplante), IMG-016 (propagação; versão 1:1 em `src/assets/generated/IMG-016-1x1.jpg` para o Instagram) IMG-014 (poda), IMG-020 a IMG-025 (intermediário), IMG-030 a IMG-035 (avançado) e os retratos de 68 espécies no padrão novo (refeitos em 2026-12-02). IMG-040 (problemas comuns).
 
 Os 14 estilos clássicos não precisam de imagem: são diagramas desenhados em SVG no próprio site.
-```

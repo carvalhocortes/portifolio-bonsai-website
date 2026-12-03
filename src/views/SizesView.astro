@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets';
+import SourceRefs from '../components/SourceRefs.astro';
+import { sizesFor, generatedImage, sizesOverviewImage } from '../lib/sizes';
+import { glossaryAnchor, glossary } from '../lib/glossary';
+import { pageUrl } from '../i18n/routes';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const list = sizesFor(locale);
+const overview = generatedImage(sizesOverviewImage);
+const glossaryUrl = pageUrl(locale, 'glossary');
+---
+
+<div class="container" data-pagefind-body>
+  <header class="page-header">
+    <h1>{t('sizes.title')}</h1>
+    <p>{t('sizes.intro')}</p>
+    <p class="muted">{t('sizes.measure')}</p>
+  </header>
+
+  {overview && (
+    <figure class="overview">
+      <Image src={overview} alt={t('sizes.overviewAlt')} width={1200} data-zoom />
+    </figure>
+  )}
+
+  <ol class="sizes">
+    {list.map((s) => (
+      <li id={s.key} class:list={{ 'has-image': !!s.image }}>
+        {s.image && <Image class="picture" src={s.image} alt={s.alt} width={480} data-zoom />}
+        <div>
+          <h2>{s.name}</h2>
+          <p class="jp">
+            {glossary[s.key] ? (
+              <a href={`${glossaryUrl}#${glossaryAnchor(s.key)}`}>{s.japanese}</a>
+            ) : (
+              s.japanese
+            )}
+          </p>
+          <dl>
+            <dt>{t('sizes.height')}</dt>
+            <dd>{s.height}</dd>
+            <dt>{t('sizes.handling')}</dt>
+            <dd>{s.handling}</dd>
+          </dl>
+          <p>{s.description}</p>
+          <SourceRefs refs={s.refs} />
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .overview {
+    margin: 0 0 2rem;
+  }
+  .overview :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .sizes {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .sizes li {
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .sizes li.has-image {
+    display: grid;
+    grid-template-columns: minmax(10rem, 16rem) 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .sizes li:target {
+    border-color: var(--accent);
+  }
+  .picture {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .jp {
+    margin: 0.1rem 0 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .jp a {
+    color: inherit;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.2rem 0.75rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+  }
+  p {
+    margin: 0 0 0.5rem;
+  }
+  @media (max-width: 40rem) {
+    .sizes li.has-image {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

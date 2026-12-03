@@ -59,11 +59,15 @@ describe.each(files.map((f) => [f.file, f] as const))('%s', (_, { body, frontmat
 });
 
 describe('referências nos dados', () => {
-  it('estilos e calendário só citam obras cadastradas', () => {
+  it('estilos, tamanhos e calendário só citam obras cadastradas', () => {
     const styles = readYaml('styles.yaml');
+    const sizes = readYaml('sizes.yaml');
     const calendar = readYaml('calendar.yaml') as Record<string, Record<string, unknown[]>>;
     const keys = [
       ...Object.values(styles).flatMap((s) =>
+        ((s.refs as { source: string }[]) ?? []).map((r) => r.source),
+      ),
+      ...Object.values(sizes).flatMap((s) =>
         ((s.refs as { source: string }[]) ?? []).map((r) => r.source),
       ),
       ...Object.values(calendar).flatMap((bySeason) =>

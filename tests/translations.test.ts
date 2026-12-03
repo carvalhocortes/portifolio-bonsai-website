@@ -7,6 +7,7 @@ import { defaultLocale, localeCodes, locales } from '../src/i18n';
 import { pageSlugs } from '../src/i18n/routes';
 import { collections, localeFolderExists, readCollection, readGlossary, readYaml } from './helpers';
 import { styleKeys } from '../src/lib/styles';
+import { sizeKeys } from '../src/lib/sizes';
 import { seasons } from '../src/lib/calendar';
 import { zones } from '../src/lib/taxonomy';
 
@@ -120,6 +121,23 @@ describe('estilos', () => {
       const entry = styles[key]?.[locale] as { name?: string; description?: string } | undefined;
       expect(entry?.name?.trim(), `${key}.${locale}.name`).toBeTruthy();
       expect(entry?.description?.trim(), `${key}.${locale}.description`).toBeTruthy();
+    }
+  });
+});
+
+describe('tamanhos', () => {
+  const sizes = readYaml('sizes.yaml');
+
+  it('toda classe da lista tem texto, e não há texto sem classe', () => {
+    expect(Object.keys(sizes).sort()).toEqual([...sizeKeys].sort());
+  });
+
+  it.each([...sizeKeys])('"%s" tem todos os campos em todos os idiomas', (key) => {
+    for (const locale of localeCodes) {
+      const entry = sizes[key]?.[locale] as Record<string, string | undefined> | undefined;
+      for (const field of ['name', 'height', 'handling', 'alt', 'description']) {
+        expect(entry?.[field]?.trim(), `${key}.${locale}.${field}`).toBeTruthy();
+      }
     }
   });
 });
