@@ -136,16 +136,17 @@ Fontes principais por lição, com páginas do PDF; o mapeamento completo está 
 1. O que é bonsai (e o que não é); breve história, incluindo a chegada ao Brasil (Soc. Estudos da Tradição Oriental; Noronha).
 2. Ganhei/comprei um bonsai: primeiros 30 dias (Atelier do Bonsai; Lewis, _Survival manual_).
 3. Escolhendo a primeira espécie para a sua zona (Noronha cap. XII; CasaDois; Lewis).
-4. Ferramentas e materiais, inclusive improvisados (Kawasumi; Tomlinson; Dias).
-5. Luz e local: varanda, quintal, apartamento (Noronha; Morales).
-6. Rega no clima brasileiro (Noronha P4; Mistral Digital n.5; Água.doc).
-7. Substrato com materiais brasileiros: caqueira, areia de rio, pedrisco (Noronha; Morro Velho; Barboza).
-8. Adubação (Noronha; Walston; CasaDois).
-9. Poda de manutenção e pinçamento (Kawasumi; Tomlinson; Gurruchaga).
-10. Transplante (Noronha P3; Kawasumi; Concha).
-11. Aramação básica (Wikle; Kawasumi; Naka I pp.67-80).
-12. Pragas e doenças com manejo atual (Lewis; Deardorff; Morales). Revisar os defensivos citados, que estão desatualizados.
-13. Propagação: semente, estaca, alporque (Noronha P2; Chaddad; Vasconcelos; Toogood).
+4. Comprando um bonsai: onde comprar, pronto × pré-bonsai × muda, como avaliar, armadilhas, checklist (Lewis, _Survival manual_; Noronha cap. XI; CasaDois; Meislik).
+5. Ferramentas e materiais, inclusive improvisados (Kawasumi; Tomlinson; Dias).
+6. Luz e local: varanda, quintal, apartamento (Noronha; Morales).
+7. Rega no clima brasileiro (Noronha P4; Mistral Digital n.5; Água.doc).
+8. Substrato com materiais brasileiros: caqueira, areia de rio, pedrisco (Noronha; Morro Velho; Barboza).
+9. Adubação (Noronha; Walston; CasaDois).
+10. Poda de manutenção e pinçamento (Kawasumi; Tomlinson; Gurruchaga).
+11. Transplante (Noronha P3; Kawasumi; Concha).
+12. Aramação básica (Wikle; Kawasumi; Naka I pp.67-80).
+13. Pragas e doenças com manejo atual (Lewis; Deardorff; Morales). Revisar os defensivos citados, que estão desatualizados.
+14. Propagação: semente, estaca, alporque (Noronha P2; Chaddad; Vasconcelos; Toogood).
 
 ### Intermediário
 
