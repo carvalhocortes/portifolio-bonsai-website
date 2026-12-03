@@ -16,6 +16,7 @@ const es: LocaleDefinition = {
     calendar: 'calendario',
     search: 'buscar',
     problems: 'problemas',
+    display: 'como-exponer',
     start: 'empieza-aqui',
     faq: 'preguntas-frecuentes',
   },
@@ -132,6 +133,44 @@ const es: LocaleDefinition = {
     'anatomy.soil': 'Sustrato',
     'anatomy.pot': 'Maceta baja',
     'anatomy.drainage': 'Drenaje',
+    'display.tokonoma.title':
+      'Vista frontal de un tokonoma: pilar de madera natural a la izquierda, viga arriba, suelo elevado, pergamino en el centro, árbol sobre una mesa a la izquierda y planta de acompañamiento sobre una tabla a la derecha, unidos por un triángulo; la luz entra por la derecha.',
+    'display.tokonoma.1': 'Pilar de madera natural (tokobashira)',
+    'display.tokonoma.2': 'Viga superior',
+    'display.tokonoma.3': 'Suelo elevado del nicho',
+    'display.tokonoma.4': 'Pergamino (kakejiku)',
+    'display.tokonoma.5': 'Árbol principal, inclinado hacia el centro',
+    'display.tokonoma.6': 'Planta de acompañamiento, más baja',
+    'display.tokonoma.7': 'Luz por la derecha (hongatte): la pieza principal va a la izquierda',
+    'display.tables.title':
+      'Tres soportes uno junto a otro: mesa alta con una cascada, mesa baja con un vertical formal y tabla a ras del suelo con un bunjin.',
+    'display.tables.1': 'Mesa alta (kotaku): cascada y semicascada',
+    'display.tables.2': 'Mesa baja: vertical formal, informal e inclinado',
+    'display.tables.3': 'Tabla (jita): bunjin y plantas de acompañamiento',
+    'display.proportion.title':
+      'Árbol sobre una mesa algo más ancha que la maceta, con la línea de la mirada cruzando el centro del árbol.',
+    'display.proportion.1': 'Ancho de la maceta',
+    'display.proportion.2':
+      'Mesa entre un 20% y un 50% más ancha que la maceta, con holgura a ambos lados',
+    'display.proportion.3': 'Ojo a la altura del centro del árbol o un poco más abajo',
+    'display.composition.title':
+      'Árbol inclinado hacia la derecha sobre una mesa; una línea discontinua baja del ápice por el borde de la copa hasta la planta de acompañamiento; a la derecha queda un espacio vacío.',
+    'display.composition.1': 'Pieza principal, colocada primero',
+    'display.composition.2': 'Línea del ápice por el borde de la copa',
+    'display.composition.3': 'Planta de acompañamiento al final de la línea',
+    'display.composition.4': 'Espacio vacío (ma) del lado hacia el que fluye el árbol',
+    'display.suiseki.title':
+      'Dos piedras montaña: a la izquierda sobre una base de madera tallada, a la derecha en una bandeja baja con arena.',
+    'display.suiseki.1': 'Daiza: base de madera tallada a la forma de la piedra',
+    'display.suiseki.2': 'Suiban: bandeja baja de cerámica o bronce',
+    'display.suiseki.3': 'Arena húmeda: en Japón, el suiban es una exposición de verano',
+    'display.shohin.title':
+      'Exposición de shohin: estante de tres niveles con cinco árboles, un árbol sobre una mesita al lado orientado hacia el estante y una planta de acompañamiento sobre una tabla.',
+    'display.shohin.1':
+      'Arriba: el árbol principal, a la altura de los ojos, casi siempre una conífera',
+    'display.shohin.2': 'Cuatro árboles en los niveles inferiores, cada uno de una especie',
+    'display.shohin.3': 'Mesita lateral (hanedashi): un árbol que fluye hacia el estante',
+    'display.shohin.4': 'Una sola planta de acompañamiento',
     'home.imageAlt':
       'Ilustración de un bonsái de jaboticaba con frutos oscuros que brotan del tronco, en una maceta marrón sobre una mesa de madera.',
     'social.readMore': 'Léelo completo en el sitio',
@@ -149,6 +188,7 @@ const es: LocaleDefinition = {
     'ask.sent': '¡Recibido! Gracias por tu mensaje.',
     'ask.error': 'No se pudo enviar ahora. Inténtalo de nuevo en unos minutos.',
     'nav.problems': 'Problemas comunes',
+    'nav.display': 'Cómo exponer',
     'nav.start': 'Empieza aquí',
     'nav.faq': 'Preguntas frecuentes',
     'start.title': 'Empieza aquí',
