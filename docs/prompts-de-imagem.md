@@ -6,6 +6,9 @@ Só as imagens que **faltam**. Cada bloco já está completo: copie e cole no Na
 
 **Regra de ouro:** se a imagem vier com qualquer letra, rótulo ou número desenhado, gere de novo. Os rótulos entram pelo site, em cada idioma.
 
+As pranchas de folha, flor e fruto das 73 espécies e as ilustrações das três categorias da lista de espécies ficam
+em [prompts-folha-flor-fruto.md](prompts-folha-flor-fruto.md).
+
 ---
 
 ## Retratos que faltam (1:1)
