@@ -210,3 +210,27 @@ Logo: LOGO-A (traço) e LOGO-B (círculo), vetorizados dos originais em `src/ass
 IMG-001 (início), IMG-003 (anatomia), IMG-004 (aramação), IMG-005 (rega), IMG-010 (primeiros dias), IMG-011 (ferramentas), IMG-012 (luz e local), IMG-013 (substrato), IMG-015 (transplante), IMG-016 (propagação; versão 1:1 em `src/assets/generated/IMG-016-1x1.jpg` para o Instagram) IMG-014 (poda), IMG-020 a IMG-025 (intermediário), IMG-030 a IMG-035 (avançado) e os retratos de 68 espécies no padrão novo (refeitos em 2026-12-02). IMG-040 (problemas comuns).
 
 Os 14 estilos clássicos não precisam de imagem: são diagramas desenhados em SVG no próprio site.
+
+---
+
+## Guia de compra (IMG-060 a IMG-069)
+
+Lição `/trilha/comprando-um-bonsai/` (trilha Iniciante). Os rótulos ("evite", "procure", os itens do checklist) entram
+pelo site, em cada idioma, nunca desenhados. Quando o arquivo existir em `src/assets/generated/`, eu coloco a imagem na
+seção indicada. IMG-062 a IMG-069 ficam reservadas para esta lição.
+
+### IMG-060 · Bonsai de shopping com pedras coladas × planta saudável · 3:2
+
+Arquivo: `IMG-060.jpg` · Onde entra: Seção "Armadilhas", no topo.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no labels, no price tags, consistent light from upper left, educational style similar to a modern horticulture handbook. Two small trees side by side on a plain background, same size, clearly separated by empty space. On the left, a typical mass-market "bonsai": a thin straight juniper seedling with a few pale yellowing tips, in a cheap shiny glazed pot, the whole soil surface hidden under a hard crust of small coloured pebbles glued together, a tiny ceramic figurine stuck beside the trunk, no visible roots. On the right, a healthy young bonsai of a small-leaved broadleaf species: dense deep green foliage, new light green shoots also on the lower branches, a trunk that flares at the base into visible spreading surface roots, firm in an unglazed brown pot, soil surface of loose granular substrate partly covered with fresh green moss. Real bonsai pots with solid side walls and small feet, no holes on the sides, no inscription or stamp. Soft contact shadows only, no table, no people, no scenery. Landscape 3:2 aspect ratio.
+```
+
+### IMG-061 · Checklist visual: folha, tronco, raiz, vaso · 4:5
+
+Arquivo: `IMG-061.jpg` · Onde entra: Seção "Como avaliar a planta", acima da lista.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, no labels, no check marks, consistent light from upper left, educational style similar to a modern horticulture handbook. A two-by-two grid of four square vignettes with generous white space between them, each a close-up detail of the same healthy small broadleaf bonsai being examined before purchase. Top left: a hand gently turning a twig to show the underside of healthy green leaves, clean, with a fresh light green shoot. Top right: a hand holding the base of the trunk and gently rocking it, the tree firmly anchored in its pot. Bottom left: the tree eased out of its pot, showing a root ball with light-coloured, firm, fibrous roots held together by gritty substrate. Bottom right: an unglazed brown bonsai pot tilted to show its underside, with a large drainage hole covered by a small square of mesh and small feet. Same hands in every vignette, sleeves of a light linen shirt, no face. Real bonsai pots with solid side walls, no holes on the sides, no inscription or stamp. Portrait 4:5 aspect ratio.
+```
