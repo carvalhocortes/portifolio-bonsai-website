@@ -113,8 +113,16 @@ function leaves(value: unknown, path = ''): [string, unknown][] {
   return [[path, value]];
 }
 
-describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes)', () => {
-  const sections = ['glossary', 'styles', 'sizes', 'calendar', 'sources'] as const;
+describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes, identificador, lugares)', () => {
+  const sections = [
+    'glossary',
+    'styles',
+    'sizes',
+    'calendar',
+    'sources',
+    'identify',
+    'places',
+  ] as const;
 
   it.each(localeCodes)('"%s" tem exatamente os mesmos textos que o português', (locale) => {
     for (const section of sections) {
@@ -150,6 +158,7 @@ describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes)',
       'handling',
       'alt',
       'note',
+      'meetings',
     ]);
     for (const file of [
       'glossary.yaml',
@@ -157,9 +166,12 @@ describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes)',
       'sizes.yaml',
       'calendar.yaml',
       'sources.yaml',
+      'places.yaml',
     ]) {
       const found = leaves(readYaml(file))
         .map(([path]) => path)
+        // O nome de um lugar do diretório é nome próprio, igual em todos os idiomas.
+        .filter((path) => !(file === 'places.yaml' && /^\d+\.name$/.test(path)))
         // Links da Wikipédia por idioma são endereços, não tradução.
         .filter((path) => !path.includes('.wikipedia.'))
         .filter((path) => path.split('.').some((part) => translated.has(part)));

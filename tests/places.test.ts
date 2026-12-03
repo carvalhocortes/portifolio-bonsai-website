@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { root } from './helpers';
+import { locales } from '../src/i18n';
 import { isStale, placesByState, publishedPlaces, validatePlace } from '../src/lib/places';
 
 const raw = parse(readFileSync(join(root, 'src/data/places.yaml'), 'utf8')) as Record<
@@ -28,6 +29,11 @@ describe('places.yaml', () => {
   it('não repete id', () => {
     const ids = raw.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('texto de encontros é de lugar cadastrado', () => {
+    const ids = new Set(raw.map((p) => String(p.id)));
+    for (const id of Object.keys(locales.pt.places)) expect(ids, id).toContain(id);
   });
 
   it('o id termina na UF do item', () => {
@@ -66,6 +72,10 @@ describe('validação', () => {
   it('recusa conferência no futuro e data malformada', () => {
     expect(validatePlace({ ...ok, checked: '2027-01-01' }, '2026-12-02')).toHaveLength(1);
     expect(validatePlace({ ...ok, checked: '2026-02-30' }, '2026-12-02')).toHaveLength(1);
+  });
+
+  it('recusa texto de encontros no YAML (ele fica em src/i18n/locales)', () => {
+    expect(validatePlace({ ...ok, meetings: { pt: 'mensal' } }, '2026-12-02')).toHaveLength(1);
   });
 
   it('exige site ou Instagram', () => {

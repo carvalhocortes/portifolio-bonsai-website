@@ -4,7 +4,13 @@
  * Sem JavaScript, mostra a lista completa; com ele, os filtros escondem estados e tipos.
  */
 import AskForm from '../components/AskForm.astro';
-import { brazilianStates, placeKinds, placesByState, publishedPlaces } from '../lib/places';
+import {
+  brazilianStates,
+  placeKinds,
+  placeMeetings,
+  placesByState,
+  publishedPlaces,
+} from '../lib/places';
 import { pageUrl } from '../i18n/routes';
 import { locales, useTranslations, type Locale, type MessageKey } from '../i18n';
 
@@ -63,9 +69,9 @@ const policyAnchor = '#directory';
                 {t(`places.kind.${p.kind}` as MessageKey)} · {p.city} ·{' '}
                 <a href={pageUrl(locale, 'zones')}>{t(`zone.${p.zone}` as MessageKey)}</a>
               </p>
-              {p.meetings && (
+              {placeMeetings(p.id, locale) && (
                 <p class="meetings">
-                  <strong>{t('places.meetings')}:</strong> {p.meetings[locale]}
+                  <strong>{t('places.meetings')}:</strong> {placeMeetings(p.id, locale)}
                 </p>
               )}
               <p class="links">

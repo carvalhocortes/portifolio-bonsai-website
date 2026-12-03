@@ -3,6 +3,8 @@ import styles from './styles';
 import sizes from './sizes';
 import calendar from './calendar';
 import sources from './sources';
+import identify from './identify';
+import places from './places';
 
 /**
  * Português (original). As chaves deste arquivo (e dos arquivos ao lado) definem o que todo
@@ -396,6 +398,8 @@ const pt = {
   sizes,
   calendar,
   sources,
+  identify,
+  places,
 };
 
 export default pt;

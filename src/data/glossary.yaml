@@ -184,78 +184,24 @@ yose-ue:
 # artes
 daiza:
   japanese: Daiza (台座)
-  pt:
-    term: Daiza
-    definition: Base de madeira entalhada sob medida para um suiseki. Dá estabilidade à pedra, mostra o lado mais bonito ao observador e não deve chamar mais atenção que ela.
-  en:
-    term: Daiza
-    definition: A carved wooden base made to fit a suiseki. It keeps the stone stable, turns its best side to the viewer and should never draw more attention than the stone.
-  es:
-    term: Daiza
-    definition: Base de madera tallada a medida para un suiseki. Da estabilidad a la piedra, muestra su lado más bello al observador y no debe llamar más la atención que ella.
   related: [suiseki, suiban, doban]
 
 suiban:
   japanese: Suiban (水盤)
-  pt:
-    term: Suiban
-    definition: Bandeja rasa de cerâmica, sem furos, usada para expor suiseki sobre areia ou água e para plantios em pedra.
-  en:
-    term: Suiban
-    definition: A shallow ceramic tray without drainage holes, used to display suiseki on sand or water and for plantings on rock.
-  es:
-    term: Suiban
-    definition: Bandeja baja de cerámica, sin agujeros, que se usa para exponer suiseki sobre arena o agua y para plantaciones sobre roca.
   related: [suiseki, doban, daiza, ishitsuki]
 
 doban:
   japanese: Doban (銅盤)
-  pt:
-    term: Doban
-    definition: Bandeja rasa de bronze, com a mesma função do suiban, para expor suiseki sobre areia ou água.
-  en:
-    term: Doban
-    definition: A shallow bronze tray with the same role as the suiban, used to display suiseki on sand or water.
-  es:
-    term: Doban
-    definition: Bandeja baja de bronce, con la misma función que el suiban, para exponer suiseki sobre arena o agua.
   related: [suiban, suiseki]
 
 kokedama:
   japanese: Kokedama (苔玉)
-  pt:
-    term: Kokedama
-    definition: Bola de substrato envolta em musgo e amarrada com barbante, que substitui o vaso. Em geral leva planta de interior; não é bonsai, embora uma árvore possa ser cultivada assim.
-  en:
-    term: Kokedama
-    definition: A ball of soil wrapped in moss and tied with string that takes the place of a pot. It usually holds a houseplant; it is not bonsai, although a tree can be grown this way.
-  es:
-    term: Kokedama
-    definition: Bola de sustrato envuelta en musgo y atada con cordel que sustituye a la maceta. Suele llevar una planta de interior; no es bonsái, aunque un árbol puede cultivarse así.
   related: [nearai, kusamono, keto]
 
 nearai:
   japanese: Nearai (根洗い)
-  pt:
-    term: Nearai
-    definition: Planta cultivada num vaso até as raízes formarem um torrão firme, que depois é tirado do vaso e exposto num prato, coberto de musgo. É uma das formas de kusamono.
-  en:
-    term: Nearai
-    definition: A plant grown in a pot until its roots form a firm root ball, which is then lifted out and displayed on a plate, covered with moss. It is one of the forms of kusamono.
-  es:
-    term: Nearai
-    definition: Planta cultivada en maceta hasta que las raíces forman un cepellón firme, que luego se saca y se expone sobre un plato, cubierto de musgo. Es una de las formas del kusamono.
   related: [kusamono, kokedama]
 
 keto:
   japanese: Keto (ケト)
-  pt:
-    term: Keto
-    definition: Argila pesada e grudenta, tirada de brejos, que se molda à mão. Usada em plantios sobre pedra e em kokedama.
-  en:
-    term: Keto
-    definition: A heavy, sticky clay from marshland that can be shaped by hand. Used for plantings on rock and in kokedama.
-  es:
-    term: Keto
-    definition: Arcilla pesada y pegajosa, sacada de zonas pantanosas, que se moldea a mano. Se usa en plantaciones sobre roca y en kokedama.
   related: [ishitsuki, kokedama]

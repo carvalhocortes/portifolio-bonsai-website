@@ -1,6 +1,6 @@
 import { parse } from 'yaml';
 import raw from '../data/places.yaml?raw';
-import type { Locale } from '../i18n';
+import { locales, type Locale } from '../i18n';
 import { zones, type Zone } from './taxonomy';
 
 /** Tipos de lugar, na ordem do filtro. */
@@ -49,7 +49,6 @@ export interface Place {
   url?: string;
   instagram?: string;
   email?: string;
-  meetings?: Record<Locale, string>;
   /** Data da última conferência, AAAA-MM-DD. */
   checked: string;
 }
@@ -97,12 +96,8 @@ export function validatePlace(place: Record<string, unknown>, now = today()): st
     errors.push('"instagram" deve ser só o nome do perfil, sem @ nem URL');
   if (text('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(place.email as string))
     errors.push('"email" inválido');
-  if (place.meetings !== undefined) {
-    const m = place.meetings as Record<string, unknown>;
-    for (const locale of ['pt', 'en', 'es'])
-      if (typeof m?.[locale] !== 'string' || !(m[locale] as string).trim())
-        errors.push(`"meetings" sem texto em ${locale}`);
-  }
+  if (place.meetings !== undefined)
+    errors.push('"meetings" é texto: vai em src/i18n/locales/<idioma>/places.ts');
   if (text('checked')) {
     const checked = parseDate(place.checked as string);
     if (!checked) errors.push(`"checked" não é uma data AAAA-MM-DD: ${place.checked}`);
@@ -116,6 +111,11 @@ export function isStale(place: Pick<Place, 'checked'>, now = today()): boolean {
   const limit = parseDate(now)!;
   limit.setUTCMonth(limit.getUTCMonth() - maxAgeMonths);
   return place.checked < limit.toISOString().slice(0, 10);
+}
+
+/** Texto sobre os encontros do lugar (src/i18n/locales/<idioma>/places.ts), se houver. */
+export function placeMeetings(id: string, locale: Locale): string | undefined {
+  return (locales[locale].places as Record<string, string>)[id];
 }
 
 /** Todos os itens do arquivo, como estão (os testes validam). */

@@ -46,6 +46,11 @@ const glossary = {
     definition:
       'Pedaço de galho cortado e plantado para enraizar e formar uma nova planta, idêntica à de origem. É um jeito barato e rápido de multiplicar espécies que enraízam fácil.',
   },
+  daiza: {
+    term: 'Daiza',
+    definition:
+      'Base de madeira entalhada sob medida para um suiseki. Dá estabilidade à pedra, mostra o lado mais bonito ao observador e não deve chamar mais atenção que ela.',
+  },
   deciduous: {
     term: 'Caducifólia',
     definition:
@@ -55,6 +60,11 @@ const glossary = {
     term: 'Desfolha',
     definition:
       'Corte total ou parcial das folhas de uma árvore saudável, em geral caducifólia, para provocar uma nova brotação com folhas menores e mais ramificação. Enfraquece a planta e não deve ser feita todo ano.',
+  },
+  doban: {
+    term: 'Doban',
+    definition:
+      'Bandeja rasa de bronze, com a mesma função do suiban, para expor suiseki sobre areia ou água.',
   },
   dormancy: {
     term: 'Dormência',
@@ -121,6 +131,16 @@ const glossary = {
     definition:
       'Estilo cascata. O tronco desce para fora do vaso e passa abaixo da base dele, como uma árvore pendurada num penhasco. Pede vaso alto.',
   },
+  keto: {
+    term: 'Keto',
+    definition:
+      'Argila pesada e grudenta, tirada de brejos, que se molda à mão. Usada em plantios sobre pedra e em kokedama.',
+  },
+  kokedama: {
+    term: 'Kokedama',
+    definition:
+      'Bola de substrato envolta em musgo e amarrada com barbante, que substitui o vaso. Em geral leva planta de interior; não é bonsai, embora uma árvore possa ser cultivada assim.',
+  },
   kusamono: {
     term: 'Kusamono',
     definition:
@@ -145,6 +165,11 @@ const glossary = {
     term: 'Neagari',
     definition:
       'Estilo raiz exposta. Parte das raízes fica elevada acima do substrato e faz as vezes de tronco, como em árvores cuja terra foi levada pela erosão.',
+  },
+  nearai: {
+    term: 'Nearai',
+    definition:
+      'Planta cultivada num vaso até as raízes formarem um torrão firme, que depois é tirado do vaso e exposto num prato, coberto de musgo. É uma das formas de kusamono.',
   },
   nebari: {
     term: 'Nebari',
@@ -205,6 +230,11 @@ const glossary = {
     term: 'Sokan',
     definition:
       'Estilo tronco duplo. Dois troncos saem da mesma base, um maior e outro menor, e formam uma copa única.',
+  },
+  suiban: {
+    term: 'Suiban',
+    definition:
+      'Bandeja rasa de cerâmica, sem furos, usada para expor suiseki sobre areia ou água e para plantios em pedra.',
   },
   suiseki: {
     term: 'Suiseki',

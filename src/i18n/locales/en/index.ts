@@ -4,6 +4,8 @@ import styles from './styles';
 import sizes from './sizes';
 import calendar from './calendar';
 import sources from './sources';
+import identify from './identify';
+import places from './places';
 
 /** Inglês. Precisa ter exatamente as mesmas chaves e rotas do português. */
 const en: LocaleDefinition = {
@@ -395,6 +397,8 @@ const en: LocaleDefinition = {
   sizes,
   calendar,
   sources,
+  identify,
+  places,
 };
 
 export default en;

@@ -9,7 +9,8 @@
 #
 # Campos: id (kebab-case, termina na UF), name, kind (association | club | nursery | shop | school),
 # state (UF), city, zone (src/lib/taxonomy.ts), url e/ou instagram (sem @), email (opcional),
-# meetings (opcional, com pt/en/es), checked (AAAA-MM-DD).
+# checked (AAAA-MM-DD). O texto opcional sobre encontros fica em src/i18n/locales/<idioma>/places.ts,
+# com o id como chave (ADR 0014).
 
 - id: associacao-uniao-bonsai-rj
   name: Associação União Bonsai
@@ -113,10 +114,6 @@
   city: Brasília
   zone: highland
   instagram: confrariabonsaibrasilia
-  meetings:
-    pt: encontros mensais, abertos a todos
-    en: monthly meetings, open to everyone
-    es: encuentros mensuales, abiertos a todos
   checked: 2026-12-02
 
 - id: ishiyama-bonsai-studio-pr
@@ -136,10 +133,6 @@
   city: São Paulo
   zone: highland
   url: https://prefeitura.sp.gov.br/web/meio_ambiente/w/oficina-de-bonsai-permanente
-  meetings:
-    pt: uma quarta-feira por mês; confira as datas na página da prefeitura
-    en: one Wednesday a month; check the dates on the city hall page
-    es: un miércoles al mes; consulta las fechas en la página del ayuntamiento
   checked: 2026-12-02
 
 - id: santo-bonsai-pr

@@ -1,9 +1,10 @@
 /**
  * Identificador de árvore: toda ficha tem os traços da folha, as espécies parecidas existem
- * e formam pares simétricos, e todo par e toda espécie têm texto nos três idiomas.
+ * e formam pares simétricos, e todo par e toda espécie têm texto (src/i18n/locales/<idioma>/identify.ts).
+ * A paridade entre idiomas fica em translations.test.ts.
  */
 import { describe, expect, it } from 'vitest';
-import { localeCodes } from '../src/i18n';
+import { locales } from '../src/i18n';
 import {
   foliages,
   leafArrangements,
@@ -12,15 +13,12 @@ import {
   leafTypes,
   marks,
 } from '../src/lib/taxonomy';
-import { readCollection, readYaml } from './helpers';
+import { readCollection } from './helpers';
 
 const files = readCollection('species');
 const original = files.filter((f) => f.locale === 'pt');
 const keys = new Set(original.map((f) => String(f.frontmatter.key)));
-const data = readYaml('identify.yaml') as unknown as {
-  species: Record<string, Record<string, string>>;
-  pairs: ({ species: string[] } & Record<string, string>)[];
-};
+const texts = locales.pt.identify;
 const pairKey = (a: string, b: string) => [a, b].sort().join('|');
 
 interface Leaf {
@@ -78,25 +76,18 @@ describe('pares de espécies parecidas', () => {
     expect(missing).toEqual([]);
   });
 
-  it('todo par das fichas tem frase em identify.yaml, e toda frase é de um par das fichas', () => {
-    const fromYaml = data.pairs.map((p) => pairKey(p.species[0], p.species[1]));
-    expect(new Set(fromYaml).size, 'par repetido em identify.yaml').toBe(fromYaml.length);
-    expect([...fromYaml].sort()).toEqual([...fromFiles].sort());
-  });
-
-  it('toda frase de par existe nos três idiomas', () => {
-    for (const p of data.pairs) {
-      expect(p.species.length).toBe(2);
-      for (const l of localeCodes) expect(p[l]?.trim(), `${p.species}.${l}`).toBeTruthy();
+  it('todo par das fichas tem frase, e toda frase é de um par das fichas', () => {
+    const fromTexts = Object.keys(texts.pairs);
+    for (const key of fromTexts) {
+      const [a, b] = key.split('|');
+      expect(key, 'chave "a|b" com as keys em ordem alfabética').toBe(pairKey(a, b ?? ''));
     }
+    expect([...fromTexts].sort()).toEqual([...fromFiles].sort());
   });
 });
 
 describe('como reconhecer', () => {
-  it('toda espécie tem frase nos três idiomas, e não há frase sem ficha', () => {
-    expect(Object.keys(data.species).sort()).toEqual([...keys].sort());
-    for (const [key, texts] of Object.entries(data.species)) {
-      for (const l of localeCodes) expect(texts[l]?.trim(), `${key}.${l}`).toBeTruthy();
-    }
+  it('toda espécie tem frase, e não há frase sem ficha', () => {
+    expect(Object.keys(texts.species).sort()).toEqual([...keys].sort());
   });
 });

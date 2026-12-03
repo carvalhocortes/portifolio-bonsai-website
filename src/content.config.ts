@@ -86,7 +86,7 @@ const species = defineCollection({
     }),
     /** Sinais marcantes (flor, fruto, espinho, látex...). */
     marks: z.array(z.enum(marks)).default([]),
-    /** Keys de fichas parecidas; a frase de diferença de cada par fica em src/data/identify.yaml. */
+    /** Keys de fichas parecidas; a frase de diferença de cada par fica em src/i18n/locales/<idioma>/identify.ts. */
     lookalikes: z.array(z.string()).default([]),
   }),
 });

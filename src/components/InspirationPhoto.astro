@@ -5,11 +5,9 @@
  * licença) e o site de origem, com link para a foto original.
  */
 import { Image } from 'astro:assets';
-import { styles } from '../lib/styles';
-import { sizes } from '../lib/sizes';
 import { photoAnchor, type WebPhoto } from '../lib/webPhotos';
 import { pageUrl } from '../i18n/routes';
-import { useTranslations, type Locale } from '../i18n';
+import { locales, useTranslations, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -20,8 +18,8 @@ interface Props {
 }
 const { locale, photo: p, alt, showYear = false } = Astro.props;
 const t = useTranslations(locale);
-const style = p.style ? styles[p.style][locale].name : undefined;
-const size = p.size ? sizes[p.size][locale].name : undefined;
+const style = p.style ? locales[locale].styles[p.style].name : undefined;
+const size = p.size ? locales[locale].sizes[p.size].name : undefined;
 const where = [p.collection, showYear ? undefined : p.year].filter(Boolean).join(', ');
 ---
 

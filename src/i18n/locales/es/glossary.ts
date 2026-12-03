@@ -47,6 +47,11 @@ const glossary: LocaleDefinition['glossary'] = {
     definition:
       'Trozo de rama cortado y plantado para que enraíce y forme una planta nueva, idéntica a la original. Es una forma barata y rápida de multiplicar especies que enraízan con facilidad.',
   },
+  daiza: {
+    term: 'Daiza',
+    definition:
+      'Base de madera tallada a medida para un suiseki. Da estabilidad a la piedra, muestra su lado más bello al observador y no debe llamar más la atención que ella.',
+  },
   deciduous: {
     term: 'Caducifolio',
     definition:
@@ -56,6 +61,11 @@ const glossary: LocaleDefinition['glossary'] = {
     term: 'Defoliación',
     definition:
       'Corte total o parcial de las hojas de un árbol sano, por lo general caducifolio, para provocar una nueva brotación con hojas más pequeñas y más ramificación. Debilita la planta y no conviene hacerla todos los años.',
+  },
+  doban: {
+    term: 'Doban',
+    definition:
+      'Bandeja baja de bronce, con la misma función que el suiban, para exponer suiseki sobre arena o agua.',
   },
   dormancy: {
     term: 'Dormancia',
@@ -122,6 +132,16 @@ const glossary: LocaleDefinition['glossary'] = {
     definition:
       'Estilo cascada. El tronco cae fuera de la maceta y por debajo de su base, como un árbol colgado de un acantilado. Necesita maceta alta.',
   },
+  keto: {
+    term: 'Keto',
+    definition:
+      'Arcilla pesada y pegajosa, sacada de zonas pantanosas, que se moldea a mano. Se usa en plantaciones sobre roca y en kokedama.',
+  },
+  kokedama: {
+    term: 'Kokedama',
+    definition:
+      'Bola de sustrato envuelta en musgo y atada con cordel que sustituye a la maceta. Suele llevar una planta de interior; no es bonsái, aunque un árbol puede cultivarse así.',
+  },
   kusamono: {
     term: 'Kusamono',
     definition:
@@ -146,6 +166,11 @@ const glossary: LocaleDefinition['glossary'] = {
     term: 'Neagari',
     definition:
       'Estilo de raíces expuestas. Parte de las raíces queda elevada sobre el sustrato y funciona como tronco, como en árboles cuya tierra se llevó la erosión.',
+  },
+  nearai: {
+    term: 'Nearai',
+    definition:
+      'Planta cultivada en maceta hasta que las raíces forman un cepellón firme, que luego se saca y se expone sobre un plato, cubierto de musgo. Es una de las formas del kusamono.',
   },
   nebari: {
     term: 'Nebari',
@@ -206,6 +231,11 @@ const glossary: LocaleDefinition['glossary'] = {
     term: 'Sokan',
     definition:
       'Estilo de tronco doble. Dos troncos salen de la misma base, uno mayor y otro menor, y forman una sola copa.',
+  },
+  suiban: {
+    term: 'Suiban',
+    definition:
+      'Bandeja baja de cerámica, sin agujeros, que se usa para exponer suiseki sobre arena o agua y para plantaciones sobre roca.',
   },
   suiseki: {
     term: 'Suiseki',

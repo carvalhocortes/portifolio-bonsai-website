@@ -47,6 +47,11 @@ const glossary: LocaleDefinition['glossary'] = {
     definition:
       'A piece of branch cut off and planted so it roots and becomes a new plant, identical to the original. It is a cheap, quick way to propagate species that root easily.',
   },
+  daiza: {
+    term: 'Daiza',
+    definition:
+      'A carved wooden base made to fit a suiseki. It keeps the stone stable, turns its best side to the viewer and should never draw more attention than the stone.',
+  },
   deciduous: {
     term: 'Deciduous',
     definition:
@@ -56,6 +61,11 @@ const glossary: LocaleDefinition['glossary'] = {
     term: 'Defoliation',
     definition:
       'Removing all or part of the leaves of a healthy tree, usually deciduous, to trigger a new flush with smaller leaves and more branching. It weakens the plant and should not be done every year.',
+  },
+  doban: {
+    term: 'Doban',
+    definition:
+      'A shallow bronze tray with the same role as the suiban, used to display suiseki on sand or water.',
   },
   dormancy: {
     term: 'Dormancy',
@@ -122,6 +132,16 @@ const glossary: LocaleDefinition['glossary'] = {
     definition:
       'Cascade style. The trunk falls out of the pot and below its base, like a tree hanging from a cliff. It needs a tall pot.',
   },
+  keto: {
+    term: 'Keto',
+    definition:
+      'A heavy, sticky clay from marshland that can be shaped by hand. Used for plantings on rock and in kokedama.',
+  },
+  kokedama: {
+    term: 'Kokedama',
+    definition:
+      'A ball of soil wrapped in moss and tied with string that takes the place of a pot. It usually holds a houseplant; it is not bonsai, although a tree can be grown this way.',
+  },
   kusamono: {
     term: 'Kusamono',
     definition:
@@ -146,6 +166,11 @@ const glossary: LocaleDefinition['glossary'] = {
     term: 'Neagari',
     definition:
       'Exposed-root style. Some of the roots are raised above the soil and act as part of the trunk, like a tree whose soil was washed away by erosion.',
+  },
+  nearai: {
+    term: 'Nearai',
+    definition:
+      'A plant grown in a pot until its roots form a firm root ball, which is then lifted out and displayed on a plate, covered with moss. It is one of the forms of kusamono.',
   },
   nebari: {
     term: 'Nebari',
@@ -206,6 +231,11 @@ const glossary: LocaleDefinition['glossary'] = {
     term: 'Sokan',
     definition:
       'Twin-trunk style. Two trunks rise from the same base, one larger and one smaller, and share a single canopy.',
+  },
+  suiban: {
+    term: 'Suiban',
+    definition:
+      'A shallow ceramic tray without drainage holes, used to display suiseki on sand or water and for plantings on rock.',
   },
   suiseki: {
     term: 'Suiseki',
