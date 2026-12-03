@@ -14,10 +14,11 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const pathUrl = pageUrl(locale, 'path');
 const lessons = await getLessons(locale);
+// Todas as espécies com retrato vão para a página; um script sorteia 4 a cada carga.
+// Sem JS, aparecem as 4 primeiras (nativas na frente).
 const featured = (await getSpecies(locale))
   .filter((s) => speciesImage(s.species.data.key))
-  .sort((a, b) => Number(b.species.data.native) - Number(a.species.data.native))
-  .slice(0, 4);
+  .sort((a, b) => Number(b.species.data.native) - Number(a.species.data.native));
 ---
 
 <section class="container hero">
@@ -80,7 +81,7 @@ const featured = (await getSpecies(locale))
     <h2>{t('home.featuredSpecies')}</h2>
     <a href={pageUrl(locale, 'species')}>{t('home.allSpecies')} →</a>
   </div>
-  <ul class="species-grid">
+  <ul class="species-grid" id="featured-species">
     {featured.map(({ species, slug }) => (
       <li>
         <a href={speciesUrl(locale, slug)}>
@@ -96,6 +97,18 @@ const featured = (await getSpecies(locale))
       </li>
     ))}
   </ul>
+  <script is:inline>
+    (() => {
+      const list = document.getElementById('featured-species');
+      if (!list) return;
+      const items = Array.from(list.children);
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      list.append(...items);
+    })();
+  </script>
 </section>
 
 <section class="container">
@@ -229,6 +242,9 @@ const featured = (await getSpecies(locale))
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+  }
+  .species-grid > li:nth-child(n + 5) {
+    display: none;
   }
   @media (min-width: 56rem) {
     .species-grid {
