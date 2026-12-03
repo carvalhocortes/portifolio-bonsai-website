@@ -19,7 +19,7 @@ const sources: LocaleDefinition['sources'] = {
   'lewis-styles': 'Chapter of The bonsai handbook.',
   'naka-shari': 'Translated article, in two parts.',
   'concha-suiseki':
-    'Supplementary handout to the Bonsái, arte viviente series. Used only for suiseki (see the caveat in PLANO.md).',
+    'Supplementary handout to the Bonsái, arte viviente series. Used only for suiseki.',
   'plantas-acompanhamento': 'Text with no identified author, in European Portuguese.',
 };
 

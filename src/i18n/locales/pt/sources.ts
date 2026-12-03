@@ -19,8 +19,7 @@ const sources = {
   'agua-como-molhar': 'Texto sem autor identificado (Ribeirão Preto, SP).',
   'lewis-styles': 'Capítulo de The bonsai handbook.',
   'naka-shari': 'Artigo traduzido, em duas partes.',
-  'concha-suiseki':
-    'Apostila complementar da série Bonsái, arte viviente. Usada só para suiseki (ver ressalva no PLANO.md).',
+  'concha-suiseki': 'Apostila complementar da série Bonsái, arte viviente. Usada só para suiseki.',
   'plantas-acompanhamento': 'Texto sem autor identificado, em português de Portugal.',
 };
 
