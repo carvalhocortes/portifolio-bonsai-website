@@ -15,10 +15,13 @@ uma precisava de um lugar para os dados e de uma regra de tradução, sem quebra
   `tests/translations.test.ts` confere que batem com o PT. Os textos "como reconhecer" e a diferença de cada par
   parecido ficam em `src/data/identify.yaml`, com os três idiomas lado a lado. Suculenta é um `mark`, não uma
   categoria de `foliage`.
-- **Inspiração:** continua em `src/data/web-photos.yaml`, organizado por espécie, com campos opcionais `style`, `size`,
-  `collection`, `year` e `progression`. A galeria `/inspiracao/<slug-da-ficha>/` é um novo tipo de rota na rota única
-  (ADR 0010) e só existe para espécies com foto publicável. Candidatas ainda não aprovadas ficam em
-  `docs/inspiracao-candidatas.md`; nada é baixado sem aprovação.
+- **Inspiração:** fica dentro da ficha da espécie, numa seção "Inspiração" com exemplares, progressões e "a espécie
+  fora do vaso" (fotos com `kind: detail`: flor, folha, broto, árvore adulta). Não há seção nem rota própria. Os dados
+  continuam em `src/data/web-photos.yaml`, por espécie, com os campos opcionais `style`, `size`, `collection`, `year`,
+  `progression` e `kind`. Candidatas ainda não aprovadas ficam em `docs/inspiracao-candidatas.md`; nada é baixado sem
+  aprovação.
+- **Créditos das fotos:** a legenda na ficha traz só o autor, com link para o crédito completo na seção "Fotos" das
+  Referências, agrupada por site e autor, com a licença e o link do original de cada foto.
 - **Lugares:** `src/data/places.yaml`, só organizações, com `checked`. Item sem conferência há mais de 12 meses sai da
   página e gera aviso no build. Telefone e WhatsApp são barrados pelo teste.
 - **Projetos:** coleção nova `projects` (MDX por idioma, ligada por `key`, como lições e fichas). As etapas usam tempo

@@ -97,14 +97,13 @@ espécie. Prompts para os quatro cartões do passo 1: IMG-070 a IMG-073.
 
 ## 2. Inspiração por espécie
 
-**Entrega:** seção `/inspiracao/` (EN `/inspiration/`, ES `/inspiracion/`) organizada por espécie.
+**Entrega (revisada em 2026-12-03):** a inspiração fica dentro da ficha de cada espécie, numa seção "Inspiração",
+sem seção própria no site.
 
-- **`/inspiracao/`:** grade com uma capa por espécie que tem fotos, com o número de fotos, filtro por zona e por tipo
-  de folha (reaproveita os campos do item 1). Espécies sem foto não aparecem.
-- **`/inspiracao/<slug-da-espécie>/`:** galeria da espécie com lightbox (o `Lightbox.astro` já existe), crédito e licença
-  em cada foto, estilo e tamanho quando conhecidos, e as **progressões** da espécie (a mesma árvore em anos
-  diferentes, lado a lado com as datas). Termina com link para a ficha e para as lições de estilo.
-- **Ficha da espécie:** continua mostrando até 3 exemplares e ganha o link "Ver as N fotos de inspiração".
+- **Exemplares:** fotos de bonsais da espécie, com lightbox, estilo e tamanho quando conhecidos.
+- **Progressões:** a mesma árvore em anos diferentes, lado a lado com as datas.
+- **A espécie fora do vaso:** flores, folhas, brotos e árvores adultas (`kind: detail`).
+- **Créditos:** a legenda traz só o autor; site de origem e licença ficam na seção "Fotos" das Referências.
 
 **Modelo de dados:** amplia `src/data/web-photos.yaml`, que já é organizado por espécie:
 
