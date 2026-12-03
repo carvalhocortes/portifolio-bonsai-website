@@ -63,6 +63,10 @@ const data = {
   <header class="page-header">
     <h1>{t('start.title')}</h1>
     <p>{t('start.intro')}</p>
+    {/* identificador */}
+    <p class="identify-link">
+      <a href={pageUrl(locale, 'identify')}>{t('identify.cta')}</a>
+    </p>
   </header>
 
   <form class="start" data-start>
@@ -270,5 +274,10 @@ const data = {
     font-size: 0.8rem;
     color: var(--primary);
     margin-top: 0.25rem;
+  }
+  /* identificador */
+  .identify-link {
+    margin-top: 0.75rem;
+    font-size: 1rem;
   }
 </style>
