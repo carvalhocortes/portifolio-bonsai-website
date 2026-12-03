@@ -103,7 +103,8 @@ sem seção própria no site.
 - **Exemplares:** fotos de bonsais da espécie, com lightbox, estilo e tamanho quando conhecidos.
 - **Progressões:** a mesma árvore em anos diferentes, lado a lado com as datas.
 - **A espécie fora do vaso:** flores, folhas, brotos e árvores adultas (`kind: detail`).
-- **Créditos:** a legenda traz só o autor; site de origem e licença ficam na seção "Fotos" das Referências.
+- **Créditos:** a legenda traz o autor e o site de origem, com link para a foto original; a licença fica na seção
+  "Fotos" das Referências, um item por autor.
 
 **Modelo de dados:** amplia `src/data/web-photos.yaml`, que já é organizado por espécie:
 

@@ -20,8 +20,8 @@ uma precisava de um lugar para os dados e de uma regra de tradução, sem quebra
   continuam em `src/data/web-photos.yaml`, por espécie, com os campos opcionais `style`, `size`, `collection`, `year`,
   `progression` e `kind`. Candidatas ainda não aprovadas ficam em `docs/inspiracao-candidatas.md`; nada é baixado sem
   aprovação.
-- **Créditos das fotos:** a legenda na ficha traz só o autor, com link para o crédito completo na seção "Fotos" das
-  Referências, agrupada por site e autor, com a licença e o link do original de cada foto.
+- **Créditos das fotos:** a legenda na ficha traz o autor e o site de origem, com link para a foto original. A
+  licença fica na seção "Fotos" das Referências, um item por autor e site, para onde o nome do autor leva.
 - **Lugares:** `src/data/places.yaml`, só organizações, com `checked`. Item sem conferência há mais de 12 meses sai da
   página e gera aviso no build. Telefone e WhatsApp são barrados pelo teste.
 - **Projetos:** coleção nova `projects` (MDX por idioma, ligada por `key`, como lições e fichas). As etapas usam tempo
