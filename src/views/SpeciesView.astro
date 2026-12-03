@@ -17,6 +17,8 @@ import { mdxComponents } from '../components/mdx';
 import type { Species } from '../lib/content';
 import { pageUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
+// identificador
+import LookalikesBox from '../components/LookalikesBox.astro';
 
 interface Props {
   locale: Locale;
@@ -139,6 +141,8 @@ const bookTitle = !bookSource
     <article class="prose" data-pagefind-body>
       <RegionalNotice />
       <Content components={mdxComponents} />
+      {/* identificador */}
+      <LookalikesBox locale={locale} species={d} />
       {plate && (
         <section class="plate" aria-labelledby="plate-title">
           <h2 id="plate-title">{isConifer ? t('species.plateConifer') : t('species.plate')}</h2>

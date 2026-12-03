@@ -1,0 +1,68 @@
+---
+/**
+ * Caixa "Não confunda com" da ficha: as espécies parecidas (campo `lookalikes`), cada uma
+ * com a diferença em uma frase (src/data/identify.yaml), e o link para o identificador.
+ */
+import { getSpecies } from '../lib/content';
+import { lookalikeText } from '../lib/identify';
+import { pageUrl, speciesUrl } from '../i18n/routes';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  species: { key: string; lookalikes: string[] };
+}
+const { locale, species } = Astro.props;
+const t = useTranslations(locale);
+const all = await getSpecies(locale);
+const items = species.lookalikes.flatMap((key) => {
+  const other = all.find(({ species: s }) => s.data.key === key);
+  const text = lookalikeText(species.key, key, locale);
+  return other && text
+    ? [{ name: other.species.data.commonName, url: speciesUrl(locale, other.slug), text }]
+    : [];
+});
+---
+
+{items.length > 0 && (
+  <aside class="lookalikes" aria-labelledby="lookalikes-title">
+    <h2 id="lookalikes-title">{t('identify.lookalikes')}</h2>
+    <ul>
+      {items.map((i) => (
+        <li>
+          <a href={i.url}>{i.name}</a>: {i.text}
+        </li>
+      ))}
+    </ul>
+    <p class="more">
+      <a href={pageUrl(locale, 'identify')}>{t('identify.cta')}</a>
+    </p>
+  </aside>
+)}
+
+<style>
+  .lookalikes {
+    margin: 2rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .lookalikes h2 {
+    font-size: 1.15rem;
+    margin: 0 0 0.6rem;
+  }
+  .lookalikes ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .lookalikes li {
+    margin: 0.35rem 0;
+    text-align: left;
+  }
+  .more {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+  }
+</style>
