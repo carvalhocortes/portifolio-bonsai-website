@@ -47,7 +47,7 @@ const levelName = t(`level.${level}` as MessageKey);
       {isFallback && <TranslationNotice locale={locale} />}
     </header>
     <RegionalNotice />
-    <div class="body">
+    <div class="body prose">
       <Content components={mdxComponents} />
     </div>
     <PrevNext locale={locale} currentKey={key} />
