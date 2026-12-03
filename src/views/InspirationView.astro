@@ -5,7 +5,7 @@
  */
 import InspirationPhoto from '../components/InspirationPhoto.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
-import { splitProgressions, webPhotos } from '../lib/webPhotos';
+import { isSpecimen, splitProgressions, webPhotos } from '../lib/webPhotos';
 import type { Species } from '../lib/content';
 import { pageUrl, speciesUrl } from '../i18n/routes';
 import { useTranslations, type Locale } from '../i18n';
@@ -21,7 +21,8 @@ const { locale, species, slug, isFallback } = Astro.props;
 const t = useTranslations(locale);
 const d = species.data;
 const photos = webPhotos(d.key);
-const { single, progressions } = splitProgressions(photos);
+const { single, progressions } = splitProgressions(photos.filter(isSpecimen));
+const details = photos.filter((p) => !isSpecimen(p));
 const alt = `${d.commonName} (${d.scientificName})`;
 ---
 
@@ -64,6 +65,18 @@ const alt = `${d.commonName} (${d.scientificName})`;
     </section>
   )}
 
+  {details.length > 0 && (
+    <section class="details" aria-labelledby="details-title">
+      <h2 id="details-title">{t('inspiration.details')}</h2>
+      <p class="muted">{t('inspiration.detailsIntro')}</p>
+      <div class="gallery">
+        {details.map((p) => (
+          <InspirationPhoto locale={locale} photo={p} alt={alt} />
+        ))}
+      </div>
+    </section>
+  )}
+
   <nav class="next" aria-label={t('inspiration.next')}>
     <h2>{t('inspiration.next')}</h2>
     <ul>
@@ -92,8 +105,12 @@ const alt = `${d.commonName} (${d.scientificName})`;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
     gap: 1.5rem 1.25rem;
   }
-  .progressions {
+  .progressions,
+  .details {
     margin-top: 3rem;
+  }
+  .details .gallery {
+    margin-top: 1.25rem;
   }
   .progression {
     display: grid;

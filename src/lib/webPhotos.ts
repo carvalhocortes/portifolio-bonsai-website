@@ -26,7 +26,15 @@ export interface WebPhoto {
   year?: number;
   /** Agrupa fotos da mesma árvore em anos diferentes. */
   progression?: string;
+  /**
+   * `detail`: a espécie fora do vaso (flor, folha, broto, árvore adulta). Fica num bloco próprio da
+   * galeria e não aparece como exemplar na ficha. Sem o campo, a foto é de um bonsai.
+   */
+  kind?: 'detail';
 }
+
+/** Foto de bonsai (exemplar), em oposição às de detalhe da espécie. */
+export const isSpecimen = (p: Pick<WebPhoto, 'kind'>) => p.kind !== 'detail';
 
 type Entry = Omit<WebPhoto, 'image'>;
 const entries: Record<string, Entry[]> = parse(raw) ?? {};

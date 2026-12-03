@@ -299,6 +299,9 @@ const en: LocaleDefinition = {
     'inspiration.progressions': 'The same tree over the years',
     'inspiration.progressionsIntro':
       'Photos of the same tree in different years show how the design matures with pruning, wiring and time.',
+    'inspiration.details': 'The species outside the pot',
+    'inspiration.detailsIntro':
+      'Flowers, leaves, buds and full-grown trees help you recognize the species and see what the bonsai imitates.',
     'inspiration.next': 'Keep going',
     'inspiration.seeSpecies': 'Care sheet',
     'inspiration.seeStyles': 'The classic styles',

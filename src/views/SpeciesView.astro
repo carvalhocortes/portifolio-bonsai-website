@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import { speciesImage } from '../lib/speciesImages';
 import { botanyPlate } from '../lib/botanyImages';
 import { bookPhoto } from '../lib/bookPhotos';
-import { webPhotos } from '../lib/webPhotos';
+import { isSpecimen, webPhotos } from '../lib/webPhotos';
 import { getSource } from '../lib/sources';
 import Ref from '../components/Ref.astro';
 import AskForm from '../components/AskForm.astro';
@@ -34,7 +34,7 @@ const portrait = speciesImage(d.key);
 const plate = botanyPlate(d.key);
 const isConifer = d.foliage === 'conifer';
 const fromBook = bookPhoto(d.key);
-const specimens = webPhotos(d.key);
+const specimens = webPhotos(d.key).filter(isSpecimen);
 const bookSource = fromBook ? getSource(fromBook.source) : undefined;
 // Obras sem autor (apostilas, revistas-guia) entram pelo título, guardado em `author`; `title` é só o subtítulo.
 const bookTitle = !bookSource

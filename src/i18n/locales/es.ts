@@ -300,6 +300,9 @@ const es: LocaleDefinition = {
     'inspiration.progressions': 'El mismo árbol a lo largo de los años',
     'inspiration.progressionsIntro':
       'Las fotos del mismo árbol en años distintos muestran cómo madura el diseño con poda, alambrado y tiempo.',
+    'inspiration.details': 'La especie fuera de la maceta',
+    'inspiration.detailsIntro':
+      'Flores, hojas, brotes y árboles adultos ayudan a reconocer la especie y a entender lo que imita el bonsái.',
     'inspiration.next': 'Sigue por aquí',
     'inspiration.seeSpecies': 'Ficha de cultivo',
     'inspiration.seeStyles': 'Los estilos clásicos',

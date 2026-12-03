@@ -296,6 +296,9 @@ const pt = {
     'inspiration.progressions': 'A mesma árvore ao longo dos anos',
     'inspiration.progressionsIntro':
       'Fotos da mesma árvore em anos diferentes mostram como o desenho amadurece com poda, aramação e tempo.',
+    'inspiration.details': 'A espécie fora do vaso',
+    'inspiration.detailsIntro':
+      'Flores, folhas, brotos e árvores adultas ajudam a reconhecer a espécie e a entender o que o bonsai imita.',
     'inspiration.next': 'Continue daqui',
     'inspiration.seeSpecies': 'Ficha de cultivo',
     'inspiration.seeStyles': 'Os estilos clássicos',
