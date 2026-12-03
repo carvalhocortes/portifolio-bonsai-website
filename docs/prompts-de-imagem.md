@@ -11,7 +11,7 @@ em [prompts-folha-flor-fruto.md](prompts-folha-flor-fruto.md).
 
 ---
 
-## Retratos que faltam (1:1)
+## Retratos de espécie (1:1)
 
 Os retratos seguem duas regras, adotadas quando os 30 primeiros foram refeitos:
 
@@ -41,48 +41,8 @@ embaixo e não aparecem), pés visíveis, sem carimbo. A escolha de cada vaso se
   semicascata vão em vaso mais fundo (p. 134–135). O comprimento em cerca de dois terços da altura da árvore é a
   proporção usual.
 
-Faltam 5 retratos. Cada bloco abaixo diz, em "Vaso", qual regra foi aplicada. O prompt já traz tudo junto: estilo, árvore, vaso,
-apresentação e proporção.
-
-### Azevinho
-
-Arquivo: `holly.jpg` · Vaso: oval; azul para fruto vermelho (p. 144)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A Japanese holly (Ilex serrata) bonsai in informal upright style, light grey smooth bark, open branch structure with thin serrated leaves turning yellow and red, small bright red berries clustered along the branches. Pot: oval of medium depth with soft lines, glossy deep blue glaze, length about two thirds of the tree height. The pot is a real bonsai pot: solid, continuous side walls with no holes, slits, vents or openings on the sides or front (drainage holes exist only underneath and are not visible), small feet visible under it, no inscription, stamp or chop mark, soil just below the rim and covered with fine moss. The bonsai stands alone, directly on the plain paper background, with only a soft contact shadow under the pot: no display table, no wooden stand, no mat, no stone or rock beside it, no suiseki, no accent plant, no figurine, no scenery, no background foliage, no inset or detail callout. Straight front view with the eye level at the pot rim; the whole tree and the whole pot are visible, centered, with generous empty margin on all sides; the tree is about three quarters of the image height. Square 1:1 aspect ratio.
-```
-
-### Rosa-do-deserto
-
-Arquivo: `desert-rose.jpg` · Vaso: redondo largo e raso de parede grossa (cáudex volumoso); azul profundo para flor rosa (p. 136 e 143)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A desert rose (Adenium obesum) bonsai with a massive swollen bottle-shaped caudex and exposed thick surface roots, smooth pale grey bark, short tapering branches with clusters of narrow glossy leaves at the tips and trumpet-shaped pink flowers with white throats. Pot: wide shallow round bowl with thick walls and a rolled lip, glossy deep blue glaze, low feet. The pot is a real bonsai pot: solid, continuous side walls with no holes, slits, vents or openings on the sides or front (drainage holes exist only underneath and are not visible), small feet visible under it, no inscription, stamp or chop mark, soil just below the rim and covered with fine moss. The bonsai stands alone, directly on the plain paper background, with only a soft contact shadow under the pot: no display table, no wooden stand, no mat, no stone or rock beside it, no suiseki, no accent plant, no figurine, no scenery, no background foliage, no inset or detail callout. Straight front view with the eye level at the pot rim; the whole tree and the whole pot are visible, centered, with generous empty margin on all sides; the tree is about three quarters of the image height. Square 1:1 aspect ratio.
-```
-
-### Teixo
-
-Arquivo: `yew.jpg` · Vaso: retangular (madeira morta, "masculina"); marrom-avermelhado que repete a casca (p. 138 e 140)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A Taxus (yew) bonsai in informal upright style, stout trunk with reddish-brown peeling bark and dramatic bleached white deadwood (shari and jin) beside a live vein, dense low domed pads of short flat dark green needles, a few small bright red berries. Pot: rectangular of medium depth with a strong lip and sturdy feet, unglazed warm red-brown clay, length about two thirds of the tree height. The pot is a real bonsai pot: solid, continuous side walls with no holes, slits, vents or openings on the sides or front (drainage holes exist only underneath and are not visible), small feet visible under it, no inscription, stamp or chop mark, soil just below the rim and covered with fine moss. The bonsai stands alone, directly on the plain paper background, with only a soft contact shadow under the pot: no display table, no wooden stand, no mat, no stone or rock beside it, no suiseki, no accent plant, no figurine, no scenery, no background foliage, no inset or detail callout. Straight front view with the eye level at the pot rim; the whole tree and the whole pot are visible, centered, with generous empty margin on all sides; the tree is about three quarters of the image height. Square 1:1 aspect ratio.
-```
-
-### Tsuga
-
-Arquivo: `hemlock.jpg` · Vaso: oval raso de parede fina (textura delicada); marrom-avermelhado (p. 136)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A Tsuga (hemlock) bonsai in informal upright style, slender gently curving trunk with thin reddish-brown bark, open spreading branches drooping softly at the tips, fine soft short glossy dark green needles with light green new growth. Pot: shallow oval with thin walls and a small lip, unglazed red-brown clay, length about two thirds of the tree height. The pot is a real bonsai pot: solid, continuous side walls with no holes, slits, vents or openings on the sides or front (drainage holes exist only underneath and are not visible), small feet visible under it, no inscription, stamp or chop mark, soil just below the rim and covered with fine moss. The bonsai stands alone, directly on the plain paper background, with only a soft contact shadow under the pot: no display table, no wooden stand, no mat, no stone or rock beside it, no suiseki, no accent plant, no figurine, no scenery, no background foliage, no inset or detail callout. Straight front view with the eye level at the pot rim; the whole tree and the whole pot are visible, centered, with generous empty margin on all sides; the tree is about three quarters of the image height. Square 1:1 aspect ratio.
-```
-
-### Zelkova
-
-Arquivo: `zelkova.jpg` · Vaso: oval raso (vassoura); cinza neutro (p. 145)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A Japanese zelkova (Zelkova serrata) bonsai in classic broom style, a clean straight grey trunk with smooth pale-grey bark and a wide even nebari, branches fanning upward from one point into a dense dome of very fine twigs, small serrated oval leaves turning yellow, orange and russet in autumn. Pot: shallow oval with thin walls and soft lines, unglazed light grey clay, length about two thirds of the tree height. The pot is a real bonsai pot: solid, continuous side walls with no holes, slits, vents or openings on the sides or front (drainage holes exist only underneath and are not visible), small feet visible under it, no inscription, stamp or chop mark, soil just below the rim and covered with fine moss. The bonsai stands alone, directly on the plain paper background, with only a soft contact shadow under the pot: no display table, no wooden stand, no mat, no stone or rock beside it, no suiseki, no accent plant, no figurine, no scenery, no background foliage, no inset or detail callout. Straight front view with the eye level at the pot rim; the whole tree and the whole pot are visible, centered, with generous empty margin on all sides; the tree is about three quarters of the image height. Square 1:1 aspect ratio.
-```
+Nenhum retrato falta: as 73 espécies têm retrato no padrão novo. As regras acima valem para espécies que entrarem
+depois. Use o prompt de uma espécie parecida em `git log -p docs/prompts-de-imagem.md` como modelo.
 
 ---
 
@@ -205,8 +165,8 @@ Clean botanical instructional illustration, soft watercolor and fine ink line, m
 
 ## Já no site
 
-Logo: LOGO-A (traço) e LOGO-B (círculo), vetorizados dos originais em `src/assets/brand/`.
+Logo: LOGO-A (traço), LOGO-B (círculo) e o logotipo em letra (`wordmark.svg`), vetorizados dos originais em `src/assets/brand/`.
 
-IMG-001 (início), IMG-003 (anatomia), IMG-004 (aramação), IMG-005 (rega), IMG-010 (primeiros dias), IMG-011 (ferramentas), IMG-012 (luz e local), IMG-013 (substrato), IMG-015 (transplante), IMG-016 (propagação; versão 1:1 em `src/assets/generated/IMG-016-1x1.jpg` para o Instagram) IMG-014 (poda), IMG-020 a IMG-025 (intermediário), IMG-030 a IMG-035 (avançado) e os retratos de 68 espécies no padrão novo (refeitos em 2026-12-02). IMG-040 (problemas comuns).
+IMG-001 (início), IMG-003 (anatomia), IMG-004 (aramação), IMG-005 (rega), IMG-010 (primeiros dias), IMG-011 (ferramentas), IMG-012 (luz e local), IMG-013 (substrato), IMG-015 (transplante), IMG-016 (propagação; versão 1:1 em `src/assets/generated/IMG-016-1x1.jpg` para o Instagram) IMG-014 (poda), IMG-020 a IMG-025 (intermediário), IMG-030 a IMG-035 (avançado) e os retratos das 73 espécies no padrão novo (refeitos em 2026-12-02; azevinho, teixo, tsuga, rosa-do-deserto e zelkova em 2026-12-03). IMG-040 (problemas comuns).
 
 Os 14 estilos clássicos não precisam de imagem: são diagramas desenhados em SVG no próprio site.
