@@ -136,16 +136,17 @@ Fontes principais por lição, com páginas do PDF; o mapeamento completo está 
 1. O que é bonsai (e o que não é); breve história, incluindo a chegada ao Brasil (Soc. Estudos da Tradição Oriental; Noronha).
 2. Ganhei/comprei um bonsai: primeiros 30 dias (Atelier do Bonsai; Lewis, _Survival manual_).
 3. Escolhendo a primeira espécie para a sua zona (Noronha cap. XII; CasaDois; Lewis).
-4. Ferramentas e materiais, inclusive improvisados (Kawasumi; Tomlinson; Dias).
-5. Luz e local: varanda, quintal, apartamento (Noronha; Morales).
-6. Rega no clima brasileiro (Noronha P4; Mistral Digital n.5; Água.doc).
-7. Substrato com materiais brasileiros: caqueira, areia de rio, pedrisco (Noronha; Morro Velho; Barboza).
-8. Adubação (Noronha; Walston; CasaDois).
-9. Poda de manutenção e pinçamento (Kawasumi; Tomlinson; Gurruchaga).
-10. Transplante (Noronha P3; Kawasumi; Concha).
-11. Aramação básica (Wikle; Kawasumi; Naka I pp.67-80).
-12. Pragas e doenças com manejo atual (Lewis; Deardorff; Morales). Revisar os defensivos citados, que estão desatualizados.
-13. Propagação: semente, estaca, alporque (Noronha P2; Chaddad; Vasconcelos; Toogood).
+4. Comprando um bonsai: onde comprar, pronto × pré-bonsai × muda, como avaliar, armadilhas, checklist (Lewis, _Survival manual_; Noronha cap. XI; CasaDois; Meislik).
+5. Ferramentas e materiais, inclusive improvisados (Kawasumi; Tomlinson; Dias).
+6. Luz e local: varanda, quintal, apartamento (Noronha; Morales).
+7. Rega no clima brasileiro (Noronha P4; Mistral Digital n.5; Água.doc).
+8. Substrato com materiais brasileiros: caqueira, areia de rio, pedrisco (Noronha; Morro Velho; Barboza).
+9. Adubação (Noronha; Walston; CasaDois).
+10. Poda de manutenção e pinçamento (Kawasumi; Tomlinson; Gurruchaga).
+11. Transplante (Noronha P3; Kawasumi; Concha).
+12. Aramação básica (Wikle; Kawasumi; Naka I pp.67-80).
+13. Pragas e doenças com manejo atual (Lewis; Deardorff; Morales). Revisar os defensivos citados, que estão desatualizados.
+14. Propagação: semente, estaca, alporque (Noronha P2; Chaddad; Vasconcelos; Toogood).
 
 ### Intermediário
 
@@ -182,6 +183,16 @@ Cada ficha diz em que zonas a espécie vai bem, vai com cuidado ou não vai.
 - **Legislação de coleta** (yamadori): Mata Atlântica, APPs, espécies ameaçadas (ex.: pau-brasil, araucária).
 - **Defensivos:** atualizar para produtos registrados hoje e priorizar o manejo integrado.
 - **Nomenclatura botânica:** validar nomes na Flora e Funga do Brasil (ex.: _Tabebuia_ → _Handroanthus_; _Caesalpinia echinata_ → _Paubrasilia echinata_).
+- **Artes relacionadas** (páginas de suiseki, kusamono e kokedama):
+  - _Kokedama_: o acervo só tem Warren (2014), que a trata como variação do keshiki. Para técnica, substrato, rega
+    e plantas usamos extensões universitárias: HAAG (2022), University of Illinois Extension, e PAPAS (2026), Penn State
+    Extension (`haag2022`, `papas2026` em `sources.yaml`). A origem no nearai vem de Papas.
+  - _Suiseki no Brasil_: nenhuma obra do acervo trata de pedras ou regiões brasileiras. A página dá só orientações
+    gerais e a parte legal (Lei 9.605/1998, arts. 40, 44 e 55; Código Florestal para APP). Falta pesquisar grupos de
+    suiseki no Brasil e tipos de rocha por região.
+  - _Kusamono com nativas_: a lista de plantas brasileiras da página (avenca, grama-amendoim, _Oxalis_, begônias,
+    peperômias) é conhecimento geral; validar espécies e status de nativa na Flora e Funga do Brasil e, se possível,
+    achar uma fonte brasileira sobre plantas de acompanhamento.
 
 ## 10. Fontes descartadas ou com ressalva
 
@@ -198,13 +209,14 @@ Cada ficha diz em que zonas a espécie vai bem, vai com cuidado ou não vai.
 
 ## 11. Fases
 
-| Fase                  | Entrega                                                                                                                             |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| **0 — Fundação**      | Repo, Astro + i18n, layout, componentes `Ref`/`Figure`/`Quote`/`RegionalNotice`, bibliografia, deploy no GitHub Pages com o domínio |
-| **1 — Comece aqui**   | Home, "Comece aqui", aviso regional, 13 lições do Iniciante, 10 fichas de espécies, glossário inicial — PT, EN, ES                  |
-| **2 — Intermediário** | 8 lições, +10 fichas, página de Estilos com diagramas, Calendário por zona                                                          |
-| **3 — Avançado**      | 7 lições, legislação de coleta, galeria de seus bonsais                                                                             |
-| **Contínuo**          | Fotos próprias substituindo ilustrações, revisão de traduções, novas espécies                                                       |
+| Fase                  | Entrega                                                                                                                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **0 — Fundação**      | Repo, Astro + i18n, layout, componentes `Ref`/`Figure`/`Quote`/`RegionalNotice`, bibliografia, deploy no GitHub Pages com o domínio                                                                               |
+| **1 — Comece aqui**   | Home, "Comece aqui", aviso regional, 13 lições do Iniciante, 10 fichas de espécies, glossário inicial — PT, EN, ES                                                                                                |
+| **2 — Intermediário** | 8 lições, +10 fichas, página de Estilos com diagramas, Calendário por zona                                                                                                                                        |
+| **3 — Avançado**      | 7 lições, legislação de coleta, galeria de seus bonsais                                                                                                                                                           |
+| **4 — Descoberta**    | Guia de compra, identificador de árvore, inspiração por espécie, artes relacionadas, diretório de clubes, diários de projeto — ver [docs/plano-descoberta-e-inspiracao.md](docs/plano-descoberta-e-inspiracao.md) |
+| **Contínuo**          | Fotos próprias substituindo ilustrações, revisão de traduções, novas espécies                                                                                                                                     |
 
 ## 12. Decisões
 

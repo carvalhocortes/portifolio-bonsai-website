@@ -1,0 +1,236 @@
+import type { LocaleDefinition } from '../../types';
+
+/** Identificador de árboles: cómo reconocer cada especie y cómo distinguir los pares parecidos. */
+const identify: LocaleDefinition['identify'] = {
+  species: {
+    maple:
+      'Hojas opuestas, recortadas en lóbulos como una mano abierta, con tres puntas en el arce tridente y cinco a siete en el arce japonés.',
+    acerola:
+      'Hojas opuestas, lisas y brillantes, de borde entero, flores rosadas pequeñas y frutos rojos con tres gajos discretos.',
+    rosemary:
+      'Hojas estrechas como agujas, opuestas, verde oscuro arriba y blanquecinas abajo, con fuerte olor a romero al frotarlas.',
+    'japanese-apricot':
+      'Hojas alternas, aserradas, con la punta larga y fina, y flores perfumadas casi sin rabillo, en la rama todavía sin hojas, a fines del invierno.',
+    mulberry:
+      'Hojas alternas, aserradas, muchas veces recortadas en lóbulos en la misma rama, savia lechosa al cortar y las moras.',
+    'brazilian-peppertree':
+      'Hoja compuesta de folíolos en pares, que huele a pimienta al estrujarla, y racimos de bolitas rojas, la pimienta rosa.',
+    azalea:
+      'Hojas pequeñas, alternas, juntas en la punta de las ramas y ásperas por los pelillos, y flores grandes en forma de embudo.',
+    holly:
+      'Hojas alternas, pequeñas, de borde con dientecitos, y frutos negros (I. crenata) o rojos (I. serrata) en las plantas hembra.',
+    birch:
+      'Hojas alternas en forma de rombo, con doble aserrado, y corteza clara que se suelta en tiras finas como papel.',
+    'black-olive':
+      'Hojitas verde azuladas agrupadas en los nudos de ramas en zigzag, con espinas finas al lado.',
+    boxwood:
+      'Hojas opuestas, pequeñas, gruesas y lisas, muchas veces con una muesca en la punta, y flores casi invisibles.',
+    calliandra:
+      'Hoja dos veces compuesta, de folíolos finos que se cierran de noche, y flores en pompón de estambres largos.',
+    camellia:
+      'Hojas alternas, gruesas, verde oscuro y brillantes, de aserrado fino, y flores grandes en otoño e invierno.',
+    carmona:
+      'Hojitas alternas y ásperas, con puntitos blancos en el haz y algunos dientes cerca de la punta, flores blancas y frutitos rojos casi todo el año.',
+    hornbeam:
+      'Hojas alternas y ovaladas, con doble aserrado y nervios paralelos muy marcados, como una hoja plisada.',
+    oak: 'Hojas alternas, lobuladas en el roble común o aserradas y coriáceas en el alcornoque y la encina, y bellotas.',
+    cedar:
+      'Agujas cortas y duras, en penachos en las ramas cortas y sueltas en los brotes largos, verdes todo el año.',
+    hackberry:
+      'Hojas alternas con tres nervios que salen de la base, que es asimétrica, y aserradas solo en la mitad superior.',
+    'rio-grande-cherry':
+      'Hojas opuestas, lisas y de borde entero, frutos ovalados rojos a morados con los sépalos en la punta, y caída de hojas en invierno.',
+    'flowering-cherry':
+      'Hojas alternas y aserradas, con glándulas en el rabillo, flores en racimos de rabillo largo y corteza con rayas horizontales.',
+    schefflera:
+      'Hoja compuesta en abanico, de siete a nueve folíolos brillantes, y raíces aéreas que salen del tronco y las ramas.',
+    'weeping-willow':
+      'Hojas alternas, largas y estrechas, de aserrado fino, en ramas finas que cuelgan.',
+    cypress:
+      'Follaje en escamas diminutas, en ramitas que salen en todas direcciones, y piñas redondas y leñosas.',
+    citrus:
+      'Hojas alternas y brillantes, con puntitos de aceite a contraluz y olor cítrico al estrujarlas; muchos tienen espinas y rabillo alado.',
+    cotoneaster:
+      'Hojitas alternas y enteras, en ramas en espina de pescado, flores pequeñas y frutitos rojos, sin espinas.',
+    cryptomeria:
+      'Agujas cortas y curvas, en espiral alrededor de la rama, y corteza rojiza que se suelta en tiras.',
+    beech:
+      'Hojas alternas y ovaladas, de borde entero u ondulado y nervios rectos, y yemas largas y puntiagudas como cigarros.',
+    'weeping-fig':
+      'Hojas alternas, finas y brillantes, con la punta alargada, ramas que cuelgan y látex blanco al cortar.',
+    'ficus-microcarpa':
+      'Hojas alternas, gruesas y brillantes, de punta redondeada, látex blanco al cortar y muchas raíces aéreas.',
+    'ficus-guaranitica':
+      'Hojas alternas, grandes y de borde entero, látex blanco al cortar e higos pequeños junto a las hojas.',
+    flamboyant:
+      'Hoja dos veces compuesta, como una pluma, de folíolos diminutos, flores rojo anaranjadas y vainas leñosas largas.',
+    gardenia:
+      'Hojas opuestas o en grupos de tres, verde oscuro y brillantes, de nervios marcados, y flores blancas muy perfumadas.',
+    ginkgo:
+      'Hoja en abanico, con nervios finos en horquilla y una muesca en el medio, distinta de cualquier otra.',
+    wisteria:
+      'Hoja compuesta larga, de nueve a diecinueve folíolos, en una trepadora con racimos colgantes de flores moradas o blancas.',
+    guava:
+      'Hojas opuestas y grandes, de nervios salientes y con olor al estrujarlas, y tronco liso que suelta la corteza en placas.',
+    hibiscus:
+      'Hojas alternas, brillantes y aserradas, y flores grandes de cinco pétalos con una columna larga en el centro.',
+    hinoki: 'Follaje en escamas, en abanicos planos, con marcas blancas en forma de Y en el envés.',
+    ipe: 'Hoja compuesta en abanico, de cinco a siete folíolos, opuesta, y flores en embudo que cubren el árbol sin hojas.',
+    jaboticaba:
+      'Hojas opuestas, pequeñas y puntiagudas, con brotes rosados, y flores y frutos que nacen directo en el tronco, liso y manchado.',
+    jacaranda:
+      'Hoja dos veces compuesta, de folíolos diminutos, opuesta, flores azul violáceas en racimos y frutos redondos y aplanados.',
+    'jade-plant':
+      'Hojas opuestas, gruesas y carnosas, ovaladas, a veces con el borde rojo, y tronco grueso y suculento.',
+    jasmine:
+      'Hoja compuesta de tres folíolos o más, opuesta, en ramas verdes y finas, y flores en tubo, amarillas o blancas.',
+    juazeiro:
+      'Hojas alternas, ovaladas y aserradas, con tres nervios que salen de la base, espinas en las ramas y frutos amarillos.',
+    juniper:
+      'Agujas punzantes en grupos de tres o escamas diminutas pegadas a la rama, a veces las dos en la misma planta, y frutitos azulados.',
+    larch:
+      'Agujas blandas y verde claro, en penachos, que amarillean y caen en invierno, y piñas pequeñas y erguidas.',
+    privet:
+      'Hojas opuestas, pequeñas y finas, de borde entero, racimos de flores blancas y frutitos negros.',
+    'flowering-quince':
+      'Hojas alternas y aserradas, con orejitas en la base del rabillo, ramas con espinas y flores en forma de copa.',
+    'dawn-redwood':
+      'Agujas blandas y aplanadas, opuestas, en ramitas también opuestas, que caen enteras en invierno.',
+    'common-myrtle':
+      'Hojas opuestas, pequeñas y puntiagudas, con puntitos de aceite a contraluz y olor fuerte al estrujarlas, y flores blancas de muchos estambres.',
+    'orange-jasmine':
+      'Hoja compuesta de folíolos brillantes, con olor al estrujarla, flores blancas perfumadas y frutitos rojos.',
+    olive: 'Hojas opuestas y estrechas, verde grisáceo arriba y plateadas abajo.',
+    'chinese-elm':
+      'Hojas pequeñas, alternas, aserradas y brillantes, de base asimétrica, y corteza que se suelta en placas.',
+    'leopard-tree':
+      'Hoja dos veces compuesta, de folíolos pequeños, y tronco que suelta la corteza en manchas claras y oscuras, como piel de jaguar.',
+    spruce:
+      'Agujas cortas, duras y puntiagudas, una a una alrededor de la rama, cada una sobre un pequeño saliente.',
+    'japanese-white-pine':
+      'Agujas cortas, en haces de cinco, con líneas blancas que dan un tono azulado.',
+    'black-pine':
+      'Agujas rígidas y verde oscuro, en haces de dos, y yemas blancas en la punta de las ramas.',
+    'slash-pine': 'Agujas muy largas, de 15 a 25 cm, en haces de dos o tres.',
+    pyracantha:
+      'Hojas alternas, de aserrado menudo, ramas con espinas, racimos de flores blancas y frutitos naranjas o rojos.',
+    'surinam-cherry':
+      'Hojas opuestas y brillantes, con olor fuerte al estrujarlas y brotes rojizos, y frutos con ocho gajos.',
+    'brazilian-raintree':
+      'Hoja dos veces compuesta, de folíolos diminutos, tronco retorcido de corteza manchada y flores en pompón blanco.',
+    podocarpus:
+      'Hojas en cinta, estrechas y largas, en espiral, y frutos con una base carnosa morada bajo la semilla.',
+    portulacaria: 'Hojitas opuestas, redondas y carnosas, en ramas rojizas.',
+    bougainvillea:
+      'Hojas alternas, de borde entero, ramas con espinas y, en lugar de pétalos, brácteas de color alrededor de florecitas blancas.',
+    'crape-myrtle':
+      'Hojas opuestas o casi, de borde entero, tronco liso que suelta la corteza en placas y flores de pétalos rizados.',
+    pomegranate:
+      'Hojas estrechas y brillantes, opuestas o en grupos, brotes rojizos, puntas de rama espinosas y flores rojo anaranjadas.',
+    'desert-rose':
+      'Base del tronco hinchada, hojas carnosas agrupadas en la punta de las ramas y savia lechosa tóxica.',
+    sageretia:
+      'Hojitas opuestas y brillantes, de aserrado muy fino, y corteza que se suelta en placas y deja manchas.',
+    serissa:
+      'Hojitas opuestas y diminutas, de borde entero, flores blancas en estrella y mal olor cuando se cortan raíces o ramas.',
+    tamarind:
+      'Hoja compuesta una vez, con diez a veinte pares de folíolos estrechos que se cierran de noche, y vainas marrones.',
+    'bald-cypress':
+      'Agujas blandas y aplanadas, alternas, en ramitas que caen en invierno, y, cerca del agua, raíces que suben del suelo como rodillas.',
+    yew: 'Agujas aplanadas, verde oscuro y de punta blanda, y frutos con una envoltura roja carnosa. La planta es tóxica.',
+    hemlock:
+      'Agujas cortas y aplanadas, con dos líneas blancas en el envés, en dos hileras, y piñas diminutas en la punta de las ramitas.',
+    zelkova:
+      'Hojas alternas y puntiagudas, con dientes regulares en todo el borde y nervios rectos y paralelos.',
+  },
+  pairs: {
+    'acerola|surinam-cherry':
+      'La pitanga tiene hojas con olor fuerte al estrujarlas y frutos con ocho gajos; la acerola tiene hojas sin ese olor y frutos lisos, con tres gajos discretos.',
+    'flowering-cherry|japanese-apricot':
+      'El albaricoquero japonés da flores perfumadas casi pegadas a la rama, a fines del invierno; el cerezo da flores de rabillo largo, en racimos, más tarde.',
+    'flowering-quince|japanese-apricot':
+      'El membrillero japonés tiene espinas y orejitas en la base de las hojas; el albaricoquero japonés no tiene espinas y la hoja termina en una punta larga.',
+    'hackberry|mulberry':
+      'La morera suelta savia lechosa y muchas veces tiene hojas lobuladas; el almez no tiene látex y su hoja nunca es lobulada.',
+    'brazilian-peppertree|orange-jasmine':
+      'La aroeira huele a pimienta, tiene folíolos mates, a veces aserrados, y flores diminutas; el jazmín naranja tiene folíolos lisos y muy brillantes y flores blancas grandes y perfumadas.',
+    'boxwood|holly':
+      'El acebo japonés tiene hojas alternas, con dientecitos; el boj tiene hojas opuestas, en pares, de borde liso.',
+    'birch|hornbeam':
+      'El abedul tiene hoja en rombo y corteza clara que se suelta en tiras; el carpe tiene hoja ovalada y plisada y corteza gris y lisa.',
+    'boxwood|common-myrtle':
+      'El mirto tiene hojas puntiagudas, con puntitos de aceite y olor fuerte al estrujarlas; el boj tiene hojas redondeadas, sin ese olor.',
+    'boxwood|privet':
+      'El ligustro tiene hojas más finas y da racimos de flores blancas y frutos negros; el boj tiene hojas gruesas, muchas veces con muesca en la punta, y flores casi invisibles.',
+    'brazilian-raintree|calliandra':
+      'La caliandra tiene pompones grandes, de estambres largos, y corteza lisa; el pithecellobium tiene folíolos aún más pequeños, pompones blancos pequeños y tronco retorcido de corteza manchada.',
+    'camellia|gardenia':
+      'La camelia tiene hojas alternas, de borde aserrado; la gardenia tiene hojas opuestas, de borde liso y nervios hundidos.',
+    'carmona|sageretia':
+      'La carmona tiene hojas alternas y ásperas, con puntitos blancos; la sageretia tiene hojas opuestas, lisas y brillantes, y corteza que se suelta en placas.',
+    'beech|hornbeam':
+      'El carpe tiene hoja con doble aserrado; el haya tiene hoja de borde entero u ondulado y yemas largas y puntiagudas.',
+    'cedar|larch':
+      'El cedro está verde todo el año y tiene agujas duras; el alerce tiene agujas blandas y verde claro, que caen en invierno.',
+    'hackberry|zelkova':
+      'La zelkova tiene dientes regulares en todo el borde y nervios rectos y paralelos; el almez tiene tres nervios que salen de la base y aserrado solo en la mitad superior.',
+    'chinese-elm|hackberry':
+      'El olmo chino tiene hojas más pequeñas, de nervios paralelos, y corteza que se suelta en placas; el almez tiene hojas más grandes, con tres nervios en la base, y corteza lisa.',
+    'rio-grande-cherry|surinam-cherry':
+      'La pitanga tiene hojas más pequeñas, de olor fuerte, y frutos con gajos; la cereza de Río Grande tiene frutos lisos y ovalados, con los sépalos en la punta, y pierde las hojas en invierno.',
+    'ipe|schefflera':
+      'La schefflera tiene hojas alternas, de folíolos gruesos y brillantes, y raíces aéreas; el lapacho tiene hojas opuestas y las pierde todas antes de florecer.',
+    'cypress|hinoki':
+      'El hinoki tiene el follaje en abanicos planos, con marcas blancas en Y en el envés; el ciprés tiene ramitas que salen en todas direcciones, sin esas marcas.',
+    'cypress|juniper':
+      'El enebro suele mezclar escamas con agujas punzantes y da frutitos azulados y carnosos; el ciprés solo tiene escamas y da piñas redondas y leñosas.',
+    'citrus|orange-jasmine':
+      'Los cítricos tienen una sola hoja en cada rabillo, muchas veces con espinas y rabillo alado; el jazmín naranja tiene hoja compuesta de varios folíolos y no tiene espinas.',
+    'cotoneaster|pyracantha':
+      'La piracanta tiene espinas y hojas de borde aserrado; el cotoneaster no tiene espinas y el borde de la hoja es liso.',
+    'cryptomeria|juniper':
+      'La criptomeria tiene agujas curvas, en espiral, que no pinchan; el enebro tiene agujas en grupos de tres, que pinchan, o escamas.',
+    'ficus-microcarpa|weeping-fig':
+      'El benjamina tiene hojas finas, de punta larga, y ramas que cuelgan; el microcarpa tiene hojas más gruesas, de punta redondeada, y suelta más raíces aéreas.',
+    'ficus-guaranitica|weeping-fig':
+      'La higuera blanca tiene hojas mucho más grandes y gruesas; el benjamina tiene hojas finas, de punta larga, en ramas que cuelgan.',
+    'ficus-guaranitica|ficus-microcarpa':
+      'La higuera blanca tiene hojas mucho más grandes y pide un bonsái grande; el microcarpa tiene hojas más pequeñas y gruesas y forma raíces aéreas con facilidad.',
+    'flamboyant|jacaranda':
+      'El jacarandá tiene hojas opuestas y flores azul violáceas; el flamboyán tiene hojas alternas, flores rojo anaranjadas y vainas largas.',
+    'flamboyant|leopard-tree':
+      'El palo de hierro tiene folíolos más grandes y menos numerosos y tronco manchado como piel de jaguar; el flamboyán tiene folíolos diminutos, a montones, y corteza lisa y gris.',
+    'guava|jaboticaba':
+      'El guayabo tiene hojas grandes, de nervios salientes, y frutos en las ramas; la jaboticaba tiene hojas pequeñas y puntiagudas y frutos en el tronco.',
+    'crape-myrtle|guava':
+      'Los dos sueltan la corteza en placas, pero el guayabo tiene hojas grandes, de nervios salientes y con olor; la lagerstroemia tiene hojas más pequeñas, sin olor, y flores rizadas en racimos.',
+    'jaboticaba|surinam-cherry':
+      'La jaboticaba da flores y frutos directo en el tronco; la pitanga los da en las ramas, y sus hojas huelen más al estrujarlas.',
+    'jade-plant|portulacaria':
+      'El árbol de jade tiene hojas más grandes, ovaladas y verde grisáceo, y tronco grueso; la portulacaria tiene hojitas redondas en ramas rojizas.',
+    'olive|privet':
+      'El olivo tiene hojas estrechas, plateadas en el envés; el ligustro tiene hojas más anchas, verdes por los dos lados.',
+    'bald-cypress|dawn-redwood':
+      'En la metasecuoya las agujas y las ramitas salen en pares, opuestas; en el ciprés calvo salen alternas, una a la vez.',
+    'chinese-elm|zelkova':
+      'El olmo chino tiene hoja más pequeña y gruesa, de base asimétrica, y corteza que se suelta en placas; la zelkova tiene hoja más fina y puntiaguda, de base casi simétrica y dientes más marcados.',
+    'brazilian-raintree|leopard-tree':
+      'Los dos tienen corteza manchada, pero el palo de hierro tiene folíolos más grandes, flores amarillas y vainas rectas y duras; el pithecellobium tiene folíolos diminutos, pompones blancos y vainas en espiral.',
+    'hemlock|spruce':
+      'La pícea tiene agujas duras y puntiagudas alrededor de la rama; la tsuga tiene agujas aplanadas y blandas, con dos líneas blancas en el envés, en dos hileras.',
+    'black-pine|japanese-white-pine':
+      'El pino blanco tiene agujas cortas, en haces de cinco; el pino negro tiene agujas largas y rígidas, en haces de dos.',
+    'black-pine|slash-pine':
+      'El pino elliotti tiene agujas mucho más largas, en haces de dos o tres; el pino negro tiene agujas más cortas, siempre en pares, y yemas blancas.',
+    'podocarpus|yew':
+      'El podocarpo tiene hojas largas, de 4 a 10 cm, como cintas; el tejo tiene agujas cortas, de 1 a 3 cm.',
+    'crape-myrtle|pomegranate':
+      'El granado tiene puntas de rama espinosas, hojas estrechas y brotes rojizos; la lagerstroemia no tiene espinas y tiene tronco liso que suelta la corteza.',
+    'brazilian-raintree|tamarind':
+      'El tamarindo tiene hoja dividida una vez, con los folíolos directo en el eje; el pithecellobium tiene hoja dividida dos veces, de folíolos aún más pequeños.',
+    'hemlock|yew':
+      'La tsuga tiene agujas cortas con dos líneas blancas en el envés y piñas pequeñas; el tejo tiene agujas más largas, sin líneas blancas, y frutos rojos.',
+  },
+};
+
+export default identify;

@@ -1,0 +1,63 @@
+---
+/**
+ * Desenhos esquemáticos dos traços da folha, usados nas perguntas do identificador.
+ * Traço na cor do texto (currentColor), para valer nos temas claro e escuro.
+ */
+interface Props {
+  name: string;
+  size?: number;
+}
+const { name, size = 44 } = Astro.props;
+
+/** Folha elíptica com o cabo no ponto (x, y), apontando para o ângulo dado (graus, 0 = para cima). */
+const leaf = (x: number, y: number, angle: number, len = 12, w = 4.5) =>
+  `<g transform="translate(${x} ${y}) rotate(${angle})"><path d="M0 0 C ${w} ${-len * 0.3} ${w} ${-len * 0.8} 0 ${-len} C ${-w} ${-len * 0.8} ${-w} ${-len * 0.3} 0 0 Z" /></g>`;
+
+const shapes: Record<string, string> = {
+  'type-simple': `<path d="M24 42 V30" />${leaf(24, 31, 0, 24, 10)}`,
+  'type-compound': `<path d="M24 44 V6" />${[34, 25, 16]
+    .map((y) => leaf(24, y, -60, 10, 3.5) + leaf(24, y, 60, 10, 3.5))
+    .join('')}${leaf(24, 7, 0, 9, 3.5)}`,
+  'type-needle': `<path d="M24 44 V30" />${[-28, -14, 0, 14, 28]
+    .map(
+      (a) =>
+        `<path d="M24 30 L${24 + 26 * Math.sin((a * Math.PI) / 180)} ${30 - 26 * Math.cos((a * Math.PI) / 180)}" />`,
+    )
+    .join('')}`,
+  'type-scale': `<path d="M24 44 V6" />${[38, 31, 24, 17, 10]
+    .map((y) => `<path d="M24 ${y} L19 ${y - 4} L24 ${y - 8} L29 ${y - 4} Z" />`)
+    .join('')}`,
+  'arrangement-alternate': `<path d="M24 44 V4" />${leaf(24, 36, -55)}${leaf(24, 27, 55)}${leaf(24, 18, -55)}${leaf(24, 9, 55)}`,
+  'arrangement-opposite': `<path d="M24 44 V4" />${[34, 20]
+    .map((y) => leaf(24, y, -60) + leaf(24, y, 60))
+    .join('')}${leaf(24, 6, 0, 10, 4)}`,
+  'arrangement-whorled': `<path d="M24 44 V4" />${[30, 12]
+    .map((y) => leaf(24, y, -70) + leaf(24, y, 70) + leaf(24, y, 0, 10, 4))
+    .join('')}`,
+  'arrangement-clustered': `<path d="M8 40 Q24 34 40 40" /><path d="M22 37 V30" />${[
+    -50, -25, 0, 25, 50,
+  ]
+    .map((a) => leaf(22, 30, a, 16, 2.5))
+    .join('')}`,
+  'margin-entire': `<path d="M24 44 V38" />${leaf(24, 39, 0, 34, 13)}`,
+  'margin-toothed': `<path d="M24 44 V38" /><path d="M24 39 L20 37 L19 33 L15 31 L15 27 L12 24 L13 20 L11 16 L14 13 L15 9 L19 7 L24 4 L29 7 L33 9 L34 13 L37 16 L35 20 L36 24 L33 27 L33 31 L29 33 L28 37 Z" />`,
+  'margin-lobed': `<path d="M24 44 V36" /><path d="M24 37 C20 36 14 38 9 34 C12 32 15 31 16 29 C11 27 6 22 5 17 C10 18 15 20 18 22 C17 16 19 9 24 4 C29 9 31 16 30 22 C33 20 38 18 43 17 C42 22 37 27 32 29 C33 31 36 32 39 34 C34 38 28 36 24 37 Z" />`,
+};
+const svg = shapes[name];
+---
+
+{svg && (
+  <svg
+    class="leaf-glyph"
+    width={size}
+    height={size}
+    viewBox="0 0 48 48"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    set:html={svg}
+  />
+)}

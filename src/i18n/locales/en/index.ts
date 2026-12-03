@@ -4,6 +4,8 @@ import styles from './styles';
 import sizes from './sizes';
 import calendar from './calendar';
 import sources from './sources';
+import identify from './identify';
+import places from './places';
 
 /** Inglês. Precisa ter exatamente as mesmas chaves e rotas do português. */
 const en: LocaleDefinition = {
@@ -25,6 +27,17 @@ const en: LocaleDefinition = {
     display: 'display',
     start: 'start-here',
     faq: 'faq',
+    // artes
+    arts: 'related-arts',
+    suiseki: 'related-arts/suiseki',
+    kusamono: 'related-arts/kusamono',
+    kokedama: 'related-arts/kokedama',
+    // locais
+    places: 'bonsai-in-brazil',
+    // identificador
+    identify: 'identify',
+    // projetos
+    projects: 'projects',
   },
   messages: {
     'site.name': 'Nebari',
@@ -63,6 +76,9 @@ const en: LocaleDefinition = {
       'Works consulted to write this site. The texts are our own: when an idea comes from a work, it is cited where it appears. No work is offered for download.',
     'references.availableAt': 'Available at:',
     'references.page': 'p.',
+    'references.photos': 'Photos',
+    'references.photosIntro':
+      'Authors and sites of the specimen and species-detail photos shown on the species pages, with their licenses. On the species page the caption shows the author, linking here, and a link to the original photo.',
     'quote.translation': 'Our translation',
     'figure.source': 'Source',
     'figure.enlarge': 'Enlarge image',
@@ -95,7 +111,6 @@ const en: LocaleDefinition = {
     'species.bookPhoto': 'Photo published in',
     'species.specimens': 'Specimens in collections',
     'species.photoBy': 'Photo',
-    'species.withPermission': 'used with permission',
     'species.synonyms': 'Synonyms',
     'species.light': 'Light',
     'species.difficulty': 'Difficulty',
@@ -249,12 +264,141 @@ const en: LocaleDefinition = {
       'Answer two questions and get the right species for your climate and the first lessons.',
     'path.lessonsCount': 'lessons',
     'path.startLevel': 'Start this level',
+    // locais
+    'places.title': 'Bonsai in Brazil',
+    'places.intro':
+      'Bonsai associations, clubs, nurseries, shops and schools in Brazil, by state. The list is alphabetical, with no ranking and nothing paid: each place was checked on its official website or profile on the date shown.',
+    'places.filterState': 'State',
+    'places.allStates': 'All states',
+    'places.filterKind': 'Type',
+    'places.allKinds': 'All types',
+    'places.empty': 'No places match these filters. Try another state or type.',
+    'places.kind.association': 'Association',
+    'places.kind.club': 'Club',
+    'places.kind.nursery': 'Nursery',
+    'places.kind.shop': 'Shop',
+    'places.kind.school': 'School or course',
+    'places.meetings': 'Meetings',
+    'places.checked': 'Checked on',
+    'places.website': 'Website',
+    'places.email': 'Email',
+    'places.before':
+      "Before you go, confirm opening hours and address on the place's website or profile: the list only shows what each one publishes. Most pages are in Portuguese.",
+    'places.policy': 'How a place gets on the list',
+    'places.askTitle': 'Ask for an addition or correction',
+    'places.askIntro':
+      'Do you know a club, association, nursery or specialist shop that is missing here, or did you spot a wrong detail? Send the name, the city and the official website or Instagram. Additions follow the policy on the About page.',
+    'places.askSubject': 'addition or correction to Bonsai in Brazil',
+    'start.places':
+      'Want to learn with other people? See clubs, associations and nurseries in Brazil.',
+    // inspiracao
+    'inspiration.title': 'Inspiration',
+    'inspiration.style': 'Style',
+    'inspiration.size': 'Size',
+    'inspiration.progressions': 'The same tree over the years',
+    'inspiration.progressionsIntro':
+      'Photos of the same tree in different years show how the design matures with pruning, wiring and time.',
+    'inspiration.details': 'The species outside the pot',
+    'inspiration.detailsIntro':
+      'Flowers, leaves, buds and full-grown trees help you recognize the species and see what the bonsai imitates.',
+    // identificador
+    'identify.title': 'What tree is this?',
+    'identify.intro':
+      'Got a bonsai with no name? Answer what you can see on the leaves and branches. The species on this site that match will show up, with what sets each one apart.',
+    'identify.step1': '1. What is the foliage like?',
+    'identify.step1Hint':
+      'Not sure whether the tree drops its leaves? Choose "Not sure" and go on to the details.',
+    'identify.step2': '2. Take a close look at a leaf',
+    'identify.step2Hint': 'Only answer what you are sure of: every question is optional.',
+    'identify.step3': '3. Matching species',
+    'identify.unsure': 'Not sure',
+    'identify.succulent': 'Succulents',
+    'identify.succulentHint': 'Thick, fleshy leaves or trunk that store water',
+    'identify.qType': 'Leaf type',
+    'identify.qArrangement': 'How the leaves sit on the shoot',
+    'identify.qSize': 'Leaf size',
+    'identify.qSizeHint':
+      'For compound leaves, measure one leaflet. Bonsai leaves are usually smaller than on a full-size tree.',
+    'identify.qMargin': 'Leaf edge',
+    'identify.qMarks': 'Telltale signs',
+    'identify.qMarksHint': 'Tick only what you can see on your tree.',
+    'leaf.type.simple': 'Simple',
+    'leaf.type.simpleHint': 'One blade per leaf stalk',
+    'leaf.type.compound': 'Compound',
+    'leaf.type.compoundHint': 'Several leaflets on one stalk',
+    'leaf.type.needle': 'Needle',
+    'leaf.type.needleHint': 'Thin and long, like a pine needle',
+    'leaf.type.scale': 'Scale',
+    'leaf.type.scaleHint': 'Tiny and pressed against the twig',
+    'leaf.arrangement.alternate': 'Alternate',
+    'leaf.arrangement.alternateHint': 'One at a time, on alternating sides',
+    'leaf.arrangement.opposite': 'Opposite',
+    'leaf.arrangement.oppositeHint': 'In pairs, facing each other',
+    'leaf.arrangement.whorled': 'Whorled',
+    'leaf.arrangement.whorledHint': 'Three or more at the same point',
+    'leaf.arrangement.clustered': 'Clustered',
+    'leaf.arrangement.clusteredHint': 'In tufts, bundles or crowded at the shoot tips',
+    'leaf.size.tiny': 'Under 1 cm',
+    'leaf.size.small': '1 to 3 cm',
+    'leaf.size.medium': '3 to 7 cm',
+    'leaf.size.large': 'Over 7 cm',
+    'leaf.margin.entire': 'Smooth',
+    'leaf.margin.entireHint': 'No teeth or lobes',
+    'leaf.margin.toothed': 'Toothed',
+    'leaf.margin.toothedHint': 'Small teeth, like a saw',
+    'leaf.margin.lobed': 'Lobed',
+    'leaf.margin.lobedHint': 'Cut into lobes, like a hand',
+    'mark.flowers': 'Showy flowers',
+    'mark.fruit': 'Fruit',
+    'mark.aerialRoots': 'Aerial roots',
+    'mark.thorns': 'Thorns',
+    'mark.latex': 'Milky sap when cut',
+    'mark.peelingBark': 'Peeling bark',
+    'mark.aromatic': 'Leaves smell when crushed',
+    'mark.succulent': 'Fleshy leaves or trunk',
+    'identify.matchesOne': 'species matches',
+    'identify.matchesMany': 'species match',
+    'identify.none':
+      'No species on this site matches those answers. Clear one of the details or browse the species list.',
+    'identify.reset': 'Clear answers',
+    'identify.leaf': 'Leaf',
+    'identify.marks': 'Signs',
+    'identify.lookalikes': 'Not to be confused with',
+    'identify.noscript':
+      'Without JavaScript, the list below works as a printed key: species are grouped by foliage, with the traits of each.',
+    'identify.cta': 'Not sure what your tree is? Use the tree identifier.',
+    'identify.caveat':
+      'The identifier only knows the species that have a profile on this site. If in doubt, compare with the photos in the profile and ask whoever sold you the tree.',
+    // projetos
+    'projects.title': 'Project diaries',
+    'projects.intro':
+      'One tree followed from raw material to its first shape, stage by stage, with what was done, when and why. Each stage links to the lesson on the technique used.',
+    'projects.exampleTitle': 'Model project',
+    'projects.exampleText':
+      'This is a teaching example, not a real tree that was followed. The stages and timings show a typical path for the climate indicated, put together from the cited sources; the illustrations imagine the same tree at each stage. Your tree will keep its own pace: watch it.',
+    'projects.timeline': 'Timeline',
+    'projects.year': 'Year',
+    'projects.stage': 'Stage',
+    'projects.stages': 'stages',
+    'projects.years': 'years',
+    'projects.species': 'Species',
+    'projects.zone': 'Climate of the example',
+    'projects.duration': 'Duration',
+    'projects.stageLessons': 'Learn the technique',
+    'projects.forSpecies': 'Model projects with this species',
+    'projects.all': 'See all project diaries',
+    'projects.illustrationNote':
+      'Illustrations generated for the site, imagining the same tree at each stage.',
+    'projects.pathCta':
+      'Want to see the techniques applied to a single tree, from start to finish? See the project diaries.',
   },
   glossary,
   styles,
   sizes,
   calendar,
   sources,
+  identify,
+  places,
 };
 
 export default en;

@@ -17,6 +17,15 @@ export type CalendarTaskKey = keyof typeof pt.calendar;
 /** Obras de src/data/sources.yaml que têm observação. */
 export type SourceNoteKey = keyof typeof pt.sources;
 
+/** Espécies com frase "como reconhecer" no identificador (keys das fichas). */
+export type IdentifySpeciesKey = keyof typeof pt.identify.species;
+
+/** Pares de espécies parecidas, "a|b" com as duas keys em ordem alfabética. */
+export type IdentifyPairKey = keyof typeof pt.identify.pairs;
+
+/** Lugares de src/data/places.yaml que têm texto sobre encontros. */
+export type PlaceMeetingKey = keyof typeof pt.places;
+
 export interface GlossaryText {
   term: string;
   definition: string;
@@ -56,4 +65,11 @@ export interface LocaleDefinition {
   calendar: Record<CalendarTaskKey, string>;
   /** Observação de cada obra na página de Referências. */
   sources: Record<SourceNoteKey, string>;
+  /** Identificador de árvore: como reconhecer cada espécie e a diferença entre pares parecidos. */
+  identify: {
+    species: Record<IdentifySpeciesKey, string>;
+    pairs: Record<IdentifyPairKey, string>;
+  };
+  /** Encontros de cada lugar do diretório, pelo `id` em src/data/places.yaml. */
+  places: Record<PlaceMeetingKey, string>;
 }

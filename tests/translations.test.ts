@@ -5,7 +5,9 @@
 import { describe, expect, it } from 'vitest';
 import { defaultLocale, localeCodes, locales } from '../src/i18n';
 import { pageSlugs } from '../src/i18n/routes';
-import { collections, localeFolderExists, readCollection, readYaml } from './helpers';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { collections, localeFolderExists, readCollection, readYaml, root } from './helpers';
 import { styleKeys } from '../src/lib/styles';
 import { sizeKeys } from '../src/lib/sizes';
 import { seasons } from '../src/lib/calendar';
@@ -80,7 +82,13 @@ describe.each(collections)('conteúdo: %s', (collection) => {
       'difficulty',
       'foliage',
       'sources',
+      // identificador
+      'leaf',
+      'marks',
+      'lookalikes',
     ],
+    // projetos
+    projects: ['species', 'zone', 'sources'],
   };
 
   it('traduções mantêm os mesmos dados factuais do original', () => {
@@ -105,8 +113,16 @@ function leaves(value: unknown, path = ''): [string, unknown][] {
   return [[path, value]];
 }
 
-describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes)', () => {
-  const sections = ['glossary', 'styles', 'sizes', 'calendar', 'sources'] as const;
+describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes, identificador, lugares)', () => {
+  const sections = [
+    'glossary',
+    'styles',
+    'sizes',
+    'calendar',
+    'sources',
+    'identify',
+    'places',
+  ] as const;
 
   it.each(localeCodes)('"%s" tem exatamente os mesmos textos que o português', (locale) => {
     for (const section of sections) {
@@ -142,6 +158,7 @@ describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes)',
       'handling',
       'alt',
       'note',
+      'meetings',
     ]);
     for (const file of [
       'glossary.yaml',
@@ -149,9 +166,12 @@ describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes)',
       'sizes.yaml',
       'calendar.yaml',
       'sources.yaml',
+      'places.yaml',
     ]) {
       const found = leaves(readYaml(file))
         .map(([path]) => path)
+        // O nome de um lugar do diretório é nome próprio, igual em todos os idiomas.
+        .filter((path) => !(file === 'places.yaml' && /^\d+\.name$/.test(path)))
         // Links da Wikipédia por idioma são endereços, não tradução.
         .filter((path) => !path.includes('.wikipedia.'))
         .filter((path) => path.split('.').some((part) => translated.has(part)));
@@ -215,5 +235,46 @@ describe('fontes', () => {
   it('observações são de obras cadastradas em src/data/sources.yaml', () => {
     const sources = readYaml('sources.yaml');
     for (const key of Object.keys(base.sources)) expect(sources, key).toHaveProperty(key);
+  });
+});
+
+// projetos
+describe('diários de projeto', () => {
+  const projects = readCollection('projects');
+  const lessonKeys = new Set(readCollection('lessons').map((f) => f.frontmatter.key));
+  const speciesKeys = new Set(readCollection('species').map((f) => f.frontmatter.key));
+  const prompts = readFileSync(join(root, 'docs/prompts-de-imagem.md'), 'utf8');
+  type Stage = { year: number; season: string; lessons?: string[]; images?: string[] };
+  /** O que é fato numa etapa (o título é texto e se traduz). */
+  const skeleton = (stages: Stage[]) =>
+    stages.map(({ year, season, lessons, images }) => ({ year, season, lessons, images }));
+
+  it.each(projects.map((f) => [f.file, f] as const))('%s', (_, f) => {
+    const stages = f.frontmatter.stages as Stage[];
+    expect(speciesKeys, `${f.file}: espécie`).toContain(f.frontmatter.species);
+    for (const [i, s] of stages.entries()) {
+      for (const key of s.lessons ?? []) expect(lessonKeys, `etapa ${i + 1}`).toContain(key);
+      for (const id of s.images ?? []) {
+        expect(prompts, `${id} sem prompt em docs/prompts-de-imagem.md`).toContain(`### ${id} `);
+      }
+      // Cada etapa do frontmatter tem o seu <Stage n={…}> no corpo, e vice-versa.
+      expect(f.body, `etapa ${i + 1} sem <Stage>`).toContain(
+        `<Stage n={${i + 1}} of={frontmatter}>`,
+      );
+    }
+    expect(f.body.match(/<Stage\b/g)?.length, 'número de <Stage>').toBe(stages.length);
+    // As etapas andam para a frente no tempo.
+    const order = (s: Stage) => s.year * 4 + seasons.indexOf(s.season as (typeof seasons)[number]);
+    for (let i = 1; i < stages.length; i++) {
+      expect(order(stages[i]), `etapa ${i + 1} antes da anterior`).toBeGreaterThanOrEqual(
+        order(stages[i - 1]),
+      );
+    }
+    if (f.locale !== defaultLocale) {
+      const original = projects.find(
+        (o) => o.locale === defaultLocale && o.frontmatter.key === f.frontmatter.key,
+      )!;
+      expect(skeleton(stages)).toEqual(skeleton(original.frontmatter.stages as Stage[]));
+    }
   });
 });

@@ -18,6 +18,9 @@ const sources: LocaleDefinition['sources'] = {
   'agua-como-molhar': 'Text with no identified author (Ribeirão Preto, SP).',
   'lewis-styles': 'Chapter of The bonsai handbook.',
   'naka-shari': 'Translated article, in two parts.',
+  'concha-suiseki':
+    'Supplementary handout to the Bonsái, arte viviente series. Used only for suiseki.',
+  'plantas-acompanhamento': 'Text with no identified author, in European Portuguese.',
 };
 
 export default sources;

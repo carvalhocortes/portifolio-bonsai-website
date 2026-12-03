@@ -180,3 +180,28 @@ yamadori:
 yose-ue:
   japanese: Yose-ue (寄せ植え)
   related: [kabudachi, ikadabuki, sokan]
+
+# artes
+daiza:
+  japanese: Daiza (台座)
+  related: [suiseki, suiban, doban]
+
+suiban:
+  japanese: Suiban (水盤)
+  related: [suiseki, doban, daiza, ishitsuki]
+
+doban:
+  japanese: Doban (銅盤)
+  related: [suiban, suiseki]
+
+kokedama:
+  japanese: Kokedama (苔玉)
+  related: [nearai, kusamono, keto]
+
+nearai:
+  japanese: Nearai (根洗い)
+  related: [kusamono, kokedama]
+
+keto:
+  japanese: Keto (ケト)
+  related: [ishitsuki, kokedama]

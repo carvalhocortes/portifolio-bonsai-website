@@ -1,0 +1,219 @@
+---
+/**
+ * "Perto de você": clubes, associações, viveiros, lojas e escolas de bonsai, por estado.
+ * Sem JavaScript, mostra a lista completa; com ele, os filtros escondem estados e tipos.
+ */
+import AskForm from '../components/AskForm.astro';
+import {
+  brazilianStates,
+  placeKinds,
+  placeMeetings,
+  placesByState,
+  publishedPlaces,
+} from '../lib/places';
+import { pageUrl } from '../i18n/routes';
+import { locales, useTranslations, type Locale, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const groups = placesByState(publishedPlaces());
+const kindsInUse = placeKinds.filter((k) => groups.some((g) => g.places.some((p) => p.kind === k)));
+const date = new Intl.DateTimeFormat(locales[locale].htmlLang, {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
+const formatDate = (iso: string) => date.format(new Date(`${iso}T00:00:00Z`));
+/** Âncora da política de inclusão na página Sobre (mesmo id nos três idiomas). */
+const policyAnchor = '#directory';
+---
+
+<div class="container">
+  <header class="page-header">
+    <h1>{t('places.title')}</h1>
+    <p>{t('places.intro')}</p>
+  </header>
+
+  <form class="filters" data-places-filters hidden>
+    <label>
+      {t('places.filterState')}
+      <select name="state">
+        <option value="">{t('places.allStates')}</option>
+        {groups.map(({ state }) => (
+          <option value={state}>{brazilianStates[state]}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {t('places.filterKind')}
+      <select name="kind">
+        <option value="">{t('places.allKinds')}</option>
+        {kindsInUse.map((k) => (
+          <option value={k}>{t(`places.kind.${k}` as MessageKey)}</option>
+        ))}
+      </select>
+    </label>
+  </form>
+
+  <div data-pagefind-body>
+    {groups.map(({ state, places }) => (
+      <section class="state" data-state={state}>
+        <h2 id={state.toLowerCase()}>{brazilianStates[state]}</h2>
+        <ul class="places">
+          {places.map((p) => (
+            <li data-kind={p.kind}>
+              <h3>{p.name}</h3>
+              <p class="meta">
+                {t(`places.kind.${p.kind}` as MessageKey)} · {p.city} ·{' '}
+                <a href={pageUrl(locale, 'zones')}>{t(`zone.${p.zone}` as MessageKey)}</a>
+              </p>
+              {placeMeetings(p.id, locale) && (
+                <p class="meetings">
+                  <strong>{t('places.meetings')}:</strong> {placeMeetings(p.id, locale)}
+                </p>
+              )}
+              <p class="links">
+                {p.url && (
+                  <a href={p.url} rel="noopener" target="_blank">
+                    {t('places.website')}
+                  </a>
+                )}
+                {p.instagram && (
+                  <a
+                    href={`https://www.instagram.com/${p.instagram}/`}
+                    rel="noopener"
+                    target="_blank"
+                  >
+                    Instagram @{p.instagram}
+                  </a>
+                )}
+                {p.email && <a href={`mailto:${p.email}`}>{p.email}</a>}
+              </p>
+              <p class="checked muted">
+                {t('places.checked')} <time datetime={p.checked}>{formatDate(p.checked)}</time>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <p class="muted" data-places-empty hidden>
+    {t('places.empty')}
+  </p>
+
+  <p class="note muted">
+    {t('places.before')}{' '}
+    <a href={`${pageUrl(locale, 'about')}${policyAnchor}`}>{t('places.policy')}</a>.
+  </p>
+
+  <AskForm
+    locale={locale}
+    subject={t('places.askSubject')}
+    title={t('places.askTitle')}
+    intro={t('places.askIntro')}
+  />
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-places-filters]');
+  const sections = document.querySelectorAll<HTMLElement>('section[data-state]');
+  const empty = document.querySelector<HTMLElement>('[data-places-empty]');
+
+  function apply() {
+    if (!form) return;
+    const state = (form.elements.namedItem('state') as HTMLSelectElement).value;
+    const kind = (form.elements.namedItem('kind') as HTMLSelectElement).value;
+    let visible = 0;
+    sections.forEach((section) => {
+      let inSection = 0;
+      section.querySelectorAll<HTMLLIElement>('li[data-kind]').forEach((li) => {
+        const show =
+          (!state || section.dataset.state === state) && (!kind || li.dataset.kind === kind);
+        li.hidden = !show;
+        if (show) inSection++;
+      });
+      section.hidden = inSection === 0;
+      visible += inSection;
+    });
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  if (form) {
+    form.hidden = false;
+    form.addEventListener('change', apply);
+    apply();
+  }
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+  }
+  .filters[hidden] {
+    display: none;
+  }
+  select {
+    margin-left: 0.5rem;
+    font: inherit;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .state {
+    margin-top: 2rem;
+  }
+  .places {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+  }
+  .places li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .places li[hidden] {
+    display: none;
+  }
+  .places h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+  .places p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+  .meta {
+    color: var(--primary);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    overflow-wrap: anywhere;
+  }
+  .checked {
+    margin-top: auto !important;
+    padding-top: 0.3rem;
+    font-size: 0.8rem !important;
+  }
+  .note {
+    margin-top: 2.5rem;
+  }
+</style>

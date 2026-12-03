@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import { getSpecies } from '../lib/content';
+import { getProjects, projectCover, projectYears } from '../lib/projects';
+import { speciesImage } from '../lib/speciesImages';
+import { projectUrl } from '../i18n/routes';
+import { useTranslations, type Locale, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const allSpecies = await getSpecies(locale);
+const projects = (await getProjects(locale)).map(({ project, slug }) => {
+  const species = allSpecies.find((s) => s.species.data.key === project.data.species)?.species;
+  return {
+    project,
+    slug,
+    species,
+    // Sem ilustração do projeto ainda, entra o retrato da espécie.
+    cover: projectCover(project) ?? speciesImage(project.data.species),
+    years: projectYears(project),
+  };
+});
+---
+
+<div class="container">
+  <header class="page-header">
+    <h1>{t('projects.title')}</h1>
+    <p>{t('projects.intro')}</p>
+  </header>
+
+  <p class="example" role="note">
+    <strong>{t('projects.exampleTitle')}.</strong> {t('projects.exampleText')}
+  </p>
+
+  <ul class="grid">
+    {projects.map(({ project, slug, species, cover, years }) => (
+      <li>
+        <a href={projectUrl(locale, slug)}>
+          {cover ? (
+            <Image
+              class="cover"
+              src={cover}
+              alt=""
+              widths={[360, 560, 720]}
+              sizes="(min-width: 64rem) 24rem, 100vw"
+            />
+          ) : (
+            <span class="cover empty" aria-hidden="true" />
+          )}
+          <span class="body">
+            <span class="eyebrow">
+              {species?.data.commonName} · {t(`zone.${project.data.zone}` as MessageKey)}
+            </span>
+            <span class="title">{project.data.title}</span>
+            <span class="desc">{project.data.description}</span>
+            <span class="meta">
+              {`${years} ${t('projects.years')} · ${project.data.stages.length} ${t('projects.stages')}`}
+            </span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .example {
+    max-width: var(--measure);
+    margin: 0 0 2rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--primary);
+    border-left-width: 4px;
+    border-radius: var(--radius-control);
+    background: var(--primary-soft);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+  }
+  .grid a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+  .grid a:hover {
+    border-color: var(--primary);
+  }
+  .grid :global(.cover) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--surface-muted);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.2rem 1.2rem;
+    flex: 1;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .title {
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+  }
+  .desc {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--text-faint);
+  }
+</style>

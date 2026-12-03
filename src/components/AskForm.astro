@@ -10,15 +10,18 @@ interface Props {
   locale: Locale;
   /** Título da lição ou ficha, para o assunto do e-mail. */
   subject: string;
+  /** Título e introdução próprios (ex.: pedido de inclusão no diretório); o padrão é "Mande sua dúvida". */
+  title?: string;
+  intro?: string;
 }
-const { locale, subject } = Astro.props;
+const { locale, subject, title, intro } = Astro.props;
 const t = useTranslations(locale);
 ---
 
 {siteConfig.web3formsKey && (
   <section class="ask">
-    <h2>{t('ask.title')}</h2>
-    <p class="muted">{t('ask.intro')}</p>
+    <h2>{title ?? t('ask.title')}</h2>
+    <p class="muted">{intro ?? t('ask.intro')}</p>
     <form data-ask-form data-sent={t('ask.sent')} data-error={t('ask.error')}>
       <input type="hidden" name="access_key" value={siteConfig.web3formsKey} />
       <input type="hidden" name="subject" value={`Nebari: ${subject}`} />
