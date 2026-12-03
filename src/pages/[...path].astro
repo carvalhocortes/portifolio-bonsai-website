@@ -14,6 +14,7 @@ import SpeciesIndexView from '../views/SpeciesIndexView.astro';
 import SpeciesView from '../views/SpeciesView.astro';
 import GlossaryView from '../views/GlossaryView.astro';
 import StylesView from '../views/StylesView.astro';
+import SizesView from '../views/SizesView.astro';
 import CalendarView from '../views/CalendarView.astro';
 import SearchView from '../views/SearchView.astro';
 import StartView from '../views/StartView.astro';
@@ -110,6 +111,7 @@ const titleKeys: Partial<Record<Page, MessageKey>> = {
   species: 'species.title',
   glossary: 'glossary.title',
   styles: 'styles.title',
+  sizes: 'sizes.title',
   calendar: 'calendar.title',
   search: 'search.title',
   start: 'start.title',
@@ -149,6 +151,7 @@ const page = route.kind === 'page' ? route.page : undefined;
   {page === 'species' && <SpeciesIndexView locale={locale} />}
   {page === 'glossary' && <GlossaryView locale={locale} />}
   {page === 'styles' && <StylesView locale={locale} />}
+  {page === 'sizes' && <SizesView locale={locale} />}
   {page === 'calendar' && <CalendarView locale={locale} />}
   {page === 'search' && <SearchView locale={locale} />}
   {page === 'start' && <StartView locale={locale} />}

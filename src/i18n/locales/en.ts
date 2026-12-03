@@ -13,6 +13,7 @@ const en: LocaleDefinition = {
     glossary: 'glossary',
     zones: 'zones',
     styles: 'styles',
+    sizes: 'sizes',
     calendar: 'calendar',
     search: 'search',
     problems: 'problems',
@@ -102,12 +103,22 @@ const en: LocaleDefinition = {
       'Japanese and botanical terms used on this site, with their equivalents in each language.',
     'glossary.japanese': 'Japanese',
     'nav.styles': 'Styles',
+    'nav.sizes': 'Sizes',
     'nav.calendar': 'Calendar',
     'nav.zones': 'Climate zones',
     'styles.title': 'Classic styles',
     'styles.intro':
       'Styles are names for shapes trees take in nature. They are a vocabulary and a starting point, not rules: the design comes from the tree in your hands.',
     'styles.diagramNote': 'Schematic diagrams drawn for this site.',
+    'sizes.title': 'Bonsai sizes',
+    'sizes.intro':
+      'The Japanese size names say, above all, how the tree is carried: on a fingertip, in the palm, with one hand, in both arms or by two people. The measurements change from author to author; read them as ranges, not rules.',
+    'sizes.measure':
+      'Height is measured from soil level to the apex, without the pot. Where the sources disagree, each class shows their positions.',
+    'sizes.overviewAlt':
+      'Six bonsai side by side, from tiny to taller than a person, with a person standing on the right for scale.',
+    'sizes.height': 'Height',
+    'sizes.handling': 'How it is carried',
     'calendar.title': 'Calendar by zone',
     'calendar.intro':
       'What to do in each season, in the Southern Hemisphere, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',

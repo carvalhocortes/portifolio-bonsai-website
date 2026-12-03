@@ -26,6 +26,7 @@ export const getStaticPaths = (async () => {
     species: 'species.title',
     glossary: 'glossary.title',
     styles: 'styles.title',
+    sizes: 'sizes.title',
     calendar: 'calendar.title',
     search: 'search.title',
     start: 'start.title',
