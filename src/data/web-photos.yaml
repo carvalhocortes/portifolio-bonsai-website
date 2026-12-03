@@ -37,62 +37,62 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
     style: moyogi
   - id: azalea-4
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/48041062396/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-5
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/47973315573/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-6
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/47946361441/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-7
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/47939724946/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-8
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/46789183215/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-9
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/40570214373/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-10
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/39378548355/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-11
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/33813871108/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
   - id: azalea-12
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/40950597485/'
     license: 'CC BY 2.0'
@@ -138,21 +138,21 @@ beech:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
     year: 2017
   - id: beech-3
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/47770224162/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: beech-4
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/33654061528/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
 birch:
   - id: birch-1
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/45125701394/'
     license: 'CC BY 2.0'
@@ -212,7 +212,7 @@ black-pine:
     year: 2011
     progression: black-pine-wu-1936
   - id: black-pine-6
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/49143733647/'
     license: 'CC BY 2.0'
@@ -335,35 +335,35 @@ camellia:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2008
   - id: camellia-4
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/46744443994/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: camellia-5
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/45969850044/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: camellia-6
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/45048183235/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: camellia-7
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/32328497907/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: camellia-8
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/38633108082/'
     license: 'CC BY 2.0'
@@ -520,7 +520,7 @@ cryptomeria:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
     year: 2015
   - id: cryptomeria-4
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/48366998196/'
     license: 'CC BY 2.0'
@@ -612,35 +612,35 @@ flowering-cherry:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     year: 2010
   - id: flowering-cherry-2
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/32632885137/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: flowering-cherry-3
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/32631322607/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: flowering-cherry-4
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/49670832318/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: flowering-cherry-5
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/46784361984/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: flowering-cherry-6
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/32561934457/'
     license: 'CC BY 2.0'
@@ -839,7 +839,7 @@ japanese-apricot:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
     year: 2018
   - id: japanese-apricot-3
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/40022958433/'
     license: 'CC BY 2.0'
@@ -880,7 +880,7 @@ jasmine:
     collection: 'National Bonsai & Penjing Museum'
     year: 2009
   - id: jasmine-2
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/47941481778/'
     license: 'CC BY 2.0'
@@ -1237,13 +1237,13 @@ spruce:
     collection: 'Museo del Bonsai de Pescia'
     year: 2018
   - id: spruce-4
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/32689493407/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
   - id: spruce-5
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/26508440307/'
     license: 'CC BY 2.0'
@@ -1323,7 +1323,7 @@ wisteria:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     year: 2009
   - id: wisteria-4
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/41084629385/'
     license: 'CC BY 2.0'
@@ -1350,7 +1350,7 @@ yew:
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/'
     year: 2023
   - id: yew-4
-    author: 'evan p. cordes'
+    author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/26835101337/'
     license: 'CC BY 2.0'
