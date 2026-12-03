@@ -71,7 +71,16 @@ describe.each(collections)('conteúdo: %s', (collection) => {
   /** Campos que são fatos, não texto: precisam ser iguais em todas as traduções. */
   const sharedFields: Record<string, string[]> = {
     lessons: ['level', 'order', 'sources'],
-    species: ['scientificName', 'family', 'native', 'zones', 'light', 'difficulty', 'sources'],
+    species: [
+      'scientificName',
+      'family',
+      'native',
+      'zones',
+      'light',
+      'difficulty',
+      'foliage',
+      'sources',
+    ],
   };
 
   it('traduções mantêm os mesmos dados factuais do original', () => {

@@ -1,5 +1,6 @@
 ---
-import { zones } from '../lib/taxonomy';
+import { foliages, zones, type Foliage } from '../lib/taxonomy';
+import { foliageImage } from '../lib/botanyImages';
 import { Image } from 'astro:assets';
 import { getSpecies } from '../lib/content';
 import { speciesImage } from '../lib/speciesImages';
@@ -13,6 +14,12 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const list = await getSpecies(locale);
+/** Enquanto a ilustração da categoria não existe, mostra o retrato de uma espécie típica. */
+const standIn: Record<Foliage, string> = {
+  deciduous: 'maple',
+  broadleafEvergreen: 'ficus-microcarpa',
+  conifer: 'black-pine',
+};
 ---
 
 <div class="container">
@@ -22,6 +29,34 @@ const list = await getSpecies(locale);
   </header>
 
   <form class="filters" data-species-filters>
+    <fieldset class="foliage">
+      <legend>{t('species.chooseFoliage')}</legend>
+      <div class="foliage-options">
+        {foliages.map((f) => {
+          const img = foliageImage(f) ?? speciesImage(standIn[f]);
+          return (
+            <label class="foliage-option">
+              <input type="radio" name="foliage" value={f} />
+              {img && (
+                <Image
+                  class="foliage-img"
+                  src={img}
+                  alt=""
+                  widths={[240, 360, 480]}
+                  sizes="(min-width: 48rem) 18rem, 30vw"
+                />
+              )}
+              <span class="foliage-name">{t(`foliage.${f}` as MessageKey)}</span>
+              <span class="foliage-hint">{t(`foliage.${f}Hint` as MessageKey)}</span>
+            </label>
+          );
+        })}
+      </div>
+      <label class="foliage-all">
+        <input type="radio" name="foliage" value="" checked />
+        {t('species.allFoliage')}
+      </label>
+    </fieldset>
     <label>
       {t('species.filterZone')}
       <select name="zone">
@@ -44,6 +79,7 @@ const list = await getSpecies(locale);
         <li
           data-zones={[...d.zones.good, ...d.zones.careful].join(' ')}
           data-native={d.native ? 'true' : 'false'}
+          data-foliage={d.foliage}
         >
           <a href={speciesUrl(locale, slug)}>
             {speciesImage(d.key) ? (
@@ -85,12 +121,15 @@ const list = await getSpecies(locale);
     if (!form) return;
     const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
     const nativeOnly = (form.elements.namedItem('native') as HTMLInputElement).checked;
+    const foliage =
+      form.querySelector<HTMLInputElement>('input[name="foliage"]:checked')?.value ?? '';
     localStorage.setItem(KEY, zone);
     let visible = 0;
     items.forEach((li) => {
       const show =
         (!zone || (li.dataset.zones ?? '').split(' ').includes(zone)) &&
-        (!nativeOnly || li.dataset.native === 'true');
+        (!nativeOnly || li.dataset.native === 'true') &&
+        (!foliage || li.dataset.foliage === foliage);
       li.hidden = !show;
       if (show) visible++;
     });
@@ -113,6 +152,87 @@ const list = await getSpecies(locale);
     align-items: center;
     margin: 1.5rem 0;
     font-size: 0.95rem;
+  }
+  .foliage {
+    flex-basis: 100%;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .foliage legend {
+    font-family: var(--font-heading, inherit);
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+  .foliage-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+  }
+  .foliage-option {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.5rem 0.5rem 0.75rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .foliage-option:hover {
+    border-color: var(--line);
+  }
+  .foliage-option:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--surface);
+  }
+  .foliage-option:has(input:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .foliage-option input,
+  .foliage-all input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .foliage-option :global(.foliage-img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-control);
+    margin-bottom: 0.5rem;
+  }
+  .foliage-name {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .foliage-hint {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  .foliage-all {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .foliage-all:has(input:checked) {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .foliage-all:has(input:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  @media (max-width: 30rem) {
+    .foliage-hint {
+      display: none;
+    }
   }
   select {
     margin-left: 0.5rem;

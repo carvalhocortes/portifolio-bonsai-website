@@ -7,3 +7,7 @@ export type Level = (typeof levels)[number];
 
 export const lights = ['fullSun', 'sunOrPartialShade', 'partialShade'] as const;
 export const difficulties = ['easy', 'medium', 'hard'] as const;
+
+/** Categoria de folhagem, a primeira escolha na lista de espécies. */
+export const foliages = ['deciduous', 'broadleafEvergreen', 'conifer'] as const;
+export type Foliage = (typeof foliages)[number];
