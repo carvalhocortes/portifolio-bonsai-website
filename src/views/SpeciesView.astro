@@ -166,7 +166,12 @@ const bookTitle = !bookSource
         </section>
       )}
       {photos.length > 0 && (
-        <section class="inspiration" id="inspiracao" aria-labelledby="inspiration-title">
+        <section
+          class="inspiration"
+          id="inspiracao"
+          aria-labelledby="inspiration-title"
+          data-zoom-group
+        >
           <h2 id="inspiration-title">{t('inspiration.title')}</h2>
           {specimens.length > 0 && (
             <>

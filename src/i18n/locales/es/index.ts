@@ -82,6 +82,8 @@ const es: LocaleDefinition = {
     'figure.source': 'Fuente',
     'figure.enlarge': 'Ampliar imagen',
     'figure.close': 'Cerrar',
+    'figure.previous': 'Imagen anterior',
+    'figure.next': 'Imagen siguiente',
     'zone.appliesTo': 'Vale para',
     'zone.equatorial': 'Ecuatorial húmeda',
     'zone.semiarid': 'Tropical semiárida',
