@@ -1,7 +1,8 @@
 # Prompts de imagem: folha, flor e fruto
 
-Uma prancha por espécie, para a seção "Folha, flor e fruto" da ficha (nas coníferas, "Folhagem e cones"). Cada bloco
-já está completo: copie e cole no Nano Banana como está.
+Uma prancha por espécie, para a seção "Folha, flor e fruto" da ficha (nas coníferas, "Folhagem e cones"). O arquivo só
+guarda as pranchas que faltam: quando a imagem entra no site, o bloco sai daqui. Cada bloco já está completo: copie e
+cole no Nano Banana como está.
 
 **Como entregar:** salve com o nome indicado em "Arquivo" em `src/assets/botany/`. A prancha aparece sozinha no fim da
 ficha, nos três idiomas, assim que o arquivo existir. Se preferir, deixe em Downloads e me avise, que eu renomeio.
@@ -20,194 +21,14 @@ ficha, nos três idiomas, assim que o arquivo existir. Se preferir, deixe em Dow
   descartadas. Por isso todo prompt termina com a frase "The image is completely wordless…"; não a apague. Os rótulos também vinham do próprio prompt: ele dizia "Left, the leaves: … Centre, the flower: … Right, the fruit:", e o modelo copiava "LEAVES / FLOWER / FRUIT" embaixo dos estudos (aconteceu com o ginkgo). Agora os estudos são descritos só pela posição ("On the left, …") e a frase "This is not a labelled chart…" proíbe essas palavras pelo nome. Se vier
   qualquer letra, número, seta ou moldura, gere de novo.
 
-**Já no site** (em 2026-12-03): as três ilustrações das categorias e as pranchas de ameixeira-japonesa, amoreira,
-bétula, carpino, carvalho, celtis, cerejeira-do-rio-grande, cerejeira-japonesa, chorão, faia, flamboyant, ginkgo,
-glicínia, ipê, jacarandá-mimoso, jasmim, marmeleiro-japonês, olmo-chinês e pithecellobium. Versões alternativas e as
-descartadas ficam no acervo.
+**Já no site** (em 2026-12-03), e por isso fora deste arquivo: as três ilustrações das categorias (decíduas, perenes de folhas largas e coníferas) e as pranchas de ameixeira-japonesa, amoreira, bétula, carpino, carvalho, celtis, cerejeira-do-rio-grande, cerejeira-japonesa, chorão, faia, flamboyant, ginkgo, glicínia, ipê, jacarandá-mimoso, jasmim, marmeleiro-japonês, olmo-chinês e pithecellobium. Os prompts usados estão no histórico do git; as versões alternativas e as descartadas ficam no acervo.
 
 As espécies estão agrupadas pelas categorias da lista de espécies. Para mudar a categoria de uma espécie, edite o
 campo `foliage` da ficha nos três idiomas.
 
 ---
 
-## Ilustrações das categorias (4:3)
-
-Aparecem na escolha de categoria, no topo da lista de espécies. Enquanto não existirem, o site usa o retrato do ácer,
-do ficus e do pinheiro-negro. Arquivos em `src/assets/foliage/`.
-
-### Árvores decíduas
-
-Arquivo: `deciduous.jpg`
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A single cut twig of japanese maple with five fresh green palmate leaves with deeply cut serrated lobes, two of them tinged red at the tips, slender red stalks, centred and isolated on the plain paper background, with generous empty margin and only a soft contact shadow, drawn in the manner of a classic herbarium specimen. No pot, no tree, no hand, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 4:3 aspect ratio.
-```
-
-### Perenes de folhas largas
-
-Arquivo: `broadleafEvergreen.jpg`
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A single cut sprig of a broadleaf evergreen with about a dozen glossy, thick, dark green oval leaves with smooth edges, in alternate pairs along a slender brown stem, like a ficus or a camellia, centred and isolated on the plain paper background, with generous empty margin and only a soft contact shadow, drawn in the manner of a classic herbarium specimen. No pot, no tree, no hand, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 4:3 aspect ratio.
-```
-
-### Pinheiros e coníferas
-
-Arquivo: `conifer.jpg`
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Two cut sprigs overlapping slightly: a pine twig with long, slender, dark green needles in bundles radiating from a brown stem, and above it a small flat spray of scale-like cypress foliage with a few tiny round cones, centred and isolated on the plain paper background, with generous empty margin and only a soft contact shadow, drawn in the manner of a classic herbarium specimen. No pot, no tree, no hand, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 4:3 aspect ratio.
-```
-
----
-
-## Árvores decíduas (25)
-
-### Ameixeira-japonesa · _Prunus mume_
-
-Arquivo: `japanese-apricot.jpg` · Mostra: Japanese apricot (Prunus mume)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of Japanese apricot (Prunus mume) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a short shoot with alternate oval leaves with a long pointed tip and fine teeth, mid green. In the middle, a bare dark twig with a few rounded, single, five-petalled deep pink flowers with many long stamens, opening directly on the wood, and two round buds. On the right, two round, velvety, green-yellow apricot-like fruits with a faint red blush and a vertical groove. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Amoreira · _Morus spp._
-
-Arquivo: `mulberry.jpg` · Mostra: white mulberry (Morus alba)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of white mulberry (Morus alba) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a shoot with broad heart-shaped, glossy, coarsely toothed leaves, one of them irregularly lobed. In the middle, a short drooping green catkin of tiny female flowers and a slender pale yellow male catkin. On the right, a cluster of elongated compound berries at different stages, pale green, red and ripe deep purple-black. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Bétula · _Betula spp._
-
-Arquivo: `birch.jpg` · Mostra: silver birch (Betula pendula)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of silver birch (Betula pendula) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a slender drooping twig with alternate triangular, doubly serrated bright green leaves, and a short piece of white papery bark with dark marks. In the middle, long pendulous yellowish-brown male catkins and a small upright green female catkin. On the right, a ripe cylindrical brown fruiting catkin breaking apart, with a few tiny winged nutlets and three-lobed scales scattered beside it. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Carpino · _Carpinus spp._
-
-Arquivo: `hornbeam.jpg` · Mostra: European hornbeam (Carpinus betulus)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of European hornbeam (Carpinus betulus) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a zigzag twig with alternate oval leaves with sharp double teeth and straight parallel pleated veins. In the middle, a pendulous yellowish-green male catkin and a small leafy green female catkin at a shoot tip. On the right, a hanging cluster of small ribbed nutlets, each held at the base of a three-lobed leafy pale green bract. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Carvalho · _Quercus spp._
-
-Arquivo: `oak.jpg` · Mostra: English oak (Quercus robur)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of English oak (Quercus robur) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a short twig ending in a cluster of round-lobed oak leaves with very short stalks and small ear-like lobes at the base. In the middle, several slender drooping yellow-green male catkins hanging from the base of a new shoot. On the right, two glossy brown acorns in scaly cups on a long common stalk. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Celtis · _Celtis sinensis_
-
-Arquivo: `hackberry.jpg` · Mostra: Chinese hackberry (Celtis sinensis)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of Chinese hackberry (Celtis sinensis) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a twig with alternate oval glossy leaves with an uneven base, three main veins from the base and teeth on the upper half. In the middle, tiny pale green star-shaped flowers in the leaf axils of a young shoot. On the right, small round drupes on long stalks, from green to ripe orange-brown. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Cerejeira-do-rio-grande · _Eugenia involucrata_
-
-Arquivo: `rio-grande-cherry.jpg` · Mostra: Rio Grande cherry (Eugenia involucrata)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of Rio Grande cherry (Eugenia involucrata) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a short shoot with opposite, elliptic, smooth-edged, glossy fresh green leaves. In the middle, two white flowers with four petals and a dense burst of long white stamens, each on a long stalk with a pair of small leafy green bracts under it. On the right, two oval, glossy, dark red to almost black cherry-like fruits, each crowned by the persistent green calyx lobes. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Cerejeira-japonesa · _Prunus spp._
-
-Arquivo: `flowering-cherry.jpg` · Mostra: Japanese flowering cherry (Prunus serrulata)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of Japanese flowering cherry (Prunus serrulata) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a shoot with alternate oval leaves with a long pointed tip and bristle-tipped teeth, young leaves bronze-green. In the middle, a cluster of pale pink five-petalled cherry blossoms with notched petal tips on long stalks. On the right, two small round glossy cherries, dark red to black, on long stalks. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Chorão · _Salix babylonica_
-
-Arquivo: `weeping-willow.jpg` · Mostra: weeping willow (Salix babylonica)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of weeping willow (Salix babylonica) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a long, thin, pendulous twig with narrow lance-shaped, finely toothed bright green leaves. In the middle, a slender upright yellow-green catkin of tiny flowers. On the right, a catkin of small green-brown capsules split open, releasing fluffy white cottony seeds. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Faia · _Fagus spp._
-
-Arquivo: `beech.jpg` · Mostra: European beech (Fagus sylvatica)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of European beech (Fagus sylvatica) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a zigzag twig with alternate oval glossy leaves with wavy edges and straight parallel veins, and a long pointed brown winter bud. In the middle, a round tassel of pendant yellow-green male flowers on a long stalk. On the right, a beech cupule, a small woody husk about the size of a fingertip covered in short soft bristles (not the long sharp spines of a chestnut burr), split into four valves that open like a star, with two small three-sided glossy brown beechnuts, narrow and pointed, much smaller than chestnuts. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Flamboyant · _Delonix regia_
-
-Arquivo: `flamboyant.jpg` · Mostra: flame tree (Delonix regia)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of flame tree (Delonix regia) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a large feathery bipinnate leaf with many tiny oblong leaflets. In the middle, one large flower with five spoon-shaped scarlet petals, the upper petal larger and streaked white and yellow, and long red stamens. On the right, a very long, flat, woody dark brown pod, slightly curved. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Ginkgo · _Ginkgo biloba_
-
-Arquivo: `ginkgo.jpg` · Mostra: ginkgo (Ginkgo biloba)
-
-**Refazer, se precisar:** uma versão veio com "LEAVES / FLOWER / FRUIT" escrito embaixo dos estudos; foi isso que levou à mudança descrita nas regras da prancha, no topo do arquivo.
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of ginkgo (Ginkgo biloba) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a short spur shoot with a cluster of fan-shaped leaves with a central notch and fine radiating veins, one leaf turning golden yellow. In the middle, a short pendant yellow male pollen catkin (ginkgo has no true flowers). On the right, two round plum-like yellow-orange fleshy seeds hanging on a long shared stalk. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Glicínia · _Wisteria spp._
-
-Arquivo: `wisteria.jpg` · Mostra: Japanese wisteria (Wisteria floribunda)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of Japanese wisteria (Wisteria floribunda) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a pinnate leaf with eleven to fifteen oval leaflets, fresh green. In the middle, a long hanging raceme of lilac-purple pea-like flowers, opening from the top down. On the right, a long, flat, velvety grey-green pod, slightly constricted between the seeds. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Ipê · _Handroanthus spp._
-
-Arquivo: `ipe.jpg` · Mostra: yellow ipe (Handroanthus chrysotrichus)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of yellow ipe (Handroanthus chrysotrichus) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a palmately compound leaf with five oval, finely toothed, slightly hairy leaflets on a long stalk. In the middle, a cluster of trumpet-shaped golden yellow flowers with faint red lines in the throat. On the right, a long, thin, cylindrical brown pod split open lengthwise, with a few thin papery winged seeds beside it. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Jacarandá-mimoso · _Jacaranda mimosifolia_
-
-Arquivo: `jacaranda.jpg` · Mostra: jacaranda (Jacaranda mimosifolia)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of jacaranda (Jacaranda mimosifolia) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a fern-like bipinnate leaf with many tiny pointed leaflets. In the middle, a loose panicle of tubular lilac-blue bell-shaped flowers. On the right, a round, flat, woody brown capsule opened like a clam, with thin round winged seeds. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Jasmim · _Jasminum spp._
-
-Arquivo: `jasmine.jpg` · Mostra: winter jasmine (Jasminum nudiflorum)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of winter jasmine (Jasminum nudiflorum) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, an arching green four-angled stem with opposite leaves made of three small oval glossy leaflets. In the middle, a bare green stem with solitary bright yellow six-lobed tubular flowers and a few red-tinged buds along it. On the right, a small glossy black two-lobed berry on a short stalk. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Marmeleiro-japonês · _Chaenomeles spp._
-
-Arquivo: `flowering-quince.jpg` · Mostra: Japanese flowering quince (Chaenomeles speciosa)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of Japanese flowering quince (Chaenomeles speciosa) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a twig with alternate glossy oval toothed leaves, leafy kidney-shaped stipules and a short sharp thorn. In the middle, a bare twig with cup-shaped five-petalled flowers in bright scarlet-orange with a yellow centre. On the right, a hard, rounded, lumpy yellow-green quince fruit. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Olmo-chinês · _Ulmus parvifolia_
-
-Arquivo: `chinese-elm.jpg` · Mostra: Chinese elm (Ulmus parvifolia)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of Chinese elm (Ulmus parvifolia) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a twig with alternate small oval, leathery, glossy leaves with blunt teeth and an uneven base. In the middle, tiny reddish-green flowers clustered in the leaf axils. On the right, a cluster of small flat round papery winged seeds with a notch at the tip. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
+## Árvores decíduas (faltam 6)
 
 ### Pau-ferro · _Libidibia ferrea_
 
@@ -215,14 +36,6 @@ Arquivo: `leopard-tree.jpg` · Mostra: pau-ferro (Libidibia ferrea)
 
 ```
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of pau-ferro (Libidibia ferrea) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a bipinnate leaf with small paired oval leaflets, and a short piece of smooth bark mottled in grey, cream and olive patches. In the middle, a short raceme of small bright yellow five-petalled flowers, one petal streaked with red. On the right, two short, flat, very hard, glossy dark brown pods. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```
-
-### Pithecellobium · _Chloroleucon tortum_
-
-Arquivo: `brazilian-raintree.jpg` · Mostra: Brazilian raintree (Chloroleucon tortum)
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of Brazilian raintree (Chloroleucon tortum) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. Flowers and fruits shown enlarged. On the left, a zigzag twig with small bipinnate leaves of tiny paired leaflets and a short straight spine. In the middle, round puff-ball flower heads of fine white to cream stamens. On the right, a twisted, coiled, flat brown pod. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is not a labelled chart: do not write any word under, above or beside the studies, in particular not "leaves", "flower", "fruit", "foliage", "cone" or the plant's common or Latin name, in any language and in any font, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
 ```
 
 ### Resedá · _Lagerstroemia indica_
@@ -267,7 +80,7 @@ Clean botanical instructional illustration, soft watercolor and fine ink line, m
 
 ---
 
-## Perenes de folhas largas (33)
+## Perenes de folhas largas (faltam 33)
 
 ### Acerola · _Malpighia emarginata_
 
@@ -535,7 +348,7 @@ Clean botanical instructional illustration, soft watercolor and fine ink line, m
 
 ---
 
-## Pinheiros e coníferas (15)
+## Pinheiros e coníferas (faltam 15)
 
 ### Cedro (Cedrus) · _Cedrus spp._
 
