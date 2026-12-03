@@ -84,6 +84,8 @@ const pt = {
     'figure.source': 'Fonte',
     'figure.enlarge': 'Ampliar imagem',
     'figure.close': 'Fechar',
+    'figure.previous': 'Imagem anterior',
+    'figure.next': 'Próxima imagem',
     'zone.appliesTo': 'Vale para',
     'zone.equatorial': 'Equatorial úmida',
     'zone.semiarid': 'Tropical semiárida',

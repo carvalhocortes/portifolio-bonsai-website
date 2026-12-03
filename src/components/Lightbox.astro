@@ -3,6 +3,8 @@
  * Visualizador de imagem: toda imagem com `data-zoom` abre em tela cheia ao clicar
  * (ou Enter/Espaço pelo teclado). Usa a maior versão do srcset e repete a legenda da figura.
  * Fecha com Esc, clique fora da imagem ou no botão.
+ * Dentro de um contêiner `data-zoom-group` (ex.: a galeria de Inspiração), as setas ← → do teclado,
+ * os botões laterais e o deslize no celular passam para a imagem anterior/seguinte do grupo.
  */
 import { useTranslations, type Locale } from '../i18n';
 
@@ -23,6 +25,37 @@ const t = useTranslations(Astro.props.locale);
       ></path>
     </svg>
   </button>
+  <button
+    type="button"
+    class="nav prev"
+    data-lightbox-prev
+    aria-label={t('figure.previous')}
+    hidden
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M15 5l-7 7 7 7"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+  </button>
+  <button type="button" class="nav next" data-lightbox-next aria-label={t('figure.next')} hidden>
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M9 5l7 7-7 7"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+  </button>
+  <p class="counter" data-lightbox-counter aria-live="polite" hidden></p>
   <figure>
     <img alt="" data-lightbox-img />
     <figcaption data-lightbox-caption></figcaption>
@@ -46,14 +79,58 @@ const t = useTranslations(Astro.props.locale);
     return candidates.sort((a, b) => b.w - a.w)[0].url;
   }
 
-  function open(img: HTMLImageElement) {
-    if (!dialog || !big || !caption) return;
+  const prevBtn = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+  const nextBtn = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+  const counter = dialog?.querySelector<HTMLElement>('[data-lightbox-counter]');
+
+  /** Imagens navegáveis a partir da atual (o grupo dela, ou só ela) e a posição atual. */
+  let group: HTMLImageElement[] = [];
+  let index = 0;
+
+  function show(img: HTMLImageElement) {
+    if (!big || !caption) return;
+    // Tira a imagem anterior antes, para não ficar à vista com a legenda nova enquanto carrega.
+    big.removeAttribute('src');
     big.src = largest(img);
     big.alt = img.alt;
     const fig = img.closest('figure')?.querySelector('figcaption');
     caption.innerHTML = fig ? fig.innerHTML : img.alt;
     caption.hidden = !caption.textContent?.trim();
+    const many = group.length > 1;
+    if (prevBtn) prevBtn.hidden = !many;
+    if (nextBtn) nextBtn.hidden = !many;
+    if (counter) {
+      counter.hidden = !many;
+      counter.textContent = many ? `${index + 1} / ${group.length}` : '';
+    }
+  }
+
+  function open(img: HTMLImageElement) {
+    if (!dialog) return;
+    const container = img.closest('[data-zoom-group]');
+    group = container
+      ? Array.from(container.querySelectorAll<HTMLImageElement>('img[data-zoom]'))
+      : [img];
+    index = Math.max(0, group.indexOf(img));
+    show(img);
     dialog.showModal();
+    preloadNeighbors();
+  }
+
+  /** Avança (+1) ou volta (-1), dando a volta nas pontas. */
+  function step(delta: number) {
+    if (group.length < 2) return;
+    index = (index + delta + group.length) % group.length;
+    show(group[index]);
+    preloadNeighbors();
+  }
+
+  /** Baixa antes as vizinhas, para a troca pelas setas ser imediata. */
+  function preloadNeighbors() {
+    if (group.length < 2) return;
+    for (const d of [-1, 1]) {
+      new Image().src = largest(group[(index + d + group.length) % group.length]);
+    }
   }
 
   if (dialog) {
@@ -71,6 +148,8 @@ const t = useTranslations(Astro.props.locale);
     });
     dialog.addEventListener('click', (e) => {
       const target = e.target as HTMLElement;
+      if (target.closest('[data-lightbox-prev]')) return step(-1);
+      if (target.closest('[data-lightbox-next]')) return step(1);
       // Fecha ao clicar fora da imagem e da legenda (no fundo) ou no botão.
       if (
         target === dialog ||
@@ -79,7 +158,37 @@ const t = useTranslations(Astro.props.locale);
       )
         dialog.close();
     });
-    dialog.addEventListener('close', () => big?.removeAttribute('src'));
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        step(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        step(1);
+      }
+    });
+    // Deslize horizontal no celular.
+    let touchX: number | null = null;
+    let touchY = 0;
+    dialog.addEventListener(
+      'touchstart',
+      (e) => {
+        touchX = e.touches.length === 1 ? e.touches[0].clientX : null;
+        touchY = e.touches[0]?.clientY ?? 0;
+      },
+      { passive: true },
+    );
+    dialog.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      touchX = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    });
+    dialog.addEventListener('close', () => {
+      big?.removeAttribute('src');
+      group = [];
+    });
   }
 </script>
 
@@ -132,6 +241,9 @@ const t = useTranslations(Astro.props.locale);
     color: #cfd6cc;
     cursor: default;
   }
+  figcaption :global(span) {
+    display: block;
+  }
   figcaption :global(a) {
     color: #cfe5c6;
   }
@@ -149,7 +261,48 @@ const t = useTranslations(Astro.props.locale);
     color: inherit;
     cursor: pointer;
   }
-  .close:hover {
+  .close:hover,
+  .nav:hover {
     background: rgb(255 255 255 / 0.18);
+  }
+  .nav {
+    position: fixed;
+    top: 50%;
+    translate: 0 -50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: 999px;
+    background: rgb(10 14 11 / 0.55);
+    color: inherit;
+    cursor: pointer;
+  }
+  .nav[hidden],
+  .counter[hidden] {
+    display: none;
+  }
+  .prev {
+    left: 0.75rem;
+  }
+  .next {
+    right: 0.75rem;
+  }
+  .counter {
+    position: fixed;
+    top: 1.4rem;
+    left: 50%;
+    translate: -50% 0;
+    margin: 0;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: #cfd6cc;
+  }
+  @media (min-width: 48rem) {
+    figure {
+      padding-inline: 5rem;
+    }
   }
 </style>
