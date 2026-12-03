@@ -1,0 +1,42 @@
+# 0014. Dados da fase de descoberta e inspiração
+
+Data: 2026-12-02 · Status: Aceito
+
+## Contexto
+
+A fase 4 (ver `docs/plano-descoberta-e-inspiracao.md`) traz cinco páginas novas que dependem de dados estruturados:
+identificador de árvore, inspiração por espécie, diretório de lugares, diários de projeto e artes relacionadas. Cada
+uma precisava de um lugar para os dados e de uma regra de tradução, sem quebrar a paridade da ADR 0002.
+
+## Decisão
+
+- **Identificador:** as fichas ganham `leaf` (type, arrangement, size, margin; cada um é uma lista, porque gêneros
+  variam), `marks` e `lookalikes`. Como o `foliage`, os campos se repetem nos três idiomas, e
+  `tests/translations.test.ts` confere que batem com o PT. Os textos "como reconhecer" e a diferença de cada par
+  parecido ficam em `src/data/identify.yaml`, com os três idiomas lado a lado. Suculenta é um `mark`, não uma
+  categoria de `foliage`.
+- **Inspiração:** continua em `src/data/web-photos.yaml`, organizado por espécie, com campos opcionais `style`, `size`,
+  `collection`, `year` e `progression`. A galeria `/inspiracao/<slug-da-ficha>/` é um novo tipo de rota na rota única
+  (ADR 0010) e só existe para espécies com foto publicável. Candidatas ainda não aprovadas ficam em
+  `docs/inspiracao-candidatas.md`; nada é baixado sem aprovação.
+- **Lugares:** `src/data/places.yaml`, só organizações, com `checked`. Item sem conferência há mais de 12 meses sai da
+  página e gera aviso no build. Telefone e WhatsApp são barrados pelo teste.
+- **Projetos:** coleção nova `projects` (MDX por idioma, ligada por `key`, como lições e fichas). As etapas usam tempo
+  relativo (`year` + `season` do hemisfério sul) porque são projetos-modelo ilustrados, não árvores reais.
+- **Artes relacionadas:** páginas comuns da coleção `pages`, sem estrutura nova.
+- **Imagens:** toda ilustração nova tem prompt em `docs/prompts-de-imagem.md` (IMG-060 a IMG-169) e a página funciona
+  sem ela até o arquivo existir.
+
+## Alternativas
+
+- **Dados do identificador só no PT:** evitaria repetição, mas o schema é o mesmo para os três idiomas e o teste de
+  paridade já cobre o risco de divergência.
+- **Inspiração como coleção MDX:** daria texto livre por galeria, mas as fotos já vivem no YAML com crédito e licença;
+  duplicar a fonte de verdade não compensa.
+- **Diretório com mapa:** exige biblioteca e tiles externos; fica para quando a lista passar de ~50 itens.
+
+## Consequências
+
+- ✅ Cada página nova tem teste próprio (`identify`, `inspiration`, `places` e paridade dos projetos).
+- ⚠️ Toda página fixa nova precisa entrar também em `titleKeys` de `src/pages/og/[...path].png.ts`, senão o build quebra.
+- ⚠️ O gerador de carrossel (`scripts/social.ts`) ainda não lê `projects` nem `pages`.
