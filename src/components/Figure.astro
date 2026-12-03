@@ -26,7 +26,7 @@ const t = useTranslations(localeFromUrl(Astro.url));
 ---
 
 <figure class="figure">
-  <Image src={src} alt={alt} width={width} />
+  <Image src={src} alt={alt} width={width} data-zoom />
   {(caption || credit) && (
     <figcaption>
       {caption && <span>{caption} </span>}

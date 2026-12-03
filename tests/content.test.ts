@@ -89,3 +89,27 @@ describe('fotos das obras nas fichas', () => {
     expect(existsSync(join(process.cwd(), 'src/assets/book-photos', `${key}.jpg`)), key).toBe(true);
   });
 });
+
+describe('fotos de exemplares de outras fontes', () => {
+  const photos = readYaml('web-photos.yaml') as unknown as Record<
+    string,
+    { id: string; author: string; url: string; license?: string; permission?: string }[]
+  >;
+  const speciesKeys = new Set(readCollection('species').map((f) => String(f.frontmatter.key)));
+  const all = Object.entries(photos).flatMap(([key, list]) => list.map((p) => [key, p] as const));
+  it.each(all.map(([key, p]) => [p.id, key, p] as const))(
+    '%s tem ficha, crédito, licença ou permissão e imagem',
+    (_, key, p) => {
+      expect(speciesKeys.has(key), key).toBe(true);
+      expect(p.author, p.id).toBeTruthy();
+      expect(p.url, p.id).toMatch(/^https:\/\//);
+      expect(
+        Boolean(p.license) || p.permission === 'granted' || p.permission === 'pending',
+        p.id,
+      ).toBe(true);
+      expect(existsSync(join(process.cwd(), 'src/assets/web-photos', `${p.id}.jpg`)), p.id).toBe(
+        true,
+      );
+    },
+  );
+});

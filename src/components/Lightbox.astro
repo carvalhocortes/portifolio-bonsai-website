@@ -1,0 +1,155 @@
+---
+/**
+ * Visualizador de imagem: toda imagem com `data-zoom` abre em tela cheia ao clicar
+ * (ou Enter/Espaço pelo teclado). Usa a maior versão do srcset e repete a legenda da figura.
+ * Fecha com Esc, clique fora da imagem ou no botão.
+ */
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const t = useTranslations(Astro.props.locale);
+---
+
+<dialog class="lightbox" data-lightbox data-enlarge-label={t('figure.enlarge')}>
+  <button type="button" class="close" data-lightbox-close aria-label={t('figure.close')}>
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M6 6l12 12M18 6L6 18"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      ></path>
+    </svg>
+  </button>
+  <figure>
+    <img alt="" data-lightbox-img />
+    <figcaption data-lightbox-caption></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const big = dialog?.querySelector<HTMLImageElement>('[data-lightbox-img]');
+  const caption = dialog?.querySelector<HTMLElement>('[data-lightbox-caption]');
+  const label = dialog?.dataset.enlargeLabel ?? '';
+
+  /** Maior candidato do srcset; sem srcset, a própria src. */
+  function largest(img: HTMLImageElement): string {
+    const candidates = (img.getAttribute('srcset') ?? '')
+      .split(',')
+      .map((c) => c.trim().split(/\s+/))
+      .filter((c) => c[0])
+      .map(([url, w]) => ({ url, w: parseInt(w ?? '0', 10) || 0 }));
+    if (!candidates.length) return img.currentSrc || img.src;
+    return candidates.sort((a, b) => b.w - a.w)[0].url;
+  }
+
+  function open(img: HTMLImageElement) {
+    if (!dialog || !big || !caption) return;
+    big.src = largest(img);
+    big.alt = img.alt;
+    const fig = img.closest('figure')?.querySelector('figcaption');
+    caption.innerHTML = fig ? fig.innerHTML : img.alt;
+    caption.hidden = !caption.textContent?.trim();
+    dialog.showModal();
+  }
+
+  if (dialog) {
+    document.querySelectorAll<HTMLImageElement>('main img[data-zoom]').forEach((img) => {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', `${label}: ${img.alt}`);
+      img.addEventListener('click', () => open(img));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open(img);
+        }
+      });
+    });
+    dialog.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      // Fecha ao clicar fora da imagem e da legenda (no fundo) ou no botão.
+      if (
+        target === dialog ||
+        target.closest('[data-lightbox-close]') ||
+        target.tagName === 'FIGURE'
+      )
+        dialog.close();
+    });
+    dialog.addEventListener('close', () => big?.removeAttribute('src'));
+  }
+</script>
+
+<style>
+  :global(main img[data-zoom]) {
+    cursor: zoom-in;
+  }
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f2f4ef;
+  }
+  .lightbox::backdrop {
+    background: rgb(10 14 11 / 0.92);
+  }
+  figure {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 3.5rem 1rem 1.25rem;
+    cursor: zoom-out;
+  }
+  img {
+    max-width: 100%;
+    max-height: calc(100dvh - 8rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius);
+    background: #fff;
+    cursor: default;
+    filter: none !important;
+  }
+  figcaption {
+    max-width: var(--measure);
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #cfd6cc;
+    cursor: default;
+  }
+  figcaption :global(a) {
+    color: #cfe5c6;
+  }
+  .close {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: var(--radius-control);
+    background: rgb(255 255 255 / 0.08);
+    color: inherit;
+    cursor: pointer;
+  }
+  .close:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+</style>
