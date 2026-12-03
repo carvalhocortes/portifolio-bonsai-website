@@ -150,6 +150,13 @@ beech:
     url: 'https://www.flickr.com/photos/pheezy/33654061528/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
+  - id: beech-5
+    author: 'Cliff from Arlington, Virginia, USA'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Japanese_Beech_(Fagus_crenata)_(3504277201).jpg'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
+    collection: 'National Bonsai & Penjing Museum'
 birch:
   - id: birch-1
     author: 'Evan P. Cordes'
@@ -437,6 +444,15 @@ chinese-elm:
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2008
+  - id: chinese-elm-5
+    author: 'Ragesoss'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Chinese_Elm_clinging_to_Ying_Tak_Stone,_1961-2007.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
+    style: ishitsuki
+    collection: 'National Bonsai & Penjing Museum'
+    year: 2007
 citrus:
   - id: citrus-1
     author: 'smallcurio'
@@ -556,6 +572,14 @@ dawn-redwood:
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
     year: 2020
+  - id: dawn-redwood-2
+    author: 'Charlesdrakew'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Metasequoia_bonsai.JPG'
+    license: 'domínio público'
+    licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/'
+    collection: 'Hampton Court'
+    year: 2008
 desert-rose:
   - id: desert-rose-1
     author: 'Fernanda Giroldo'
@@ -730,6 +754,13 @@ hemlock:
     license: 'CC0'
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
     year: 2022
+  - id: hemlock-2
+    author: 'Cliff from Arlington, Virginia, USA'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Japanese_Hemlock_(Tsuga_diyersfolia)_(3504779591).jpg'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
+    collection: 'National Bonsai & Penjing Museum'
 hinoki:
   - id: hinoki-1
     author: 'Shuvaev'
@@ -746,6 +777,14 @@ hinoki:
     license: 'CC0'
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
     year: 2013
+  - id: hinoki-3
+    author: 'Cliff from Arlington, Virginia, USA'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Japanese_Cypress_(Chamaecyparis_obtusa)_(3505589392).jpg'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
+    collection: 'National Bonsai & Penjing Museum'
+    year: 2009
 holly:
   - id: holly-1
     author: 'Ryan Somma'
@@ -940,6 +979,15 @@ juniper:
     license: 'CC BY 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/'
     year: 2026
+    progression: juniper-goshin
+  - id: juniper-8
+    author: 'Ragesoss'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Goshin,_2007.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
+    collection: 'National Bonsai & Penjing Museum'
+    year: 2007
     progression: juniper-goshin
 larch:
   - id: larch-1
@@ -1365,3 +1413,11 @@ zelkova:
     style: yose-ue
     collection: 'Museo del Bonsai de Pescia'
     year: 2018
+  - id: zelkova-2
+    author: 'Armin Kübelbeck'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Bonsai_Yose-ue.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
+    style: yose-ue
+    year: 2000
