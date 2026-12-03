@@ -38,6 +38,8 @@ export const getStaticPaths = (async () => {
     places: 'places.title',
     // inspiracao
     inspiration: 'inspiration.title',
+    // identificador
+    identify: 'identify.title',
   };
   for (const locale of localeCodes) {
     const t = (k: MessageKey) => messages[locale as Locale][k];

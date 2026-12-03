@@ -25,6 +25,8 @@ import InspirationIndexView from '../views/InspirationIndexView.astro';
 import InspirationView from '../views/InspirationView.astro';
 import { inspirationUrl } from '../i18n/routes';
 import { webPhotos } from '../lib/webPhotos';
+// identificador
+import IdentifyView from '../views/IdentifyView.astro';
 import { localeCodes, useTranslations, type Locale, type MessageKey } from '../i18n';
 import { pageSlugs, pageUrl, lessonUrl, speciesUrl, type Page } from '../i18n/routes';
 import {
@@ -151,6 +153,8 @@ const titleKeys: Partial<Record<Page, MessageKey>> = {
   places: 'places.title',
   // inspiracao
   inspiration: 'inspiration.title',
+  // identificador
+  identify: 'identify.title',
 };
 
 let title: string | undefined;
@@ -207,6 +211,8 @@ const page = route.kind === 'page' ? route.page : undefined;
       isFallback={route.isFallback}
     />
   )}
+  {/* identificador */}
+  {page === 'identify' && <IdentifyView locale={locale} />}
   {textPage && (
     <TextPageView locale={locale} page={textPage.page} isFallback={textPage.isFallback} />
   )}
