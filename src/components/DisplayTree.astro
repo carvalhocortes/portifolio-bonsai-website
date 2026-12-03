@@ -19,17 +19,27 @@ const x = cx - size / 2;
 const y = base - (size * potBottom(style)) / 100;
 /** Mantém o traço parecido em qualquer tamanho (no quadro de 100, o traço escala junto). */
 const k = Math.min(1, 140 / size);
+/** Máscara que esconde o tronco por baixo das copas: a folhagem fica na frente, com qualquer fundo. */
+const maskId = `tree-mask-${style}-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <svg x={x} y={y} width={size} height={size} viewBox="0 0 100 100" overflow="visible">
   <g transform={flip ? 'translate(100 0) scale(-1 1)' : undefined}>
+    <mask id={maskId} maskUnits="userSpaceOnUse" x="-100" y="-100" width="300" height="300">
+      <rect x="-100" y="-100" width="300" height="300" fill="white" stroke="none" />
+      {s.pads.map((p) => (
+        <ellipse cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} fill="black" stroke="none" />
+      ))}
+    </mask>
+    <g mask={`url(#${maskId})`}>
+      {s.trunks.map((t) => (
+        <path d={t.d} stroke-width={t.w * k} />
+      ))}
+      {s.extra && <path d={s.extra} stroke-width={1.6 * k} />}
+    </g>
     {s.pads.map((p) => (
       <ellipse cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} class="foliage" stroke-width={1.3 * k} />
     ))}
-    {s.trunks.map((t) => (
-      <path d={t.d} stroke-width={t.w * k} />
-    ))}
-    {s.extra && <path d={s.extra} stroke-width={1.6 * k} />}
     <path d={s.pot} stroke-width={2 * k} />
   </g>
 </svg>
