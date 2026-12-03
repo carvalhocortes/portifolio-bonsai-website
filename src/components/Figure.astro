@@ -19,13 +19,15 @@ interface Props {
   source?: string;
   page?: string | number;
   width?: number;
+  /** Imagem estreita (retrato): no desktop fica ao lado do texto, à direita. */
+  side?: boolean;
 }
 
-const { src, alt, caption, credit, source, page, width = 960 } = Astro.props;
+const { src, alt, caption, credit, source, page, width = 960, side = false } = Astro.props;
 const t = useTranslations(localeFromUrl(Astro.url));
 ---
 
-<figure class="figure">
+<figure class:list={['figure', { side }]}>
   <Image src={src} alt={alt} width={width} data-zoom />
   {(caption || credit) && (
     <figcaption>
@@ -42,6 +44,13 @@ const t = useTranslations(localeFromUrl(Astro.url));
 <style>
   .figure {
     margin: 2rem 0;
+  }
+  @media (min-width: 48rem) {
+    .side {
+      float: right;
+      width: min(42%, 22rem);
+      margin: 0.3rem 0 1.25rem 1.75rem;
+    }
   }
   .figure :global(img) {
     border-radius: var(--radius);

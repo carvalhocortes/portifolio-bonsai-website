@@ -159,6 +159,11 @@ img {
   max-width: none;
 }
 
+/* Uma imagem lateral (Figure side) não invade a seção seguinte */
+.prose h2 {
+  clear: both;
+}
+
 .page-top {
   padding-top: clamp(2rem, 5vw, 3.5rem);
 }

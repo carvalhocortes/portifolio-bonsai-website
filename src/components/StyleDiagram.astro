@@ -14,6 +14,8 @@ interface Props {
 const { style, size = 120, title } = Astro.props;
 
 const s = shapes[style];
+/** Máscara que esconde o tronco por baixo das copas: a folhagem fica na frente, com qualquer fundo. */
+const maskId = `style-mask-${style}-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <svg
@@ -29,6 +31,18 @@ const s = shapes[style];
   aria-hidden={title ? undefined : 'true'}
 >
   {title && <title>{title}</title>}
+  <mask id={maskId} maskUnits="userSpaceOnUse" x="-100" y="-100" width="300" height="300">
+    <rect x="-100" y="-100" width="300" height="300" fill="white" stroke="none" />
+    {s.pads.map((p) => (
+      <ellipse cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} fill="black" stroke="none" />
+    ))}
+  </mask>
+  <g mask={`url(#${maskId})`}>
+    {s.trunks.map((t) => (
+      <path d={t.d} stroke-width={t.w} />
+    ))}
+    {s.extra && <path d={s.extra} stroke-width="1.6" />}
+  </g>
   {s.pads.map((p) => (
     <ellipse
       cx={p.cx}
@@ -40,9 +54,5 @@ const s = shapes[style];
       stroke-width="1.4"
     />
   ))}
-  {s.trunks.map((t) => (
-    <path d={t.d} stroke-width={t.w} />
-  ))}
-  {s.extra && <path d={s.extra} stroke-width="1.6" />}
   <path d={s.pot} stroke-width="2" />
 </svg>

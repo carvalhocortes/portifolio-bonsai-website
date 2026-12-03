@@ -122,7 +122,11 @@ const tkAccent = accent(478, tk.slab.top, 64, 46);
 
 // Mesas: alta (cascata), baixa (ereto) e tábua (bunjin).
 const tb = { floor: 290 };
-const tbHigh = table(112, tb.floor, 84, 128);
+// A mesa alta tem a largura do vaso, para a cascata cair por fora, sem cruzar as pernas.
+const tbHigh = table(112, tb.floor, 50, 128);
+const tbKengai = { size: 170 };
+// Centro do vaso alto (x=48 no quadro de 100) alinhado ao centro da mesa.
+const tbKengaiCx = 112 - (48 * tbKengai.size) / 100 + tbKengai.size / 2;
 const tbLow = table(322, tb.floor, 150, 26);
 const tbSlab = slab(532, tb.floor, 132);
 
@@ -261,7 +265,7 @@ const callouts: Record<Kind, Callout[]> = {
         <path d={`M20 ${tb.floor}H620`} stroke-width="2" />
         <rect {...tbHigh.top} class="wood" stroke-width="1.4" />
         <path d={tbHigh.legs + tbHigh.apron} stroke-width="2" />
-        <DisplayTree style="kengai" cx={104} base={tbHigh.y} size={170} />
+        <DisplayTree style="kengai" cx={tbKengaiCx} base={tbHigh.y} size={tbKengai.size} />
         <rect {...tbLow.top} class="wood" stroke-width="1.4" />
         <path d={tbLow.legs} stroke-width="2" />
         <DisplayTree style="chokkan" cx={322} base={tbLow.y} size={220} />
@@ -420,6 +424,8 @@ const callouts: Record<Kind, Callout[]> = {
   svg {
     display: block;
     width: 100%;
+    max-width: 36rem;
+    margin: 0 auto;
     height: auto;
   }
   svg :global(.foliage) {
