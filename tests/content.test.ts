@@ -59,11 +59,15 @@ describe.each(files.map((f) => [f.file, f] as const))('%s', (_, { body, frontmat
 });
 
 describe('referências nos dados', () => {
-  it('estilos e calendário só citam obras cadastradas', () => {
+  it('estilos, tamanhos e calendário só citam obras cadastradas', () => {
     const styles = readYaml('styles.yaml');
+    const sizes = readYaml('sizes.yaml');
     const calendar = readYaml('calendar.yaml') as Record<string, Record<string, unknown[]>>;
     const keys = [
       ...Object.values(styles).flatMap((s) =>
+        ((s.refs as { source: string }[]) ?? []).map((r) => r.source),
+      ),
+      ...Object.values(sizes).flatMap((s) =>
         ((s.refs as { source: string }[]) ?? []).map((r) => r.source),
       ),
       ...Object.values(calendar).flatMap((bySeason) =>
@@ -84,4 +88,28 @@ describe('fotos das obras nas fichas', () => {
     expect(sources[photo.source], photo.source).toBeTruthy();
     expect(existsSync(join(process.cwd(), 'src/assets/book-photos', `${key}.jpg`)), key).toBe(true);
   });
+});
+
+describe('fotos de exemplares de outras fontes', () => {
+  const photos = readYaml('web-photos.yaml') as unknown as Record<
+    string,
+    { id: string; author: string; url: string; license?: string; permission?: string }[]
+  >;
+  const speciesKeys = new Set(readCollection('species').map((f) => String(f.frontmatter.key)));
+  const all = Object.entries(photos).flatMap(([key, list]) => list.map((p) => [key, p] as const));
+  it.each(all.map(([key, p]) => [p.id, key, p] as const))(
+    '%s tem ficha, crédito, licença ou permissão e imagem',
+    (_, key, p) => {
+      expect(speciesKeys.has(key), key).toBe(true);
+      expect(p.author, p.id).toBeTruthy();
+      expect(p.url, p.id).toMatch(/^https:\/\//);
+      expect(
+        Boolean(p.license) || p.permission === 'granted' || p.permission === 'pending',
+        p.id,
+      ).toBe(true);
+      expect(existsSync(join(process.cwd(), 'src/assets/web-photos', `${p.id}.jpg`)), p.id).toBe(
+        true,
+      );
+    },
+  );
 });

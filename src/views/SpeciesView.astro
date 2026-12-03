@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import { speciesImage } from '../lib/speciesImages';
 import { bookPhoto } from '../lib/bookPhotos';
+import { webPhotos } from '../lib/webPhotos';
 import { getSource } from '../lib/sources';
 import Ref from '../components/Ref.astro';
 import AskForm from '../components/AskForm.astro';
@@ -26,6 +27,7 @@ const { Content } = await render(species);
 const d = species.data;
 const portrait = speciesImage(d.key);
 const fromBook = bookPhoto(d.key);
+const specimens = webPhotos(d.key);
 const bookSource = fromBook ? getSource(fromBook.source) : undefined;
 // Obras sem autor (apostilas, revistas-guia) entram pelo título, guardado em `author`; `title` é só o subtítulo.
 const bookTitle = !bookSource
@@ -129,6 +131,45 @@ const bookTitle = !bookSource
     <article class="prose" data-pagefind-body>
       <RegionalNotice />
       <Content components={mdxComponents} />
+      {specimens.length > 0 && (
+        <section class="specimens" aria-labelledby="specimens-title">
+          <h2 id="specimens-title">{t('species.specimens')}</h2>
+          <div class="specimen-grid">
+            {specimens.map((p) => (
+              <figure>
+                <Image
+                  src={p.image}
+                  alt={`${d.commonName} (${d.scientificName})`}
+                  widths={[360, 720, 1200]}
+                  sizes="(min-width: 64rem) 14rem, 50vw"
+                  data-zoom
+                />
+                <figcaption>
+                  {t('species.photoBy')}: {p.author}
+                  {p.license ? (
+                    <>
+                      ,{' '}
+                      {p.licenseUrl ? (
+                        <a href={p.licenseUrl} rel="license noopener" target="_blank">
+                          {p.license}
+                        </a>
+                      ) : (
+                        p.license
+                      )}
+                    </>
+                  ) : (
+                    <>, {t('species.withPermission')}</>
+                  )}
+                  {' · '}
+                  <a href={p.url} rel="noopener" target="_blank">
+                    {p.source}
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
       <Comments locale={locale} term={`species:${d.key}`} />
       <AskForm locale={locale} subject={d.commonName} />
     </article>
@@ -183,6 +224,34 @@ const bookTitle = !bookSource
     font-size: 0.82rem;
     line-height: 1.45;
     color: var(--text-muted);
+  }
+  .specimens {
+    margin-top: 3rem;
+  }
+  .specimen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+  }
+  .specimen-grid figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .specimen-grid :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    border-radius: var(--radius);
+    background: var(--surface-muted);
+  }
+  .specimen-grid figcaption {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
   }
   dt {
     font-size: 0.8rem;
