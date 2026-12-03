@@ -1,0 +1,35 @@
+---
+/**
+ * Uma árvore do StyleDiagram posta dentro de um diagrama maior: o pé do vaso encosta em `base`,
+ * centralizado em `cx`, com `size` de lado. `flip` espelha a árvore (para que ela flua para a esquerda).
+ */
+import type { StyleKey } from '../lib/styles';
+import { potBottom, shapes } from '../lib/style-shapes';
+
+interface Props {
+  style: StyleKey;
+  cx: number;
+  base: number;
+  size: number;
+  flip?: boolean;
+}
+const { style, cx, base, size, flip = false } = Astro.props;
+const s = shapes[style];
+const x = cx - size / 2;
+const y = base - (size * potBottom(style)) / 100;
+/** Mantém o traço parecido em qualquer tamanho (no quadro de 100, o traço escala junto). */
+const k = Math.min(1, 140 / size);
+---
+
+<svg x={x} y={y} width={size} height={size} viewBox="0 0 100 100" overflow="visible">
+  <g transform={flip ? 'translate(100 0) scale(-1 1)' : undefined}>
+    {s.pads.map((p) => (
+      <ellipse cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} class="foliage" stroke-width={1.3 * k} />
+    ))}
+    {s.trunks.map((t) => (
+      <path d={t.d} stroke-width={t.w * k} />
+    ))}
+    {s.extra && <path d={s.extra} stroke-width={1.6 * k} />}
+    <path d={s.pot} stroke-width={2 * k} />
+  </g>
+</svg>

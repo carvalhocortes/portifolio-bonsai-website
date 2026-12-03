@@ -1,0 +1,502 @@
+---
+/**
+ * Diagramas esquemáticos de exposição: tokonoma, mesas, proporção, composição, suiseki e shohin.
+ * Traço na cor do texto, folhagem em tom leve e guias em musgo, para funcionar no tema claro e no escuro.
+ * Os rótulos ficam numa legenda numerada abaixo do desenho (o número aparece no desenho), assim o texto
+ * continua legível no celular e vem do arquivo de idioma.
+ */
+import DisplayTree from './DisplayTree.astro';
+import { localeFromUrl } from '../config';
+import { useTranslations, type MessageKey } from '../i18n';
+
+type Kind = 'tokonoma' | 'tables' | 'proportion' | 'composition' | 'suiseki' | 'shohin';
+
+interface Props {
+  kind: Kind;
+}
+const { kind } = Astro.props;
+const t = useTranslations(localeFromUrl(Astro.url));
+
+/** Mesa baixa: tampo e pernas curtas com pé virado. */
+function table(cx: number, floor: number, w: number, h: number) {
+  const x = cx - w / 2;
+  const top = floor - h;
+  const leg = (lx: number, dir: 1 | -1) => `M${lx} ${top + 6}V${floor - 4}q0 4 ${4 * dir} 4`;
+  return {
+    top: { x, y: top, width: w, height: 7 },
+    legs: [leg(x + 8, -1), leg(x + w - 8, 1)].join(''),
+    apron: h > 40 ? `M${x + 8} ${floor - h * 0.3}H${x + w - 8}` : '',
+    y: top,
+  };
+}
+
+/** Tábua (jita): lâmina baixa de madeira, sem pernas. */
+function slab(cx: number, floor: number, w: number) {
+  return { x: cx - w / 2, y: floor - 6, width: w, height: 6, rx: 3, top: floor - 6 };
+}
+
+/** Planta de acompanhamento: prato raso e folhas finas. */
+function accent(cx: number, base: number, w: number, h: number) {
+  const dish = `M${cx - w / 2} ${base - 7}h${w}l-3 7h${-(w - 6)}z`;
+  const blades = [-3, -2, -1, 0, 1, 2, 3]
+    .map((i) => {
+      const sx = cx + (i * w) / 12;
+      const ex = cx + (i * w) / 4 + (i >= 0 ? 4 : -4);
+      const ey = base - 7 - h * (1 - Math.abs(i) * 0.13);
+      return `M${sx} ${base - 7}Q${cx + (i * w) / 8} ${base - 7 - h * 0.7} ${ex} ${ey}`;
+    })
+    .join('');
+  return { dish, blades };
+}
+
+/** Pedra-montanha (suiseki de montanha distante): picos irregulares e base plana. */
+function stone(cx: number, base: number, w: number, h: number) {
+  const pts: [number, number][] = [
+    [-0.5, 0],
+    [-0.47, 0.16],
+    [-0.4, 0.3],
+    [-0.31, 0.36],
+    [-0.22, 0.54],
+    [-0.12, 0.6],
+    [-0.04, 0.88],
+    [0.03, 1],
+    [0.1, 0.84],
+    [0.18, 0.68],
+    [0.25, 0.73],
+    [0.33, 0.52],
+    [0.42, 0.32],
+    [0.48, 0.14],
+    [0.5, 0],
+  ];
+  return 'M' + pts.map(([fx, fy]) => `${cx + w * fx} ${base - h * fy}`).join('L') + 'Z';
+}
+
+/** Rótulo numerado com linha de chamada até o ponto indicado. */
+type Callout = { n: number; at: [number, number]; to?: [number, number] };
+
+const sizes: Record<Kind, [number, number]> = {
+  tokonoma: [640, 400],
+  tables: [640, 310],
+  proportion: [640, 370],
+  composition: [640, 320],
+  suiseki: [640, 260],
+  shohin: [640, 330],
+};
+const [vw, vh] = sizes[kind];
+
+const legends: Record<Kind, MessageKey[]> = {
+  tokonoma: [
+    'display.tokonoma.1',
+    'display.tokonoma.2',
+    'display.tokonoma.3',
+    'display.tokonoma.4',
+    'display.tokonoma.5',
+    'display.tokonoma.6',
+    'display.tokonoma.7',
+  ],
+  tables: ['display.tables.1', 'display.tables.2', 'display.tables.3'],
+  proportion: ['display.proportion.1', 'display.proportion.2', 'display.proportion.3'],
+  composition: [
+    'display.composition.1',
+    'display.composition.2',
+    'display.composition.3',
+    'display.composition.4',
+  ],
+  suiseki: ['display.suiseki.1', 'display.suiseki.2', 'display.suiseki.3'],
+  shohin: ['display.shohin.1', 'display.shohin.2', 'display.shohin.3', 'display.shohin.4'],
+};
+const titleKey = `display.${kind}.title` as MessageKey;
+
+/* ---- Geometria de cada diagrama ---- */
+
+// Tokonoma: vista de frente do nicho, com a luz entrando pela direita.
+const tk = {
+  floor: 372,
+  board: 330,
+  wall: { x: 84, y: 66, width: 496, height: 264 },
+  scroll: { x: 318, y: 92, width: 64, height: 196 },
+  table: table(190, 330, 130, 24),
+  slab: slab(478, 330, 96),
+};
+const tkAccent = accent(478, tk.slab.top, 64, 46);
+
+// Mesas: alta (cascata), baixa (ereto) e tábua (bunjin).
+const tb = { floor: 290 };
+const tbHigh = table(112, tb.floor, 84, 128);
+const tbLow = table(322, tb.floor, 150, 26);
+const tbSlab = slab(532, tb.floor, 132);
+
+// Proporção: vaso, mesa um pouco mais larga e linha do olhar.
+const pr = { floor: 318, cx: 330, size: 236 };
+const prTable = table(pr.cx, pr.floor, 158, 30);
+const prPot = (pr.size * 52) / 100; // o vaso raso ocupa 52% do quadro da árvore
+const prEye = prTable.y - pr.size * 0.4;
+
+// Composição: árvore inclinada para a direita, linha da copa até a planta.
+const cp = { floor: 292, cx: 210, size: 236 };
+const cpTable = table(cp.cx, cp.floor, 150, 26);
+const cpSlab = slab(418, cp.floor, 90);
+const cpAccent = accent(418, cpSlab.top, 58, 40);
+const cpFrame = { x: cp.cx - cp.size / 2, y: cpTable.y - (cp.size * 91) / 100, k: cp.size / 100 };
+const cpApex: [number, number] = [cpFrame.x + 70 * cpFrame.k, cpFrame.y + 16 * cpFrame.k];
+const cpEdge: [number, number] = [cpFrame.x + 87 * cpFrame.k, cpFrame.y + 48 * cpFrame.k];
+const cpEnd: [number, number] = [
+  cpApex[0] + ((cpEdge[0] - cpApex[0]) * (cpSlab.top - 44 - cpApex[1])) / (cpEdge[1] - cpApex[1]),
+  cpSlab.top - 44,
+];
+
+// Suiseki: na daiza (esquerda) e no suiban com areia (direita).
+const su = { floor: 236 };
+const suDaiza = { cx: 170, base: su.floor - 22 };
+const suTray = { cx: 470, w: 250, base: su.floor };
+
+// Shohin: estante de degraus com três árvores, mais uma numa mesa e a planta.
+const sh = { floor: 310 };
+const shRack = { x: 70, w: 280, top: 136, mid: 222 };
+const shTable = table(444, sh.floor, 90, 22);
+const shSlab = slab(566, sh.floor, 70);
+const shAccent = accent(566, shSlab.top, 46, 32);
+
+const callouts: Record<Kind, Callout[]> = {
+  tokonoma: [
+    { n: 1, at: [48, 210], to: [74, 210] },
+    { n: 2, at: [140, 44], to: [140, 60] },
+    { n: 3, at: [600, 352], to: [570, 338] },
+    { n: 4, at: [420, 110], to: [384, 130] },
+    { n: 5, at: [118, 150], to: [160, 190] },
+    { n: 6, at: [540, 262], to: [500, 296] },
+    { n: 7, at: [614, 120] },
+  ],
+  tables: [
+    { n: 1, at: [112, tb.floor + 0] },
+    { n: 2, at: [322, tb.floor + 0] },
+    { n: 3, at: [532, tb.floor + 0] },
+  ],
+  proportion: [
+    { n: 1, at: [pr.cx + prPot / 2 + 24, prTable.y - 30] },
+    { n: 2, at: [pr.cx + 79 + 24, pr.floor + 20] },
+    { n: 3, at: [70, prEye - 22] },
+  ],
+  composition: [
+    { n: 1, at: [cp.cx - 120, 120], to: [cp.cx - 60, 150] },
+    { n: 2, at: [cpEdge[0] + 46, cpEdge[1] - 10], to: [cpEdge[0] + 14, cpEdge[1] + 4] },
+    { n: 3, at: [418 + 60, cpSlab.top - 30], to: [440, cpSlab.top - 20] },
+    { n: 4, at: [560, 150] },
+  ],
+  suiseki: [
+    { n: 1, at: [170, su.floor + 0], to: [170, suDaiza.base + 8] },
+    { n: 2, at: [470, su.floor + 0], to: [470, su.floor - 4] },
+    { n: 3, at: [620, su.floor - 40], to: [588, su.floor - 12] },
+  ],
+  shohin: [
+    { n: 1, at: [shRack.x + 10, 60], to: [shRack.x + 70, 84] },
+    { n: 2, at: [shRack.x - 30, shRack.mid], to: [shRack.x, shRack.mid] },
+    { n: 3, at: [500, shTable.y - 110], to: [470, shTable.y - 84] },
+    { n: 4, at: [566, shSlab.top - 70], to: [566, shSlab.top - 40] },
+  ],
+};
+---
+
+<figure class="display-diagram">
+  <svg
+    viewBox={`0 0 ${vw} ${vh}`}
+    role="img"
+    aria-labelledby={`dd-${kind}`}
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <title id={`dd-${kind}`}>{t(titleKey)}</title>
+
+    {kind === 'tokonoma' && (
+      <g>
+        <rect {...tk.wall} class="wall" stroke="none" />
+        <path d={`M20 ${tk.floor}H620`} stroke-width="2" />
+        {/* viga superior (otoshigake) */}
+        <rect x="84" y="50" width="496" height="16" class="wood" stroke-width="1.6" />
+        {/* pilar de madeira natural (tokobashira) */}
+        <path
+          d={`M70 40C66 120 76 220 68 ${tk.floor}H84C88 260 80 140 86 40Z`}
+          class="wood"
+          stroke-width="1.6"
+        />
+        <path d={`M580 40V${tk.floor}`} stroke-width="2" />
+        {/* piso elevado (tokoita) com a borda frontal */}
+        <rect x="84" y={tk.board} width="496" height="18" class="wood" stroke-width="1.6" />
+        <path
+          d={`M84 ${tk.board + 18}V${tk.floor}M580 ${tk.board + 18}V${tk.floor}`}
+          stroke-width="1.2"
+        />
+        {/* pergaminho */}
+        <path d={`M350 70V${tk.scroll.y}`} stroke-width="1" />
+        <rect {...tk.scroll} class="paper" stroke-width="1.4" />
+        <rect x="328" y="112" width="44" height="150" stroke-width="0.8" class="faint" />
+        <path d="M336 140c10 6 22 2 30 10M334 200c14-8 22 4 34-4" stroke-width="1" class="faint" />
+        <path
+          d={`M312 ${tk.scroll.y}h76M312 ${tk.scroll.y + tk.scroll.height}h76`}
+          stroke-width="4"
+        />
+        {/* árvore principal na mesa, inclinada para o centro */}
+        <rect {...tk.table.top} class="wood" stroke-width="1.4" />
+        <path d={tk.table.legs} stroke-width="2" />
+        <DisplayTree style="shakan" cx={186} base={tk.table.y} size={210} />
+        {/* planta de acompanhamento na tábua */}
+        <rect {...tk.slab} class="wood" stroke-width="1.2" />
+        <path d={tkAccent.dish} stroke-width="1.4" />
+        <path d={tkAccent.blades} stroke-width="1.3" class="leaf" />
+        {/* triângulo da composição */}
+        <path d={`M226 150L350 288L478 ${tk.slab.top - 40}`} class="guide" />
+        {/* luz entrando pela janela à direita */}
+        <path
+          d="M630 150l-36 0m8-7l-8 7 8 7M630 186l-36 0m8-7l-8 7 8 7"
+          stroke-width="1.6"
+          class="guide-solid"
+        />
+      </g>
+    )}
+
+    {kind === 'tables' && (
+      <g>
+        <path d={`M20 ${tb.floor}H620`} stroke-width="2" />
+        <rect {...tbHigh.top} class="wood" stroke-width="1.4" />
+        <path d={tbHigh.legs + tbHigh.apron} stroke-width="2" />
+        <DisplayTree style="kengai" cx={104} base={tbHigh.y} size={170} />
+        <rect {...tbLow.top} class="wood" stroke-width="1.4" />
+        <path d={tbLow.legs} stroke-width="2" />
+        <DisplayTree style="chokkan" cx={322} base={tbLow.y} size={220} />
+        <rect {...tbSlab} class="wood" stroke-width="1.4" />
+        <DisplayTree style="bunjin" cx={532} base={tbSlab.top} size={230} />
+      </g>
+    )}
+
+    {kind === 'proportion' && (
+      <g>
+        <path d={`M20 ${pr.floor}H620`} stroke-width="2" />
+        <rect {...prTable.top} class="wood" stroke-width="1.4" />
+        <path d={prTable.legs} stroke-width="2" />
+        <DisplayTree style="moyogi" cx={pr.cx} base={prTable.y} size={pr.size} />
+        {/* largura do vaso e da mesa */}
+        <path
+          d={`M${pr.cx - prPot / 2} ${prTable.y - 30}H${pr.cx + prPot / 2}M${pr.cx - prPot / 2} ${prTable.y - 36}v12M${pr.cx + prPot / 2} ${prTable.y - 36}v12`}
+          class="guide-solid"
+          stroke-width="1.4"
+        />
+        <path
+          d={`M${pr.cx - 79} ${pr.floor + 20}H${pr.cx + 79}M${pr.cx - 79} ${pr.floor + 14}v12M${pr.cx + 79} ${pr.floor + 14}v12`}
+          class="guide-solid"
+          stroke-width="1.4"
+        />
+        {/* linha do olhar no meio da árvore */}
+        <path d={`M60 ${prEye}H600`} class="guide" />
+        <path
+          d={`M44 ${prEye}c8-9 24-9 32 0c-8 9-24 9-32 0z`}
+          stroke-width="1.6"
+          class="guide-solid"
+        />
+        <circle cx="60" cy={prEye} r="3.5" class="dot" stroke="none" />
+      </g>
+    )}
+
+    {kind === 'composition' && (
+      <g>
+        <path d={`M20 ${cp.floor}H620`} stroke-width="2" />
+        <rect {...cpTable.top} class="wood" stroke-width="1.4" />
+        <path d={cpTable.legs} stroke-width="2" />
+        <DisplayTree style="shakan" cx={cp.cx} base={cpTable.y} size={cp.size} />
+        <rect {...cpSlab} class="wood" stroke-width="1.2" />
+        <path d={cpAccent.dish} stroke-width="1.4" />
+        <path d={cpAccent.blades} stroke-width="1.3" class="leaf" />
+        {/* linha que desce do ápice pela borda da copa */}
+        <path d={`M${cpApex[0]} ${cpApex[1]}L${cpEnd[0]} ${cpEnd[1]}`} class="guide" />
+        {/* direção do fluxo */}
+        <path
+          d={`M${cp.cx - 10} 54c40-14 90-14 130 0m-10-8l10 8-12 5`}
+          class="guide-solid"
+          stroke-width="1.6"
+        />
+        {/* espaço vazio */}
+        <rect x="500" y="70" width="110" height="200" rx="10" class="guide" />
+      </g>
+    )}
+
+    {kind === 'suiseki' && (
+      <g>
+        <path d={`M20 ${su.floor}H620`} stroke-width="2" />
+        {/* pedra na daiza: a base de madeira é entalhada no formato do pé da pedra */}
+        <path d={stone(suDaiza.cx, suDaiza.base, 200, 120)} class="rock" stroke-width="1.6" />
+        <path
+          d={`M${suDaiza.cx - 106} ${suDaiza.base - 4}C${suDaiza.cx - 60} ${suDaiza.base + 2} ${suDaiza.cx + 60} ${suDaiza.base + 2} ${suDaiza.cx + 106} ${suDaiza.base - 4}V${suDaiza.base + 10}H${suDaiza.cx + 92}V${su.floor}H${suDaiza.cx + 76}V${suDaiza.base + 14}H${suDaiza.cx - 76}V${su.floor}H${suDaiza.cx - 92}V${suDaiza.base + 10}H${suDaiza.cx - 106}Z`}
+          class="wood"
+          stroke-width="1.4"
+        />
+        {/* pedra no suiban, assentada na areia */}
+        <path
+          d={`M${suTray.cx - suTray.w / 2} ${su.floor - 26}h${suTray.w}l-10 22h${-(suTray.w - 20)}z`}
+          class="tray"
+          stroke-width="1.6"
+        />
+        <path
+          d={`M${suTray.cx - suTray.w / 2 + 14} ${su.floor - 4}v4M${suTray.cx + suTray.w / 2 - 14} ${su.floor - 4}v4`}
+          stroke-width="2"
+        />
+        <path d={stone(suTray.cx - 20, su.floor - 18, 150, 110)} class="rock" stroke-width="1.6" />
+        <path
+          d={`M${suTray.cx - suTray.w / 2 + 6} ${su.floor - 18}h${suTray.w - 12}`}
+          class="sand"
+          stroke-width="2"
+        />
+      </g>
+    )}
+
+    {kind === 'shohin' && (
+      <g>
+        <path d={`M20 ${sh.floor}H620`} stroke-width="2" />
+        {/* estante de três níveis e cinco posições: topo, prateleira do meio e base */}
+        <rect
+          x={shRack.x}
+          y={shRack.top}
+          width={shRack.w}
+          height={sh.floor - shRack.top}
+          class="wood-light"
+          stroke-width="1.8"
+        />
+        <rect
+          x={shRack.x - 6}
+          y={shRack.top - 6}
+          width={shRack.w + 12}
+          height="6"
+          class="wood"
+          stroke-width="1.4"
+        />
+        <path
+          d={`M${shRack.x} ${shRack.mid}H${shRack.x + shRack.w}M${shRack.x} ${sh.floor - 8}H${shRack.x + shRack.w}M${shRack.x + shRack.w / 2} ${shRack.mid}V${sh.floor - 8}`}
+          stroke-width="1.4"
+        />
+        <DisplayTree style="moyogi" cx={shRack.x + 110} base={shRack.top - 6} size={130} />
+        <DisplayTree style="han-kengai" cx={shRack.x + 66} base={shRack.mid} size={70} />
+        <DisplayTree style="kabudachi" cx={shRack.x + 206} base={shRack.mid} size={70} />
+        <DisplayTree style="hokidachi" cx={shRack.x + 70} base={sh.floor - 8} size={66} />
+        <DisplayTree style="sokan" cx={shRack.x + 210} base={sh.floor - 8} size={66} />
+        <rect {...shTable.top} class="wood" stroke-width="1.4" />
+        <path d={shTable.legs} stroke-width="2" />
+        <DisplayTree style="shakan" cx={444} base={shTable.y} size={110} flip />
+        <rect {...shSlab} class="wood" stroke-width="1.2" />
+        <path d={shAccent.dish} stroke-width="1.4" />
+        <path d={shAccent.blades} stroke-width="1.3" class="leaf" />
+      </g>
+    )}
+
+    {callouts[kind].map(({ n, at, to }) => (
+      <g class="callout">
+        {to && (
+          <path d={`M${at[0]} ${at[1]}L${to[0]} ${to[1]}`} stroke-width="1.2" class="leader" />
+        )}
+        <circle cx={at[0]} cy={at[1]} r="16" stroke="none" />
+        <text x={at[0]} y={at[1] + 6.5} text-anchor="middle" stroke="none">
+          {n}
+        </text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>
+    <ol class="legend">
+      {legends[kind].map((key) => (
+        <li>{t(key)}</li>
+      ))}
+    </ol>
+  </figcaption>
+</figure>
+
+<style>
+  .display-diagram {
+    margin: 2rem 0;
+    padding: 1rem 1rem 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  svg :global(.foliage) {
+    fill: var(--primary);
+    fill-opacity: 0.22;
+    stroke: var(--primary);
+  }
+  .wall {
+    fill: var(--surface-muted);
+  }
+  .wood {
+    fill: currentColor;
+    fill-opacity: 0.22;
+  }
+  .wood-light {
+    fill: currentColor;
+    fill-opacity: 0.08;
+  }
+  .paper {
+    fill: var(--surface);
+  }
+  .faint {
+    opacity: 0.55;
+  }
+  .leaf {
+    stroke: var(--primary);
+  }
+  .rock {
+    fill: currentColor;
+    fill-opacity: 0.3;
+  }
+  .tray {
+    fill: currentColor;
+    fill-opacity: 0.1;
+  }
+  .sand {
+    stroke-dasharray: 1 5;
+  }
+  .guide {
+    stroke: var(--primary);
+    stroke-width: 1.6;
+    stroke-dasharray: 6 6;
+  }
+  .guide-solid {
+    stroke: var(--primary);
+  }
+  .dot {
+    fill: var(--primary);
+  }
+  .callout circle {
+    fill: var(--primary);
+  }
+  .callout text {
+    fill: var(--surface);
+    font-family: var(--font-body);
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .leader {
+    stroke: var(--primary);
+  }
+  figcaption {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .legend {
+    text-align: left;
+    text-indent: 0;
+    margin: 0.75rem 0 0.25rem;
+    padding-left: 1.4rem;
+    columns: 2 18rem;
+    column-gap: 2rem;
+  }
+  .legend li {
+    text-align: left;
+    hyphens: manual;
+    break-inside: avoid;
+    margin-bottom: 0.25rem;
+  }
+</style>
