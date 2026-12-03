@@ -20,6 +20,11 @@ ficha, nos três idiomas, assim que o arquivo existir. Se preferir, deixe em Dow
   descartadas. Por isso todo prompt termina com a frase "The image is completely wordless…"; não a apague. Se vier
   qualquer letra, número, seta ou moldura, gere de novo.
 
+**Já no site** (em 2026-12-03): as três ilustrações das categorias e as pranchas de ameixeira-japonesa, amoreira,
+bétula, carpino, carvalho, celtis, cerejeira-do-rio-grande, cerejeira-japonesa, chorão, faia, flamboyant, ginkgo,
+glicínia, ipê, jacarandá-mimoso, jasmim, marmeleiro-japonês, olmo-chinês e pithecellobium. Versões alternativas e as
+descartadas ficam no acervo.
+
 As espécies estão agrupadas pelas categorias da lista de espécies. Para mudar a categoria de uma espécie, edite o
 campo `foliage` da ficha nos três idiomas.
 
