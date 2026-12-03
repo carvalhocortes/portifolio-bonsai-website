@@ -156,7 +156,7 @@ img {
 }
 
 .prose {
-  max-width: var(--measure);
+  max-width: none;
 }
 
 .page-top {
@@ -167,7 +167,6 @@ img {
   font-size: 1.2rem;
   line-height: 1.55;
   color: var(--text-muted);
-  max-width: var(--measure);
 }
 
 .muted {
@@ -187,7 +186,6 @@ img {
 
 .page-header p {
   margin: 0;
-  max-width: var(--measure);
   color: var(--text-muted);
   font-size: 1.1rem;
 }
@@ -268,9 +266,12 @@ img {
 
 @media (min-width: 64rem) {
   .reading {
-    grid-template-columns: minmax(0, var(--measure)) var(--aside);
-    justify-content: space-between;
-    column-gap: 4rem;
+    grid-template-columns: minmax(0, 1fr) var(--aside);
+    column-gap: 3rem;
+  }
+  /* Sem barra lateral, o texto ocupa a largura toda */
+  .reading:not(:has(> aside)) {
+    grid-template-columns: minmax(0, 1fr);
   }
   .reading > aside {
     grid-column: 2;
