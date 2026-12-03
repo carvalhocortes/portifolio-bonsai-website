@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultLocale, localeCodes, locales } from '../src/i18n';
 import { pageSlugs } from '../src/i18n/routes';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { collections, localeFolderExists, readCollection, readYaml, root } from './helpers';
 import { styleKeys } from '../src/lib/styles';
@@ -255,7 +255,11 @@ describe('diários de projeto', () => {
     for (const [i, s] of stages.entries()) {
       for (const key of s.lessons ?? []) expect(lessonKeys, `etapa ${i + 1}`).toContain(key);
       for (const id of s.images ?? []) {
-        expect(prompts, `${id} sem prompt em docs/prompts-de-imagem.md`).toContain(`### ${id} `);
+        // a imagem já entregue sai do arquivo de prompts, que só guarda as que faltam
+        if (existsSync(join(root, `src/assets/generated/${id}.jpg`))) continue;
+        expect(prompts, `${id} sem imagem e sem prompt em docs/prompts-de-imagem.md`).toContain(
+          `### ${id} `,
+        );
       }
       // Cada etapa do frontmatter tem o seu <Stage n={…}> no corpo, e vice-versa.
       expect(f.body, `etapa ${i + 1} sem <Stage>`).toContain(
