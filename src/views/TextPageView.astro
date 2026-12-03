@@ -1,4 +1,5 @@
 ---
+import type { MarkdownHeading } from 'astro';
 import { render } from 'astro:content';
 import Toc from '../components/Toc.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
@@ -13,7 +14,18 @@ interface Props {
 }
 const { locale, page, isFallback } = Astro.props;
 const t = useTranslations(locale);
-const { Content, headings } = await render(page);
+const { Content, headings: mdHeadings } = await render(page);
+/**
+ * Títulos escritos como <h2 id="…"> no MDX (id fixo, igual nas três línguas, para links de outras páginas)
+ * não entram nos headings do Astro. Lidos do texto-fonte na ordem em que aparecem, junto com os ## normais,
+ * eles também vão para o índice lateral.
+ */
+const mdH2 = mdHeadings.filter((h) => h.depth === 2);
+const headings = [...(page.body ?? '').matchAll(/^(?:<h2 id="([^"]+)">(.+?)<\/h2>|## (.+))$/gm)]
+  .map(([, id, rawText, mdText]) =>
+    id ? { depth: 2, slug: id, text: rawText } : mdH2.find((h) => h.text === mdText.trim()),
+  )
+  .filter((h): h is MarkdownHeading => h !== undefined);
 const hasToc = headings.filter((h) => h.depth === 2).length > 1;
 ---
 
