@@ -1,4 +1,13 @@
-/** Português (original). As chaves deste arquivo definem o que todo idioma precisa ter. */
+import glossary from './glossary';
+import styles from './styles';
+import sizes from './sizes';
+import calendar from './calendar';
+import sources from './sources';
+
+/**
+ * Português (original). As chaves deste arquivo (e dos arquivos ao lado) definem o que todo
+ * idioma precisa ter. Textos longos de dados ficam em arquivos próprios nesta pasta.
+ */
 const pt = {
   htmlLang: 'pt-BR',
   name: 'Português',
@@ -242,6 +251,11 @@ const pt = {
     'path.lessonsCount': 'lições',
     'path.startLevel': 'Começar pelo nível',
   },
+  glossary,
+  styles,
+  sizes,
+  calendar,
+  sources,
 };
 
 export default pt;

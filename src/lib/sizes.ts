@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import { parse } from 'yaml';
 import raw from '../data/sizes.yaml?raw';
-import type { Locale } from '../i18n';
+import { locales, type Locale } from '../i18n';
 import type { SourceRef } from './styles';
 
 /** Classes de tamanho, da menor para a maior, na ordem da página de tamanhos. */
@@ -16,22 +16,12 @@ export const sizeKeys = [
 ] as const;
 export type SizeKey = (typeof sizeKeys)[number];
 
-interface SizeText {
-  name: string;
-  height: string;
-  handling: string;
-  alt: string;
-  description: string;
-}
-
+/** Fatos de cada classe; os textos ficam em src/i18n/locales/<idioma>/sizes.ts. */
 export interface SizeEntry {
   japanese: string;
   /** Nome do arquivo em src/assets/generated/, sem extensão. */
   image?: string;
   refs?: SourceRef[];
-  pt: SizeText;
-  en: SizeText;
-  es: SizeText;
 }
 
 export const sizes: Record<SizeKey, SizeEntry> = parse(raw);
@@ -64,6 +54,6 @@ export function sizesFor(locale: Locale) {
     japanese: sizes[key].japanese,
     image: generatedImage(sizes[key].image),
     refs: sizes[key].refs ?? [],
-    ...sizes[key][locale],
+    ...locales[locale].sizes[key],
   }));
 }

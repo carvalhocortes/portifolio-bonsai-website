@@ -1,7 +1,8 @@
 # Bibliografia do site. Uma entrada por obra; a chave é usada em <Ref source="..."> e <Quote source="...">.
-# Campos: citation (autor-data ABNT), author, title, subtitle, edition, place, publisher, year, language, note, url,
+# Campos: citation (autor-data ABNT), author, title, subtitle, edition, place, publisher, year, language, url,
 # wikipedia (artigos por idioma; a chave é o trecho do autor que vira link, ou `title` para a obra).
 # Só ligue um artigo depois de conferir que é a mesma pessoa (há homônimos: KIMURA, TOMLINSON).
+# A observação de cada obra (`note`) é texto traduzido e fica em src/i18n/locales/<idioma>/sources.ts.
 # Só preencha o que foi conferido na própria obra; deixe o campo de fora se não souber.
 
 noronha2010:
@@ -21,7 +22,6 @@ seto-historia:
   place: Curitiba
   publisher: Sociedade de Estudos da Tradição Oriental
   language: pt
-  note: 'Texto publicado no site Atelier do Bonsai.'
 
 kawasumi:
   citation: KAWASUMI, [s.d.]
@@ -148,7 +148,6 @@ casadois:
   title: tudo o que você precisa saber para ter espécies com técnica e saúde
   publisher: CasaDois
   language: pt
-  note: 'Revista-guia sem autor individual; ouve bonsaístas de MG e RJ.'
 
 chaddad1999:
   citation: CHADDAD JUNIOR, 1999
@@ -187,14 +186,12 @@ enebro2004:
   publisher: Jardín Press
   year: 2004
   language: es
-  note: 'Obra coletiva da editora Jardín Press.'
 
 guia-definitivo:
   citation: GUIA definitivo…, [s.d.]
   author: GUIA definitivo do bonsaísta
   title: '[apostila]'
   language: pt
-  note: 'Apostila anônima, sem editora nem data, com fichas de cuidado por espécie.'
 
 gustafson:
   citation: GUSTAFSON, [s.d.]
@@ -326,7 +323,6 @@ prescott:
   title: Manual do bonsai
   publisher: Estampa
   language: pt
-  note: 'Edição portuguesa; usa os meses do hemisfério norte.'
 
 schoech-junipers:
   citation: SCHOECH, [s.d.]a
@@ -392,28 +388,24 @@ bonsai-today:
   title: Bonsai Today
   publisher: Stone Lantern
   language: en
-  note: 'Revista; o número é indicado junto da página (ex.: "n. 2, p. 16").'
 
 bonsai-pasion:
   citation: BONSÁI PASIÓN, [s.d.]
   author: BONSÁI PASIÓN
   title: Bonsái Pasión
   language: es
-  note: 'Revista; o número é indicado junto da página.'
 
 esprit-bonsai:
   citation: ESPRIT BONSAÏ, [s.d.]
   author: ESPRIT BONSAÏ
   title: Esprit Bonsaï
   language: fr
-  note: 'Revista; o número é indicado junto da página.'
 
 france-bonsai:
   citation: FRANCE BONSAÏ, [s.d.]
   author: FRANCE BONSAÏ
   title: France Bonsaï
   language: fr
-  note: 'Revista; o número é indicado junto da página.'
 
 mistral-digital2009:
   citation: MISTRAL BONSAI DIGITAL, 2009
@@ -421,7 +413,6 @@ mistral-digital2009:
   title: Mistral Bonsai Digital
   year: 2009
   language: es
-  note: 'Boletim; o número é indicado junto da página (ex.: "n. 5, p. 3").'
 
 # --- Artigos e textos curtos ---
 
@@ -430,7 +421,6 @@ atelier-bonsai:
   author: ATELIER DO BONSAI
   title: Textos do site Atelier do Bonsai
   language: pt
-  note: 'Série de textos (Como começar; Ganhei um bonsai, o que fazer; Ferramentas e materiais; Prevenção; Caminhos para se chegar a um bonsai).'
 
 magalhaes2002:
   citation: MAGALHÃES, 2002
@@ -438,7 +428,6 @@ magalhaes2002:
   title: Cuidados básicos & cultivo
   year: 2002
   language: pt
-  note: 'Artigo em três partes.'
 
 nowacki:
   citation: NOWACKI, [s.d.]
@@ -532,7 +521,6 @@ agua-como-molhar:
   author: ÁGUA
   title: como, quanto, quando molhar
   language: pt
-  note: 'Texto sem autor identificado (Ribeirão Preto, SP).'
 
 misho-germination:
   citation: MISHO BONSAI, [s.d.]
@@ -544,7 +532,6 @@ lewis-styles:
   citation: LEWIS, [s.d.]b
   author: LEWIS, Colin
   title: Classic bonsai styles
-  note: 'Capítulo de The bonsai handbook.'
   language: en
 
 projeto-bonsai-musgo2008:
@@ -597,7 +584,6 @@ naka-shari:
   author: NAKA, John Yoshio
   title: Shari
   language: pt
-  note: 'Artigo traduzido, em duas partes.'
   wikipedia:
     'NAKA, John Yoshio':
       pt: John Y. Naka

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import SourceRefs from '../components/SourceRefs.astro';
 import { sizesFor, generatedImage, sizesOverviewImage } from '../lib/sizes';
-import { glossaryAnchor, glossary } from '../lib/glossary';
+import { glossaryAnchor, isGlossaryKey } from '../lib/glossary';
 import { pageUrl } from '../i18n/routes';
 import { useTranslations, type Locale } from '../i18n';
 
@@ -36,7 +36,7 @@ const glossaryUrl = pageUrl(locale, 'glossary');
         <div>
           <h2>{s.name}</h2>
           <p class="jp">
-            {glossary[s.key] ? (
+            {isGlossaryKey(s.key) ? (
               <a href={`${glossaryUrl}#${glossaryAnchor(s.key)}`}>{s.japanese}</a>
             ) : (
               s.japanese

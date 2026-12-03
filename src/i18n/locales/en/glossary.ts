@@ -1,0 +1,247 @@
+import type { LocaleDefinition } from '../../types';
+
+/** Glossário. Grafia japonesa e termos relacionados ficam em src/data/glossary.yaml. */
+const glossary: LocaleDefinition['glossary'] = {
+  'air-layering': {
+    term: 'Air layering',
+    definition:
+      'A technique that makes a branch or trunk grow roots while still attached to the parent plant, by wrapping a ring of stripped bark in moist medium. Once roots form, the top is cut off and becomes a new tree.',
+  },
+  akadama: {
+    term: 'Akadama',
+    definition:
+      'Granular Japanese volcanic clay widely used as a base for bonsai soil. It holds both water and air, but breaks down over time and is expensive outside Japan.',
+  },
+  apex: {
+    term: 'Apex',
+    definition:
+      'The top of the tree, the highest part of the canopy. A well-developed, rounded and dense apex helps the tree look mature.',
+  },
+  'back-branch': {
+    term: 'Back branch',
+    definition:
+      'A branch growing toward the rear of the trunk, relative to the chosen front. It gives the canopy depth so the tree does not look flat.',
+  },
+  bunjin: {
+    term: 'Bunjin',
+    definition:
+      'Literati style. A slender, tall, winding trunk with few branches gathered near the top; it aims for elegance and suggests a tree that survived harsh conditions.',
+  },
+  caqueira: {
+    term: 'Caqueira',
+    definition:
+      'Crushed and sieved fragments of clay roof tile or brick, used in Brazil as a soil component. Cheap and easy to find, it improves drainage and aeration.',
+  },
+  chokkan: {
+    term: 'Chokkan',
+    definition:
+      'Formal upright style. A straight, vertical trunk, thick at the base and tapering to the top, with evenly balanced branches.',
+  },
+  'cut-paste': {
+    term: 'Cut paste',
+    definition:
+      'A sealant applied over pruning cuts to protect the wound from drying out and from fungi. It helps the bark close over the cut more cleanly.',
+  },
+  cutting: {
+    term: 'Cutting',
+    definition:
+      'A piece of branch cut off and planted so it roots and becomes a new plant, identical to the original. It is a cheap, quick way to propagate species that root easily.',
+  },
+  deciduous: {
+    term: 'Deciduous',
+    definition:
+      'A plant that sheds all its leaves at one time of year, usually in autumn and winter, and leafs out again in spring.',
+  },
+  defoliation: {
+    term: 'Defoliation',
+    definition:
+      'Removing all or part of the leaves of a healthy tree, usually deciduous, to trigger a new flush with smaller leaves and more branching. It weakens the plant and should not be done every year.',
+  },
+  dormancy: {
+    term: 'Dormancy',
+    definition:
+      'A resting period when the plant nearly stops growing, usually in the cold season. In mild climates such as much of Brazil, dormancy is short or incomplete.',
+  },
+  evergreen: {
+    term: 'Evergreen',
+    definition:
+      'A plant that keeps its leaves all year, replacing them gradually. It includes most conifers and many tropical species.',
+  },
+  fukinagashi: {
+    term: 'Fukinagashi',
+    definition:
+      'Windswept style. The trunk and all branches lean to the same side, like a tree exposed to constant wind.',
+  },
+  grafting: {
+    term: 'Grafting',
+    definition:
+      'Joining part of one plant (a branch, bud or root) to another so they grow as one. It is used to add branches where they are missing or to change the foliage variety.',
+  },
+  'guy-wire': {
+    term: 'Guy wire',
+    definition:
+      'A wire stretched between a branch and the pot, the trunk or another fixed point to pull the branch down or sideways. It is an alternative to coiled wire on thick branches.',
+  },
+  'han-kengai': {
+    term: 'Han-kengai',
+    definition:
+      'Semi-cascade style. The trunk bends out and down over the rim of the pot, but does not drop below the base of the pot.',
+  },
+  hokidachi: {
+    term: 'Hokidachi',
+    definition:
+      'Broom style. A straight trunk that splits into many branches from roughly the same point, forming a rounded crown like an upturned broom.',
+  },
+  ikadabuki: {
+    term: 'Ikadabuki',
+    definition:
+      'Raft style. A trunk laid on its side and buried roots along its length, and its branches grow upward like a row of separate trees.',
+  },
+  ishitsuki: {
+    term: 'Ishitsuki',
+    definition:
+      'Growing-on-rock style. The tree grows in a hollow or crevice of the stone, its roots held there without reaching a pot. It differs from seki-joju, where the roots run over the stone down into the soil.',
+  },
+  jin: {
+    term: 'Jin',
+    definition:
+      'A dead branch or trunk tip, stripped of bark and bleached, kept on the tree. It suggests age and a struggle against the elements.',
+  },
+  kabudachi: {
+    term: 'Kabudachi',
+    definition:
+      'Clump or multi-trunk style. Three or more trunks rise from a single root base, forming a group that looks like a small grove.',
+  },
+  kanuma: {
+    term: 'Kanuma',
+    definition:
+      'Light yellow, acidic Japanese pumice used in the soil for azaleas and other acid-loving plants.',
+  },
+  kengai: {
+    term: 'Kengai',
+    definition:
+      'Cascade style. The trunk falls out of the pot and below its base, like a tree hanging from a cliff. It needs a tall pot.',
+  },
+  kusamono: {
+    term: 'Kusamono',
+    definition:
+      'An arrangement of herbs, grasses or wildflowers in a pot, displayed on its own or beside a bonsai.',
+  },
+  mame: {
+    term: 'Mame',
+    definition:
+      'A miniature bonsai that fits in the palm of the hand, usually under 10 to 15 cm (4 to 6 in), though the range varies by source. It dries out very fast and needs frequent watering.',
+  },
+  misho: {
+    term: 'Misho',
+    definition:
+      'A bonsai grown from seed. It takes longer, but lets you shape the trunk and roots from the very start.',
+  },
+  moyogi: {
+    term: 'Moyogi',
+    definition:
+      'Informal upright style. The trunk rises in gentle curves, but the apex sits above the base. It is the most common style.',
+  },
+  neagari: {
+    term: 'Neagari',
+    definition:
+      'Exposed-root style. Some of the roots are raised above the soil and act as part of the trunk, like a tree whose soil was washed away by erosion.',
+  },
+  nebari: {
+    term: 'Nebari',
+    definition:
+      'Surface roots spreading from the base of the trunk, visible above the soil. They give the tree a sense of stability and age.',
+  },
+  pinching: {
+    term: 'Pinching',
+    definition:
+      'Removing the tips of new shoots with your fingers or scissors. It controls growth, encourages branching and keeps leaves small.',
+  },
+  'pre-bonsai': {
+    term: 'Pre-bonsai',
+    definition:
+      'A young plant already worked toward becoming a bonsai (trunk, roots or first branches) but not yet in its final shape or in a bonsai pot.',
+  },
+  repotting: {
+    term: 'Repotting',
+    definition:
+      'Taking the tree out of its pot to prune the roots and replace the soil, then returning it to the same pot or a new one. It refreshes the soil and keeps the roots active.',
+  },
+  'root-pruning': {
+    term: 'Root pruning',
+    definition:
+      'Cutting back part of the roots, usually when repotting, so the tree fits its pot and grows more fine roots, which take up water and nutrients better.',
+  },
+  sabamiki: {
+    term: 'Sabamiki',
+    definition:
+      'A split or hollowed trunk with an open, barkless section that imitates lightning damage or decay. It makes the tree look very old.',
+  },
+  'seki-joju': {
+    term: 'Seki-joju',
+    definition:
+      'Root-over-rock style. The roots clasp a stone and run down over it into the soil in the pot. It differs from ishitsuki, where the tree is planted on the stone itself.',
+  },
+  shakan: {
+    term: 'Shakan',
+    definition:
+      'Slanting style. The trunk grows at an angle, with the apex off to one side of the base, and roots on the opposite side seem to anchor the tree.',
+  },
+  shari: {
+    term: 'Shari',
+    definition:
+      'A strip of dead, barkless wood running along the trunk beside living veins. It can be natural or carved, and often goes with jin.',
+  },
+  shitakusa: {
+    term: 'Shitakusa',
+    definition:
+      'A small companion plant displayed beside a bonsai to suggest the season or setting. The word is also used as a synonym for kusamono.',
+  },
+  shohin: {
+    term: 'Shohin',
+    definition:
+      'A small bonsai that can be carried with one hand, usually up to about 20 to 25 cm (8 to 10 in) tall, though the range varies by source and club.',
+  },
+  sokan: {
+    term: 'Sokan',
+    definition:
+      'Twin-trunk style. Two trunks rise from the same base, one larger and one smaller, and share a single canopy.',
+  },
+  suiseki: {
+    term: 'Suiseki',
+    definition:
+      'A natural, uncut stone chosen because it evokes a landscape or a figure. It is displayed on a wooden base or tray, often alongside bonsai.',
+  },
+  taper: {
+    term: 'Taper',
+    definition:
+      'The gradual narrowing of the trunk from base to top. Good taper makes a small bonsai look like a large, old tree.',
+  },
+  tokonoma: {
+    term: 'Tokonoma',
+    definition:
+      'A raised alcove in a traditional Japanese room used to display a hanging scroll, a bonsai or suiseki, and a companion plant.',
+  },
+  uro: {
+    term: 'Uro',
+    definition:
+      'A hollow or cavity in the trunk where the wood has rotted or been carved out. Well finished, it adds to the impression of age.',
+  },
+  wiring: {
+    term: 'Wiring',
+    definition:
+      'Coiling copper or aluminium wire around branches and trunk to bend them and hold them in the desired position. Remove the wire before it bites into the bark.',
+  },
+  yamadori: {
+    term: 'Yamadori',
+    definition:
+      'A tree collected from the wild, usually old and with an interesting trunk, to be trained as bonsai. It requires permission and care with protected species and areas.',
+  },
+  'yose-ue': {
+    term: 'Yose-ue',
+    definition:
+      'Forest style. Several trees, usually of the same species and in odd numbers, planted together in a shallow pot to suggest a woodland.',
+  },
+};
+
+export default glossary;

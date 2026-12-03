@@ -1,8 +1,9 @@
 /**
- * Registro dos idiomas do site. Cada idioma é um arquivo em ./locales/.
+ * Registro dos idiomas do site. Cada idioma é uma pasta em ./locales/ com todo o texto traduzível
+ * (interface, glossário, estilos, tamanhos, calendário, notas das fontes). Ver ADR 0014.
  *
  * Para criar um idioma novo:
- *   1. copie ./locales/en.ts para ./locales/<código>.ts e traduza;
+ *   1. copie ./locales/en/ para ./locales/<código>/ e traduza todos os arquivos;
  *   2. registre o arquivo em `locales`, abaixo;
  *   3. crie src/content/lessons/<código>/ e src/content/pages/<código>/ com todas as traduções.
  * Os testes (e por isso o deploy) falham enquanto faltar qualquer texto, rota ou conteúdo.

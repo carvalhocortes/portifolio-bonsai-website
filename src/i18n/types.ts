@@ -1,4 +1,6 @@
 import type pt from './locales/pt';
+import type { StyleKey } from '../lib/styles';
+import type { SizeKey } from '../lib/sizes';
 
 /** As chaves de texto vêm do português, que é o original. */
 export type MessageKey = keyof typeof pt.messages;
@@ -6,7 +8,41 @@ export type MessageKey = keyof typeof pt.messages;
 /** Páginas fixas com caminho próprio em cada idioma. */
 export type RoutedPage = keyof typeof pt.routes;
 
-/** O que cada arquivo em src/i18n/locales/ precisa definir. */
+/** Termos do glossário (chaves de src/i18n/locales/pt/glossary.ts). */
+export type GlossaryKey = keyof typeof pt.glossary;
+
+/** Tarefas do calendário (o `id` de cada tarefa em src/data/calendar.yaml). */
+export type CalendarTaskKey = keyof typeof pt.calendar;
+
+/** Obras de src/data/sources.yaml que têm observação. */
+export type SourceNoteKey = keyof typeof pt.sources;
+
+export interface GlossaryText {
+  term: string;
+  definition: string;
+}
+
+export interface StyleText {
+  name: string;
+  description: string;
+}
+
+export interface SizeText {
+  name: string;
+  /** Altura da árvore, do nível da terra ao ápice, sem o vaso. */
+  height: string;
+  /** Como a árvore é carregada (ex.: "com uma mão"). */
+  handling: string;
+  /** Texto alternativo da ilustração. */
+  alt: string;
+  description: string;
+}
+
+/**
+ * O que cada pasta em src/i18n/locales/ precisa definir. Todo texto traduzível do site mora
+ * aqui; src/data/ guarda só os fatos (fontes, páginas, imagens, grafia japonesa).
+ * Ver docs/decisions/0014-todo-texto-traduzivel-em-locales.md.
+ */
 export interface LocaleDefinition {
   /** Código para <html lang> e hreflang (ex.: "pt-BR", "en"). */
   htmlLang: string;
@@ -14,4 +50,10 @@ export interface LocaleDefinition {
   name: string;
   routes: Record<RoutedPage, string>;
   messages: Record<MessageKey, string>;
+  glossary: Record<GlossaryKey, GlossaryText>;
+  styles: Record<StyleKey, StyleText>;
+  sizes: Record<SizeKey, SizeText>;
+  calendar: Record<CalendarTaskKey, string>;
+  /** Observação de cada obra na página de Referências. */
+  sources: Record<SourceNoteKey, string>;
 }

@@ -1,21 +1,32 @@
 import { parse } from 'yaml';
 import raw from '../data/glossary.yaml?raw';
-import type { Locale } from '../i18n';
+import { locales, type Locale } from '../i18n';
+import type { GlossaryKey } from '../i18n/types';
 
-export interface GlossaryEntry {
+/** Fatos de cada termo; o texto (termo e definição) fica em src/i18n/locales/<idioma>/glossary.ts. */
+interface GlossaryFacts {
   japanese?: string;
-  related?: string[];
-  pt: { term: string; definition: string };
-  en: { term: string; definition: string };
-  es: { term: string; definition: string };
+  related?: GlossaryKey[];
 }
 
-export const glossary: Record<string, GlossaryEntry> = parse(raw);
+const facts: Partial<Record<GlossaryKey, GlossaryFacts>> = parse(raw) ?? {};
+
+/** Chaves de todos os termos (as do português, que é o original). */
+export const glossaryKeys = Object.keys(locales.pt.glossary) as GlossaryKey[];
+
+export function isGlossaryKey(key: string): key is GlossaryKey {
+  return key in locales.pt.glossary;
+}
 
 /** Termos de um idioma, em ordem alfabética. */
 export function glossaryFor(locale: Locale) {
-  return Object.entries(glossary)
-    .map(([key, e]) => ({ key, japanese: e.japanese, related: e.related ?? [], ...e[locale] }))
+  return glossaryKeys
+    .map((key) => ({
+      key,
+      japanese: facts[key]?.japanese,
+      related: facts[key]?.related ?? [],
+      ...locales[locale].glossary[key],
+    }))
     .sort((a, b) => a.term.localeCompare(b.term, locale));
 }
 
