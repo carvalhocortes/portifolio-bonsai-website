@@ -183,6 +183,16 @@ Cada ficha diz em que zonas a espécie vai bem, vai com cuidado ou não vai.
 - **Legislação de coleta** (yamadori): Mata Atlântica, APPs, espécies ameaçadas (ex.: pau-brasil, araucária).
 - **Defensivos:** atualizar para produtos registrados hoje e priorizar o manejo integrado.
 - **Nomenclatura botânica:** validar nomes na Flora e Funga do Brasil (ex.: _Tabebuia_ → _Handroanthus_; _Caesalpinia echinata_ → _Paubrasilia echinata_).
+- **Artes relacionadas** (páginas de suiseki, kusamono e kokedama):
+  - _Kokedama_: o acervo só tem Warren (2014), que a trata como variação do keshiki. Para técnica, substrato, rega
+    e plantas usamos extensões universitárias: HAAG (2022), University of Illinois Extension, e PAPAS (2026), Penn State
+    Extension (`haag2022`, `papas2026` em `sources.yaml`). A origem no nearai vem de Papas.
+  - _Suiseki no Brasil_: nenhuma obra do acervo trata de pedras ou regiões brasileiras. A página dá só orientações
+    gerais e a parte legal (Lei 9.605/1998, arts. 40, 44 e 55; Código Florestal para APP). Falta pesquisar grupos de
+    suiseki no Brasil e tipos de rocha por região.
+  - _Kusamono com nativas_: a lista de plantas brasileiras da página (avenca, grama-amendoim, _Oxalis_, begônias,
+    peperômias) é conhecimento geral; validar espécies e status de nativa na Flora e Funga do Brasil e, se possível,
+    achar uma fonte brasileira sobre plantas de acompanhamento.
 
 ## 10. Fontes descartadas ou com ressalva
 
