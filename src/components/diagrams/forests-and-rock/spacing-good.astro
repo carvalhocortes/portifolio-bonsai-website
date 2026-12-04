@@ -1,0 +1,29 @@
+---
+/** Floresta de frente, bem distribuída: alturas e grossuras diferentes, espaços desiguais. */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const trees = [
+  { x: 112, top: 40, w: 14 },
+  { x: 138, top: 72, w: 10 },
+  { x: 70, top: 110, w: 6 },
+  { x: 92, top: 96, w: 5 },
+  { x: 182, top: 92, w: 7 },
+  { x: 222, top: 104, w: 8 },
+  { x: 250, top: 134, w: 5 },
+];
+---
+
+<DiagramSvg viewBox="0 0 320 240" {...Astro.props}>
+  <path d="M20 196H300L292 216H28Z" class="soil" />
+  {trees.map((t) => (
+    <>
+      <path
+        d={`M${t.x - t.w / 2} 196L${t.x - t.w / 6} ${t.top}L${t.x + t.w / 6} ${t.top}L${t.x + t.w / 2} 196Z`}
+        class="wood"
+      />
+      <ellipse cx={t.x} cy={t.top + 10} rx={6 + t.w * 1.4} ry={5 + t.w * 0.4} class="foliage" />
+    </>
+  ))}
+</DiagramSvg>

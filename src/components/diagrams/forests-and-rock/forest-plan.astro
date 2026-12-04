@@ -1,0 +1,49 @@
+---
+/**
+ * Floresta vista de cima: vaso oval, árvore principal a um terço da largura e mais à frente,
+ * troncos de grossuras diferentes em triângulos desiguais e mais espaço vazio na frente.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const trunks = [
+  { x: 222, y: 236, r: 19 },
+  { x: 266, y: 214, r: 13 },
+  { x: 150, y: 196, r: 9 },
+  { x: 196, y: 160, r: 7 },
+  { x: 344, y: 176, r: 9 },
+  { x: 424, y: 206, r: 11 },
+  { x: 478, y: 150, r: 6 },
+];
+const callouts = [
+  [1, 222, 290],
+  [2, 300, 244],
+  [3, 476, 110],
+  [4, 390, 246],
+  [5, 420, 310],
+  [6, 222, 22],
+  [7, 360, 412],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 440" {...Astro.props}>
+  <ellipse cx="320" cy="200" rx="292" ry="162" class="soil" />
+  <ellipse cx="320" cy="200" rx="276" ry="148" class="muted" />
+  <line x1="222" y1="40" x2="222" y2="362" class="guide" />
+  <path d="M222 236 266 214 196 160Z" class="guide" />
+  <path d="M344 176 424 206 478 150Z" class="guide" />
+  {trunks.map((t) => (
+    <circle cx={t.x} cy={t.y} r={t.r} class="wood" />
+  ))}
+  <path d="M320 430V392" class="accent" stroke-width="3" />
+  <path d="M308 404 320 390 332 404" class="accent" stroke-width="3" />
+  {callouts.map(([n, x, y]) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

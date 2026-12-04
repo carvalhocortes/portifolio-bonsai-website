@@ -1,0 +1,56 @@
+---
+/**
+ * Plantio na rocha em corte: lasca de pedra com concavidade, âncoras de arame coladas, mureta de
+ * argila na borda, substrato, raízes presas por fios cruzados e musgo por cima.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+const callouts = [
+  [1, 520, 320],
+  [2, 282, 296],
+  [3, 196, 206],
+  [4, 400, 296],
+  [5, 404, 192],
+  [6, 236, 180],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- pedra -->
+  <path
+    d="M60 360 92 250 150 214 210 236 250 262 400 262 452 226 520 230 580 290 600 360Z"
+    stroke-width="3"
+  />
+  <path d="M120 320 150 300M470 320 500 296M300 340 330 326" class="muted" />
+  <!-- substrato na concavidade -->
+  <path d="M232 262Q236 222 262 214H392Q414 222 420 262Z" class="soil" />
+  <!-- mureta de argila -->
+  <path
+    d="M222 264q-6-14 4-22q-8-14 6-22q-4-14 12-16M428 264q6-14-4-22q8-14-6-22q4-14-12-16"
+    class="wood"
+    stroke-width="6"
+  />
+  <!-- âncoras coladas e fios cruzados por cima das raízes -->
+  <circle cx="282" cy="262" r="6" class="accent" />
+  <circle cx="372" cy="262" r="6" class="accent" />
+  <path d="M282 262 360 206M372 262 294 206" class="accent" stroke-width="2.5" />
+  <!-- raízes e tronco -->
+  <path
+    d="M327 214q-30 10-50 30M327 214q30 12 52 32M327 214q-6 20-14 40M327 214q10 22 20 40"
+    stroke-width="2"
+  />
+  <path d="M318 214 322 110 334 110 338 214Z" class="wood" />
+  <ellipse cx="300" cy="104" rx="58" ry="26" class="foliage" />
+  <ellipse cx="372" cy="84" rx="40" ry="20" class="foliage" />
+  <!-- musgo -->
+  <path d="M244 214q14-8 28 0t28 0t28 0t28 0t28 0t28 0" class="foliage" stroke-width="3" />
+  {callouts.map(([n, x, y]) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>
