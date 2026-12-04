@@ -31,16 +31,19 @@ kawasumi:
   language: en
 
 lewis-survival:
-  citation: LEWIS, [s.d.]
+  citation: LEWIS, 2002
   author: LEWIS, Colin
   title: Bonsai survival manual
+  place: North Adams
   publisher: Storey
+  year: 2002
   language: en
 
 tomlinson1991:
   citation: TOMLINSON, 1991
   author: TOMLINSON, Harry
   title: The complete book of bonsai
+  place: New York
   publisher: Abbeville Press
   year: 1991
   language: en
@@ -60,6 +63,7 @@ naka-tecnicas2:
   citation: NAKA, 2006
   author: NAKA, John Yoshio
   title: Técnicas del bonsái II
+  place: Barcelona
   publisher: Omega
   year: 2006
   language: es
@@ -84,15 +88,17 @@ adams2006:
   citation: ADAMS, 2006
   author: ADAMS, Peter
   title: Bonsai with Japanese maples
+  edition: 2. ed.
   publisher: Timber Press
   year: 2006
   language: en
 
 albek:
-  citation: ALBEK, [s.d.]
+  citation: ALBEK, 2007
   author: ALBEK, Morten
   title: 'Shohin: unlocking the secrets of small trees'
   publisher: Stone Lantern
+  year: 2007
   language: en
 
 barboza2016:
@@ -103,36 +109,42 @@ barboza2016:
   language: en
 
 benz:
-  citation: BENZ, [s.d.]
+  citation: BENZ, 2002
   author: BENZ, Willi
   title: Bonsai, kusamono, suiseki
+  year: 2002
   language: en
 
 bicocca:
   citation: BICOCCA, [s.d.]
   author: BICOCCA, Andrés
   title: 'Bonsai yamadori: una nueva perspectiva'
-  publisher: Olea Bonsai
+  publisher: Bubok Publishing
   language: es
 
 brown-pruning:
-  citation: BROWN, [s.d.]
+  citation: BROWN, 2009
   author: BROWN, George E.
   title: The pruning of trees, shrubs and conifers
   edition: 2. ed.
   publisher: Timber Press
+  year: 2009
   language: en
 
 busch:
-  citation: BUSCH, [s.d.]
+  citation: BUSCH, 2004
   author: BUSCH, Werner M.
   title: Indoor bonsai for beginners
+  publisher: Cassell
+  year: 2004
   language: en
 
 callaham-satsuki:
-  citation: CALLAHAM, [s.d.]
+  citation: CALLAHAM, 2006
   author: CALLAHAM, Robert Z.
   title: Satsuki azaleas for bonsai and azalea enthusiasts
+  publisher: Stone Lantern
+  year: 2006
   language: en
 
 callaham2012:
@@ -158,7 +170,7 @@ chaddad1999:
   language: pt
 
 chaddad-digital:
-  citation: CHADDAD JUNIOR, [s.d.]
+  citation: CHADDAD JUNIOR, [s.d.]a
   author: CHADDAD JUNIOR, João
   title: 'Bonsai: miniaturização de árvores'
   language: pt
@@ -172,16 +184,18 @@ coussins2001:
   language: en
 
 deardorff:
-  citation: DEARDORFF; WADSWORTH, [s.d.]
+  citation: DEARDORFF; WADSWORTH, 2009
   author: DEARDORFF, David; WADSWORTH, Kathryn
   title: What's wrong with my plant (and how do I fix it)
   publisher: Timber Press
+  year: 2009
   language: en
 
 degroot2015:
   citation: DEGROOT, 2015
   author: DEGROOT, David
   title: Principles of bonsai design
+  publisher: American Bonsai Society
   year: 2015
   language: en
 
@@ -200,10 +214,11 @@ guia-definitivo:
   language: pt
 
 gustafson:
-  citation: GUSTAFSON, [s.d.]
+  citation: GUSTAFSON, 1994
   author: GUSTAFSON, Herb L.
   title: The bonsai workshop
   publisher: Sterling
+  year: 1994
   language: en
 
 jeker:
@@ -214,10 +229,11 @@ jeker:
   language: en
 
 kimura-art:
-  citation: KIMURA, [s.d.]a
+  citation: KIMURA, 1992
   author: KIMURA, Masahiko
   title: The bonsai art of Kimura
   publisher: Stone Lantern
+  year: 1992
   language: en
   wikipedia:
     'KIMURA, Masahiko':
@@ -245,30 +261,39 @@ leal2012:
       pt: Osamu Hidaka
 
 lesniewicz:
-  citation: LESNIEWICZ, [s.d.]a
+  citation: LESNIEWICZ, 1997
   author: LESNIEWICZ, Paul
   title: 'Bonsai: the complete guide to art and technique'
+  place: London
   publisher: Cassell
+  year: 1997
   language: en
 
 lesniewicz-interieur:
-  citation: LESNIEWICZ, [s.d.]b
+  citation: LESNIEWICZ, [s.d.]
   author: LESNIEWICZ, Paul
   title: Bonsaï d'intérieur
+  edition: 5. éd.
+  place: Heidelberg
   publisher: Bonsai Centrum
   language: fr
 
 liang:
-  citation: LIANG, [s.d.]
+  citation: LIANG, 2014
   author: LIANG, Amy
   title: The living art of bonsai
+  place: New York
   publisher: Sterling
+  year: 2014
   language: en
 
 meislik:
-  citation: MEISLIK, [s.d.]
+  citation: MEISLIK, 2004
   author: MEISLIK, Jerry
   title: 'Ficus: the exotic bonsai'
+  place: Whitefish
+  publisher: Devonshire Gardens
+  year: 2004
   language: en
 
 miquel-olivos:
@@ -306,16 +331,18 @@ morales2013:
   language: en
 
 morris-bbg:
-  citation: MORRIS; SAPHIRE, [s.d.]
+  citation: MORRIS; SAPHIRE, 2011
   author: MORRIS, Pat Lucke; SAPHIRE, Sigrun Wolff (ed.)
   title: Growing bonsai indoors
   publisher: Brooklyn Botanic Garden
+  year: 2011
   language: en
 
 naka-satsuki1979:
   citation: NAKA; OTA; ROKKAKU, 1979
   author: NAKA, John Y.; OTA, Richard K.; ROKKAKU, Kenko
   title: Bonsai techniques for satsuki
+  publisher: Ota Bonsai Nursery
   year: 1979
   language: en
   wikipedia:
@@ -324,30 +351,37 @@ naka-satsuki1979:
       en: John Naka
 
 prescott:
-  citation: PRESCOTT, [s.d.]
+  citation: PRESCOTT, 2002
   author: PRESCOTT, David
   title: Manual do bonsai
+  place: Lisboa
   publisher: Estampa
+  year: 2002
   language: pt
 
 schoech-junipers:
-  citation: SCHOECH, [s.d.]a
+  citation: SCHOECH, 2007
   author: SCHOECH, Wayne (ed.)
   title: 'Junipers: growing & styling juniper bonsai'
+  place: Passumpsic
   publisher: Stone Lantern
+  year: 2007
   language: en
 
 schoech-pines:
-  citation: SCHOECH; PERSIANO, [s.d.]
+  citation: SCHOECH; PERSIANO, 2005
   author: SCHOECH, Wayne; PERSIANO, Michael (ed.)
   title: 'Pines: growing & styling Japanese black & white pines'
+  place: Passumpsic
   publisher: Stone Lantern
+  year: 2005
   language: en
 
 toogood2000:
   citation: TOOGOOD, 2000
   author: TOOGOOD, Alan
   title: Enciclopedia de la propagación de plantas
+  place: Barcelona
   publisher: Blume
   year: 2000
   language: es
@@ -362,10 +396,12 @@ usp-botanica2019:
   language: pt
 
 yamamoto:
-  citation: YAMAMOTO, [s.d.]
+  citation: YAMAMOTO, 2010
   author: YAMAMOTO, Junsun
-  title: 'The beauty of bonsai: a guide to displaying and viewing bonsai'
+  title: "The beauty of bonsai: a guide to displaying and viewing nature's exquisite sculpture"
+  place: Tokyo
   publisher: Kodansha
+  year: 2010
   language: en
 
 yoshimura:
@@ -382,6 +418,7 @@ zane2003:
   citation: ZANE, 2003
   author: ZANE, Thomas L.
   title: 'Intermediate bonsai: a course syllabus'
+  place: Daytona Beach
   publisher: Backyard Bonsai
   year: 2003
   language: en
@@ -460,7 +497,7 @@ brenner-solo:
   language: pt
 
 chaddad-ph:
-  citation: CHADDAD JUNIOR, [s.d.]
+  citation: CHADDAD JUNIOR, [s.d.]b
   author: CHADDAD JUNIOR, João
   title: pH do solo
   language: pt
