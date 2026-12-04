@@ -29,11 +29,14 @@ const duration = (minutes: number) => {
   const m = minutes % 60;
   return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
 };
-const items = lessons.map(({ lesson, slug, minutes }) => {
+// A seção "Antes de começar" também aponta para lições seguintes ("a rega vem logo depois"): como
+// pré-requisito no índice, só contam as que vêm antes na trilha (`lessons` já está na ordem da trilha).
+const position = new Map(lessons.map((l, i) => [l.lesson.data.key, i]));
+const items = lessons.map(({ lesson, slug, minutes }, i) => {
   const thumb = firstImage(lesson.body, images);
   const before = prerequisiteLinks(lesson.body)
     .map((href) => byUrl.get(href))
-    .filter((l) => l !== undefined && l.lesson.data.key !== lesson.data.key)
+    .filter((l) => l !== undefined && position.get(l.lesson.data.key)! < i)
     .map((l) => l!.lesson.data.title);
   return { lesson, slug, minutes, thumb, before };
 });
