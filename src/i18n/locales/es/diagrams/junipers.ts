@@ -13,9 +13,9 @@ export default {
     title: 'Limpieza de una rama de enebro',
     desc: 'Rama de enebro vista de lado. Están marcados para salir un brote que baja, un brote que sube recto y un mechón de follaje pegado a la madera gruesa junto al tronco; la punta termina en dos brotes laterales.',
     legend: [
-      'Brote que nace hacia abajo: quítelo',
-      'Brote que sube recto: quítelo, o alámbrelo hacia el lado si lo necesita',
-      'Follaje pegado a la madera gruesa, junto al tronco: quítelo',
+      'Brote que nace hacia abajo: quítalo',
+      'Brote que sube recto: quítalo, o alámbralo hacia el lado si lo necesitas',
+      'Follaje pegado a la madera gruesa, junto al tronco: quítalo',
       'Punta en V: dos brotes laterales que abren la almohadilla',
     ],
   },
