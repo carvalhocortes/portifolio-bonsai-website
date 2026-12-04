@@ -30,7 +30,7 @@ export const sourceSchema = z.strictObject({
 export type Source = z.infer<typeof sourceSchema>;
 
 /** Uma obra por chave (a usada em <Ref source="...">). */
-export const sourcesSchema = z.record(z.string().regex(/^[a-z0-9-]+$/), sourceSchema);
+const sourcesSchema = z.record(z.string().regex(/^[a-z0-9-]+$/), sourceSchema);
 
 /** Link da Wikipédia no idioma da página; sem artigo nesse idioma, usa inglês, português ou espanhol. */
 export function wikipediaUrl(links: WikipediaLinks | undefined, locale: 'pt' | 'en' | 'es') {

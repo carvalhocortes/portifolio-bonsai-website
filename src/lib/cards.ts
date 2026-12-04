@@ -175,11 +175,6 @@ export function ogCard(opts: { eyebrow?: string; title: string; description?: st
   return toPng(tree, 1200, 630);
 }
 
-export interface Slide {
-  title: string;
-  text?: string;
-}
-
 /** Um slide de carrossel do Instagram (1080×1350). */
 export function socialSlide(opts: {
   kind: 'cover' | 'content' | 'end';

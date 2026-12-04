@@ -20,7 +20,7 @@ export const pageSlugs = Object.fromEntries(
 ) as Record<Page, Record<Locale, string>>;
 
 /** Páginas fixas cujo título e descrição vêm da coleção `pages` (key = nome da página). */
-export const textPages = [
+const textPages = [
   'about',
   'zones',
   'problems',
@@ -32,7 +32,7 @@ export const textPages = [
   'kusamono',
   'kokedama',
 ] as const satisfies readonly Page[];
-export type TextPage = (typeof textPages)[number];
+type TextPage = (typeof textPages)[number];
 
 export function isTextPage(page: Page): page is TextPage {
   return (textPages as readonly Page[]).includes(page);
@@ -65,7 +65,7 @@ export const pageMessages: Record<
 };
 
 /** Prefixo do idioma: o português fica na raiz. */
-export function localePrefix(locale: Locale): string {
+function localePrefix(locale: Locale): string {
   return locale === defaultLocale ? '' : locale;
 }
 

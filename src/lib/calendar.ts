@@ -8,7 +8,7 @@ export const seasons = ['spring', 'summer', 'autumn', 'winter'] as const;
 export type Season = (typeof seasons)[number];
 
 /** Uma tarefa; o texto fica em src/i18n/locales/<idioma>/calendar.ts, na chave `id`. */
-export const calendarTaskSchema = z.strictObject({
+const calendarTaskSchema = z.strictObject({
   id: text,
   source: text.optional(),
   page: pageRef.optional(),
@@ -25,7 +25,7 @@ const seasonsSchema = z.strictObject({
 } satisfies Record<Season, unknown>);
 
 /** Toda zona, com as quatro estações. */
-export const calendarSchema = z.strictObject(
+const calendarSchema = z.strictObject(
   Object.fromEntries(zones.map((zone) => [zone, seasonsSchema])) as Record<
     Zone,
     typeof seasonsSchema

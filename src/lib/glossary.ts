@@ -4,7 +4,7 @@ import { locales, type Locale } from '../i18n';
 import type { GlossaryKey } from '../i18n/types';
 
 /** Fatos de cada termo; o texto (termo e definição) fica em src/i18n/locales/<idioma>/glossary.ts. */
-export const glossarySchema = z
+const glossarySchema = z
   .record(
     z.string(),
     z.strictObject({

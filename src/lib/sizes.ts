@@ -16,7 +16,7 @@ export const sizeKeys = [
 export type SizeKey = (typeof sizeKeys)[number];
 
 /** Fatos de cada classe; os textos ficam em src/i18n/locales/<idioma>/sizes.ts. */
-export const sizeEntrySchema = z.strictObject({
+const sizeEntrySchema = z.strictObject({
   japanese: text,
   /** Nome do arquivo em src/assets/generated/, sem extensão. */
   image: z
@@ -28,7 +28,7 @@ export const sizeEntrySchema = z.strictObject({
 export type SizeEntry = z.infer<typeof sizeEntrySchema>;
 
 /** Uma classe por chave de `sizeKeys`, nem mais nem menos. */
-export const sizesSchema = z.strictObject(
+const sizesSchema = z.strictObject(
   Object.fromEntries(sizeKeys.map((k) => [k, sizeEntrySchema])) as Record<
     SizeKey,
     typeof sizeEntrySchema

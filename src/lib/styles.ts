@@ -24,14 +24,14 @@ export type StyleKey = (typeof styleKeys)[number];
 export type { SourceRef } from './data';
 
 /** Fatos de cada estilo; nome e descrição ficam em src/i18n/locales/<idioma>/styles.ts. */
-export const styleEntrySchema = z.strictObject({
+const styleEntrySchema = z.strictObject({
   japanese: text,
   refs: z.array(sourceRefSchema).optional(),
 });
 export type StyleEntry = z.infer<typeof styleEntrySchema>;
 
 /** Um estilo por chave de `styleKeys`, nem mais nem menos. */
-export const stylesSchema = z.strictObject(
+const stylesSchema = z.strictObject(
   Object.fromEntries(styleKeys.map((k) => [k, styleEntrySchema])) as Record<
     StyleKey,
     typeof styleEntrySchema
