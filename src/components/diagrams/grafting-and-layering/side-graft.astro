@@ -1,0 +1,51 @@
+---
+/**
+ * Enxerto lateral em três quadros: o corte inclinado no tronco que forma uma lasca presa embaixo;
+ * o cavaleiro com corte em "V" assimétrico; o cavaleiro encaixado com a face longa contra o tronco
+ * e a face curta contra a lasca, amarrado com fita.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const callouts = [
+  { n: 1, x: 196, y: 110, to: [152, 160] },
+  { n: 2, x: 196, y: 230, to: [158, 206] },
+  { n: 3, x: 262, y: 250, to: [314, 250] },
+  { n: 4, x: 380, y: 300, to: [328, 286] },
+  { n: 5, x: 610, y: 200, to: [562, 180] },
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- 1: corte e lasca -->
+  <path class="wood" d="M80 40H160V140L138 200L160 210V360H80Z" />
+  <path class="soil" d="M160 140L166 146L162 210L138 200Z" />
+  <path class="accent" d="M160 140L138 200" stroke-width="2.5" />
+  <!-- 2: cavaleiro -->
+  <path class="wood" d="M310 70V180L324 300L330 262V70Z" />
+  <path class="accent" d="M310 180L324 300M330 262L324 300" stroke-width="2.5" />
+  <ellipse class="foliage" cx="300" cy="66" rx="24" ry="9" transform="rotate(20 300 66)" />
+  <ellipse class="foliage" cx="342" cy="58" rx="24" ry="9" transform="rotate(-20 342 58)" />
+  <!-- 3: encaixado e amarrado -->
+  <path class="wood" d="M460 40H540V140L518 200L540 210V360H460Z" />
+  <path class="wood" d="M586 40L528 198L550 170L600 46Z" />
+  <path class="soil" d="M540 140L552 150L544 212L538 196Z" />
+  <ellipse class="foliage" cx="596" cy="34" rx="24" ry="9" transform="rotate(-30 596 34)" />
+  <path
+    class="accent"
+    d="M454 152L560 140M454 172L560 160M454 192L560 180M454 212L560 200"
+    stroke-width="3"
+  />
+  {callouts.map((c) => (
+    <>
+      <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />
+      <g class="callout">
+        <circle cx={c.x} cy={c.y} r="16" />
+        <text x={c.x} y={c.y}>
+          {c.n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>

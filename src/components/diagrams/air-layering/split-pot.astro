@@ -1,0 +1,50 @@
+---
+/**
+ * Alporque com vaso cortado ao meio, em corte: o vaso envolve o anel, cheio de esfagno, preso ao
+ * tronco, com furos no fundo; o anel fica na metade de baixo, para as raízes subirem pelo esfagno.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const callouts = [
+  { n: 1, x: 140, y: 210, to: [214, 210] },
+  { n: 2, x: 520, y: 180, to: [400, 190] },
+  { n: 3, x: 520, y: 262, to: [346, 262] },
+  { n: 4, x: 230, y: 350, to: [262, 304] },
+  { n: 5, x: 150, y: 100, to: [250, 116] },
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- tronco: parte de cima, anel (y 222–296) e parte de baixo -->
+  <path class="wood" d="M295 20V224L302 218L309 227L316 219L323 228L331 219L338 226L345 221V20Z" />
+  <path d="M300 224V296M340 224V296" />
+  <path class="wood" d="M295 296H345V392H295Z" />
+  <!-- esfagno dos dois lados -->
+  <path class="soil" d="M210 152L228 298H295V152Z" stroke="none" />
+  <path class="soil" d="M345 152V298H412L430 152Z" stroke="none" />
+  <path
+    class="muted"
+    d="M226 178q10 -6 20 0t20 0M236 212q10 -6 20 0t20 0M240 250q10 -6 20 0t20 0M356 178q10 -6 20 0t20 0M362 212q10 -6 20 0t20 0M360 250q10 -6 20 0t20 0"
+  />
+  <!-- paredes do vaso, fundo com furos -->
+  <path d="M204 142L226 302H256M270 302H295M345 302H370M384 302H414L436 142" stroke-width="3" />
+  <!-- amarração em volta do vaso -->
+  <path class="accent" d="M206 172H434M212 250H428" />
+  <!-- cordões do vaso ao tronco -->
+  <path class="accent" d="M206 142L295 104M434 142L345 104" />
+  <!-- raízes novas na borda de cima do anel -->
+  <path d="M296 228C280 234 268 240 256 252M298 232C290 246 286 258 284 272M344 228C360 234 372 240 384 252M342 232C350 246 354 258 356 272" />
+  {callouts.map((c) => (
+    <>
+      <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />
+      <g class="callout">
+        <circle cx={c.x} cy={c.y} r="16" />
+        <text x={c.x} y={c.y}>
+          {c.n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>

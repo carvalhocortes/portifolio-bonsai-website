@@ -1,0 +1,56 @@
+---
+/**
+ * Estaca no vaso, em corte: corte logo abaixo de um nó, um terço à metade enterrada, inclinada,
+ * folhas só na parte de fora. Os números remetem à legenda (locales/<idioma>/diagrams/propagation.ts).
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+// Estaca reta da base (270,340) ao ápice (400,90); cruza a superfície do substrato em y=225.
+const callouts = [
+  { n: 1, x: 205, y: 318, to: [270, 328] },
+  { n: 2, x: 215, y: 255, to: [262, 268] },
+  { n: 3, x: 280, y: 130, to: [338, 168] },
+  { n: 4, x: 470, y: 150, to: [412, 172] },
+  { n: 5, x: 465, y: 320, to: [420, 300] },
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- vaso em corte e substrato -->
+  <path class="soil" d="M134 225H506L490 370H150Z" stroke="none" />
+  <path d="M128 190L150 370H490L512 190" stroke-width="3" />
+  <path d="M134 225H506" class="muted" />
+  <!-- estaca -->
+  <path d="M270 340L400 90" stroke-width="7" />
+  <path d="M262 344L279 337" stroke-width="2.5" />
+  <!-- nós (gemas) -->
+  <circle cx="278" cy="324" r="5" class="wood" />
+  <circle cx="309" cy="265" r="5" class="wood" />
+  <circle cx="348" cy="190" r="5" class="wood" />
+  <circle cx="380" cy="128" r="5" class="wood" />
+  <!-- cicatrizes das folhas tiradas -->
+  <path class="muted" d="M314 268l10 4M273 326l-9 -2" />
+  <!-- folhas da parte de fora -->
+  <ellipse class="foliage" cx="384" cy="182" rx="32" ry="11" transform="rotate(-18 384 182)" />
+  <ellipse class="foliage" cx="348" cy="114" rx="30" ry="10" transform="rotate(22 348 114)" />
+  <ellipse class="foliage" cx="414" cy="118" rx="30" ry="10" transform="rotate(-28 414 118)" />
+  <!-- parte enterrada: colchete paralelo à estaca -->
+  <path class="guide" d="M244 327L303 213" />
+  <path class="accent" d="M238 324l12 6M297 210l12 6" />
+  <!-- inclinação: vertical e arco -->
+  <path class="guide" d="M330 225V100" />
+  <path class="accent" d="M330 165A60 60 0 0 1 357.7 171.8" />
+  {callouts.map((c) => (
+    <>
+      <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />
+      <g class="callout">
+        <circle cx={c.x} cy={c.y} r="16" />
+        <text x={c.x} y={c.y}>
+          {c.n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>

@@ -1,0 +1,49 @@
+---
+/**
+ * Enxerto por perfuração: de lado, um broto longo da própria árvore entra num furo na base do vazio
+ * e sai do outro lado na posição do galho novo; em corte, o túnel raso atravessando o tronco, com
+ * cunhas e vedação nas duas bocas.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const callouts = [
+  { n: 1, x: 40, y: 140, to: [70, 168] },
+  { n: 2, x: 610, y: 320, to: [530, 252] },
+  { n: 3, x: 300, y: 140, to: [240, 190] },
+  { n: 4, x: 380, y: 330, to: [414, 258] },
+  { n: 5, x: 60, y: 290, to: [108, 238] },
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- de lado: tronco, galho doador e broto -->
+  <path class="wood" d="M120 20H200V380H120Z" />
+  <path d="M120 96L58 84" stroke-width="6" />
+  <path d="M60 86C44 120 52 190 82 220C96 232 108 234 120 232" stroke-width="3.5" />
+  <path class="guide" d="M120 232L200 212" />
+  <path d="M200 212C230 204 256 190 284 164" stroke-width="3.5" />
+  <ellipse class="foliage" cx="296" cy="152" rx="28" ry="11" transform="rotate(-40 296 152)" />
+  <circle class="accent" cx="120" cy="232" r="7" />
+  <circle class="accent" cx="200" cy="212" r="7" />
+  <path class="guide" d="M104 222L112 244" />
+  <!-- em corte: túnel raso -->
+  <circle class="wood" cx="490" cy="200" r="90" />
+  <circle class="accent" cx="490" cy="200" r="82" />
+  <path d="M360 238H620M360 252H620" stroke-width="2.5" />
+  <path class="wood" d="M406 252L424 252L424 258L406 258Z" />
+  <path class="wood" d="M556 252L574 252L574 258L556 258Z" />
+  <path class="accent" d="M408 230q-8 15 0 30M572 230q8 15 0 30" stroke-width="4" />
+  {callouts.map((c) => (
+    <>
+      <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />
+      <g class="callout">
+        <circle cx={c.x} cy={c.y} r="16" />
+        <text x={c.x} y={c.y}>
+          {c.n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>
