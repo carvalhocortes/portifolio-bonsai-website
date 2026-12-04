@@ -5,11 +5,18 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { ogCard } from '../../lib/cards';
 import { localeCodes, messages, type Locale, type MessageKey } from '../../i18n';
-import { pageSlugs, pageUrl, lessonUrl, speciesUrl, type Page } from '../../i18n/routes';
-import { getLessons, getSpecies, getContentPage } from '../../lib/content';
-// projetos
+import {
+  isTextPage,
+  lessonUrl,
+  pageMessages,
+  pageSlugs,
+  pageUrl,
+  projectUrl,
+  speciesUrl,
+  type Page,
+} from '../../i18n/routes';
+import { getContentPage, getLessons, getSpecies } from '../../lib/content';
 import { getProjects } from '../../lib/projects';
-import { projectUrl } from '../../i18n/routes';
 
 type Card = {
   eyebrow?: string;
@@ -22,34 +29,14 @@ const keyOf = (url: string) => url.replace(/^\/|\/$/g, '') || 'index';
 
 export const getStaticPaths = (async () => {
   const paths: { params: { path: string }; props: Card }[] = [];
-  const textPages: Page[] = ['about', 'zones', 'problems', 'display', 'faq'];
-  textPages.push('arts', 'suiseki', 'kusamono', 'kokedama'); // artes
-  const titleKeys: Partial<Record<Page, MessageKey>> = {
-    path: 'path.title',
-    references: 'references.title',
-    species: 'species.title',
-    glossary: 'glossary.title',
-    styles: 'styles.title',
-    sizes: 'sizes.title',
-    calendar: 'calendar.title',
-    search: 'search.title',
-    start: 'start.title',
-    // locais
-    places: 'places.title',
-    // identificador
-    identify: 'identify.title',
-    // projetos
-    projects: 'projects.title',
-  };
   for (const locale of localeCodes) {
     const t = (k: MessageKey) => messages[locale as Locale][k];
     for (const page of Object.keys(pageSlugs) as Page[]) {
       let card: Card;
-      if (page === 'home') card = { title: t('home.title'), description: t('site.tagline') };
-      else if (textPages.includes(page)) {
+      if (isTextPage(page)) {
         const { page: p } = await getContentPage(page, locale);
         card = { title: p.data.title, description: p.data.description };
-      } else card = { title: t(titleKeys[page]!), description: t('site.tagline') };
+      } else card = { title: t(pageMessages[page].title), description: t('site.tagline') };
       paths.push({ params: { path: keyOf(pageUrl(locale, page)) }, props: card });
     }
     for (const { lesson, slug } of await getLessons(locale)) {

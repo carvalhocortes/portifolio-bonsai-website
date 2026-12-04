@@ -26,9 +26,17 @@ import IdentifyView from '../views/IdentifyView.astro';
 import ProjectsIndexView from '../views/ProjectsIndexView.astro';
 import ProjectView from '../views/ProjectView.astro';
 import { getProjects, type Project } from '../lib/projects';
-import { projectUrl } from '../i18n/routes';
-import { localeCodes, useTranslations, type Locale, type MessageKey } from '../i18n';
-import { pageSlugs, pageUrl, lessonUrl, speciesUrl, type Page } from '../i18n/routes';
+import { localeCodes, useTranslations, type Locale } from '../i18n';
+import {
+  isTextPage,
+  lessonUrl,
+  pageMessages,
+  pageSlugs,
+  pageUrl,
+  projectUrl,
+  speciesUrl,
+  type Page,
+} from '../i18n/routes';
 import {
   getLessons,
   getSpecies,
@@ -132,28 +140,6 @@ const route = Astro.props as Route;
 const { locale, alternates } = route;
 const t = useTranslations(locale);
 
-/** Páginas fixas cujo texto vem da coleção `pages` (key = nome da página). */
-const textPages: Page[] = ['about', 'zones', 'problems', 'display', 'faq'];
-textPages.push('arts', 'suiseki', 'kusamono', 'kokedama'); // artes
-/** Páginas fixas cujo título vem dos textos de interface. */
-const titleKeys: Partial<Record<Page, MessageKey>> = {
-  path: 'path.title',
-  references: 'references.title',
-  species: 'species.title',
-  glossary: 'glossary.title',
-  styles: 'styles.title',
-  sizes: 'sizes.title',
-  calendar: 'calendar.title',
-  search: 'search.title',
-  start: 'start.title',
-  // locais
-  places: 'places.title',
-  // identificador
-  identify: 'identify.title',
-  // projetos
-  projects: 'projects.title',
-};
-
 let title: string | undefined;
 let description: string | undefined;
 let textPage: Awaited<ReturnType<typeof getContentPage>> | undefined;
@@ -168,12 +154,13 @@ if (route.kind === 'lesson') {
   // projetos
   title = route.project.data.title;
   description = route.project.data.description;
-} else if (textPages.includes(route.page)) {
+} else if (isTextPage(route.page)) {
   textPage = await getContentPage(route.page, locale);
   title = textPage.page.data.title;
   description = textPage.page.data.description;
-} else if (titleKeys[route.page]) {
-  title = t(titleKeys[route.page]!);
+} else if (route.page !== 'home') {
+  // A página inicial fica com o título do site (nome · lema), sem prefixo.
+  title = t(pageMessages[route.page].title);
 }
 
 const page = route.kind === 'page' ? route.page : undefined;

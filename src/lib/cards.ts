@@ -9,13 +9,21 @@ import { join } from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 
+/**
+ * Mesmos valores dos tokens do tema claro em src/styles/global.css (o cartão é sempre claro).
+ * O CSS não é importado aqui porque este módulo roda também em Node puro (`npm run social`).
+ */
 const colors = {
-  paper: '#F6F2EA',
-  ink: '#1F2A1C',
-  muted: '#4C5647',
-  moss: '#4F6B3A',
-  terracotta: '#B8613A',
-  line: '#D9D1C1',
+  /** --bg */
+  paper: '#f7f8f5',
+  /** --text */
+  ink: '#17201a',
+  /** --text-muted */
+  muted: '#4d5a50',
+  /** --moss (única cor de destaque do site) */
+  moss: '#3f6b3a',
+  /** --line */
+  line: '#dde3da',
 };
 
 const fontFile = (pkg: string, file: string) =>
@@ -135,7 +143,7 @@ export function ogCard(opts: { eyebrow?: string; title: string; description?: st
       right: 0,
       bottom: 0,
       height: 14,
-      background: colors.terracotta,
+      background: colors.moss,
     }),
     brand(64),
     h(

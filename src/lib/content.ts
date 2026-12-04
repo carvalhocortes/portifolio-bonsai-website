@@ -14,7 +14,7 @@ export function splitId(id: string): { locale: Locale; slug: string } {
 export type Lesson = CollectionEntry<'lessons'>;
 export type ContentPage = CollectionEntry<'pages'>;
 export type Species = CollectionEntry<'species'>;
-type Localized = 'lessons' | 'pages' | 'species';
+type Localized = 'lessons' | 'pages' | 'species' | 'projects';
 
 /**
  * Itens de uma coleção num idioma, agrupados pela `key`. Os testes exigem todas as

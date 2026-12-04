@@ -44,5 +44,5 @@ uma precisava de um lugar para os dados e de uma regra de tradução, sem quebra
 ## Consequências
 
 - ✅ Cada página nova tem teste próprio (`identify`, `inspiration`, `places` e paridade dos projetos).
-- ⚠️ Toda página fixa nova precisa entrar também em `titleKeys` de `src/pages/og/[...path].png.ts`, senão o build quebra.
+- ⚠️ Toda página fixa nova precisa entrar em `textPages` ou em `pageMessages` (`src/i18n/routes.ts`, tabela única usada pela rota e pelas imagens de compartilhamento), senão a checagem de tipos quebra.
 - ⚠️ O gerador de carrossel (`scripts/social.ts`) ainda não lê `projects` nem `pages`.

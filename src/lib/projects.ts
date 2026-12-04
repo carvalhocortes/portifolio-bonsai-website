@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
-import { defaultLocale, type Locale } from '../i18n';
-import { splitId } from './content';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n';
+import { getLocalized } from './content';
 
 /**
  * Diários de projeto (projetos-modelo). Ficam numa coleção própria, `projects`, ligada por `key`
@@ -11,21 +11,11 @@ import { splitId } from './content';
 export type Project = CollectionEntry<'projects'>;
 export type Stage = Project['data']['stages'][number];
 
-/** Projetos de um idioma, agrupados pela `key`, com o português como reserva. */
+/** Projetos de um idioma, agrupados pela `key`, com o português como reserva, por título. */
 export async function getProjects(locale: Locale) {
-  const all = await getCollection('projects');
-  const byKey = new Map<string, Partial<Record<Locale, Project>>>();
-  for (const entry of all) {
-    const { locale: l } = splitId(entry.id);
-    byKey.set(entry.data.key, { ...byKey.get(entry.data.key), [l]: entry });
-  }
-  return [...byKey.values()]
-    .map((versions) => {
-      const own = versions[locale];
-      const project = own ?? versions[defaultLocale];
-      if (!project) throw new Error('Projeto sem versão em português.');
-      return { project, slug: splitId(project.id).slug, isFallback: !own, versions };
-    })
+  const items = await getLocalized('projects', locale);
+  return items
+    .map(({ entry, ...rest }) => ({ project: entry, ...rest }))
     .sort((a, b) => a.project.data.title.localeCompare(b.project.data.title, locale));
 }
 
