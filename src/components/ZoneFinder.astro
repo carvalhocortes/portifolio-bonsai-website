@@ -10,11 +10,15 @@ import { localeFromUrl } from '../config';
 import { useTranslations, type MessageKey } from '../i18n';
 import { pageUrl } from '../i18n/routes';
 import { zones } from '../lib/taxonomy';
-import { zoneColors } from '../lib/zoneGrid';
+import { noDataColor, zoneColors } from '../lib/zoneGrid';
+import { otherClimates } from '../lib/zoneRules';
 
 const locale = localeFromUrl(Astro.url);
 const t = useTranslations(locale);
-const names = Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKey)]));
+const names = Object.fromEntries([
+  ...zones.map((z) => [z, t(`zone.${z}` as MessageKey)]),
+  ...otherClimates.map((c) => [c, t(`climate.${c}` as MessageKey)]),
+]);
 ---
 
 <section class="zone-finder" data-zone-finder data-names={JSON.stringify(names)}>
@@ -37,6 +41,10 @@ const names = Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKe
         {names[z]}
       </li>
     ))}
+    <li>
+      <span class="swatch" style={`background:${noDataColor}`} />
+      {t('zoneFinder.noDataLegend')}
+    </li>
   </ul>
 
   <div class="panel" aria-live="polite">
@@ -46,6 +54,7 @@ const names = Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKe
       hidden
       data-outside={t('zoneFinder.outside')}
       data-denied={t('zoneFinder.locateError')}
+      data-no-data={t('zoneFinder.noData')}
     ></p>
 
     <div data-result hidden>
@@ -72,6 +81,10 @@ const names = Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKe
         ></button>
       </div>
     </div>
+
+    <p data-north hidden>
+      {t('zoneFinder.north')}
+    </p>
 
     <p class="saved" data-saved hidden data-template={t('zoneFinder.saved')}>
       <span data-saved-text></span>
@@ -100,14 +113,23 @@ const names = Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKe
   import L from 'leaflet';
   import gridFile from '../data/zone-grid.json';
   import { zones, type Zone } from '../lib/taxonomy';
-  import { decodeGrid, gridBounds, unpackCell, zoneAt, zoneColors } from '../lib/zoneGrid';
+  import { isZone, type Climate } from '../lib/zoneRules';
+  import {
+    colorOf,
+    covers,
+    decodeGrid,
+    gridBounds,
+    unpackCell,
+    zoneAt,
+    type ZoneGrid,
+  } from '../lib/zoneGrid';
 
   const KEY = 'nebari:zone';
   const root = document.querySelector<HTMLElement>('[data-zone-finder]');
 
   if (root) {
     const find = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
-    const names: Record<Zone, string> = JSON.parse(root.dataset.names!);
+    const names: Record<Climate, string> = JSON.parse(root.dataset.names!);
     const hint = find('hint');
     const message = find('message');
     const result = find('result');
@@ -116,24 +138,29 @@ const names = Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKe
     const border = find('border');
     const confirm = find<HTMLButtonElement>('confirm');
     const useAlt = find<HTMLButtonElement>('use-alt');
+    const north = find('north');
     const saved = find('saved');
     const savedText = find('saved-text');
     const manual = find<HTMLSelectElement>('manual');
     const locate = find<HTMLButtonElement>('locate');
     const overlayToggle = find<HTMLInputElement>('overlay');
 
+    // Brasil e vizinhança: grade fina, já na página. O resto do mundo chega sob demanda.
     const grid = decodeGrid(gridFile);
     const bounds = L.latLngBounds(gridBounds(grid));
-    const fill = (el: HTMLElement, zone: Zone) =>
-      el.dataset.template!.replace('{zone}', names[zone]);
+    const fill = (template: string, climate: Climate) => template.replace('{zone}', names[climate]);
 
     // O zoom para em 12: basta para achar a cidade e o bairro, sem chegar ao nível da rua.
     const map = L.map(find('map'), {
       center: [-14.5, -52],
       zoom: 4,
-      minZoom: 3,
+      minZoom: 2,
       maxZoom: 12,
-      maxBounds: bounds.pad(0.25),
+      maxBounds: [
+        [-75, -240],
+        [85, 240],
+      ],
+      worldCopyJump: true,
       scrollWheelZoom: false,
     });
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
@@ -146,51 +173,81 @@ const names = Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKe
     map.on('click', () => map.scrollWheelZoom.enable());
     map.getContainer().addEventListener('mouseleave', () => map.scrollWheelZoom.disable());
 
-    /** As zonas pintadas por cima do mapa, já na projeção de Mercator que o Leaflet usa. */
-    function paintZones() {
+    /**
+     * As zonas de uma grade pintadas por cima do mapa, já na projeção de Mercator que o Leaflet
+     * usa. `width` limita a largura da imagem; `skip` deixa transparente o que outra grade cobre.
+     */
+    function paint(source: ZoneGrid, width: number, skip?: ZoneGrid) {
       const mercator = (lat: number) => Math.asinh(Math.tan((lat * Math.PI) / 180));
-      const top = mercator(grid.north);
-      const bottom = mercator(grid.north - grid.rows * grid.step);
-      const width = grid.cols;
-      const height = Math.round(
-        (width * (top - bottom)) / ((grid.cols * grid.step * Math.PI) / 180),
-      );
+      const top = mercator(source.north);
+      const bottom = mercator(source.north - source.rows * source.step);
+      const span = source.cols * source.step;
+      const height = Math.round((width * (top - bottom)) / ((span * Math.PI) / 180));
       const canvas = document.createElement('canvas');
       canvas.width = width;
       canvas.height = height;
       const context = canvas.getContext('2d')!;
       const image = context.createImageData(width, height);
-      const rgb = Object.fromEntries(
-        zones.map((z) => [z, [1, 3, 5].map((i) => parseInt(zoneColors[z].slice(i, i + 2), 16))]),
-      );
+      const rgb = new Map<Climate, number[]>();
+      const colour = (climate: Climate) => {
+        if (!rgb.has(climate))
+          rgb.set(
+            climate,
+            [1, 3, 5].map((i) => parseInt(colorOf(climate).slice(i, i + 2), 16)),
+          );
+        return rgb.get(climate)!;
+      };
       for (let y = 0; y < height; y++) {
         const lat =
           (Math.atan(Math.sinh(top - ((y + 0.5) / height) * (top - bottom))) * 180) / Math.PI;
-        const row = Math.min(grid.rows - 1, Math.floor((grid.north - lat) / grid.step));
+        const row = Math.min(source.rows - 1, Math.floor((source.north - lat) / source.step));
         for (let x = 0; x < width; x++) {
-          const zone = unpackCell(grid.cells[row * grid.cols + x])?.zone;
-          if (!zone) continue;
-          image.data.set([...rgb[zone], 255], (y * width + x) * 4);
+          const col = Math.floor(((x + 0.5) / width) * source.cols);
+          const climate = unpackCell(source.cells[row * source.cols + col])?.zone;
+          if (!climate) continue;
+          if (skip && covers(skip, lat, source.west + (col + 0.5) * source.step)) continue;
+          image.data.set([...colour(climate), 255], (y * width + x) * 4);
         }
       }
       context.putImageData(image, 0, 0);
-      return L.imageOverlay(canvas.toDataURL(), bounds, { opacity: 0.45, interactive: false });
+      return L.imageOverlay(canvas.toDataURL(), gridBounds(source), {
+        opacity: 0.45,
+        interactive: false,
+      });
     }
-    const overlay = paintZones().addTo(map);
-    overlayToggle.addEventListener('change', () =>
-      overlayToggle.checked ? overlay.addTo(map) : overlay.remove(),
-    );
+
+    const overlays = [paint(grid, grid.cols)];
+    const showOverlays = () =>
+      overlays.forEach((layer) => (overlayToggle.checked ? layer.addTo(map) : layer.remove()));
+    overlayToggle.addEventListener('change', showOverlays);
+    showOverlays();
+
+    let world: Promise<ZoneGrid> | undefined;
+    /** A grade do mundo (300 KB) só é baixada quando alguém sai do Brasil no mapa. */
+    function loadWorld() {
+      world ??= import('../data/zone-grid-world.json').then((file) => {
+        const loaded = decodeGrid(file.default);
+        overlays.push(paint(loaded, loaded.cols / 2, grid));
+        showOverlays();
+        return loaded;
+      });
+      return world;
+    }
+    map.on('moveend', () => {
+      if (map.getZoom() < 4 || !bounds.contains(map.getCenter())) void loadWorld();
+    });
 
     function showSaved(zone: string | null) {
       const known = zones.find((z) => z === zone);
       saved.hidden = !known;
       manual.value = known ?? '';
-      if (known) savedText.textContent = fill(saved, known) + ' ';
+      if (known) savedText.textContent = fill(saved.dataset.template!, known) + ' ';
     }
 
     function save(zone: Zone) {
       localStorage.setItem(KEY, zone);
       result.hidden = true;
+      north.hidden = true;
       showSaved(zone);
     }
 
@@ -201,7 +258,9 @@ const names = Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKe
     }
 
     let marker: L.CircleMarker | undefined;
-    function pick(lat: number, lon: number) {
+    let latest = 0;
+    async function pick(lat: number, lon: number) {
+      const turn = ++latest;
       marker?.remove();
       marker = L.circleMarker([lat, lon], {
         radius: 8,
@@ -212,24 +271,33 @@ const names = Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKe
         interactive: false,
       }).addTo(map);
       hint.hidden = true;
-      const guess = zoneAt(grid, lat, lon);
+      const guess = covers(grid, lat, lon)
+        ? zoneAt(grid, lat, lon)
+        : zoneAt(await loadWorld(), lat, lon, 1);
+      if (turn !== latest) return;
+      // Acima do extremo norte do Brasil, os meses do site ficam com as estações trocadas.
+      north.hidden = !guess || lat < 6;
       if (!guess) return say(message.dataset.outside!);
+      const { zone, alt } = guess;
+      if (!isZone(zone)) return say(fill(message.dataset.noData!, zone));
       message.hidden = true;
       result.hidden = false;
-      zoneName.textContent = names[guess.zone];
-      details.href = `#${guess.zone}`;
-      confirm.textContent = fill(confirm, guess.zone);
-      confirm.onclick = () => save(guess.zone);
-      const alt = guess.alt;
+      zoneName.textContent = names[zone];
+      details.href = `#${zone}`;
+      confirm.textContent = fill(confirm.dataset.template!, zone);
+      confirm.onclick = () => save(zone);
       border.hidden = useAlt.hidden = !alt;
       if (alt) {
-        border.textContent = fill(border, alt);
-        useAlt.textContent = fill(useAlt, alt);
+        border.textContent = fill(border.dataset.template!, alt);
+        useAlt.textContent = fill(useAlt.dataset.template!, alt);
         useAlt.onclick = () => save(alt);
       }
     }
 
-    map.on('click', (event) => pick(event.latlng.lat, event.latlng.lng));
+    map.on('click', (event) => {
+      const point = event.latlng.wrap();
+      void pick(point.lat, point.lng);
+    });
 
     locate.addEventListener('click', () => {
       if (!navigator.geolocation) return say(message.dataset.denied!);
@@ -243,9 +311,8 @@ const names = Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKe
       navigator.geolocation.getCurrentPosition(
         ({ coords }) => {
           done();
-          if (bounds.contains([coords.latitude, coords.longitude]))
-            map.setView([coords.latitude, coords.longitude], 9);
-          pick(coords.latitude, coords.longitude);
+          map.setView([coords.latitude, coords.longitude], 9);
+          void pick(coords.latitude, coords.longitude);
         },
         () => {
           done();
@@ -269,6 +336,10 @@ const names = Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKe
 </script>
 
 <style>
+  /* .button define display e passaria por cima do atributo hidden. */
+  [hidden] {
+    display: none !important;
+  }
   .zone-finder {
     margin: 1.5rem 0 2.5rem;
   }

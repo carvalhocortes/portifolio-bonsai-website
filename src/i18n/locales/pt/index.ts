@@ -107,7 +107,15 @@ const pt = {
     'zoneFinder.saved': 'Zona salva: {zone}. O calendário e a lista de espécies já abrem nela.',
     'zoneFinder.manual': 'Ou escolha direto:',
     'zoneFinder.outside':
-      'Esse ponto fica fora da área que o mapa cobre (o Brasil e a vizinhança). Use as cinco perguntas abaixo.',
+      'Não há dados de clima para esse ponto (mar aberto ou região polar). Marque um lugar em terra firme.',
+    'climate.coldArid': 'Árido frio',
+    'climate.cold': 'Temperado frio, com inverno de neve',
+    'climate.polar': 'Polar ou de alta montanha',
+    'zoneFinder.noData':
+      'Pelo mapa, seu clima é: {zone}. O site ainda não tem dados para esse clima: as dicas, o calendário e a lista de espécies foram escritos para as cinco zonas descritas abaixo.',
+    'zoneFinder.noDataLegend': 'Climas sem dados no site',
+    'zoneFinder.north':
+      'Você está no hemisfério norte: as estações ficam invertidas em relação aos meses que o site usa.',
     'zoneFinder.locateError': 'Não foi possível obter sua localização. Marque o lugar no mapa.',
     'zoneFinder.privacy':
       'O cálculo é feito no seu navegador: sua localização não é enviada ao site. As imagens do mapa vêm do OpenStreetMap.',

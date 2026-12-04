@@ -106,7 +106,15 @@ const es: LocaleDefinition = {
       'Zona guardada: {zone}. El calendario y la lista de especies ya se abren en ella.',
     'zoneFinder.manual': 'O elige directamente:',
     'zoneFinder.outside':
-      'Ese punto queda fuera del área que cubre el mapa (Brasil y sus alrededores). Usa las cinco preguntas de abajo.',
+      'No hay datos de clima para ese punto (mar abierto o región polar). Marca un lugar en tierra firme.',
+    'climate.coldArid': 'Árido frío',
+    'climate.cold': 'Templado frío, con invierno de nieve',
+    'climate.polar': 'Polar o de alta montaña',
+    'zoneFinder.noData':
+      'Según el mapa, tu clima es: {zone}. El sitio todavía no tiene datos para ese clima: los consejos, el calendario y la lista de especies se escribieron para las cinco zonas descritas abajo.',
+    'zoneFinder.noDataLegend': 'Climas sin datos en el sitio',
+    'zoneFinder.north':
+      'Estás en el hemisferio norte: las estaciones quedan invertidas respecto a los meses que usa el sitio.',
     'zoneFinder.locateError': 'No fue posible obtener tu ubicación. Marca el lugar en el mapa.',
     'zoneFinder.privacy':
       'El cálculo se hace en tu navegador: tu ubicación no se envía al sitio. Las imágenes del mapa vienen de OpenStreetMap.',
