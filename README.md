@@ -47,7 +47,8 @@ hemisfério norte o aviso regional explica a inversão das estações.
 - **Identificador de árvore** a partir da folha e de sinais visíveis (flor, fruto, espinho, látex).
 - **Diários de projeto**: uma árvore acompanhada da matéria-prima à forma inicial, etapa por etapa.
 - **Zonas climáticas e calendário**: cinco zonas (equatorial, semiárido, litoral, tropical de altitude e
-  subtropical) que ajustam as recomendações e as épocas de cada trabalho.
+  subtropical) que ajustam as recomendações e as épocas de cada trabalho. Um mapa calcula a zona a partir do ponto
+  em que a pessoa mora, e ela só confirma.
 - **Consulta**: glossário, estilos, tamanhos, como expor, problemas comuns, artes relacionadas (suiseki, kusamono,
   kokedama), lugares para visitar e a bibliografia completa.
 - **Busca** em todo o site, imagem de compartilhamento gerada para cada página e carrossel para o Instagram a partir
@@ -75,6 +76,7 @@ O site abre em http://localhost:4321.
 | `npm run preview`                      | Serve o build de `dist/`                                               |
 | `npm run format`                       | Prettier (`format:check` só confere)                                   |
 | `npm run social -- <key> [pt\|en\|es]` | Gera o carrossel do Instagram (PNG 1080×1350) e a legenda em `social/` |
+| `npm run zones:grid`                   | Regera a grade de zonas climáticas a partir do mapa de Köppen          |
 
 > [!NOTE]
 > A busca não funciona no `npm run dev`, porque o índice só existe depois do build. Para testá-la, rode
@@ -94,6 +96,9 @@ servidor nem banco de dados: o build lê o conteúdo e entrega HTML pronto.
   fica na raiz e os outros em `/en/` e `/es/`, com os caminhos traduzidos (`/trilha/`, `/en/path/`).
 - **Busca sem serviço externo.** O [Pagefind](https://pagefind.app) roda depois do build e gera um índice estático
   por idioma.
+- **Mapa de zonas no navegador.** O mapa usa Leaflet com OpenStreetMap, e a zona sai de uma grade de Köppen em
+  JSON, calculada no próprio navegador. A zona confirmada fica guardada no navegador e ajusta o calendário, a
+  lista de espécies e o "Comece aqui".
 - **Imagens geradas no build.** Cada página ganha a própria imagem de compartilhamento (PNG 1200×630), desenhada
   com Satori e resvg. O mesmo par gera os carrosséis do Instagram.
 - **Testes de conteúdo.** O Vitest confere a paridade entre idiomas, as referências e os créditos, e o deploy só
@@ -108,15 +113,15 @@ terceiros, já que nada roda no servidor. O porquê de cada escolha, com as alte
 ```
 src/
   content/       lições, fichas de espécie, projetos e páginas em MDX, uma pasta por idioma
-  data/          fatos em YAML: obras, estilos, tamanhos, calendário, lugares, fotos
+  data/          fatos em YAML (obras, estilos, tamanhos, calendário, lugares, fotos) e a grade de zonas
   i18n/locales/  todo o texto traduzível que não é conteúdo, uma pasta por idioma
   components/    componentes Astro, inclusive os usados dentro do MDX
   views/         uma view por tipo de página (lição, espécie, glossário, calendário…)
   pages/         a rota única que gera todas as páginas e as imagens de compartilhamento
   lib/           leitura do conteúdo e dos dados, taxonomias, identificador
   assets/        logo, ilustrações, pranchas botânicas e fotos com crédito
-scripts/         carrossel do Instagram
-tests/           paridade de traduções, rotas, referências e créditos
+scripts/         carrossel do Instagram e grade de zonas climáticas
+tests/           paridade de traduções, rotas, referências, créditos e cálculo de zonas
 docs/            guia de escrita, decisões de arquitetura, marca e prompts de imagem
 ```
 
@@ -146,6 +151,7 @@ Componentes disponíveis em qualquer MDX, sem import:
 | `<Figure src={img} alt="…" credit="…" source="…" page="…" />` | Imagem; o crédito só é obrigatório para imagens de obras (`source`)   |
 | `<ZoneNote zones={['subtropical']}>…</ZoneNote>`              | Trecho que vale só para algumas zonas climáticas                      |
 | `<RegionalNotice />`                                          | O aviso "pensado para o Brasil"                                       |
+| `<ZoneFinder />`                                              | Mapa para marcar onde você mora e confirmar a zona climática          |
 | `<BonsaiAnatomy />` e `<DisplayDiagram kind="tokonoma" />`    | Anatomia do bonsai e esquemas de exposição, com rótulos traduzidos    |
 
 As obras ficam em [`src/data/sources.yaml`](src/data/sources.yaml). Cada componente documenta as próprias props no
