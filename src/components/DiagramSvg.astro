@@ -1,0 +1,124 @@
+---
+/**
+ * O <svg> de um diagrama de lição. Todo desenho em src/components/diagrams/<lição>/<nome>.astro
+ * começa assim:
+ *
+ *   ---
+ *   import DiagramSvg from '../../DiagramSvg.astro';
+ *   import type { DiagramDrawingProps } from '../../../lib/diagrams';
+ *   type Props = DiagramDrawingProps;
+ *   const { labels } = Astro.props;
+ *   ---
+ *   <DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+ *     <path d="M320 380V120" class="wood" stroke-width="6" />
+ *     <text x="340" y="200" class="label">{labels.trunk}</text>
+ *   </DiagramSvg>
+ *
+ * Props: `viewBox` (obrigatório), `title` e `desc` (vêm da moldura, pelo spread de Astro.props).
+ *
+ * Traço e cores seguem StyleDiagram e DisplayDiagram: linha na cor do texto (`currentColor`), sem
+ * preenchimento, pontas arredondadas, e só tokens do tema, para valer no claro e no escuro.
+ * Classes para os elementos do desenho:
+ * - `.foliage`  copa e folhas: musgo translúcido com contorno musgo.
+ * - `.wood`     tronco, galho, madeira: preenchido leve na cor do traço.
+ * - `.soil`     substrato, terra, vaso por dentro: preenchido bem leve.
+ * - `.guide`    linha-guia tracejada em musgo (ângulo, eixo, ponto de corte).
+ * - `.accent`   linha cheia em musgo (seta, o que fazer).
+ * - `.bad`      linha em terracota tracejada (o que não fazer); combine com um ✗ desenhado,
+ *               nunca só a cor.
+ * - `.muted`    elemento de fundo, mais apagado.
+ * - `.label`    texto de rótulo (use pouco: o celular reduz o desenho; prefira `legend`).
+ * - `.callout`  <g class="callout"><circle r="16" /><text>1</text></g>: número da legenda.
+ */
+interface Props {
+  viewBox: string;
+  title: string;
+  desc: string;
+}
+
+const { viewBox, title, desc } = Astro.props;
+const uid = `dg-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<svg
+  class="diagram-svg"
+  viewBox={viewBox}
+  role="img"
+  aria-labelledby={`${uid}-t ${uid}-d`}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <title id={`${uid}-t`}>{title}</title>
+  <desc id={`${uid}-d`}>{desc}</desc>
+  <slot />
+</svg>
+
+<style>
+  .diagram-svg {
+    --bad: #a4502c;
+    display: block;
+    width: 100%;
+    max-width: 36rem;
+    height: auto;
+    margin: 0 auto;
+    color: var(--text-muted);
+  }
+  @media (prefers-color-scheme: dark) {
+    .diagram-svg {
+      --bad: #e3916c;
+    }
+  }
+  .diagram-svg :global(.foliage) {
+    fill: var(--primary);
+    fill-opacity: 0.22;
+    stroke: var(--primary);
+  }
+  .diagram-svg :global(.wood) {
+    fill: currentColor;
+    fill-opacity: 0.22;
+  }
+  .diagram-svg :global(.soil) {
+    fill: currentColor;
+    fill-opacity: 0.1;
+  }
+  .diagram-svg :global(.guide) {
+    stroke: var(--primary);
+    stroke-width: 1.6;
+    stroke-dasharray: 6 6;
+  }
+  .diagram-svg :global(.accent) {
+    stroke: var(--primary);
+  }
+  .diagram-svg :global(.bad) {
+    stroke: var(--bad);
+    stroke-dasharray: 8 5;
+  }
+  .diagram-svg :global(.muted) {
+    opacity: 0.45;
+  }
+  .diagram-svg :global(.label) {
+    fill: var(--text);
+    stroke: var(--surface);
+    stroke-width: 5px;
+    paint-order: stroke;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .diagram-svg :global(.callout circle) {
+    fill: var(--primary);
+    stroke: none;
+  }
+  .diagram-svg :global(.callout text) {
+    fill: var(--surface);
+    stroke: none;
+    font-family: var(--font-body);
+    font-size: 19px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+</style>

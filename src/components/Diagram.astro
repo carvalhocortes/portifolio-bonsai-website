@@ -1,0 +1,108 @@
+---
+/**
+ * Moldura de um diagrama SVG de lição (ângulo, ponto de corte, proporção, ordem…). Uso no MDX,
+ * sem import:
+ *   <Diagram id="wiring/anchor" caption="O arame do tronco entra no substrato por trás." />
+ *
+ * Props:
+ * - `id`      (obrigatório) "<key-da-lição>/<nome>", ex.: "wiring/anchor". Liga três arquivos:
+ *     1. o desenho:  src/components/diagrams/wiring/anchor.astro
+ *     2. os textos:  src/i18n/locales/{pt,en,es}/diagrams/wiring.ts, entrada `anchor`
+ *                    ({ title, desc, labels?, legend? }; ver DiagramText em src/i18n/types.ts)
+ *     3. o uso:      este componente no MDX das três línguas, com o mesmo id.
+ * - `caption` legenda visível: o que observar no desenho (texto da lição, traduzido em cada MDX).
+ * - `bare`    sem moldura nem legenda; usado por <Compare> para pôr um diagrama num quadro.
+ *
+ * O desenho recebe `title`, `desc`, `labels` e `legend` (DiagramDrawingProps) e deve envolver tudo
+ * em <DiagramSvg viewBox="…" {...Astro.props}>, que cuida de role="img", <title>, <desc>, traço e
+ * cores (classes .foliage, .wood, .soil, .guide, .accent, .bad, .label, .callout; ver DiagramSvg).
+ * Se o texto tiver `legend`, a moldura mostra a lista numerada abaixo e o desenho marca só os
+ * números (bolinhas .callout), como em DisplayDiagram: fica legível no celular.
+ */
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import { localeFromUrl } from '../config';
+import { locales } from '../i18n';
+import { parseDiagramId, type DiagramDrawingProps } from '../lib/diagrams';
+
+interface Props {
+  id: string;
+  caption?: string;
+  bare?: boolean;
+}
+
+const { id, caption, bare = false } = Astro.props;
+const { lesson, name } = parseDiagramId(id);
+const locale = localeFromUrl(Astro.url);
+
+const drawings = import.meta.glob<{ default: AstroComponentFactory }>('./diagrams/*/*.astro', {
+  eager: true,
+});
+const Drawing = drawings[`./diagrams/${lesson}/${name}.astro`]?.default;
+if (!Drawing)
+  throw new Error(
+    `Diagrama "${id}" sem desenho em src/components/diagrams/${lesson}/${name}.astro.`,
+  );
+const text = locales[locale].diagrams[lesson]?.[name];
+if (!text)
+  throw new Error(
+    `Diagrama "${id}" sem texto em src/i18n/locales/${locale}/diagrams/${lesson}.ts (entrada "${name}").`,
+  );
+const props: DiagramDrawingProps = { ...text, labels: text.labels ?? {} };
+---
+
+{bare ? (
+  <div class="diagram-bare">
+    <Drawing {...props} />
+    {text.legend && (
+      <ol class="legend">
+        {text.legend.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ol>
+    )}
+  </div>
+) : (
+  <figure class="diagram">
+    <Drawing {...props} />
+    {text.legend && (
+      <ol class="legend">
+        {text.legend.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ol>
+    )}
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+)}
+
+<style>
+  .diagram {
+    margin: 2rem 0;
+    padding: 1rem 1rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .legend {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-align: left;
+    text-indent: 0;
+    margin: 0.75rem 0 0.25rem;
+    padding-left: 1.4rem;
+    columns: 2 16rem;
+    column-gap: 2rem;
+  }
+  .legend li {
+    hyphens: manual;
+    break-inside: avoid;
+    margin-bottom: 0.25rem;
+  }
+  figcaption {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    text-align: left;
+    text-indent: 0;
+  }
+</style>

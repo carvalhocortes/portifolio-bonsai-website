@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:translations": "vitest run tests/translations.test.ts",
-    "social": "tsx scripts/social.ts"
+    "social": "tsx scripts/social.ts",
+    "images:pending": "tsx scripts/pending-images.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

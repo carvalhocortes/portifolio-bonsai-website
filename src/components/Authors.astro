@@ -1,0 +1,93 @@
+---
+/**
+ * Bloco recolhível "O que dizem os autores": onde as fontes divergem. Vem DEPOIS da recomendação
+ * da seção, nunca no lugar dela. Uso no MDX (o corpo aceita Markdown, listas e <Ref>):
+ *
+ *   <Authors>
+ *   - Noronha prefere transplantar no fim do inverno <Ref source="noronha2010" page="88" />.
+ *   - Kawasumi aceita o começo do outono para perenes <Ref source="kawasumi" page="40" />.
+ *
+ *   A recomendação acima fica com o fim do inverno porque…
+ *   </Authors>
+ *
+ * Deixe uma linha em branco depois de <Authors> e antes de </Authors> para o Markdown de dentro
+ * funcionar. O título vem de `locales` (authors.summary).
+ *
+ * Props:
+ * - `open` começa aberto (padrão: fechado).
+ */
+import { localeFromUrl } from '../config';
+import { useTranslations } from '../i18n';
+
+interface Props {
+  open?: boolean;
+}
+
+const { open = false } = Astro.props;
+const t = useTranslations(localeFromUrl(Astro.url));
+---
+
+<details class="authors" open={open}>
+  <summary>{t('authors.summary')}</summary>
+  <div class="content">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .authors {
+    margin: 1.5rem 0;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--primary);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+  }
+  summary {
+    cursor: pointer;
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+    color: var(--text);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+    flex: none;
+  }
+  .authors[open] > summary::before {
+    transform: rotate(45deg);
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-control);
+  }
+  .content {
+    padding: 0 1rem 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  /* Bloco recuado e menor: alinhado à esquerda, sem o justificado e o recuo do corpo. */
+  .content :global(p),
+  .content :global(li) {
+    text-align: left;
+    text-indent: 0;
+  }
+  .content > :global(:first-child) {
+    margin-top: 0;
+  }
+  .content > :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>

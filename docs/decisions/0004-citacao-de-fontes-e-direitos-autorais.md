@@ -1,6 +1,6 @@
 # 0004. Citação de fontes (ABNT) e limites de direitos autorais
 
-Data: 2026-12-02 · Status: Aceito
+Data: 2026-12-02 (crédito de ilustração revisto em 2026-12-04) · Status: Aceito
 
 ## Contexto
 
@@ -14,9 +14,12 @@ O conteúdo é escrito a partir de um acervo de livros e revistas protegidos por
 - **Citação literal só curta**, no idioma original da obra, com tradução quando o idioma difere (`<Quote>`).
 - Bibliografia única em `src/data/sources.yaml`; a página Referências lista as obras e onde cada uma é citada.
 - **Nenhum PDF** no site nem no repositório.
-- **Imagens:** preferência por ilustrações geradas e fotos próprias. Recortes de obras, em pequeno número, sempre ligados
-  ao texto e com crédito (art. 46, III, da Lei 9.610/98). Uma `<Figure>` com `source` exige `credit`, e os testes
-  conferem. As ilustrações próprias do site (inclusive as geradas a partir dos prompts) não levam legenda de crédito.
+- **Imagens:** preferência por ilustrações e fotos próprias. Recortes de obras, em pequeno número, sempre ligados ao
+  texto e com crédito (art. 46, III, da Lei 9.610/98). Uma `<Figure>` com `source` exige `credit`, e os testes
+  conferem. Fotos da web levam autor e licença.
+- **Ilustração própria não leva crédito** nem menção a como foi feita: é conteúdo do site. `credit` fica para material
+  de terceiros; "Ilustração: Nebari" só aparece onde for preciso distinguir a ilustração de material de terceiros (por
+  exemplo, ao lado de foto de livro ou da web na mesma galeria). Decisão do dono em 2026-12-04.
 
 ## Alternativas
 
@@ -26,6 +29,7 @@ O conteúdo é escrito a partir de um acervo de livros e revistas protegidos por
 
 ## Consequências
 
-- ✅ Leitor sempre sabe de onde vem cada informação; os testes impedem citar obra não cadastrada ou figura sem crédito.
+- ✅ Leitor sempre sabe de onde vem cada informação; os testes impedem citar obra não cadastrada ou recorte de obra sem
+  crédito.
 - ⚠️ Escrever é mais lento (paráfrase + referência), e as imagens dependem de gerar ilustrações.
 - ⚠️ Alguns dados da bibliografia estão incompletos (ano, local) porque só foram preenchidos os conferidos na obra.

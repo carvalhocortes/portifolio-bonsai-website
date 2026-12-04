@@ -1,0 +1,53 @@
+---
+/**
+ * Sequência numerada de passos (o "passo a passo" de uma lição). Cada passo é um <Step>.
+ *
+ *   <Steps>
+ *     <Step img={img204} alt="…" title="Ancore o arame">Enfie a ponta 4 a 5 cm no substrato…</Step>
+ *     <Step pending="IMG-205" ratio="4:3" alt="…" title="Enrole a 45°">Texto do passo.</Step>
+ *     <Step title="Confira">Passo só com texto, sem imagem prevista.</Step>
+ *   </Steps>
+ *
+ * Props:
+ * - `layout` "grid" (padrão): quadros em grade no desktop (2 colunas na coluna de texto) e
+ *            empilhados no celular; use quando os passos têm imagem. "list": um passo por linha, com
+ *            a imagem ao lado do texto no desktop; bom para sequências longas ou só de texto.
+ * - `start`  número do primeiro passo (padrão 1), para continuar uma sequência interrompida.
+ *
+ * O número vem do HTML (lista ordenada), nunca da imagem: os quadros são gerados sem texto.
+ */
+interface Props {
+  layout?: 'grid' | 'list';
+  start?: number;
+}
+
+const { layout = 'grid', start = 1 } = Astro.props;
+---
+
+<ol
+  class:list={['steps', layout]}
+  role="list"
+  start={start}
+  style={start !== 1 ? `counter-reset: step ${start - 1}` : undefined}
+>
+  <slot />
+</ol>
+
+<style>
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    margin: 2rem 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem 1.25rem;
+    text-align: left;
+    text-indent: 0;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+  .list {
+    grid-template-columns: 1fr;
+  }
+</style>
