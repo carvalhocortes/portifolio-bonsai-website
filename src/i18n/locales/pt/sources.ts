@@ -5,6 +5,7 @@
 const sources = {
   'seto-historia': 'Texto publicado no site Atelier do Bonsai.',
   casadois: 'Revista-guia sem autor individual; ouve bonsaístas de MG e RJ.',
+  'chaddad-digital': 'Versão digital, distribuída sob licença Creative Commons, com observações por espécie nas tabelas.',
   enebro2004: 'Obra coletiva da editora Jardín Press.',
   'guia-definitivo': 'Apostila anônima, sem editora nem data, com fichas de cuidado por espécie.',
   prescott: 'Edição portuguesa; usa os meses do hemisfério norte.',

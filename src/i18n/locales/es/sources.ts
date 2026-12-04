@@ -4,6 +4,7 @@ import type { LocaleDefinition } from '../../types';
 const sources: LocaleDefinition['sources'] = {
   'seto-historia': 'Texto publicado en el sitio Atelier do Bonsai.',
   casadois: 'Revista-guía sin autor individual; entrevista a bonsaístas de MG y RJ.',
+  'chaddad-digital': 'Versión digital, distribuida con licencia Creative Commons, con observaciones por especie en las tablas.',
   enebro2004: 'Obra colectiva de la editorial Jardín Press.',
   'guia-definitivo': 'Apuntes anónimos, sin editorial ni fecha, con fichas de cuidado por especie.',
   prescott: 'Edición portuguesa; usa los meses del hemisferio norte.',
