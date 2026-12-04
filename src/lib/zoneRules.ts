@@ -1,9 +1,10 @@
 /**
  * Converte a classe de Köppen-Geiger de um ponto em uma das cinco zonas do site.
- * As regras valem para o Brasil e vizinhança; fora dali o resultado é só uma comparação.
+ * `classify` vale para o Brasil e a vizinhança; `classifyWorld`, para o resto do mundo, onde a
+ * zona é uma comparação e os climas frios ficam com nome próprio, sem dados no site.
  * Ver docs/decisions/0016-mapa-de-zonas.md.
  */
-import type { Zone } from './taxonomy';
+import { zones, type Zone } from './taxonomy';
 
 /** Números das classes no mapa de Beck et al. (2023), conforme o legend.txt do conjunto de dados. */
 export const koppen = {
@@ -11,18 +12,34 @@ export const koppen = {
   Am: 2,
   Aw: 3,
   BWh: 4,
+  BWk: 5,
   BSh: 6,
+  BSk: 7,
   Csa: 8,
   Csb: 9,
+  Csc: 10,
   Cwa: 11,
   Cwb: 12,
+  Cwc: 13,
   Cfa: 14,
   Cfb: 15,
   Cfc: 16,
+  /** De Dsa (17) a Dfd (28): climas continentais, com inverno de neve. */
+  firstD: 17,
+  ET: 29,
+  EF: 30,
 } as const;
 
+/** Climas que o mapa reconhece, mas para os quais o site ainda não tem dicas. */
+export const otherClimates = ['coldArid', 'cold', 'polar'] as const;
+export type OtherClimate = (typeof otherClimates)[number];
+export type Climate = Zone | OtherClimate;
+export const climates: readonly Climate[] = [...zones, ...otherClimates];
+export const isZone = (climate: string | undefined): climate is Zone =>
+  zones.includes(climate as Zone);
+
 export interface ZoneGuess {
-  zone: Zone;
+  zone: Climate;
   /** Segunda zona plausível, quando o ponto fica numa faixa de transição. */
   alt?: Zone;
 }
@@ -81,5 +98,39 @@ export function classify(code: number, lat: number, lon: number, coast: number):
   if (code === k.Cwa || code === k.Csa)
     return lat < -21.5 ? { zone: 'highland', alt: 'subtropical' } : { zone: 'highland' };
 
+  return classifyWorld(code, lat, coast);
+}
+
+/**
+ * Fora do Brasil não há ajuste por região: só a classe de Köppen, a latitude e a distância até
+ * o mar. Entre os trópicos, clima "temperado" é clima de altitude (Bogotá, Nairóbi, Adis Abeba).
+ */
+export function classifyWorld(code: number, lat: number, coast: number): ZoneGuess | null {
+  const k = koppen;
+  const tropics = Math.abs(lat) < 23.5;
+  const seaside = coast <= 0.4;
+
+  if (code === k.Af || code === k.Am) {
+    if (seaside && Math.abs(lat) > 10) return { zone: 'coastal', alt: 'equatorial' };
+    return seaside ? { zone: 'equatorial', alt: 'coastal' } : { zone: 'equatorial' };
+  }
+  if (code === k.Aw)
+    return seaside ? { zone: 'coastal', alt: 'highland' } : { zone: 'highland', alt: 'semiarid' };
+  if (code === k.BSh || code === k.BWh)
+    return coast <= 0.2 ? { zone: 'semiarid', alt: 'coastal' } : { zone: 'semiarid' };
+  if (code === k.BSk || code === k.BWk) return { zone: 'coldArid' };
+
+  if (code === k.Csc || code === k.Cwc || code === k.Cfc) return { zone: 'cold' };
+  if (code === k.Cwa || code === k.Cwb)
+    return tropics
+      ? { zone: 'highland', alt: 'subtropical' }
+      : { zone: 'subtropical', alt: 'highland' };
+  if (code === k.Cfb || code === k.Csb)
+    return tropics ? { zone: 'highland', alt: 'subtropical' } : { zone: 'subtropical' };
+  if (code === k.Cfa || code === k.Csa)
+    return tropics ? { zone: 'highland', alt: 'subtropical' } : { zone: 'subtropical' };
+
+  if (code >= k.firstD && code < k.ET) return { zone: 'cold' };
+  if (code === k.ET || code === k.EF) return { zone: 'polar' };
   return null;
 }

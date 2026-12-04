@@ -1,10 +1,11 @@
 /**
- * Grade de zonas climáticas (src/data/zone-grid.json, gerada por scripts/zone-grid.ts).
+ * Grades de zonas climáticas, geradas por scripts/zone-grid.ts: src/data/zone-grid.json (Brasil e
+ * vizinhança, células de 0,05°) e src/data/zone-grid-world.json (mundo, células de 0,1°).
  * Cada célula guarda a zona provável e, nas faixas de transição, uma segunda zona.
  * Roda no navegador e nos testes: sem dependências.
  */
 import { zones, type Zone } from './taxonomy';
-import type { ZoneGuess } from './zoneRules';
+import { climates, isZone, type Climate, type ZoneGuess } from './zoneRules';
 
 /** Cor de cada zona no mapa (em hexadecimal: o navegador as converte para pintar a grade). */
 export const zoneColors: Record<Zone, string> = {
@@ -14,6 +15,9 @@ export const zoneColors: Record<Zone, string> = {
   highland: '#c2a514',
   subtropical: '#7b4cc2',
 };
+/** Climas sem dados no site (frios, áridos frios, polares): um cinza só. */
+export const noDataColor = '#7d8790';
+export const colorOf = (climate: Climate) => (isZone(climate) ? zoneColors[climate] : noDataColor);
 
 export interface ZoneGridFile {
   /** Canto noroeste da grade, em graus. */
@@ -31,17 +35,17 @@ export interface ZoneGrid extends Omit<ZoneGridFile, 'data'> {
   cells: Uint8Array;
 }
 
-/** Valor de uma célula: zona principal (1 a 5; 0 = sem dado) + 6 × zona alternativa (0 = nenhuma). */
+/** Valor de uma célula: clima principal (1 a 8; 0 = sem dado) + 9 × zona alternativa (0 = nenhuma). */
 export function packCell(guess: ZoneGuess | null): number {
   if (!guess) return 0;
   const alt = guess.alt ? zones.indexOf(guess.alt) + 1 : 0;
-  return zones.indexOf(guess.zone) + 1 + 6 * alt;
+  return climates.indexOf(guess.zone) + 1 + 9 * alt;
 }
 
 export function unpackCell(value: number): ZoneGuess | null {
-  const zone = zones[(value % 6) - 1];
+  const zone = climates[(value % 9) - 1];
   if (!zone) return null;
-  const alt: Zone | undefined = zones[Math.floor(value / 6) - 1];
+  const alt: Zone | undefined = zones[Math.floor(value / 9) - 1];
   return alt ? { zone, alt } : { zone };
 }
 
@@ -84,15 +88,21 @@ export function gridBounds(grid: Omit<ZoneGrid, 'cells'>): [[number, number], [n
   ];
 }
 
+/** A grade cobre este ponto? */
+export function covers(grid: Omit<ZoneGrid, 'cells'>, lat: number, lon: number): boolean {
+  const [[south, west], [north, east]] = gridBounds(grid);
+  return lat > south && lat < north && lon >= west && lon < east;
+}
+
 /**
  * Zona de um ponto. Quem marca em cima da água (praia, rio, represa) recebe a zona da terra
- * mais próxima, até três células de distância (uns 17 km). Fora da grade ou em mar aberto: null.
+ * mais próxima, até `reach` células de distância. Fora da grade ou em mar aberto: null.
  */
-export function zoneAt(grid: ZoneGrid, lat: number, lon: number): ZoneGuess | null {
+export function zoneAt(grid: ZoneGrid, lat: number, lon: number, reach = 3): ZoneGuess | null {
   const col = Math.floor((lon - grid.west) / grid.step);
   const row = Math.floor((grid.north - lat) / grid.step);
   if (col < 0 || row < 0 || col >= grid.cols || row >= grid.rows) return null;
-  for (let radius = 0; radius <= 3; radius++) {
+  for (let radius = 0; radius <= reach; radius++) {
     let best: number | undefined;
     let bestDistance = Infinity;
     for (let r = row - radius; r <= row + radius; r++) {
