@@ -1,0 +1,81 @@
+---
+/**
+ * Os quatro tipos de madeira morta lado a lado: jin, shari, sabamiki e uro. Casca viva preenchida
+ * (.wood); madeira morta só em contorno claro, com veios (.dead).
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 640 320" {...Astro.props}>
+  <!-- chão -->
+  <path d="M16 270H624" class="muted" />
+
+  <!-- 1. jin: ápice e galho secos -->
+  <path d="M62 270C66 210 70 160 74 118H90C94 160 98 210 102 270Z" class="wood" />
+  <path d="M74 120L80 46L84 62L86 50L90 120Z" class="dead" />
+  <path d="M80 60V112M85 70V114" class="grain" />
+  <path d="M95 176L140 140L146 136L141 145L148 142L98 190Z" class="dead" />
+  <path d="M72 200C56 190 44 186 34 178" class="wood" stroke-width="6" />
+  <ellipse cx="38" cy="166" rx="28" ry="15" class="foliage" />
+  <ellipse cx="66" cy="128" rx="24" ry="13" class="foliage" />
+  <g class="callout">
+    <circle cx="122" cy="98" r="16" />
+    <text x="122" y="98">
+      1
+    </text>
+  </g>
+
+  <!-- 2. shari: faixa de tronco sem casca, que para antes do solo -->
+  <path d="M210 270C214 210 218 150 224 96H246C252 150 256 210 260 270Z" class="wood" />
+  <path d="M230 246C230 200 236 150 238 104L244 104C246 150 244 200 242 246Z" class="dead" />
+  <path d="M236 236C236 200 239 150 240 110" class="grain" />
+  <ellipse cx="208" cy="110" rx="30" ry="15" class="foliage" />
+  <ellipse cx="262" cy="86" rx="30" ry="15" class="foliage" />
+  <path d="M250 150C266 140 280 136 290 130" class="wood" stroke-width="6" />
+  <ellipse cx="294" cy="124" rx="24" ry="12" class="foliage" />
+  <g class="callout">
+    <circle cx="196" cy="190" r="16" />
+    <text x="196" y="190">
+      2
+    </text>
+  </g>
+
+  <!-- 3. sabamiki: tronco rachado e escavado -->
+  <path d="M362 270C366 210 370 150 376 100H402C408 150 412 210 418 270Z" class="wood" />
+  <path d="M382 252C376 220 380 180 388 140C394 180 400 220 396 252Z" class="dead" />
+  <path d="M388 150C386 190 386 220 388 246" stroke-width="3" />
+  <ellipse cx="372" cy="92" rx="34" ry="16" class="foliage" />
+  <ellipse cx="420" cy="118" rx="22" ry="11" class="foliage" />
+  <g class="callout">
+    <circle cx="440" cy="200" r="16" />
+    <text x="440" y="200">
+      3
+    </text>
+  </g>
+
+  <!-- 4. uro: oco arredondado onde caiu um galho -->
+  <path d="M522 270C526 210 530 150 536 100H562C568 150 572 210 578 270Z" class="wood" />
+  <ellipse cx="550" cy="190" rx="14" ry="20" class="dead" />
+  <ellipse cx="550" cy="192" rx="7" ry="11" stroke-width="2.5" />
+  <path d="M536 172C530 180 530 200 536 210M564 172C570 180 570 200 564 210" stroke-width="1.4" />
+  <ellipse cx="532" cy="92" rx="32" ry="16" class="foliage" />
+  <ellipse cx="580" cy="110" rx="24" ry="12" class="foliage" />
+  <g class="callout">
+    <circle cx="602" cy="190" r="16" />
+    <text x="602" y="190">
+      4
+    </text>
+  </g>
+</DiagramSvg>
+
+<style>
+  .dead {
+    fill: var(--surface);
+  }
+  .grain {
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+</style>

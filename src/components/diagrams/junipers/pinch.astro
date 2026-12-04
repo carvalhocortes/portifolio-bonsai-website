@@ -1,0 +1,57 @@
+---
+/**
+ * Pinçar o junípero do jeito certo: o broto novo que passa do contorno da almofada sai inteiro,
+ * puxado entre as pontas dos dedos; os gomos que ficam continuam inteiros. Quadro "certo" de um
+ * <Compare>.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+/** Raminho de folhagem de escama: uma corrente de gomos ao longo de um eixo. */
+function sprig(x: number, y: number, dx: number, dy: number, n: number) {
+  return Array.from({ length: n }, (_, i) => ({
+    cx: x + (dx * (i + 0.5)) / n,
+    cy: y + (dy * (i + 0.5)) / n,
+  }));
+}
+const sprigs = [
+  sprig(70, 180, 30, -70, 5),
+  sprig(110, 160, 50, -70, 6),
+  sprig(150, 140, 60, -50, 6),
+  sprig(150, 140, 70, 10, 5),
+  sprig(110, 160, 60, 30, 5),
+];
+const runaway = sprig(210, 90, 40, -34, 4);
+---
+
+<DiagramSvg viewBox="0 0 300 240" {...Astro.props}>
+  <path d="M20 220C60 196 110 168 160 138" class="wood" stroke-width="6" />
+  <path
+    d="M70 180L100 110M110 160L160 90M150 140L210 90M150 140L220 150M110 160L170 190"
+    class="twig"
+  />
+  {sprigs.flat().map((g) => (
+    <ellipse cx={g.cx} cy={g.cy} rx="7" ry="5" class="foliage" />
+  ))}
+  <!-- contorno da almofada -->
+  <path
+    d="M60 196C70 120 120 76 200 76C240 80 250 120 236 170C200 206 120 214 60 196Z"
+    class="guide"
+  />
+  <!-- broto que passou do contorno, sendo puxado -->
+  <path d="M210 90L250 56" class="twig" />
+  {runaway.map((g) => (
+    <ellipse cx={g.cx} cy={g.cy} rx="6" ry="4" class="foliage" />
+  ))}
+  <!-- pontas dos dedos -->
+  <path d="M244 30C262 22 286 30 288 46C290 60 270 64 256 56" />
+  <path d="M262 76C280 74 294 84 290 98C284 110 264 104 254 92" />
+  <path d="M258 60L278 40M268 40H278V50" class="accent" />
+</DiagramSvg>
+
+<style>
+  .twig {
+    stroke-width: 2.5;
+  }
+</style>

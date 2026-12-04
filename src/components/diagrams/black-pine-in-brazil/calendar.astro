@@ -1,0 +1,73 @@
+---
+/**
+ * Calendário do pinheiro-negro formado no hemisfério sul (altitude e subtropical), de setembro a
+ * agosto. Cada linha é uma tarefa (número = item da legenda); a barra marca os meses.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+const { labels } = Astro.props;
+
+const months = ['sep', 'oct', 'nov', 'dec', 'jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug'];
+const seasons = ['spring', 'summer', 'autumn', 'winter'];
+const x0 = 70;
+const w = 46;
+const top = 70;
+const h = 38;
+/** [primeiro mês, último mês], contados a partir de setembro (0). */
+const rows: [number, number][] = [
+  [2, 2], // metsumi
+  [3, 5], // mekiri
+  [6, 6], // mekaki
+  [7, 8], // agulhas velhas e desbaste
+  [9, 11], // arame e galhos grossos
+  [11, 11], // transplante
+  [4, 8], // adubo forte na árvore formada
+];
+---
+
+<DiagramSvg viewBox="0 0 640 346" {...Astro.props}>
+  {seasons.map((s, i) => (
+    <>
+      <text x={x0 + w * (i * 3 + 1.5)} y="22" class="label season">
+        {labels[s]}
+      </text>
+      {i > 0 && <path d={`M${x0 + w * i * 3} 10V${top + h * rows.length}`} class="muted" />}
+    </>
+  ))}
+  {months.map((m, i) => (
+    <text x={x0 + w * (i + 0.5)} y="56" class="label month">
+      {labels[m]}
+    </text>
+  ))}
+  {rows.map(([a, b], i) => (
+    <>
+      <path d={`M${x0} ${top + h * i}H${x0 + w * 12}`} class="muted" stroke-width="1" />
+      <rect
+        x={x0 + w * a + 4}
+        y={top + h * i + 8}
+        width={w * (b - a + 1) - 8}
+        height={h - 16}
+        rx="8"
+        class="foliage"
+      />
+      <g class="callout">
+        <circle cx="34" cy={top + h * i + h / 2} r="15" />
+        <text x="34" y={top + h * i + h / 2}>
+          {i + 1}
+        </text>
+      </g>
+    </>
+  ))}
+  <path d={`M${x0} ${top + h * rows.length}H${x0 + w * 12}`} class="muted" stroke-width="1" />
+</DiagramSvg>
+
+<style>
+  .month,
+  .season {
+    text-anchor: middle;
+  }
+  .month {
+    font-size: 16px;
+  }
+</style>
