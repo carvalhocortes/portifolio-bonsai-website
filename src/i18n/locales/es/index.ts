@@ -415,6 +415,7 @@ const es: LocaleDefinition = {
     'path.progress': '{n} de {total} leídas',
     'lesson.read': 'Lección leída',
     'lesson.of': 'de',
+    'nav.menuButton': 'Menú',
   },
   glossary,
   styles,

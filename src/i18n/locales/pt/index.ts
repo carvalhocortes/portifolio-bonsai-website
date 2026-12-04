@@ -415,6 +415,7 @@ const pt = {
     'path.progress': '{n} de {total} lidas',
     'lesson.read': 'Lição lida',
     'lesson.of': 'de',
+    'nav.menuButton': 'Menu',
   },
   glossary,
   styles,
