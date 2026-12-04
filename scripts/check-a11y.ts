@@ -26,13 +26,9 @@ const pages = [
 /** Regras do WCAG 2.x A e AA (as que o axe consegue conferir sozinho). */
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-/**
- * Regras ainda desligadas por tema, com o motivo. TODO(integração): o --text-faint do tema claro
- * (#6b776d sobre #f7f8f5, 4,39:1) está sendo trocado pela frente de design (para ~#5f6b61); depois
- * da troca, esvaziar a lista do tema claro. No escuro o contraste já é conferido.
- */
+/** Regras desligadas por tema, com o motivo (hoje nenhuma: os dois temas passam no contraste AA). */
 const disabledRules: Record<'light' | 'dark', string[]> = {
-  light: ['color-contrast'],
+  light: [],
   dark: [],
 };
 
