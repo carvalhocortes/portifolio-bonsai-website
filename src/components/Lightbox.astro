@@ -2,7 +2,8 @@
 /**
  * Visualizador de imagem: toda imagem com `data-zoom` abre em tela cheia ao clicar
  * (ou Enter/Espaço pelo teclado). Usa a maior versão do srcset e repete a legenda da figura.
- * Fecha com Esc, clique fora da imagem ou no botão.
+ * Fecha com Esc, clique fora da imagem ou no botão; enquanto aberto, o foco fica preso no diálogo
+ * (showModal) e, ao fechar, volta para a imagem que o abriu.
  * Dentro de um contêiner `data-zoom-group` (ex.: a galeria de Inspiração), as setas ← → do teclado,
  * os botões laterais e o deslize no celular passam para a imagem anterior/seguinte do grupo.
  */
@@ -94,7 +95,17 @@ const t = useTranslations(Astro.props.locale);
     big.src = largest(img);
     big.alt = img.alt;
     const fig = img.closest('figure')?.querySelector('figcaption');
-    caption.innerHTML = fig ? fig.innerHTML : img.alt;
+    // Copia os nós da legenda (sem passar por HTML em texto) e tira os ids, que não podem repetir.
+    if (fig) {
+      const nodes = Array.from(fig.childNodes, (n) => n.cloneNode(true));
+      for (const n of nodes) {
+        if (n instanceof Element) {
+          n.removeAttribute('id');
+          n.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        }
+      }
+      caption.replaceChildren(...nodes);
+    } else caption.textContent = img.alt;
     caption.hidden = !caption.textContent?.trim();
     const many = group.length > 1;
     if (prevBtn) prevBtn.hidden = !many;
@@ -105,8 +116,12 @@ const t = useTranslations(Astro.props.locale);
     }
   }
 
+  /** Quem abriu o visualizador, para devolver o foco ao fechar. */
+  let opener: HTMLElement | null = null;
+
   function open(img: HTMLImageElement) {
     if (!dialog) return;
+    opener = img;
     const container = img.closest('[data-zoom-group]');
     group = container
       ? Array.from(container.querySelectorAll<HTMLImageElement>('img[data-zoom]'))
@@ -188,6 +203,9 @@ const t = useTranslations(Astro.props.locale);
     dialog.addEventListener('close', () => {
       big?.removeAttribute('src');
       group = [];
+      // showModal() já prende o foco no diálogo e Esc fecha; ao fechar, o foco volta à imagem.
+      opener?.focus();
+      opener = null;
     });
   }
 </script>
