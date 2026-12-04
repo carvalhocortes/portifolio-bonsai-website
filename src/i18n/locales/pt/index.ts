@@ -92,6 +92,27 @@ const pt = {
     'zone.coastal': 'Tropical litorânea',
     'zone.highland': 'Tropical de altitude / Cerrado',
     'zone.subtropical': 'Subtropical',
+    'zoneFinder.mapLabel': 'Mapa para marcar o lugar onde você mora',
+    'zoneFinder.locate': 'Usar minha localização',
+    'zoneFinder.locating': 'Procurando…',
+    'zoneFinder.overlay': 'Mostrar as zonas no mapa',
+    'zoneFinder.hint':
+      'Toque no mapa, no lugar onde suas plantas ficam, ou use o botão de localização.',
+    'zoneFinder.result': 'Pelo mapa, sua zona parece ser',
+    'zoneFinder.details': 'Ver o que muda no bonsai',
+    'zoneFinder.border':
+      'Esse ponto fica numa faixa de transição com a zona {zone}. Se o clima daí se parece mais com ela, fique com ela.',
+    'zoneFinder.confirm': 'É essa: {zone}',
+    'zoneFinder.useAlt': 'Prefiro {zone}',
+    'zoneFinder.saved': 'Zona salva: {zone}. O calendário e a lista de espécies já abrem nela.',
+    'zoneFinder.manual': 'Ou escolha direto:',
+    'zoneFinder.outside':
+      'Esse ponto fica fora da área que o mapa cobre (o Brasil e a vizinhança). Use as cinco perguntas abaixo.',
+    'zoneFinder.locateError': 'Não foi possível obter sua localização. Marque o lugar no mapa.',
+    'zoneFinder.privacy':
+      'O cálculo é feito no seu navegador: sua localização não é enviada ao site. As imagens do mapa vêm do OpenStreetMap.',
+    'zoneFinder.credit':
+      'Zonas calculadas a partir do mapa de Köppen-Geiger de Beck et al. (2023), CC BY 4.0.',
     'translation.pending':
       'Esta página ainda não foi traduzida para este idioma. Você está lendo o original em português.',
     'comments.title': 'Comentários e dúvidas',
