@@ -422,8 +422,7 @@ const pt = {
     'projects.stageLessons': 'Para aprender a técnica',
     'projects.forSpecies': 'Projetos-modelo com esta espécie',
     'projects.all': 'Ver todos os diários de projeto',
-    'projects.illustrationNote':
-      'Ilustrações geradas para o site, imaginando a mesma árvore em cada etapa.',
+    'projects.illustrationNote': 'Ilustrações do Nebari, imaginando a mesma árvore em cada etapa.',
     'projects.pathCta':
       'Quer ver as técnicas aplicadas numa árvore só, do começo ao fim? Veja os diários de projeto.',
     // design

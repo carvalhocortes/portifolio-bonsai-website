@@ -423,7 +423,7 @@ const es: LocaleDefinition = {
     'projects.forSpecies': 'Proyectos modelo con esta especie',
     'projects.all': 'Ver todos los diarios de proyecto',
     'projects.illustrationNote':
-      'Ilustraciones generadas para el sitio, que imaginan el mismo árbol en cada etapa.',
+      'Ilustraciones de Nebari, que imaginan el mismo árbol en cada etapa.',
     'projects.pathCta':
       '¿Quieres ver las técnicas aplicadas a un solo árbol, de principio a fin? Mira los diarios de proyecto.',
     // design

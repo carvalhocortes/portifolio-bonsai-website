@@ -421,8 +421,7 @@ const en: LocaleDefinition = {
     'projects.stageLessons': 'Learn the technique',
     'projects.forSpecies': 'Model projects with this species',
     'projects.all': 'See all project diaries',
-    'projects.illustrationNote':
-      'Illustrations generated for the site, imagining the same tree at each stage.',
+    'projects.illustrationNote': 'Nebari illustrations, imagining the same tree at each stage.',
     'projects.pathCta':
       'Want to see the techniques applied to a single tree, from start to finish? See the project diaries.',
     // design
