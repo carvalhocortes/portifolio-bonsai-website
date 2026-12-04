@@ -12,7 +12,7 @@ import globals from 'globals';
 
 export default defineConfig(
   {
-    ignores: ['dist/', '.astro/', 'node_modules/', '_acervo/', 'public/'],
+    ignores: ['dist/', '.astro/', 'node_modules/', '_acervo/', 'public/', '.claude/**'],
   },
   js.configs.recommended,
   tseslint.configs.recommended,
