@@ -10,7 +10,7 @@ type Props = DiagramDrawingProps;
 
 const callouts = [
   { n: 1, x: 196, y: 110, to: [152, 160] },
-  { n: 2, x: 196, y: 230, to: [158, 206] },
+  { n: 2, x: 214, y: 214, to: [174, 184] },
   { n: 3, x: 262, y: 250, to: [314, 250] },
   { n: 4, x: 380, y: 300, to: [328, 286] },
   { n: 5, x: 610, y: 200, to: [562, 180] },
@@ -20,8 +20,9 @@ const callouts = [
 <DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
   <!-- 1: corte e lasca -->
   <path class="wood" d="M80 40H160V140L138 200L160 210V360H80Z" />
-  <path class="soil" d="M160 140L166 146L162 210L138 200Z" />
-  <path class="accent" d="M160 140L138 200" stroke-width="2.5" />
+  <!-- a lasca, aberta para fora do tronco e presa só embaixo -->
+  <path class="wood" d="M188 146L160 210L140 202Z" stroke-width="2" />
+  <path class="accent" d="M160 140L138 200M188 146L140 202" stroke-width="2.5" />
   <!-- 2: cavaleiro -->
   <path class="wood" d="M310 70V180L324 300L330 262V70Z" />
   <path class="accent" d="M310 180L324 300M330 262L324 300" stroke-width="2.5" />
