@@ -335,8 +335,127 @@ A identificação é pela placa do museu (ano de início e doador). Conferir vis
 | ficus          | https://www.bonsaiempire.com/inspiration/progressions/ficus-styling                              | 2004 a 2013      | Jerry Meislik (espécie é _F. natalensis_, não microcarpa)        | todos os direitos  |
 | azaleia        | https://www.bonsaiempire.com/inspiration/progressions/satsuki-azalea                             | 2008 a 2012      | Bonsai Empire, https://www.bonsaiempire.com/about-us             | não indicada       |
 
+## Fotos reais que faltam (revisão de 2026-12-04)
+
+Nova busca no Wikimedia Commons para as 12 espécies sem foto web e para a tabela de pragas e doenças da lição
+`pragas-e-doencas` (frente L7 pediu fotos livres no lugar de ilustração). **Nada foi baixado.** Autor, licença,
+tamanho e data foram lidos dos metadados da página `File:` de cada arquivo (API do Commons, `extmetadata`, que repete
+o modelo de licença da página). Ninguém viu as imagens: o dono olha cada uma antes de aprovar, e a integração baixa.
+
+### As 12 espécies sem foto web
+
+Só bonsai de verdade. A busca cobriu nome científico, nome comum em inglês, as categorias "&lt;família&gt; bonsai"
+do Commons (Salicaceae, Malvaceae, Rubiaceae, Bignoniaceae, Fabaceae, Lamiaceae, Myrtaceae, Rhamnaceae, Moraceae) e
+as exposições já fotografadas. O resultado confirma a curadoria de 2026-12-02: o Commons quase não tem bonsai das
+nativas brasileiras.
+
+| Espécie           | Candidatas | Observação                                                                                                     |
+| ----------------- | ---------- | -------------------------------------------------------------------------------------------------------------- |
+| rosemary          | 1          | abaixo                                                                                                         |
+| weeping-willow    | 0          | só um mame de _Salix_ não identificado (Korea.net, CC BY-SA 2.0, já listado acima); a outra Salicaceae é álamo |
+| slash-pine        | 0          | só os substitutos de outros pinheiros já listados acima (não usar como se fossem _P. elliottii_)               |
+| rio-grande-cherry | 0          | nenhum bonsai de _Eugenia involucrata_                                                                         |
+| ficus-guaranitica | 0          | só árvores no campo (_Ficus luschnathiana_), nenhum bonsai                                                     |
+| flamboyant        | 0          |                                                                                                                |
+| gardenia          | 0          | no Commons; a candidata do Flickr listada acima continua valendo                                               |
+| hibiscus          | 0          |                                                                                                                |
+| ipe               | 0          |                                                                                                                |
+| jacaranda         | 0          |                                                                                                                |
+| juazeiro          | 0          |                                                                                                                |
+| leopard-tree      | 0          | a única Fabaceae em bonsai do Commons é _Caesalpinia coriaria_ (Kolkata), outra espécie                        |
+
+- **rosemary:** https://commons.wikimedia.org/wiki/File:Rosemary,_bonsai_-_Huntington_Botanical_Gardens_-_San_Marino,_CA_-_DSC01250.jpg
+  · Daderot · CC0 · 5472×3648 · Huntington Botanical Gardens. Serve: bonsai em exposição, alta resolução. Conferir a
+  espécie pela imagem (só o nome do arquivo diz alecrim). Fora: `File:Rosemary_tree.JPG`, cuja própria descrição diz
+  que não é alecrim.
+- **Onde ainda pode haver nativa:** https://commons.wikimedia.org/wiki/Category:Expo_Bonsai_Capital — as 42 fotos
+  (Governo do Estado de São Paulo, CC BY 2.0, 29/04/2022, até 6000×4000) foram conferidas uma a uma pela licença,
+  mas nenhuma tem a espécie na descrição. É a melhor chance para ipê, figueira, pau-ferro e cerejeira-do-rio-grande:
+  precisa de alguém que reconheça a árvore olhando.
+- **Para espécies populares com poucas fotos** (bônus da busca): pitangueira,
+  https://commons.wikimedia.org/wiki/File:Eugenia_uniflora_(bonsai).jpg · Tangopaso · domínio público · 2112×2816 ·
+  2021; jabuticabeira, https://commons.wikimedia.org/wiki/File:Plinia_cauliflora_bonsai.jpg · Tangopaso · domínio
+  público · 2112×2816 · 2015.
+- Para as nativas, o caminho continua sendo pedir autorização (ver "Nativas sem foto livre" acima).
+
+### Pragas e doenças (tabela da lição de pragas)
+
+Fotos nítidas de diagnóstico: o sinal que o leitor precisa reconhecer na folha ou no galho. Preferência por
+fotos em planta lenhosa ou de bonsai, e pela primeira de cada lista.
+
+**Cochonilha**
+
+- https://commons.wikimedia.org/wiki/File:Coccus_hesperidum01.jpg · Whitney Cranshaw (Colorado State University,
+  Bugwood) · CC BY 3.0 US · 3072×2048 · cochonilha-de-carapaça em vários estágios, com o melado, num ficus.
+- https://commons.wikimedia.org/wiki/File:Mealybugs_on_flower_stem,_Yogyakarta,_2014-10-31.jpg · Crisco 1492 ·
+  CC BY-SA 4.0 · 2097×1575 · cochonilha-farinhenta em caule, foco empilhado.
+- https://commons.wikimedia.org/wiki/File:Icerya_purchasi_410533660.jpg · Julien Lepage · CC BY 4.0 · 2048×1536 ·
+  cochonilha-australiana (algodonosa), comum em citros e pitangueira.
+
+**Pulgão**
+
+- https://commons.wikimedia.org/wiki/File:Macrosiphum_rosae_rose_aphid_colony_on_a_young_rose_shoot_in_Dnipro_by_baby-bear.org.jpg
+  · Natalka Ukraine · CC BY-SA 4.0 · 1200×1600 · colônia no broto novo, onde o pulgão aparece no bonsai.
+- https://commons.wikimedia.org/wiki/File:Aphis_nerii_colony.jpg · Juan Carlos Fonseca Mata · CC BY-SA 4.0 ·
+  4383×4383 · colônia amarela, muito nítida.
+- https://commons.wikimedia.org/wiki/File:Aphid_sp._on_rose_shoot_-_Flickr_-_S._Rae.jpg · S. Rae · CC BY 2.0 ·
+  1384×1200.
+
+**Ácaro**
+
+- https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_-_spider_mite_-Clemson_University_-_USDA.jpg ·
+  Clemson University, USDA Cooperative Extension Slide Series · CC BY 3.0 US · 3072×3072 · teia sobre a planta, o
+  sinal que se vê a olho nu.
+- https://commons.wikimedia.org/wiki/File:Tetranychus_urticae_with_silk_threads.jpg · Gilles San Martin · CC BY-SA
+  2.0 · 3388×2268 · o ácaro-rajado ampliado, com os fios.
+- https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_leaves_with_spider_mite_or_thrips_damage_in_Dnipro_by_baby-bear.org.jpg
+  · Natalka Ukraine (baby-bear.org) · CC BY 4.0 · 3968×2976 · folha pontilhada; a própria descrição diz "ácaro ou
+  tripes", então só serve como "folha pontilhada", não como prova de ácaro.
+
+**Lagarta**
+
+- https://commons.wikimedia.org/wiki/File:Brokkoli_Cabbage_white,_Fraßschaden_des_Kleinen_Kohlweißlings._Whitney_Cranshaw,_Colorado_State_University,_Bugwood.org.jpg
+  · Whitney Cranshaw (Colorado State University, Bugwood) · CC BY 4.0 · 3072×2048 · folhas furadas com as lagartas.
+- https://commons.wikimedia.org/wiki/File:Spilosoma_canescens_caterpillar.jpg · Toby Hudson · CC BY-SA 3.0 ·
+  2883×1923 · lagarta comendo a borda da folha.
+- https://commons.wikimedia.org/wiki/File:Leaf_holes_in_lines.jpg · Jidanni · CC BY-SA 4.0 · 1836×3264 · só o dano
+  (furos em linha), sem a lagarta.
+
+**Oídio**
+
+- https://commons.wikimedia.org/wiki/File:Erysiphe_alphitoides_(Oak_powdery_mildew)_-_Flickr_-_S._Rae.jpg · S. Rae ·
+  CC BY 2.0 · 2432×2272 · pó branco em folha de carvalho.
+- https://commons.wikimedia.org/wiki/File:Oak_Mildew.JPG · Rosser1954 (Roger Griffith) · domínio público ·
+  2288×1712.
+- https://commons.wikimedia.org/wiki/File:Rose_Powdery_Mildew.jpg · Cesar Calderon (USDA APHIS PPQ, Bugwood) · CC BY
+  3.0 · 575×741 · roseira; pequena, só se as outras não servirem.
+
+**Fumagina**
+
+- https://commons.wikimedia.org/wiki/File:Sooty_mold_Schefflera_1.JPG · Amnon Shavit · CC BY-SA 3.0 · 1600×1200 ·
+  cheflera, espécie de bonsai do site (há as versões 2, 3 e 4 da mesma série).
+- https://commons.wikimedia.org/wiki/File:Sooty_mould_on_leaves_of_Morus_nigra.jpg · Wee Hong · CC BY-SA 4.0 ·
+  3120×4160 · amoreira, outra espécie do site.
+- https://commons.wikimedia.org/wiki/File:Auberginen_Blattläuse-Rußtau-1-DLR-NW-Jochen_Kreiselmaier.jpg · Jochen
+  Kreiselmaier · CC BY 4.0 · 2560×1920 · fumagina com os pulgões que a causam, bom para explicar a ligação.
+
+**Ferrugem**
+
+A ferrugem das mirtáceas (_Austropuccinia psidii_) é a que mais importa no Brasil: ataca jabuticabeira, pitangueira,
+goiabeira e as eugênias.
+
+- https://commons.wikimedia.org/wiki/File:Eugenia-reinwardtiana-SF24307-01.jpg · Steve Fitzgerald · CC BY-SA 4.0 ·
+  4896×3672 · _Eugenia_ muito atacada, pústulas amarelas (há as versões 02 e 04).
+- https://commons.wikimedia.org/wiki/File:Myrtle_rust_on_Ramarama_1.jpg · Peter de Lange · CC0 · 2048×1676.
+- https://commons.wikimedia.org/wiki/File:Myrtle_Rust_on_Broad-leaved_Paperbark_(48656135227).jpg · John Tann · CC BY
+  2.0 · 3968×2232.
+
+Contagem: 1 candidata para as 12 espécies (alecrim), mais 2 de bônus (pitangueira e jabuticabeira) e a categoria da
+Expo Bonsai Capital para olhar; 21 para as sete pragas e doenças (3 por item).
+
 ## Pendências
 
 - Olhar as 42 fotos da Expo Bonsai Capital (SP) em busca de nativas.
 - Pedir autorização para nativas a clubes brasileiros (cruzar com o diretório do item 4).
 - Meta seguinte do plano: chegar a 4 fotos nas 24 espécies que já têm alguma.
+- Aprovar e baixar as fotos de pragas para a tabela da lição de pragas e doenças (seção "Fotos reais que faltam").
