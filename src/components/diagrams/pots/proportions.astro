@@ -1,0 +1,48 @@
+---
+/**
+ * Proporção entre árvore e vaso: altura da árvore, comprimento do vaso perto de 2/3 dela,
+ * diâmetro do tronco logo acima das raízes e profundidade do vaso perto desse diâmetro.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+
+type Props = DiagramDrawingProps;
+const callouts: [number, number][] = [
+  [80, 180],
+  [320, 384],
+  [280, 268],
+  [480, 314],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 410" {...Astro.props}>
+  <!-- galhos e copa -->
+  <path
+    class="wood"
+    d="M316 230 Q 280 214 236 206 M322 176 Q 360 158 396 150 M318 120 Q 300 104 282 96"
+    stroke-width="3"
+  />
+  <ellipse cx="236" cy="200" rx="62" ry="22" class="foliage" />
+  <ellipse cx="398" cy="144" rx="58" ry="20" class="foliage" />
+  <ellipse cx="282" cy="92" rx="40" ry="16" class="foliage" />
+  <ellipse cx="322" cy="62" rx="40" ry="20" class="foliage" />
+  <!-- tronco -->
+  <path
+    class="wood"
+    d="M306 300 C 300 250 334 210 318 160 C 308 128 322 96 320 52 L 328 52 C 332 96 318 128 328 160 C 346 212 314 250 334 300 Z"
+  />
+  <!-- vaso: comprimento 160 (2/3 de 240), profundidade 28 (= base do tronco) -->
+  <path d="M232 300 H408 L400 328 H240 Z" stroke-width="2.6" />
+  <path d="M248 328 V336 H266 V328 M374 328 V336 H392 V328" />
+  <!-- cotas -->
+  <path class="guide" d="M110 300 V52 M100 52 H124 M100 300 H124" />
+  <path class="guide" d="M240 356 H400 M240 346 V366 M400 346 V366" />
+  <path class="accent" d="M306 286 H334 M306 280 V292 M334 280 V292" stroke-width="2.4" />
+  <path class="guide" d="M436 300 V328 M426 300 H446 M426 328 H446" />
+  {callouts.map(([x, y], i) => (
+    <g class="callout" transform={`translate(${x} ${y})`}>
+      <circle r="16" />
+      <text>{i + 1}</text>
+    </g>
+  ))}
+</DiagramSvg>
