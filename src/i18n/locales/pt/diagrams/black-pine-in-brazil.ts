@@ -44,8 +44,8 @@ export default {
     legend: [
       'Metsumi: encurtar as velas fortes (novembro)',
       'Mekiri: cortar o broto do ano (árvore grande em dezembro, pequena em fevereiro)',
-      'Mekaki: escolher os brotos novos (março)',
-      'Tirar as agulhas velhas e desbastar as novas (abril e maio)',
+      'Mekaki e desbaste por zona: escolher os brotos novos e deixar 6, 4 ou 2 pares de agulhas (março)',
+      'Tirar as agulhas velhas, de baixo para cima (abril e maio)',
       'Aramar e podar galhos grossos (inverno)',
       'Transplante (agosto, fim do inverno)',
       'Adubo forte na árvore formada, depois que as agulhas novas abrem (janeiro a maio)',

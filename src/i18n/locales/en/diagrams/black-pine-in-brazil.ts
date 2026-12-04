@@ -44,8 +44,8 @@ export default {
     legend: [
       'Metsumi: shorten the strong candles (November)',
       'Mekiri: cut the current shoot (large tree in December, small tree in February)',
-      'Mekaki: select the new buds (March)',
-      'Pull the old needles and thin the new ones (April and May)',
+      'Mekaki and thinning by zone: select the new buds and leave 6, 4 or 2 pairs of needles (March)',
+      'Pull the old needles, from the bottom up (April and May)',
       'Wire and prune thick branches (winter)',
       'Repotting (August, end of winter)',
       'Heavy feeding of a refined tree, after the new needles open (January to May)',

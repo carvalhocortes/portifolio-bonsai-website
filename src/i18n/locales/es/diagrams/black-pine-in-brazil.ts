@@ -5,10 +5,10 @@ export default {
     title: 'La punta de rama del pino negro a lo largo del año',
     desc: 'Cuatro dibujos de la misma punta de rama: las velas de primavera, con la central quitada y la fuerte acortada; el brote de verano con la línea de corte al ras de las acículas viejas; los brotes nuevos un mes después, de los que quedan dos laterales; y el brote en otoño, con las acículas viejas marcadas para salir.',
     legend: [
-      'Noviembre (metsumi): quite la vela central y acorte la más fuerte; las débiles se quedan',
-      'Diciembre a febrero (mekiri): corte el brote del año al ras de las acículas viejas, dejando 1 a 2 mm',
-      'Cerca de un mes después (mekaki): de los brotes que salen en el corte, quédese con dos laterales',
-      'Otoño e invierno: quite las acículas viejas y deje en el brote nuevo solo los pares que la zona necesita',
+      'Noviembre (metsumi): quita la vela central y acorta la más fuerte; las débiles se quedan',
+      'Diciembre a febrero (mekiri): corta el brote del año al ras de las acículas viejas, dejando 1 a 2 mm',
+      'Cerca de un mes después (mekaki): de los brotes que salen en el corte, quédate con dos laterales',
+      'Otoño e invierno: quita las acículas viejas y deja en el brote nuevo solo los pares que la zona necesita',
     ],
   },
   'vigor-zones': {
@@ -44,8 +44,8 @@ export default {
     legend: [
       'Metsumi: acortar las velas fuertes (noviembre)',
       'Mekiri: cortar el brote del año (árbol grande en diciembre, pequeño en febrero)',
-      'Mekaki: elegir los brotes nuevos (marzo)',
-      'Quitar las acículas viejas y aclarar las nuevas (abril y mayo)',
+      'Mekaki y aclareo por zona: elegir los brotes nuevos y dejar 6, 4 o 2 pares de acículas (marzo)',
+      'Quitar las acículas viejas, de abajo arriba (abril y mayo)',
       'Alambrar y podar ramas gruesas (invierno)',
       'Trasplante (agosto, final del invierno)',
       'Abonado fuerte en el árbol formado, después de que se abren las acículas nuevas (enero a mayo)',
