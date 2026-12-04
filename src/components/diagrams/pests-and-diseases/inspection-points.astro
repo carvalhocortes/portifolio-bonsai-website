@@ -1,0 +1,52 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 520 420" {...Astro.props}>
+  <!-- tronco e galhos -->
+  <path d="M250 318c-4-40 12-70 2-110s14-70 4-110" class="wood" stroke-width="16"></path>
+  <path d="M252 214c-30-6-60-12-96-34" class="wood" stroke-width="7"></path>
+  <path d="M256 160c26-4 52-14 88-36" class="wood" stroke-width="6"></path>
+  <!-- copas -->
+  <ellipse cx="146" cy="170" rx="74" ry="28" class="foliage"></ellipse>
+  <ellipse cx="352" cy="116" rx="70" ry="26" class="foliage"></ellipse>
+  <ellipse cx="258" cy="80" rx="58" ry="26" class="foliage"></ellipse>
+  <!-- brotos novos na ponta -->
+  <path d="M258 54c2-10 8-16 14-20M228 62c-4-8-4-16 0-22M402 104c8-6 14-8 22-8"></path>
+  <!-- folha virada, mostrando a face de baixo -->
+  <path d="M120 196c-14 10-16 26-6 34 12-4 18-18 6-34z"></path>
+  <path d="M120 196c-2 12-4 22-6 34" stroke-width="1.2"></path>
+  <!-- papel branco sob o galho denso -->
+  <path d="M300 160h96l-10 22h-96z" class="muted"></path>
+  <!-- vaso e substrato -->
+  <path d="M120 318h270l-16 56H136z"></path>
+  <path d="M128 318h254" class="soil" stroke-width="6"></path>
+  <path d="M230 374v10M280 374v10" stroke-width="3"></path>
+
+  <g class="callout" transform="translate(300 30)">
+    <circle r="16"></circle>
+    <text>1</text>
+  </g>
+  <g class="callout" transform="translate(84 228)">
+    <circle r="16"></circle>
+    <text>2</text>
+  </g>
+  <g class="callout" transform="translate(212 206)">
+    <circle r="16"></circle>
+    <text>3</text>
+  </g>
+  <g class="callout" transform="translate(286 262)">
+    <circle r="16"></circle>
+    <text>4</text>
+  </g>
+  <g class="callout" transform="translate(430 172)">
+    <circle r="16"></circle>
+    <text>5</text>
+  </g>
+  <g class="callout" transform="translate(420 348)">
+    <circle r="16"></circle>
+    <text>6</text>
+  </g>
+</DiagramSvg>
