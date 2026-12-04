@@ -26,40 +26,37 @@ const { id, alt, ratio = '4:5' } = Astro.props;
 checkPendingId(id);
 if (!alt?.trim()) throw new Error(`Imagem pendente ${id} sem alt: descreva a imagem prevista.`);
 const t = useTranslations(localeFromUrl(Astro.url));
+// A proporção vem de um SVG vazio com o viewBox da imagem final (largura 100%, altura proporcional), e não de
+// style="aspect-ratio: …", que a CSP bloqueia. aspectRatio() só valida o formato.
+aspectRatio(ratio);
+const [rw, rh] = ratio.split(':').map(Number);
 ---
 
-<div
-  class="pending"
-  role="img"
-  aria-label={alt}
-  data-pending={id}
-  style={`aspect-ratio: ${aspectRatio(ratio)}`}
->
-  <svg
-    width="40"
-    height="40"
-    viewBox="0 0 48 48"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M24 42V30" />
-    <path d="M24 31C34 28 34 12 24 6C14 12 14 28 24 31Z" />
-    <path d="M24 30V12" opacity="0.6" />
-  </svg>
-  <span aria-hidden="true">{t('figure.pending')}</span>
+<div class="pending" role="img" aria-label={alt} data-pending={id}>
+  <svg class="ratio" viewBox={`0 0 ${rw} ${rh}`} aria-hidden="true"></svg>
+  <div class="mark">
+    <svg
+      width="40"
+      height="40"
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M24 42V30" />
+      <path d="M24 31C34 28 34 12 24 6C14 12 14 28 24 31Z" />
+      <path d="M24 30V12" opacity="0.6" />
+    </svg>
+    <span aria-hidden="true">{t('figure.pending')}</span>
+  </div>
 </div>
 
 <style>
   .pending {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
+    display: grid;
     width: 100%;
     background: var(--surface-muted);
     border: 1px dashed var(--line);
@@ -67,6 +64,23 @@ const t = useTranslations(localeFromUrl(Astro.url));
     color: var(--text-faint);
     text-align: center;
     text-indent: 0;
+  }
+  /* O SVG espaçador e o marcador ocupam a mesma célula: a altura vem do espaçador. */
+  .ratio,
+  .mark {
+    grid-area: 1 / 1;
+  }
+  .ratio {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .mark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     padding: 1rem;
   }
   span {

@@ -55,12 +55,7 @@ const callouts: { n: number; at: Pt; to: Pt }[] = [
     <path d={line(bad.wTrunk.end, bad.wBranch.start)} />
     <path d="M522 150v52M512 190l10 12 10-12" stroke-width="3" />
   </g>
-  <path
-    d="M500 40l20 20M520 40l-20 20"
-    stroke-width="3"
-    class="bad"
-    style="stroke-dasharray: none"
-  />
+  <path d="M500 40l20 20M520 40l-20 20" stroke-width="3" class="bad solid" />
   <path d="M206 50l8 8 16-18" stroke-width="3" class="accent" />
   {callouts.map(({ n, at, to }) => (
     <g class="callout">

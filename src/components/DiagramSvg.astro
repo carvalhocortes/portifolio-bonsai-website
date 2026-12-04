@@ -96,6 +96,10 @@ const uid = `dg-${Math.random().toString(36).slice(2, 9)}`;
     stroke: var(--bad);
     stroke-dasharray: 8 5;
   }
+  /* Traço contínuo numa classe tracejada (o ✗ de um .bad, por exemplo). Classe, e não style="", por causa da CSP. */
+  .diagram-svg :global(.solid) {
+    stroke-dasharray: none;
+  }
   .diagram-svg :global(.muted) {
     opacity: 0.45;
   }

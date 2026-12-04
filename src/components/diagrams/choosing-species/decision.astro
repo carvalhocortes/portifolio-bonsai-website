@@ -33,7 +33,7 @@ const cross = (x: number, y: number) => `M${x - 7} ${y - 7}l14 14m0 -14l-14 14`;
 
   {/* não → 2 */}
   <path d="M245 62H110V140" class="bad" />
-  <path d={cross(180, 44)} class="bad" style="stroke-dasharray: none" stroke-width="3" />
+  <path d={cross(180, 44)} class="bad solid" stroke-width="3" />
   <rect x="40" y="140" width="140" height="70" rx="10" />
   <path d="M60 150h40v34h-40z" class="muted" />
   <path d={tree(140, 200)} class="wood" stroke-width="2.4" />
