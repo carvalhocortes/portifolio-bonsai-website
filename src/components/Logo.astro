@@ -1,29 +1,21 @@
 ---
 /**
  * Símbolo do Nebari (LOGO-A): o desenho original, vetorizado em src/assets/brand/logo-line.svg.
- * Preenchido com currentColor, então herda a cor do texto.
+ * O arquivo é servido à parte (máscara em global.css, .brand-logo) e pintado com currentColor, então herda a cor
+ * do texto e fica em cache em vez de se repetir no HTML de cada página.
  */
-import raw from '../assets/brand/logo-line.svg?raw';
-
 interface Props {
   size?: number;
   title?: string;
 }
 const { size = 40, title } = Astro.props;
-const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 64 64';
-const inner = raw
-  .replace(/^[\s\S]*?<svg[^>]*>/, '')
-  .replace(/<\/svg>\s*$/, '')
-  .replace(/<!--[\s\S]*?-->/g, '');
 ---
 
 <svg
+  class="brand-logo"
   width={size}
   height={size}
-  viewBox={viewBox}
   role={title ? 'img' : undefined}
+  aria-label={title}
   aria-hidden={title ? undefined : 'true'}
->
-  {title && <title>{title}</title>}
-  <Fragment set:html={inner} />
-</svg>
+></svg>

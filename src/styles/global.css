@@ -361,3 +361,25 @@ img {
     filter: brightness(0.86) contrast(1.02);
   }
 }
+
+/*
+ * Marca: o símbolo e o logotipo em letra são arquivos SVG externos (em cache, fora do HTML), aplicados como máscara
+ * sobre a cor do texto. Assim continuam herdando a cor (currentColor), inclusive no modo escuro.
+ */
+.brand-logo,
+.wordmark {
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.brand-logo {
+  mask-image: url('../assets/brand/logo-line.svg');
+}
+
+.wordmark {
+  mask-image: url('../assets/brand/wordmark.svg');
+}

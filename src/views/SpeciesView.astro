@@ -95,6 +95,8 @@ const bookTitle = !bookSource
             alt={`${d.commonName} (${d.scientificName})`}
             widths={[360, 560, 720, 1024]}
             sizes="(min-width: 64rem) 20rem, 100vw"
+            loading="eager"
+            fetchpriority="high"
             data-zoom
           />
         )}
