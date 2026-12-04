@@ -1,0 +1,68 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+const { labels } = Astro.props;
+
+/** Meses a partir de setembro (início da primavera no hemisfério sul). */
+const months = ['sep', 'oct', 'nov', 'dec', 'jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug'];
+const x0 = 96;
+const w = 44;
+const x = (i: number) => x0 + i * w;
+/** Trecho de uma linha do calendário, do mês `from` ao mês `to` (inclusive). */
+const span = (from: number, to: number) => `M${x(from) + 5} 0H${x(to + 1) - 5}`;
+const solid = 'stroke-width: 8';
+const reduced = 'stroke-width: 6; stroke-dasharray: 10 8';
+---
+
+<DiagramSvg viewBox="0 0 640 260" {...Astro.props}>
+  {months.map((m, i) => (
+    <text x={x(i) + w / 2} y="34" class="label" text-anchor="middle">
+      {labels[m]}
+    </text>
+  ))}
+  <!-- divisões das estações -->
+  {[0, 3, 6, 9, 12].map((i) => (
+    <path d={`M${x(i)} 48V190`} class="muted" stroke-width="1.4" />
+  ))}
+  {[0, 1, 2, 3].map((s) => (
+    <g class="callout" transform={`translate(${x(s * 3) + 1.5 * w} 66)`}>
+      <circle r="14" />
+      <text>{s + 1}</text>
+    </g>
+  ))}
+  <!-- linha 1: subtropical -->
+  <g class="callout" transform="translate(48 114)">
+    <circle r="16"></circle>
+    <text>5</text>
+  </g>
+  <g transform="translate(0 114)">
+    <path d={span(0, 5)} class="accent" style={solid}></path>
+    <path d={span(6, 8)} class="guide" style={reduced}></path>
+  </g>
+  <!-- linha 2: planalto, litoral e equatorial -->
+  <g class="callout" transform="translate(48 164)">
+    <circle r="16"></circle>
+    <text>6</text>
+  </g>
+  <g transform="translate(0 164)">
+    <path d={span(0, 5)} class="accent" style={solid}></path>
+    <path d={span(6, 11)} class="guide" style={reduced}></path>
+  </g>
+  <!-- chave das linhas -->
+  <g class="callout" transform="translate(120 226)">
+    <circle r="16"></circle>
+    <text>7</text>
+  </g>
+  <path d="M146 226h90" class="accent" style={solid}></path>
+  <g class="callout" transform="translate(300 226)">
+    <circle r="16"></circle>
+    <text>8</text>
+  </g>
+  <path d="M326 226h90" class="guide" style={reduced}></path>
+  <g class="callout" transform="translate(480 226)">
+    <circle r="16"></circle>
+    <text>9</text>
+  </g>
+  <path d="M506 218v16M596 218v16" class="muted"></path>
+</DiagramSvg>
