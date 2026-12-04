@@ -37,6 +37,8 @@ const items = lessons.map(({ lesson, slug, minutes }) => {
     .map((l) => l!.lesson.data.title);
   return { lesson, slug, minutes, thumb, before };
 });
+// "Continuar de onde parei": o script troca o destino pela próxima lição não lida; sem JS o link fica escondido.
+const firstLesson = items[0] ? lessonUrl(locale, items[0].slug) : pageUrl(locale, 'path');
 ---
 
 <div class="container path">
@@ -58,7 +60,7 @@ const items = lessons.map(({ lesson, slug, minutes }) => {
         </a>
       );
     })}
-    <a class="continue" href="#" data-continue hidden>
+    <a class="continue" href={firstLesson} data-continue hidden>
       {t('path.continue')} →
     </a>
   </nav>
