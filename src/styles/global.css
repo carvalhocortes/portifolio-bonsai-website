@@ -2,7 +2,7 @@
 
 /*
  * Sistema visual do Nebari
- * - Uma largura de página (--page) para todo o site; o texto corrido limita a linha (--measure).
+ * - Uma largura de página (--page) para todo o site; o texto corrido ocupa a coluna toda, justificado.
  * - Título e texto começam sempre na margem do logo. Barras laterais (índice, lições, ficha) ficam à direita,
  *   todas com a mesma largura (--aside), na grade .reading.
  * - Tipografia: só Geist. Títulos em 600 com tracking fechado; texto em 400.
@@ -38,10 +38,10 @@
 
   --page: 80rem;
   --gutter: clamp(1.25rem, 3vw, 2.5rem);
-  /* ≈ 70 caracteres de Geist a 17px */
+  /* Largura de leitura de blocos secundários (descrições do índice, lista de fontes, legenda ampliada) */
   --measure: 36rem;
   --aside: 20rem;
-  /* Coluna principal da grade de leitura: o texto (--measure) mais folga para figuras e passos */
+  /* Largura máxima de blocos largos fora da grade de leitura (índice da trilha) */
   --column: 48rem;
   --width: var(--page);
   --width-prose: var(--measure);
@@ -204,22 +204,16 @@ img {
 }
 
 /*
- * Texto corrido alinhado à esquerda (sem justificar nem recuo de primeira linha: no celular a justificação abria
- * buracos entre as palavras). A hifenização fica só como reserva para palavras muito longas em colunas estreitas.
- * Parágrafos, listas e subtítulos limitam a linha a --measure (≈ 70 caracteres); figuras, passos, comparações e
- * diagramas podem usar a coluna toda.
+ * Texto corrido justificado, com hifenização automática para não abrir buracos entre as palavras (o idioma vem do
+ * `lang` da página). O texto ocupa toda a coluna principal, até a barra lateral; figuras, passos, comparações e
+ * diagramas também. Componentes de coluna estreita (passos, comparações, legendas) voltam ao alinhamento à esquerda.
  */
 .prose p,
 .prose li,
-.lead,
-.page-header p {
-  hyphens: manual;
-}
-
-.prose :where(p, ul, ol, dl, blockquote, h2, h3, h4, details, table),
-.lead,
-.page-header p {
-  max-width: var(--measure);
+.lead {
+  text-align: justify;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
 }
 
 .prose :where(li > ul, li > ol) {
@@ -363,9 +357,8 @@ img {
 
 @media (min-width: 64rem) {
   .reading {
-    /* A coluna do texto não passa de --column: figuras e passos podem ir além da linha do texto, mas não muito. */
-    grid-template-columns: minmax(0, var(--column)) var(--aside);
-    justify-content: space-between;
+    /* O texto ocupa todo o espaço até a barra lateral. */
+    grid-template-columns: minmax(0, 1fr) var(--aside);
     column-gap: 3rem;
   }
   /* Sem barra lateral, o texto ocupa a largura toda */

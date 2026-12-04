@@ -12,10 +12,12 @@ havia mais itens. O site não tinha rodapé (a 0013 o tirou) e não declarava po
 
 ## Decisão
 
-- **Linha de leitura:** texto alinhado à esquerda, sem recuo. Parágrafos, listas e subtítulos limitados a
-  `--measure` (36rem, cerca de 70 caracteres de Geist a 17px). A coluna principal da grade `.reading` passa a ter no
-  máximo `--column` (48rem), e figuras, passos, comparações e diagramas podem usar essa folga. A barra lateral
-  continua à direita (0013).
+- **Linha de leitura (revista em 2026-12-04, a pedido do dono):** o texto corrido ocupa toda a coluna principal, até
+  a barra lateral, e é justificado, com hifenização automática (`hyphens: auto`, idioma pelo `lang` da página) para
+  não abrir buracos entre as palavras. Sem recuo de primeira linha. A primeira versão desta decisão alinhava à
+  esquerda e limitava a linha a 36rem; o dono achou o texto estreito demais, longe da barra lateral. Passos,
+  comparações e legendas, que são colunas estreitas, continuam alinhados à esquerda. A barra lateral continua à
+  direita (0013).
 - **Lição:** o título vem primeiro em qualquer largura. A lista do nível vira um bloco recolhível (`<details>`, sem
   JS) com o resumo "Iniciante · lição 12 de 14" e uma barra de progresso: abaixo de 1024 px, logo depois do
   cabeçalho; na tela larga, na barra lateral, abaixo do índice da lição.
