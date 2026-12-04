@@ -68,22 +68,33 @@ const leaf = (l: Leaf, scale = 1) =>
   <!-- galho de onde sai o ramo, em cada quadro -->
   <path d="M20 262 H140 M180 262 H300 M340 262 H460 M500 262 H620" stroke-width="6" />
   <!-- setas entre os quadros -->
-  <path d="M152 150 L166 160 L152 170 M312 150 L326 160 L312 170 M472 150 L486 160 L472 170" class="accent" />
+  <path
+    d="M152 150 L166 160 L152 170 M312 150 L326 160 L312 170 M472 150 L486 160 L472 170"
+    class="accent"
+  />
 
   <!-- 1: cresce até 5–6 folhas -->
   <path d="M80 262 V70" stroke-width="4" />
-  {shoot1.map((l) => <ellipse rx="17" ry="7" transform={leaf(l)} class="foliage" />)}
+  {shoot1.map((l) => (
+    <ellipse rx="17" ry="7" transform={leaf(l)} class="foliage" />
+  ))}
 
   <!-- 2: corte de volta a 1–2 folhas -->
   <path d="M240 186 V70" stroke-width="4" class="muted" />
-  {cut2.map((l) => <ellipse rx="17" ry="7" transform={leaf(l)} class="foliage muted" />)}
+  {cut2.map((l) => (
+    <ellipse rx="17" ry="7" transform={leaf(l)} class="foliage muted" />
+  ))}
   <path d="M240 262 V188" stroke-width="4" />
-  {kept2.map((l) => <ellipse rx="17" ry="7" transform={leaf(l)} class="foliage" />)}
+  {kept2.map((l) => (
+    <ellipse rx="17" ry="7" transform={leaf(l)} class="foliage" />
+  ))}
   <path d="M222 186 H258" class="guide" />
 
   <!-- 3: das gemas que ficaram saem ramos novos -->
   <path d="M400 262 V190" stroke-width="5" />
-  {kept3.map((l) => <ellipse rx="17" ry="7" transform={leaf(l)} class="foliage" />)}
+  {kept3.map((l) => (
+    <ellipse rx="17" ry="7" transform={leaf(l)} class="foliage" />
+  ))}
   <path d="M400 238 L352 96 M400 204 L452 78" stroke-width="3" />
   {[...left3, ...right3].map((l) => (
     <ellipse rx="17" ry="7" transform={leaf(l, 0.85)} class="foliage" />
@@ -91,16 +102,42 @@ const leaf = (l: Leaf, scale = 1) =>
 
   <!-- 4: cada ramo cortado do mesmo jeito; a cada volta, mais um nível de galhos -->
   <path d="M560 262 V190" stroke-width="6" />
-  {kept4.map((l) => <ellipse rx="17" ry="7" transform={leaf(l)} class="foliage" />)}
+  {kept4.map((l) => (
+    <ellipse rx="17" ry="7" transform={leaf(l)} class="foliage" />
+  ))}
   <path d="M560 238 L532 170 M560 204 L590 136" stroke-width="4" />
   {[...left4, ...right4].map((l) => (
     <ellipse rx="17" ry="7" transform={leaf(l, 0.8)} class="foliage" />
   ))}
-  {twigs4.map(([a, b]) => <path d={`M${a[0]} ${a[1]} L${b[0]} ${b[1]}`} stroke-width="2" />)}
-  {twigLeaves.map((l) => <ellipse rx="17" ry="7" transform={leaf(l, 0.6)} class="foliage" />)}
+  {twigs4.map(([a, b]) => (
+    <path d={`M${a[0]} ${a[1]} L${b[0]} ${b[1]}`} stroke-width="2" />
+  ))}
+  {twigLeaves.map((l) => (
+    <ellipse rx="17" ry="7" transform={leaf(l, 0.6)} class="foliage" />
+  ))}
 
-  <g class="callout"><circle cx="34" cy="40" r="16" /><text x="34" y="40">1</text></g>
-  <g class="callout"><circle cx="194" cy="40" r="16" /><text x="194" y="40">2</text></g>
-  <g class="callout"><circle cx="354" cy="40" r="16" /><text x="354" y="40">3</text></g>
-  <g class="callout"><circle cx="514" cy="40" r="16" /><text x="514" y="40">4</text></g>
+  <g class="callout">
+    <circle cx="34" cy="40" r="16" />
+    <text x="34" y="40">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="194" cy="40" r="16" />
+    <text x="194" y="40">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="354" cy="40" r="16" />
+    <text x="354" y="40">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="514" cy="40" r="16" />
+    <text x="514" y="40">
+      4
+    </text>
+  </g>
 </DiagramSvg>
