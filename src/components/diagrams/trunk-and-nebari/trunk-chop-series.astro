@@ -1,0 +1,60 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 660 440" {...Astro.props}>
+  <!-- chão -->
+  <path d="M20 400 H640" class="soil" stroke-width="3" />
+  <!-- ANO 0: tronco alto e fino; corte a um terço da altura -->
+  <path d="M100 400 C104 300 106 200 108 70 L116 70 C118 200 122 300 128 400 Z" class="wood" />
+  <path d="M108 70 L116 70 L117 296 L108 304 Z" class="bad" />
+  <path d="M80 312 L146 284" class="guide" stroke-width="2.4" />
+  <path d="M110 308 L84 300 M118 300 L142 296" class="wood" stroke-width="3" />
+  <!-- ANO 2: base engrossou; novo líder alto; novo corte mais curto -->
+  <path d="M300 400 C306 360 310 330 312 304 L336 300 C338 330 342 360 352 400 Z" class="wood" />
+  <path d="M326 302 C330 240 334 160 340 60" class="wood" stroke-width="9" />
+  <path d="M336 60 L344 60 L338 236 L330 248 Z" class="bad" />
+  <path d="M310 256 L366 230" class="guide" stroke-width="2.4" />
+  <path d="M314 304 L270 290" class="wood" stroke-width="6" />
+  <ellipse cx="258" cy="284" rx="30" ry="14" class="foliage" />
+  <!-- ANO 4: trechos cada vez mais curtos e finos -->
+  <path d="M500 400 C508 360 512 330 514 304 L542 300 C546 330 550 360 562 400 Z" class="wood" />
+  <path d="M518 304 C522 290 526 270 528 250 L540 246 C540 270 540 290 538 302 Z" class="wood" />
+  <path d="M532 250 C540 220 546 190 548 150" class="wood" stroke-width="7" />
+  <ellipse cx="550" cy="140" rx="40" ry="22" class="foliage" />
+  <path d="M516 304 L466 290" class="wood" stroke-width="7" />
+  <ellipse cx="452" cy="284" rx="34" ry="15" class="foliage" />
+  <path d="M538 250 L590 236" class="wood" stroke-width="5" />
+  <ellipse cx="602" cy="230" rx="28" ry="13" class="foliage" />
+  <!-- setas entre os estágios -->
+  <path d="M176 200 H236" class="accent" stroke-width="3" />
+  <path d="M224 190 L238 200 L224 210" class="accent" stroke-width="3" />
+  <path d="M390 200 H440" class="accent" stroke-width="3" />
+  <path d="M428 190 L442 200 L428 210" class="accent" stroke-width="3" />
+  <g class="callout">
+    <circle cx="60" cy="312" r="16" />
+    <text x="60" y="312">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="232" cy="300" r="16" />
+    <text x="232" y="300">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="380" cy="240" r="16" />
+    <text x="380" y="240">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="600" cy="320" r="16" />
+    <text x="600" y="320">
+      4
+    </text>
+  </g>
+</DiagramSvg>
