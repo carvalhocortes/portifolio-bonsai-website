@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
-import { parse } from 'yaml';
 import raw from '../data/book-photos.yaml?raw';
+import { loadData, text, z } from './data';
 
 /** Foto de uma espécie publicada numa obra do acervo, com a página citada. */
 export interface BookPhoto {
@@ -9,7 +9,15 @@ export interface BookPhoto {
   page?: number;
 }
 
-const entries: Record<string, { source: string; page?: number }> = parse(raw) ?? {};
+/** Uma foto por `key` de espécie: a obra (chave de sources.yaml) e a página impressa. */
+export const bookPhotosSchema = z
+  .record(
+    z.string(),
+    z.strictObject({ source: text, page: z.number().int().positive().optional() }),
+  )
+  .default({});
+
+const entries = loadData('book-photos.yaml', raw, bookPhotosSchema);
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/book-photos/*.jpg', {
   eager: true,
 });

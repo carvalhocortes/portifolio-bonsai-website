@@ -1,27 +1,36 @@
-import { parse } from 'yaml';
 import raw from '../data/sources.yaml?raw';
 import { locales, type Locale } from '../i18n';
+import { httpsUrl, loadData, text, z } from './data';
 
-export interface Source {
-  citation: string;
-  author: string;
-  title: string;
-  subtitle?: string;
-  edition?: string;
-  place?: string;
-  publisher?: string;
-  year?: number;
-  language: 'pt' | 'en' | 'es' | 'fr' | 'it';
-  url?: string;
+const wikipediaLinksSchema = z.strictObject({
+  pt: text.optional(),
+  en: text.optional(),
+  es: text.optional(),
+});
+export type WikipediaLinks = z.infer<typeof wikipediaLinksSchema>;
+
+export const sourceSchema = z.strictObject({
+  citation: text,
+  author: text,
+  title: text,
+  subtitle: text.optional(),
+  edition: text.optional(),
+  place: text.optional(),
+  publisher: text.optional(),
+  year: z.number().int().min(1000).max(2100).optional(),
+  language: z.enum(['pt', 'en', 'es', 'fr', 'it']),
+  url: httpsUrl.optional(),
   /**
    * Artigos da Wikipédia, por idioma (título do artigo, como aparece na URL).
    * A chave é o trecho exato do campo `author` que vira link (ex.: "NAKA, John Yoshio"),
    * ou `title` para a própria obra.
    */
-  wikipedia?: Record<string, WikipediaLinks>;
-}
+  wikipedia: z.record(z.string(), wikipediaLinksSchema).optional(),
+});
+export type Source = z.infer<typeof sourceSchema>;
 
-export type WikipediaLinks = Partial<Record<'pt' | 'en' | 'es', string>>;
+/** Uma obra por chave (a usada em <Ref source="...">). */
+export const sourcesSchema = z.record(z.string().regex(/^[a-z0-9-]+$/), sourceSchema);
 
 /** Link da Wikipédia no idioma da página; sem artigo nesse idioma, usa inglês, português ou espanhol. */
 export function wikipediaUrl(links: WikipediaLinks | undefined, locale: 'pt' | 'en' | 'es') {
@@ -49,7 +58,7 @@ export function authorParts(s: Source, locale: 'pt' | 'en' | 'es') {
   return parts.filter((p) => p.text);
 }
 
-export const sources: Record<string, Source> = parse(raw);
+export const sources: Record<string, Source> = loadData('sources.yaml', raw, sourcesSchema);
 
 export function getSource(key: string): Source {
   const source = sources[key];

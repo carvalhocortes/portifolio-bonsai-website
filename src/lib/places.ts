@@ -1,7 +1,7 @@
-import { parse } from 'yaml';
 import raw from '../data/places.yaml?raw';
+import { loadData, text, z } from './data';
 import { locales, type Locale } from '../i18n';
-import { zones, type Zone } from './taxonomy';
+import { zones } from './taxonomy';
 
 /** Tipos de lugar, na ordem do filtro. */
 export const placeKinds = ['association', 'club', 'nursery', 'shop', 'school'] as const;
@@ -39,19 +39,36 @@ export const brazilianStates = {
 } as const;
 export type StateCode = keyof typeof brazilianStates;
 
-export interface Place {
-  id: string;
-  name: string;
-  kind: PlaceKind;
-  state: StateCode;
-  city: string;
-  zone: Zone;
-  url?: string;
-  instagram?: string;
-  email?: string;
-  /** Data da última conferência, AAAA-MM-DD. */
-  checked: string;
-}
+/** Um item de places.yaml. Ver os comentários no topo do arquivo. */
+export const placeSchema = z
+  .strictObject({
+    id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, '"id" deve ser kebab-case'),
+    name: text,
+    kind: z.enum(placeKinds, { error: (i) => `"kind" inválido: ${String(i.input)}` }),
+    state: z.enum(Object.keys(brazilianStates) as [StateCode, ...StateCode[]], {
+      error: (i) => `UF inválida: ${String(i.input)}`,
+    }),
+    city: text,
+    zone: z.enum(zones, { error: (i) => `"zone" inválida: ${String(i.input)}` }),
+    url: z.url({ protocol: /^https$/, error: '"url" deve começar com https://' }).optional(),
+    instagram: z
+      .string()
+      .regex(/^[a-z0-9._]+$/i, '"instagram" deve ser só o nome do perfil, sem @ nem URL')
+      .optional(),
+    email: z.email({ error: '"email" inválido' }).optional(),
+    /** Data da última conferência, AAAA-MM-DD. */
+    checked: z
+      .union([z.string(), z.date().transform((d) => d.toISOString().slice(0, 10))])
+      .refine((v) => parseDate(v), {
+        error: (i) => `"checked" não é uma data AAAA-MM-DD: ${String(i.input)}`,
+      }),
+    meetings: z
+      .never({ error: '"meetings" é texto: vai em src/i18n/locales/<idioma>/places.ts' })
+      .optional(),
+  })
+  .refine((p) => p.url || p.instagram, { error: 'precisa de "url" ou "instagram"' });
+
+export type Place = Omit<z.infer<typeof placeSchema>, 'meetings'>;
 
 /** Um item sem conferência há mais que isso sai da página. */
 export const maxAgeMonths = 12;
@@ -73,37 +90,15 @@ export function today(): string {
 
 /** Lista os problemas de um item. Lista vazia = item válido. */
 export function validatePlace(place: Record<string, unknown>, now = today()): string[] {
-  const errors: string[] = [];
-  const text = (field: string) => {
-    const value = place[field];
-    return typeof value === 'string' && value.trim() !== '';
-  };
-  for (const field of ['id', 'name', 'kind', 'state', 'city', 'zone', 'checked']) {
-    if (!text(field)) errors.push(`falta "${field}"`);
+  const result = placeSchema.safeParse(place);
+  if (!result.success) {
+    return result.error.issues.map((issue) =>
+      issue.code === 'invalid_type' && issue.input === undefined
+        ? `falta "${issue.path.join('.')}"`
+        : issue.message,
+    );
   }
-  if (!text('url') && !text('instagram')) errors.push('precisa de "url" ou "instagram"');
-  if (text('id') && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(place.id as string))
-    errors.push('"id" deve ser kebab-case');
-  if (text('kind') && !placeKinds.includes(place.kind as PlaceKind))
-    errors.push(`"kind" inválido: ${place.kind}`);
-  if (text('state') && !(String(place.state) in brazilianStates))
-    errors.push(`UF inválida: ${place.state}`);
-  if (text('zone') && !zones.includes(place.zone as Zone))
-    errors.push(`"zone" inválida: ${place.zone}`);
-  if (text('url') && !/^https:\/\//.test(place.url as string))
-    errors.push('"url" deve começar com https://');
-  if (text('instagram') && !/^[a-z0-9._]+$/i.test(place.instagram as string))
-    errors.push('"instagram" deve ser só o nome do perfil, sem @ nem URL');
-  if (text('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(place.email as string))
-    errors.push('"email" inválido');
-  if (place.meetings !== undefined)
-    errors.push('"meetings" é texto: vai em src/i18n/locales/<idioma>/places.ts');
-  if (text('checked')) {
-    const checked = parseDate(place.checked as string);
-    if (!checked) errors.push(`"checked" não é uma data AAAA-MM-DD: ${place.checked}`);
-    else if ((place.checked as string) > now) errors.push(`"checked" no futuro: ${place.checked}`);
-  }
-  return errors;
+  return result.data.checked > now ? [`"checked" no futuro: ${result.data.checked}`] : [];
 }
 
 /** true quando a última conferência tem mais de 12 meses. */
@@ -118,11 +113,8 @@ export function placeMeetings(id: string, locale: Locale): string | undefined {
   return (locales[locale].places as Record<string, string>)[id];
 }
 
-/** Todos os itens do arquivo, como estão (os testes validam). */
-export const allPlaces: Place[] = (parse(raw) ?? []).map((p: Place) => ({
-  ...p,
-  checked: String(p.checked),
-}));
+/** Todos os itens do arquivo, validados (um item inválido quebra o build dizendo qual e por quê). */
+export const allPlaces: Place[] = loadData('places.yaml', raw, z.array(placeSchema).default([]));
 
 let warned = false;
 
