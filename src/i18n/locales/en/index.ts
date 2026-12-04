@@ -91,6 +91,34 @@ const en: LocaleDefinition = {
     'zone.coastal': 'Coastal tropical',
     'zone.highland': 'Highland tropical / Cerrado',
     'zone.subtropical': 'Subtropical',
+    'zoneFinder.mapLabel': 'Map to mark the place where you live',
+    'zoneFinder.locate': 'Use my location',
+    'zoneFinder.locating': 'Locating…',
+    'zoneFinder.overlay': 'Show the zones on the map',
+    'zoneFinder.hint': 'Tap the map where your trees live, or use the location button.',
+    'zoneFinder.result': 'According to the map, your zone seems to be',
+    'zoneFinder.details': 'See what changes for bonsai',
+    'zoneFinder.border':
+      'This spot lies in a transition belt with the {zone} zone. If your climate feels closer to that one, choose it.',
+    'zoneFinder.confirm': 'That is it: {zone}',
+    'zoneFinder.useAlt': 'I prefer {zone}',
+    'zoneFinder.saved': 'Zone saved: {zone}. The calendar and the species list now open on it.',
+    'zoneFinder.manual': 'Or choose directly:',
+    'zoneFinder.outside':
+      'There is no climate data for this spot (open sea or polar region). Mark a place on land.',
+    'climate.coldArid': 'Cold arid',
+    'climate.cold': 'Cold temperate, with snowy winters',
+    'climate.polar': 'Polar or high mountain',
+    'zoneFinder.noData':
+      'According to the map, your climate is: {zone}. This site has no data for that climate yet: the tips, the calendar and the species list were written for the five zones described below.',
+    'zoneFinder.noDataLegend': 'Climates with no data on this site',
+    'zoneFinder.north':
+      'You are in the Northern Hemisphere: the seasons are reversed in relation to the months this site uses.',
+    'zoneFinder.locateError': 'Your location could not be found. Mark the place on the map.',
+    'zoneFinder.privacy':
+      'The calculation runs in your browser: your location is not sent to this site. The map images come from OpenStreetMap.',
+    'zoneFinder.credit':
+      'Zones derived from the Köppen-Geiger map by Beck et al. (2023), CC BY 4.0.',
     'translation.pending':
       'This page has not been translated into English yet. You are reading the Portuguese original.',
     'comments.title': 'Comments and questions',
