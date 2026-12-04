@@ -200,3 +200,37 @@ sequências e corrige `level`/`order`. Dona de: os `.mdx` listados nos três idi
 4. **E-mail nos commits:** passar a usar o `noreply` do GitHub (configuração local do git, fora do repositório); não
    reescrever o histórico.
 5. **Fora do repositório, a conferir no GitHub:** HTTPS forçado, proteção da `main`, alertas de segurança.
+
+## Estado (2026-12-04, fim da Onda 2)
+
+Feito:
+
+- Ondas 0 e 1 integradas na branch `feat/melhorias-trilha`, com a `main` (mapa de zonas, PR #27) trazida por merge.
+  As ADRs da frente D viraram 0017 (citações numeradas) e 0018 (leitura, menu, rodapé e CSP), depois da 0016 da
+  `main` (mapa de zonas).
+- Trilha com 35 lições (a tabela do `PLANO.md` §7 tem 35 linhas), conferidas por teste: `level`/`order` iguais à
+  tabela, sem buraco nem repetição, nos três idiomas.
+- Testes da Onda 2 ligados: legenda em toda `<Figure>` de lição, `<Steps>` em toda lição técnica (só "O que é
+  bonsai" fica isenta), prompt para todo `pending`, densidade de `<Ref>` abaixo de 2 por 100 palavras (contando
+  títulos de passo e legendas como texto), ordem da trilha.
+- Prompts juntados em [`prompts-melhorias.md`](prompts-melhorias.md): 157 imagens a gerar (57 das lições de
+  prioridade 1, 85 das demais lições, 8 de espécies novas, 7 refações fora da trilha) e 9 fotos livres de pragas à
+  parte.
+- Pedidos cruzados: 29 termos novos no glossário e a primeira ocorrência dos termos novos ligada nas lições;
+  tarefas de calendário com `lesson` (link "Como fazer" no calendário); fontes Bertoldo, Bonsai Clubs
+  International, Edinger e a tabela de substrato da Morro Velho; `noindex` na 404 e na busca; GoatCounter com SRI;
+  contraste AA conferido nos dois temas.
+- Conferência no navegador (desktop, 375 px, claro e escuro) das lições, do índice, de uma ficha, do calendário e do
+  mapa de zonas: a CSP bloqueava os `style=""` do marcador de imagem, do `start` dos passos e de seis diagramas
+  (corrigido, com teste); tabelas estouravam no celular (corrigido); lasca do enxerto lateral mais visível.
+
+Ficou de fora:
+
+- As 157 imagens e as 9 fotos de pragas (dependem do dono).
+- Contradição de época entre lições: "Poda de formação" manda podar coníferas na primavera, nunca no inverno;
+  "Pinheiro-negro no Brasil" e a tarefa `subtropical-winter-7` podam galhos grossos do pinheiro no inverno. Pede
+  decisão editorial.
+- As seções "Antes de começar" também apontam para lições seguintes ("a rega vem logo depois"); o índice da trilha
+  passou a mostrar como pré-requisito só as lições anteriores, mas o texto das seções não foi reescrito.
+- Termos que existem no glossário mas não aparecem com esse nome nas lições (por exemplo, ancoragem do arame,
+  dominância basal, granulometria em parte das lições) ficaram sem link.
