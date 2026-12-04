@@ -12,7 +12,6 @@ const callouts = [
   { n: 2, x: 250, y: 222, to: [196, 222] },
   { n: 3, x: 92, y: 182, to: [140, 182] },
   { n: 4, x: 590, y: 250, to: [552, 286] },
-  { n: 5, x: 420, y: 352, to: [458, 304] },
 ];
 ---
 
@@ -34,7 +33,6 @@ const callouts = [
   <ellipse class="foliage" cx="446" cy="146" rx="26" ry="10" transform="rotate(15 446 146)" />
   <ellipse class="foliage" cx="494" cy="146" rx="26" ry="10" transform="rotate(-15 494 146)" />
   <path d="M470 268C446 272 424 276 404 290M470 268C494 272 518 276 540 290M470 270C456 282 440 296 428 308M470 270C484 282 500 296 512 308M470 272V300" />
-  <circle cx="470" cy="306" r="9" class="wood" />
   {callouts.map((c) => (
     <>
       <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />

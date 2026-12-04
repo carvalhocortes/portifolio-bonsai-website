@@ -20,7 +20,6 @@ export default {
       'Cut just below the side roots',
       'Fine roots near the stem base: keep them',
       'Roots spread like spokes in a shallow pot',
-      'Small pebble where the taproot was (optional)',
     ],
   },
 } satisfies DiagramTexts;

@@ -20,7 +20,6 @@ export default {
       'Corte logo abaixo das raízes laterais',
       'Raízes finas perto do colo: ficam',
       'Raízes espalhadas em raio, num vaso raso',
-      'Pedrinha no lugar da pivotante (opcional)',
     ],
   },
 } satisfies DiagramTexts;

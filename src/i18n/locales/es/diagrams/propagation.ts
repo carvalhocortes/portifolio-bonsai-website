@@ -20,7 +20,6 @@ export default {
       'Corte justo por debajo de las raíces laterales',
       'Raíces finas cerca del cuello: se quedan',
       'Raíces abiertas como radios, en una maceta baja',
-      'Piedrecita en lugar de la pivotante (opcional)',
     ],
   },
 } satisfies DiagramTexts;
