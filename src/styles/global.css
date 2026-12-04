@@ -249,6 +249,44 @@ img {
   margin-top: 0;
 }
 
+/*
+ * Tabelas do texto (lições e fichas). No celular, as células quebram o texto em vez de alargar a página: uma
+ * tabela que rola de lado esconde colunas e precisaria de foco de teclado para ser lida.
+ */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.prose th {
+  font-weight: 600;
+  border-bottom-color: var(--border-strong);
+  background: var(--surface-muted);
+}
+
+@media (max-width: 40rem) {
+  .prose table {
+    font-size: 0.82rem;
+  }
+  .prose th,
+  .prose td {
+    padding: 0.4rem 0.35rem;
+  }
+}
+
 /* Trilha de navegação (breadcrumb) */
 .crumbs {
   display: flex;
