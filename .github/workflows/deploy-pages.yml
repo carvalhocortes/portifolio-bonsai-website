@@ -8,52 +8,33 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Dependências
-        run: npm ci
-
-      - name: Traduções completas (falha se um idioma não tiver algo que os outros têm)
-        run: npm run check:translations
-
-      - name: Testes
-        run: npm test
-
-      - name: Build
-        run: npm run build
-
-      - name: Envia o site
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: ./dist
+  # As mesmas verificações de uma PR (ci.yml); o site só é enviado se todas passarem.
+  check:
+    name: Verificações e build
+    uses: ./.github/workflows/ci.yml
+    with:
+      upload-pages: true
+    permissions:
+      contents: read
 
   deploy:
     name: Deploy
-    needs: build
+    needs: check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Publica no GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
