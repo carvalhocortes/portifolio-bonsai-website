@@ -479,7 +479,7 @@ const es: LocaleDefinition = {
     'footer.issues': 'Sugerencias y correcciones',
     'footer.repository': 'Código fuente',
     'footer.textsLicense': 'Textos bajo la licencia',
-    'footer.codeLicense': 'Código bajo la licencia MIT.',
+    'footer.codeLicense': 'Código bajo la licencia',
     'footer.reserved':
       'Marca, ilustraciones, fotos y fragmentos de obras citadas: todos los derechos reservados a sus autores.',
     'species.countOne': '1 especie',

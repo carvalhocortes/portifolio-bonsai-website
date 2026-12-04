@@ -477,7 +477,7 @@ const pt = {
     'footer.issues': 'Sugestões e correções',
     'footer.repository': 'Código-fonte',
     'footer.textsLicense': 'Textos sob a licença',
-    'footer.codeLicense': 'Código sob a licença MIT.',
+    'footer.codeLicense': 'Código sob a licença',
     'footer.reserved':
       'Marca, ilustrações, fotos e trechos de obras citadas: todos os direitos reservados aos seus autores.',
     'species.countOne': '1 espécie',

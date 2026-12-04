@@ -475,7 +475,7 @@ const en: LocaleDefinition = {
     'footer.issues': 'Suggestions and corrections',
     'footer.repository': 'Source code',
     'footer.textsLicense': 'Texts licensed under',
-    'footer.codeLicense': 'Code under the MIT license.',
+    'footer.codeLicense': 'Code licensed under',
     'footer.reserved':
       'Brand, illustrations, photos and quoted excerpts: all rights reserved by their authors.',
     'species.countOne': '1 species',
