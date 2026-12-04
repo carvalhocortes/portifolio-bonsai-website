@@ -50,8 +50,11 @@ Regras para todos os agentes:
 
 **2. Componentes novos** (`src/components/`, exportados em `mdx.ts`):
 
-- `Steps` / `Step`: sequência numerada; cada passo tem texto e, opcionalmente, imagem (`img`, `alt`). Imagem ausente
-  não quebra: o passo aparece só com texto. Em grade no desktop, empilhado no celular.
+- `Steps` / `Step`: sequência numerada; cada passo tem texto e, opcionalmente, imagem (`img`, `alt`). Em grade no
+  desktop, empilhado no celular.
+- **Imagem pendente:** onde entra uma imagem que ainda não foi gerada, o site mostra um placeholder ("Ilustração em
+  preparo") na proporção final, com `pending="IMG-xxx"` em `Figure`, `Step` ou `Compare`. `npm run images:pending`
+  lista o que falta gerar. Nunca omitir a imagem prevista.
 - `Compare`: dois quadros lado a lado, "certo" e "errado", com rótulo vindo de `locales` e marca que não dependa só
   de cor.
 - `Authors`: bloco recolhível (`<details>`) "O que dizem os autores".
