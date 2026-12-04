@@ -118,6 +118,8 @@ const projects = defineCollection({
           /** `key` das lições da técnica usada na etapa. */
           lessons: z.array(z.string()).default([]),
           images: z.array(z.string()).default([]),
+          /** Texto alternativo de cada imagem, na mesma ordem de `images`. */
+          alts: z.array(z.string()).default([]),
         }),
       )
       .min(1),
