@@ -13,7 +13,9 @@ import RegionalNotice from '../components/RegionalNotice.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
 import ZoneBadges from '../components/ZoneBadges.astro';
 import InspirationPhoto from '../components/InspirationPhoto.astro'; // inspiracao
+import SourceList from '../components/SourceList.astro';
 import { mdxComponents } from '../components/mdx';
+import { provideCitations, refsInMdx } from '../layouts/citations';
 import type { Species } from '../lib/content';
 import { pageUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
@@ -40,6 +42,11 @@ const { single: specimens, progressions } = splitProgressions(photos.filter(isSp
 const details = photos.filter((p) => !isSpecimen(p));
 const photoAlt = `${d.commonName} (${d.scientificName})`;
 const bookSource = fromBook ? getSource(fromBook.source) : undefined;
+// A foto de livro (na barra lateral) vem antes do texto na página.
+provideCitations(Astro.locals, [
+  ...(fromBook ? [{ source: fromBook.source, page: fromBook.page }] : []),
+  ...refsInMdx(species.body),
+]);
 // Obras sem autor (apostilas, revistas-guia) entram pelo título, guardado em `author`; `title` é só o subtítulo.
 const bookTitle = !bookSource
   ? ''
@@ -210,6 +217,7 @@ const bookTitle = !bookSource
         </section>
       )}
       <SpeciesProjects locale={locale} speciesKey={d.key} />
+      <SourceList locale={locale} />
       <Comments locale={locale} term={`species:${d.key}`} />
       <AskForm locale={locale} subject={d.commonName} />
     </article>

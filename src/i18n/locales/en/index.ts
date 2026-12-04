@@ -400,6 +400,11 @@ const en: LocaleDefinition = {
       'Illustrations generated for the site, imagining the same tree at each stage.',
     'projects.pathCta':
       'Want to see the techniques applied to a single tree, from start to finish? See the project diaries.',
+    // design
+    'cite.source': 'Source',
+    'sources.title': 'Sources on this page',
+    'sources.back': 'Back to the text',
+    'sources.all': 'See every work in References',
   },
   glossary,
   styles,

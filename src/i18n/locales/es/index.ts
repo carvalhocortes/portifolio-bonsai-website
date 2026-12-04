@@ -401,6 +401,11 @@ const es: LocaleDefinition = {
       'Ilustraciones generadas para el sitio, que imaginan el mismo árbol en cada etapa.',
     'projects.pathCta':
       '¿Quieres ver las técnicas aplicadas a un solo árbol, de principio a fin? Mira los diarios de proyecto.',
+    // design
+    'cite.source': 'Fuente',
+    'sources.title': 'Fuentes de esta página',
+    'sources.back': 'Volver al texto',
+    'sources.all': 'Ver todas las obras en Referencias',
   },
   glossary,
   styles,

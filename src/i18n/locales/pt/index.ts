@@ -401,6 +401,11 @@ const pt = {
       'Ilustrações geradas para o site, imaginando a mesma árvore em cada etapa.',
     'projects.pathCta':
       'Quer ver as técnicas aplicadas numa árvore só, do começo ao fim? Veja os diários de projeto.',
+    // design
+    'cite.source': 'Fonte',
+    'sources.title': 'Fontes desta página',
+    'sources.back': 'Voltar ao texto',
+    'sources.all': 'Ver todas as obras em Referências',
   },
   glossary,
   styles,

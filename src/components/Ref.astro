@@ -1,12 +1,18 @@
 ---
 /**
- * Citação no padrão autor-data (ABNT): (NORONHA, 2010, p. 15).
+ * Chamada de citação numerada: [3]. Leva ao item da obra na lista de fontes do fim da página (SourceList),
+ * que mostra a referência ABNT completa e volta para a chamada. A página citada vai no rótulo acessível e na dica.
  * Uso no MDX: <Ref source="noronha2010" page="15" />
- * A chave precisa existir em src/data/sources.yaml (os testes conferem).
+ * A chave precisa existir em src/data/sources.yaml (os testes conferem). Ver ADR 0016.
+ *
+ * A numeração vem da view (provideCitations). Numa página que não montou a lista, a chamada cai no formato
+ * autor-data antigo, (NORONHA, 2010, p. 15), com link para a página de Referências.
  */
 import { getSource, sourceAnchor } from '../lib/sources';
 import { localeFromUrl } from '../config';
 import { pageUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n';
+import { nextCite, pageCitations, pageText, workAnchor } from '../layouts/citations';
 
 interface Props {
   source: string;
@@ -16,21 +22,69 @@ interface Props {
 
 const { source: key, page } = Astro.props;
 const source = getSource(key);
-const pageText = page !== undefined ? `, p. ${page}` : '';
-const href = `${pageUrl(localeFromUrl(Astro.url), 'references')}#${sourceAnchor(key)}`;
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const p = pageText(page);
+const pageLabel = p ? `, ${/^(p\.|n\.)/.test(p) ? '' : `${t('references.page')} `}${p}` : '';
+const citations = pageCitations(Astro.locals);
+const cite = citations ? nextCite(citations, key, page) : undefined;
+const description = `${source.citation}${pageLabel}`;
+const href = `${pageUrl(locale, 'references')}#${sourceAnchor(key)}`;
 ---
 
-<!-- Numa linha só: qualquer quebra vira espaço dentro dos parênteses. -->
-<!-- prettier-ignore -->
-<span class="ref">(<a href={href} title={source.title}>{source.citation}</a>{pageText})</span>
+{cite && (
+  <sup class="cite">
+    <a
+      id={cite.anchor}
+      href={`#${workAnchor(cite.n)}`}
+      aria-label={`${t('cite.source')} ${cite.n}: ${description}`}
+      title={description}
+    >
+      {`[${cite.n}]`}
+    </a>
+  </sup>
+)}
+{!cite && (
+  <span class="ref">
+    <a href={href} title={source.title}>{`${source.citation}${pageLabel}`}</a>
+  </span>
+)}
 
 <style>
+  .cite {
+    font-size: 0.72em;
+    line-height: 0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    margin-left: 0.08em;
+  }
+  .cite a {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0 0.08em;
+    border-radius: 3px;
+  }
+  .cite a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  .cite a:target {
+    background: var(--primary-soft);
+    color: var(--primary-strong);
+  }
   .ref {
     white-space: nowrap;
     font-size: 0.9em;
     color: var(--text-muted);
   }
-  a {
+  /* Os parênteses vêm do CSS para não depender de espaços no HTML */
+  .ref::before {
+    content: '(';
+  }
+  .ref::after {
+    content: ')';
+  }
+  .ref a {
     color: inherit;
   }
 </style>

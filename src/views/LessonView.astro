@@ -7,7 +7,9 @@ import PrevNext from '../components/PrevNext.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import Toc from '../components/Toc.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
+import SourceList from '../components/SourceList.astro';
 import { mdxComponents } from '../components/mdx';
+import { provideCitations, refsInMdx } from '../layouts/citations';
 import { readingMinutes, type Lesson } from '../lib/content';
 import { pageUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
@@ -23,6 +25,7 @@ const { Content, headings } = await render(lesson);
 const { level, order, title, description, key } = lesson.data;
 const minutes = readingMinutes(lesson.body);
 const levelName = t(`level.${level}` as MessageKey);
+provideCitations(Astro.locals, refsInMdx(lesson.body));
 ---
 
 <div class="container reading lesson">
@@ -50,6 +53,7 @@ const levelName = t(`level.${level}` as MessageKey);
     <div class="body prose">
       <Content components={mdxComponents} />
     </div>
+    <SourceList locale={locale} />
     <PrevNext locale={locale} currentKey={key} />
     <Comments locale={locale} term={`lesson:${key}`} />
     <AskForm locale={locale} subject={title} />

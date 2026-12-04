@@ -4,6 +4,8 @@ import RegionalNotice from '../components/RegionalNotice.astro';
 import { zones } from '../lib/taxonomy';
 import { seasons, tasksFor } from '../lib/calendar';
 import { pageUrl } from '../i18n/routes';
+import SourceList from '../components/SourceList.astro';
+import { provideCitations } from '../layouts/citations';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
 
 interface Props {
@@ -12,6 +14,16 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const zonesUrl = pageUrl(locale, 'zones');
+provideCitations(
+  Astro.locals,
+  zones.flatMap((zone) =>
+    seasons.flatMap((season) =>
+      tasksFor(zone, season, locale).flatMap((task) =>
+        task.source ? [{ source: task.source, page: task.page }] : [],
+      ),
+    ),
+  ),
+);
 ---
 
 <div class="container">
@@ -68,6 +80,7 @@ const zonesUrl = pageUrl(locale, 'zones');
       </div>
     </section>
   ))}
+  <SourceList locale={locale} />
 </div>
 
 <script>

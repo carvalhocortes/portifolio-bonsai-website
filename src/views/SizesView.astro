@@ -4,6 +4,8 @@ import SourceRefs from '../components/SourceRefs.astro';
 import { sizesFor, generatedImage, sizesOverviewImage } from '../lib/sizes';
 import { glossaryAnchor, isGlossaryKey } from '../lib/glossary';
 import { pageUrl } from '../i18n/routes';
+import SourceList from '../components/SourceList.astro';
+import { provideCitations } from '../layouts/citations';
 import { useTranslations, type Locale } from '../i18n';
 
 interface Props {
@@ -14,6 +16,10 @@ const t = useTranslations(locale);
 const list = sizesFor(locale);
 const overview = generatedImage(sizesOverviewImage);
 const glossaryUrl = pageUrl(locale, 'glossary');
+provideCitations(
+  Astro.locals,
+  list.flatMap((s) => s.refs),
+);
 ---
 
 <div class="container" data-pagefind-body>
@@ -54,6 +60,7 @@ const glossaryUrl = pageUrl(locale, 'glossary');
       </li>
     ))}
   </ol>
+  <SourceList locale={locale} />
 </div>
 
 <style>

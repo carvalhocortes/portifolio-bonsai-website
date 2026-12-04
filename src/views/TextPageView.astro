@@ -3,7 +3,9 @@ import type { MarkdownHeading } from 'astro';
 import { render } from 'astro:content';
 import Toc from '../components/Toc.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
+import SourceList from '../components/SourceList.astro';
 import { mdxComponents } from '../components/mdx';
+import { provideCitations, refsInMdx } from '../layouts/citations';
 import type { ContentPage } from '../lib/content';
 import { useTranslations, type Locale } from '../i18n';
 
@@ -14,6 +16,7 @@ interface Props {
 }
 const { locale, page, isFallback } = Astro.props;
 const t = useTranslations(locale);
+provideCitations(Astro.locals, refsInMdx(page.body));
 const { Content, headings: mdHeadings } = await render(page);
 /**
  * Títulos escritos como <h2 id="…"> no MDX (id fixo, igual nas três línguas, para links de outras páginas)
@@ -38,6 +41,7 @@ const hasToc = headings.filter((h) => h.depth === 2).length > 1;
   <div class="reading">
     <article class="prose" data-pagefind-body>
       <Content components={mdxComponents} />
+      <SourceList locale={locale} />
     </article>
     {hasToc && (
       <aside>
