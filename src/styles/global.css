@@ -34,8 +34,11 @@
 
   --page: 80rem;
   --gutter: clamp(1.25rem, 3vw, 2.5rem);
-  --measure: 44rem;
+  /* ≈ 70 caracteres de Geist a 17px */
+  --measure: 36rem;
   --aside: 20rem;
+  /* Coluna principal da grade de leitura: o texto (--measure) mais folga para figuras e passos */
+  --column: 48rem;
   --width: var(--page);
   --width-prose: var(--measure);
   --radius-control: 8px;
@@ -195,20 +198,50 @@ img {
   font-size: 1.1rem;
 }
 
-/* Texto corrido justificado; a hifenização (pelo lang do <html>) evita buracos entre as palavras */
+/*
+ * Texto corrido alinhado à esquerda (sem justificar nem recuo de primeira linha: no celular a justificação abria
+ * buracos entre as palavras). A hifenização fica só como reserva para palavras muito longas em colunas estreitas.
+ * Parágrafos, listas e subtítulos limitam a linha a --measure (≈ 70 caracteres); figuras, passos, comparações e
+ * diagramas podem usar a coluna toda.
+ */
 .prose p,
 .prose li,
 .lead,
 .page-header p {
-  text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  hyphenate-limit-chars: 7 3 3;
+  hyphens: manual;
 }
 
-/* Recuo na primeira linha; o parágrafo logo após um título fica sem recuo */
-.prose p + p {
-  text-indent: 1.5em;
+.prose :where(p, ul, ol, dl, blockquote, h2, h3, h4, details, table),
+.lead,
+.page-header p {
+  max-width: var(--measure);
+}
+
+.prose :where(li > ul, li > ol) {
+  max-width: none;
+}
+
+.prose p {
+  margin: 0 0 1.1em;
+}
+
+.prose :where(ul, ol) {
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 0.35em;
+}
+
+.prose h3 {
+  font-size: 1.22rem;
+  letter-spacing: -0.015em;
+  margin-top: 2.25rem;
+}
+
+.prose h2 + p,
+.prose h3 + p {
+  margin-top: 0;
 }
 
 /* Trilha de navegação (breadcrumb) */
@@ -287,7 +320,9 @@ img {
 
 @media (min-width: 64rem) {
   .reading {
-    grid-template-columns: minmax(0, 1fr) var(--aside);
+    /* A coluna do texto não passa de --column: figuras e passos podem ir além da linha do texto, mas não muito. */
+    grid-template-columns: minmax(0, var(--column)) var(--aside);
+    justify-content: space-between;
     column-gap: 3rem;
   }
   /* Sem barra lateral, o texto ocupa a largura toda */
