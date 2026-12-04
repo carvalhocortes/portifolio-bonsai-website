@@ -1,7 +1,7 @@
 name: CI
 
-# Confere toda PR antes que quebre o deploy: formatação, traduções, testes e build (com checagem
-# de tipos). O deploy (deploy-pages.yml) chama este mesmo workflow a cada push na main e só publica
+# Confere toda PR antes que quebre o deploy: formatação, lint, traduções, testes, build (com
+# checagem de tipos), links internos e acessibilidade das páginas-modelo. O deploy (deploy-pages.yml) chama este mesmo workflow a cada push na main e só publica
 # o que passou por aqui; com `upload-pages: true`, o site montado sai como artefato do Pages.
 on:
   pull_request:
@@ -43,6 +43,9 @@ jobs:
       - name: Formatação
         run: npm run format:check
 
+      - name: Lint (ESLint, Astro e acessibilidade nos componentes)
+        run: npm run lint
+
       - name: Traduções completas (falha se um idioma não tiver algo que os outros têm)
         run: npm run check:translations
 
@@ -51,6 +54,13 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Links internos e âncoras (sobre o dist/)
+        run: npm run check:links
+
+      # Usa o Google Chrome que já vem no runner ubuntu-latest; nenhum navegador é baixado.
+      - name: Acessibilidade (axe) nas páginas-modelo
+        run: npm run check:a11y
 
       - name: Envia o site
         if: ${{ inputs.upload-pages }}
