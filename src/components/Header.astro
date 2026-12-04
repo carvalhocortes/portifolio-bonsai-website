@@ -22,15 +22,40 @@ const menu: { page: Page; label: string }[] = [
   { page: 'calendar', label: t('nav.calendar') },
   { page: 'glossary', label: t('nav.glossary') },
 ];
-/** Páginas de apoio: no computador ficam no menu "Mais"; no celular entram no menu que abre. */
-const more: { page: Page; label: string }[] = [
-  { page: 'problems', label: t('nav.problems') },
-  { page: 'display', label: t('nav.display') },
-  { page: 'zones', label: t('nav.zones') },
-  { page: 'faq', label: t('nav.faq') },
-  { page: 'references', label: t('nav.references') },
-  { page: 'about', label: t('nav.about') },
+/**
+ * Páginas de apoio, em grupos: no computador ficam no menu "Mais" (um grupo por coluna); no celular entram no
+ * menu que abre. Toda página fixa do site precisa aparecer no menu principal ou aqui (as artes relacionadas
+ * levam às páginas de suiseki, kusamono e kokedama).
+ */
+const groups: { label: string; items: { page: Page; label: string }[] }[] = [
+  {
+    label: t('nav.groupLearn'),
+    items: [
+      { page: 'start', label: t('nav.start') },
+      { page: 'projects', label: t('nav.projects') },
+      { page: 'problems', label: t('nav.problems') },
+      { page: 'display', label: t('nav.display') },
+      { page: 'arts', label: t('nav.arts') },
+    ],
+  },
+  {
+    label: t('nav.groupTools'),
+    items: [
+      { page: 'identify', label: t('nav.identify') },
+      { page: 'zones', label: t('nav.zones') },
+      { page: 'places', label: t('nav.places') },
+    ],
+  },
+  {
+    label: t('nav.groupSite'),
+    items: [
+      { page: 'faq', label: t('nav.faq') },
+      { page: 'references', label: t('nav.references') },
+      { page: 'about', label: t('nav.about') },
+    ],
+  },
 ];
+const more = groups.flatMap((g) => g.items);
 const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
 ---
 
@@ -68,18 +93,25 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
                 ></path>
               </svg>
             </summary>
-            <ul class="dropdown">
-              {more.map(({ page, label }) => {
-                const href = pageUrl(locale, page);
-                return (
-                  <li>
-                    <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
-                      {label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+            <div class="dropdown">
+              {groups.map((group) => (
+                <div class="group">
+                  <p class="group-title">{group.label}</p>
+                  <ul>
+                    {group.items.map(({ page, label }) => {
+                      const href = pageUrl(locale, page);
+                      return (
+                        <li>
+                          <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+                            {label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </details>
         </li>
       </ul>
@@ -154,18 +186,23 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
             );
           })}
         </ul>
-        <ul class="panel-more">
-          {more.map(({ page, label }) => {
-            const href = pageUrl(locale, page);
-            return (
-              <li>
-                <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
-                  {label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        {groups.map((group) => (
+          <div class="panel-more">
+            <p class="group-title">{group.label}</p>
+            <ul>
+              {group.items.map(({ page, label }) => {
+                const href = pageUrl(locale, page);
+                return (
+                  <li>
+                    <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+                      {label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
         <ul class="panel-languages" aria-label={t('nav.language')}>
           {localeCodes.map((l) => (
             <li>
@@ -292,17 +329,30 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
   .dropdown {
     position: absolute;
     top: calc(100% + 0.4rem);
-    left: 0;
-    flex-direction: column;
-    min-width: 14rem;
-    padding: 0.35rem;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 0.6rem;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--text) 25%, transparent);
   }
+  .dropdown ul {
+    flex-direction: column;
+  }
   .dropdown a {
     white-space: nowrap;
+  }
+  .group-title {
+    margin: 0 0 0.3rem;
+    padding: 0 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
   }
   .tools {
     display: flex;
