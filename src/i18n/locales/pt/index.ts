@@ -324,6 +324,8 @@ const pt = {
     'lesson.levelLessons': 'Lições do nível',
     'lesson.allLevels': 'Todos os níveis',
     'page.toc': 'Nesta página',
+    'arts.others': 'Outras artes relacionadas',
+    'arts.back': 'Todas as artes relacionadas',
     'home.featuredSpecies': 'Espécies para começar',
     'home.allSpecies': 'Ver todas as espécies',
     'home.startTitle': 'Não sabe por onde começar?',

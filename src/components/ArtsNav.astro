@@ -1,0 +1,162 @@
+---
+/**
+ * Navegação da seção "Artes relacionadas" (página-índice e as páginas de suiseki, kusamono e kokedama).
+ * - `variant="aside"`: lista das artes na barra lateral, com a página atual marcada.
+ * - `variant="footer"`: no fim de uma página de arte, cartões das outras duas e a volta para o índice da
+ *   seção. Aparece em qualquer largura (no celular a barra lateral some).
+ */
+import { getContentPage } from '../lib/content';
+import { pageUrl } from '../i18n/routes';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  /** Key da página atual: 'arts', 'suiseki', 'kusamono' ou 'kokedama'. */
+  current: string;
+  variant: 'aside' | 'footer';
+}
+
+const { locale, current, variant } = Astro.props;
+const t = useTranslations(locale);
+const keys = ['suiseki', 'kusamono', 'kokedama'] as const;
+const arts = await Promise.all(
+  keys.map(async (key) => {
+    const { page } = await getContentPage(key, locale);
+    return {
+      key,
+      title: page.data.title,
+      description: page.data.description,
+      href: pageUrl(locale, key),
+    };
+  }),
+);
+const hubHref = pageUrl(locale, 'arts');
+const others = arts.filter((a) => a.key !== current);
+---
+
+{variant === 'aside' ? (
+  <nav class="arts-aside" aria-label={t('nav.arts')}>
+    <p class="label">
+      <a href={hubHref} aria-current={current === 'arts' ? 'page' : undefined}>
+        {t('nav.arts')}
+      </a>
+    </p>
+    <ul>
+      {arts.map((a) => (
+        <li>
+          <a href={a.href} aria-current={a.key === current ? 'page' : undefined}>
+            {a.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+) : (
+  <nav class="arts-footer" aria-label={t('arts.others')}>
+    <h2>{t('arts.others')}</h2>
+    <ul>
+      {others.map((a) => (
+        <li>
+          <a href={a.href}>
+            <span class="title">{a.title} →</span>
+            <span class="desc">{a.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="hub">
+      <a href={hubHref}>← {t('arts.back')}</a>
+    </p>
+  </nav>
+)}
+
+<style>
+  .arts-aside {
+    margin-top: 1.5rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+  }
+  .arts-aside .label {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .arts-aside .label a {
+    color: var(--text-faint);
+    text-decoration: none;
+  }
+  .arts-aside ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .arts-aside li a {
+    display: block;
+    padding: 0.35rem 0.55rem;
+    margin: 0 -0.55rem;
+    border-radius: var(--radius-control);
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .arts-aside a:hover {
+    color: var(--text);
+    background: var(--surface-muted);
+  }
+  .arts-aside a[aria-current='page'] {
+    color: var(--primary-strong);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .arts-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .arts-footer h2 {
+    font-size: 1.15rem;
+    margin: 0 0 1rem;
+  }
+  .arts-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.75rem;
+  }
+  .arts-footer li a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    text-align: left;
+    hyphens: manual;
+  }
+  .arts-footer li a:hover {
+    border-color: var(--primary);
+  }
+  .arts-footer .title {
+    font-weight: 600;
+    color: var(--primary-strong);
+  }
+  .arts-footer .desc {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+  .hub {
+    margin: 1rem 0 0;
+  }
+</style>
