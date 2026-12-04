@@ -1,0 +1,40 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+import { bezier, coils, limb, line, type Pt } from './geometry';
+type Props = DiagramDrawingProps;
+
+// Galho dobrado para baixo: uma espira passa por cima do lado de fora da curva, onde a madeira
+// estica e racha; os polegares apoiam o lado de dentro.
+const branch: Pt[] = [
+  ...bezier([62, 110], [150, 108], [206, 116], 12),
+  ...bezier([206, 116], [246, 122], [252, 162], 12).slice(1),
+  ...bezier([252, 162], [258, 222], [336, 254], 12).slice(1),
+];
+const wire = coils(branch, { w0: 30, w1: 14, pitch: 58, from: 0.13, to: 0.95, gap: 1 });
+const callouts: { n: number; at: Pt; to: Pt }[] = [
+  { n: 1, at: [330, 92], to: [266, 124] },
+  { n: 2, at: [206, 46], to: [236, 106] },
+  { n: 3, at: [150, 214], to: [200, 160] },
+];
+---
+
+<DiagramSvg viewBox="0 0 400 290" {...Astro.props}>
+  <path d={limb(bezier([34, 290], [38, 150], [44, 10]), 48, 36)} class="wood" />
+  <path d={limb(branch, 30, 12)} class="wood" />
+  <path d="M244 104A44 44 0 0 1 274 150" stroke-width="2.5" class="guide" />
+  <path d={wire.back} stroke-width="3" stroke-dasharray="4 5" class="muted" />
+  <path d={wire.front} stroke-width="4" class="accent" />
+  <g stroke-width="3" class="accent">
+    <path d="M206 168l22-24M214 146l14-2-2 14" />
+  </g>
+  {callouts.map(({ n, at, to }) => (
+    <g class="callout">
+      <path d={line(at, to)} stroke-width="1.2" class="muted" />
+      <circle cx={at[0]} cy={at[1]} r="16" />
+      <text x={at[0]} y={at[1]}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

@@ -1,0 +1,53 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+import { bezier, limb, line, type Pt } from './geometry';
+type Props = DiagramDrawingProps;
+
+// Ordem da aramação, do mais grosso ao mais fino: tronco, galhos principais de baixo para cima,
+// galhos secundários e, por fim, pontas e ápice.
+const trunk = bezier([196, 318], [174, 180], [204, 40]);
+const primaries: { pts: Pt[]; w: [number, number]; dir: 1 | -1 }[] = [
+  { pts: bezier([186, 254], [120, 236], [44, 258]), w: [16, 3], dir: -1 },
+  { pts: bezier([194, 196], [270, 176], [350, 196]), w: [13, 3], dir: 1 },
+  { pts: bezier([192, 142], [148, 124], [96, 132]), w: [10, 2.5], dir: -1 },
+  { pts: bezier([200, 100], [236, 86], [272, 96]), w: [8, 2], dir: 1 },
+];
+// Galhos secundários: saem de dois pontos de cada galho principal, para fora e para cima.
+const twigs: Pt[][] = primaries.flatMap(({ pts, dir }) =>
+  [10, 17].map((i) => {
+    const [x, y] = pts[i];
+    return bezier([x, y], [x + dir * 8, y - 14], [x + dir * 24, y - 20], 8);
+  }),
+);
+const apex: Pt[][] = [
+  bezier([204, 46], [194, 34], [182, 30], 8),
+  bezier([204, 46], [214, 32], [228, 28], 8),
+];
+const callouts: { n: number; at: Pt; to: Pt }[] = [
+  { n: 1, at: [256, 296], to: [196, 286] },
+  { n: 2, at: [100, 300], to: [110, 250] },
+  { n: 3, at: [346, 136], to: [314, 166] },
+  { n: 4, at: [276, 34], to: [226, 32] },
+];
+---
+
+<DiagramSvg viewBox="0 0 400 360" {...Astro.props}>
+  <path d="M96 318H304V328H294L286 350H114L106 328H96Z" />
+  <path d={limb(trunk, 46, 8)} class="wood" />
+  {primaries.map((b) => (
+    <path d={limb(b.pts, b.w[0], b.w[1])} class="wood" />
+  ))}
+  {[...twigs, ...apex].map((t) => (
+    <path d={limb(t, 3.5, 1)} class="wood" />
+  ))}
+  {callouts.map(({ n, at, to }) => (
+    <g class="callout">
+      <path d={line(at, to)} stroke-width="1.2" class="muted" />
+      <circle cx={at[0]} cy={at[1]} r="16" />
+      <text x={at[0]} y={at[1]}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

@@ -1,0 +1,41 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+import { bezier, coils, limb } from './geometry';
+type Props = DiagramDrawingProps;
+
+// Tronco em pé no vaso, visto de frente. O arame entra no substrato por trás do tronco, na
+// diagonal, e sobe em espiras a cerca de 45°.
+const trunk = bezier([280, 300], [272, 160], [288, 30]);
+const wire = coils(trunk, { w0: 64, w1: 22, angle: 45, to: 0.82, gap: 1.5 });
+const callouts = [
+  { n: 1, at: [420, 334], to: [352, 334] },
+  { n: 2, at: [190, 282], to: [244, 290] },
+  { n: 3, at: [190, 150], to: [256, 166] },
+];
+---
+
+<DiagramSvg viewBox="0 0 560 380" {...Astro.props}>
+  <path d="M116 300H444L432 350H128Z" class="soil" stroke="none" />
+  <path d="M100 290H460V302H448L436 352H124L112 302H100Z" />
+  <path d="M150 352v10h34v-10M376 352v10h34v-10" />
+  <path d={limb(trunk, 64, 20)} class="wood" />
+  <path
+    d={`M${wire.start[0]} ${wire.start[1]}L346 342`}
+    stroke-width="3.5"
+    stroke-dasharray="5 5"
+    class="accent"
+  />
+  <path d={wire.back} stroke-width="3" stroke-dasharray="4 5" class="muted" />
+  <path d={wire.front} stroke-width="4" class="accent" />
+  <path d="M280 300Q272 160 288 30" class="guide" />
+  {callouts.map(({ n, at, to }) => (
+    <g class="callout">
+      <path d={`M${at[0]} ${at[1]}L${to[0]} ${to[1]}`} stroke-width="1.2" class="muted" />
+      <circle cx={at[0]} cy={at[1]} r="16" />
+      <text x={at[0]} y={at[1]}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

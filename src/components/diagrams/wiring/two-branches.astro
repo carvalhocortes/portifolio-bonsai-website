@@ -1,0 +1,51 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+import { bezier, coils, limb, line, type Pt } from './geometry';
+type Props = DiagramDrawingProps;
+
+// Um só fio para dois galhos em alturas e lados diferentes: sai por um galho, dá volta e meia no
+// tronco e segue pelo outro.
+const trunk = bezier([200, 352], [192, 200], [206, 34]);
+const low = bezier([186, 258], [120, 252], [52, 290]);
+const high = bezier([214, 150], [286, 140], [356, 170]);
+const between = bezier([200, 262], [198, 205], [202, 146]);
+const wLow = coils(low, { w0: 22, w1: 8, pitch: 44, from: 0.04, to: 0.82, side: -1, gap: 1 });
+const wTrunk = coils(between, { w0: 44, w1: 40, pitch: 78, gap: 1.5 });
+const wHigh = coils(high, { w0: 18, w1: 7, pitch: 38, from: 0.04, to: 0.84, gap: 1 });
+const callouts: { n: number; at: Pt; to: Pt }[] = [
+  { n: 1, at: [70, 214], to: [104, 252] },
+  { n: 2, at: [300, 232], to: [228, 210] },
+  { n: 3, at: [330, 100], to: [300, 146] },
+];
+---
+
+<DiagramSvg viewBox="0 0 400 370" {...Astro.props}>
+  <path d="M60 352H340" class="muted" />
+  <path d={limb(trunk, 52, 22)} class="wood" />
+  <path d={limb(low, 24, 7)} class="wood" />
+  <path d={limb(high, 20, 6)} class="wood" />
+  <g stroke-width="3.5" class="accent">
+    <path d={line(wLow.start, wTrunk.start)} />
+    <path d={line(wTrunk.end, wHigh.start)} />
+  </g>
+  <g stroke-width="3" stroke-dasharray="4 5" class="muted">
+    <path d={wLow.back} />
+    <path d={wTrunk.back} />
+    <path d={wHigh.back} />
+  </g>
+  <g stroke-width="3.5" class="accent">
+    <path d={wLow.front} />
+    <path d={wTrunk.front} />
+    <path d={wHigh.front} />
+  </g>
+  {callouts.map(({ n, at, to }) => (
+    <g class="callout">
+      <path d={line(at, to)} stroke-width="1.2" class="muted" />
+      <circle cx={at[0]} cy={at[1]} r="16" />
+      <text x={at[0]} y={at[1]}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

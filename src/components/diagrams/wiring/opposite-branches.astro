@@ -1,0 +1,48 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+import { bezier, coils, limb, line, type Pt } from './geometry';
+type Props = DiagramDrawingProps;
+
+// Dois galhos opostos, na mesma altura, presos pelo mesmo fio: ao baixar um, o outro sobe.
+const trunk = bezier([200, 352], [192, 200], [206, 34]);
+const left = bezier([186, 206], [120, 200], [50, 222]);
+const right = bezier([214, 206], [280, 200], [350, 222]);
+const wLeft = coils(left, { w0: 22, w1: 8, pitch: 44, from: 0.04, to: 0.82, side: -1, gap: 1 });
+const wRight = coils(right, { w0: 22, w1: 8, pitch: 44, from: 0.04, to: 0.82, gap: 1 });
+const callouts: { n: number; at: Pt; to: Pt }[] = [
+  { n: 1, at: [200, 134], to: [200, 190] },
+  { n: 2, at: [352, 120], to: [334, 160] },
+];
+---
+
+<DiagramSvg viewBox="0 0 400 370" {...Astro.props}>
+  <path d="M60 352H340" class="muted" />
+  <path d={limb(trunk, 52, 22)} class="wood" />
+  <path d={limb(left, 24, 7)} class="wood" />
+  <path d={limb(right, 24, 7)} class="wood" />
+  <path d={line(wLeft.start, wRight.start)} stroke-width="3.5" class="bad" />
+  <g stroke-width="3" stroke-dasharray="4 5" class="muted">
+    <path d={wLeft.back} />
+    <path d={wRight.back} />
+  </g>
+  <g stroke-width="3.5" class="bad">
+    <path d={wLeft.front} />
+    <path d={wRight.front} />
+  </g>
+  <g stroke-width="3" class="accent">
+    <path d="M70 246v52M60 286l10 12 10-12" />
+  </g>
+  <g stroke-width="3" class="bad">
+    <path d="M330 200v-52M320 160l10-12 10 12" />
+  </g>
+  {callouts.map(({ n, at, to }) => (
+    <g class="callout">
+      <path d={line(at, to)} stroke-width="1.2" class="muted" />
+      <circle cx={at[0]} cy={at[1]} r="16" />
+      <text x={at[0]} y={at[1]}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

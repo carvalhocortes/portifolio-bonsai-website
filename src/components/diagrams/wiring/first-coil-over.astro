@@ -1,0 +1,74 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+import { bezier, coils, limb, line, type Pt } from './geometry';
+type Props = DiagramDrawingProps;
+
+// Dois quadros. À esquerda, o arame vem do tronco e passa por cima do galho antes da primeira
+// espira: ao baixar o galho, o fio aperta e segura. À direita, a primeira espira começa por baixo:
+// ao baixar o galho, o fio afrouxa na saída do tronco.
+const panel = (dx: number, over: boolean) => {
+  const trunk = bezier([dx + 52, 250], [dx + 48, 150], [dx + 54, 30]);
+  const branch = bezier([dx + 70, 118], [dx + 160, 112], [dx + 252, 128]);
+  const between = bezier([dx + 52, 236], [dx + 50, 190], [dx + 52, 140]);
+  const wTrunk = coils(between, { w0: 42, w1: 40, pitch: 64, gap: 1.5 });
+  const wBranch = coils(branch, {
+    w0: 22,
+    w1: 9,
+    pitch: 44,
+    from: 0.05,
+    to: 0.85,
+    side: over ? -1 : 1,
+    gap: 1,
+  });
+  return { trunk, branch, wTrunk, wBranch };
+};
+const good = panel(0, true);
+const bad = panel(290, false);
+const callouts: { n: number; at: Pt; to: Pt }[] = [
+  { n: 1, at: [150, 60], to: [96, 102] },
+  { n: 2, at: [440, 60], to: [386, 132] },
+];
+---
+
+<DiagramSvg viewBox="0 0 560 260" {...Astro.props}>
+  <path d="M276 20V240" class="muted" stroke-dasharray="2 6" />
+  {[good, bad].map((p) => (
+    <>
+      <path d={limb(p.trunk, 48, 36)} class="wood" />
+      <path d={limb(p.branch, 24, 8)} class="wood" />
+      <path
+        d={p.wTrunk.back + p.wBranch.back}
+        stroke-width="3"
+        stroke-dasharray="4 5"
+        class="muted"
+      />
+    </>
+  ))}
+  <g stroke-width="3.5" class="accent">
+    <path d={good.wTrunk.front + good.wBranch.front} />
+    <path d={line(good.wTrunk.end, good.wBranch.start)} />
+    <path d="M232 150v52M222 190l10 12 10-12" stroke-width="3" />
+  </g>
+  <g stroke-width="3.5" class="bad">
+    <path d={bad.wTrunk.front + bad.wBranch.front} />
+    <path d={line(bad.wTrunk.end, bad.wBranch.start)} />
+    <path d="M522 150v52M512 190l10 12 10-12" stroke-width="3" />
+  </g>
+  <path
+    d="M500 40l20 20M520 40l-20 20"
+    stroke-width="3"
+    class="bad"
+    style="stroke-dasharray: none"
+  />
+  <path d="M206 50l8 8 16-18" stroke-width="3" class="accent" />
+  {callouts.map(({ n, at, to }) => (
+    <g class="callout">
+      <path d={line(at, to)} stroke-width="1.2" class="muted" />
+      <circle cx={at[0]} cy={at[1]} r="16" />
+      <text x={at[0]} y={at[1]}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>
