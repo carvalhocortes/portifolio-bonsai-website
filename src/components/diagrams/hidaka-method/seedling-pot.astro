@@ -1,0 +1,73 @@
+---
+/**
+ * Pote de estaquia de Hidaka em corte: pedrisco no fundo, areia comum em volta e, no centro, um
+ * cilindro de areia fina um pouco mais alto, onde a mudinha cortada é plantada; as raízes saem
+ * para os lados.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const cx = 300;
+const top = 150; // borda do pote
+const bottom = 340;
+const sand = 176; // nível da areia comum
+const fine = 168; // topo do cilindro de areia fina
+const half = 34; // meia largura do cilindro
+const gravel = Array.from({ length: 22 }, (_, i) => [
+  178 + (i % 11) * 24 + (i > 10 ? 12 : 0),
+  i > 10 ? 318 : 330,
+]);
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  {/* pote */}
+  <path d={`M160 ${top}L182 ${bottom}H418L440 ${top}`} stroke-width="3" />
+  {/* areia comum */}
+  <path d={`M164 ${sand}L180 ${bottom - 40}H420L436 ${sand}Z`} class="soil" />
+  {/* pedrisco */}
+  {gravel.map(([x, y]) => (
+    <ellipse cx={x} cy={y} rx="9" ry="6" class="wood" />
+  ))}
+  {/* cilindro de areia fina */}
+  <path
+    d={`M${cx - half} ${fine}V${bottom - 40}H${cx + half}V${fine}Z`}
+    class="soil"
+    stroke-dasharray="3 4"
+  />
+  <path d={`M${cx - half} ${fine}H${cx + half}`} class="accent" />
+  {/* estaca: caule curto, raízes horizontais e coroa de agulhas rente à areia */}
+  <path d={`M${cx} ${fine + 46}V${fine - 6}`} class="wood" stroke-width="4" />
+  <path
+    d={`M${cx} ${fine + 30}q-30 4 -70 0M${cx} ${fine + 38}q36 6 76 2M${cx} ${fine + 44}q-24 10 -56 14M${cx} ${fine + 42}q26 12 58 16`}
+    class="accent"
+  />
+  {[-60, -40, -20, 0, 20, 40, 60].map((a) => {
+    const r = ((a - 90) * Math.PI) / 180;
+    return (
+      <path
+        d={`M${cx} ${fine - 6}L${cx + Math.cos(r) * 44} ${fine - 6 + Math.sin(r) * 44}`}
+        class="foliage"
+        stroke-width="2.4"
+      />
+    );
+  })}
+  {/* cota do cilindro */}
+  <path d={`M${cx - half} 356H${cx + half}`} class="guide" />
+
+  {[
+    [470, 324],
+    [470, 270],
+    [cx, 380],
+    [400, 110],
+    [470, fine + 40],
+  ].map(([x, y], i) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {i + 1}
+      </text>
+    </g>
+  ))}
+  <path d="M454 324H418M454 270H426M384 116L330 150M454 208H380" class="muted" />
+</DiagramSvg>
