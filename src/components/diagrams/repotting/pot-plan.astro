@@ -1,0 +1,70 @@
+---
+/**
+ * Vaso visto de cima: dois furos de drenagem com tela, quatro furos pequenos para o arame de
+ * amarração, linhas do meio tracejadas, lugar do tronco (fora do centro e um pouco atrás) e os
+ * lugares a evitar (✗). A frente do vaso fica embaixo, perto do número 1.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+
+type Props = DiagramDrawingProps;
+const tieHoles: [number, number][] = [
+  [180, 130],
+  [180, 270],
+  [460, 130],
+  [460, 270],
+];
+const avoid: [number, number][] = [
+  [320, 200],
+  [250, 268],
+  [390, 268],
+];
+const callouts: [number, number][] = [
+  [320, 352],
+  [390, 238],
+  [132, 270],
+  [212, 160],
+  [508, 200],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 380" {...Astro.props}>
+  <rect x="100" y="70" width="440" height="260" rx="22" />
+  <rect x="114" y="84" width="412" height="232" rx="14" class="soil" />
+  <!-- linhas do meio -->
+  <path class="guide" d="M320 76 V324 M106 200 H534" />
+  <!-- furos de drenagem com tela e grampo -->
+  {[250, 390].map((x) => (
+    <g>
+      <circle cx={x} cy="200" r="20" />
+      <rect x={x - 26} y="174" width="52" height="52" rx="4" stroke-width="1.4" />
+      <path class="accent" d={`M${x - 10} 200 H${x + 10}`} stroke-width="3" />
+    </g>
+  ))}
+  <!-- furos de amarração e arames até o tronco -->
+  {tieHoles.map(([x, y]) => (
+    <circle cx={x} cy={y} r="6" />
+  ))}
+  <path
+    class="accent"
+    d="M180 130 Q 220 140 246 156 M180 270 Q 220 220 246 176 M460 130 Q 360 130 278 158 M460 270 Q 360 230 278 176"
+  />
+  <!-- lugar do tronco: fora do centro, um pouco atrás da linha do meio -->
+  <ellipse cx="262" cy="166" rx="46" ry="30" class="accent" stroke-dasharray="4 5" />
+  <circle cx="262" cy="166" r="16" class="wood" />
+  <ellipse cx="378" cy="166" rx="46" ry="30" class="muted" stroke-dasharray="4 5" />
+  <!-- lugares a evitar -->
+  {avoid.map(([x, y]) => (
+    <path
+      class="bad"
+      d={`M${x - 11} ${y - 11} L${x + 11} ${y + 11} M${x + 11} ${y - 11} L${x - 11} ${y + 11}`}
+      stroke-width="3"
+    />
+  ))}
+  {callouts.map(([x, y], i) => (
+    <g class="callout" transform={`translate(${x} ${y})`}>
+      <circle r="16" />
+      <text>{i + 1}</text>
+    </g>
+  ))}
+</DiagramSvg>

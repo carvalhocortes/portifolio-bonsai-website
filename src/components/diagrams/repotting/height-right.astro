@@ -1,0 +1,23 @@
+---
+/**
+ * Altura certa do plantio: a base do tronco fica um pouco acima da borda do vaso e a superfície
+ * desce suave até ficar logo abaixo da borda. Usado num <Compare> com height-low.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 320 240" {...Astro.props}>
+  <path
+    class="soil"
+    d="M46 158 Q 110 150 150 140 Q 190 138 230 150 Q 260 156 274 158 L270 196 H50 Z"
+  />
+  <path d="M36 150 H284 L276 204 H44 Z" />
+  <path d="M60 204 V212 H80 V204 M240 204 V212 H260 V204" />
+  <path class="wood" d="M146 142 C 150 110 154 80 156 40 L 166 40 C 166 80 170 110 176 142 Z" />
+  <path class="wood" d="M148 144 Q 120 150 92 156 M174 144 Q 204 150 232 156" stroke-width="2.4" />
+  <ellipse cx="160" cy="44" rx="58" ry="22" class="foliage" />
+  <path class="guide" d="M20 150 H300" />
+</DiagramSvg>
