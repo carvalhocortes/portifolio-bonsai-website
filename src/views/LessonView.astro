@@ -48,6 +48,9 @@ provideCitations(Astro.locals, refsInMdx(lesson.body));
         {minutes} {t('path.minutes')}
       </p>
       {isFallback && <TranslationNotice locale={locale} />}
+      <div class="nav-narrow">
+        <LessonNav locale={locale} level={level} currentKey={key} />
+      </div>
     </header>
     <RegionalNotice />
     <div class="body prose">
@@ -181,16 +184,17 @@ provideCitations(Astro.locals, refsInMdx(lesson.body));
   .toc-wrap:not(:empty) {
     margin-bottom: 2rem;
   }
-  /* Abaixo de 1024px: o índice some e a lista de lições vira um bloco recolhível acima do texto */
+  .nav-narrow {
+    margin-top: 1.25rem;
+  }
+  /* Abaixo de 1024px: o título vem primeiro; a lista de lições, recolhida, logo abaixo dele; a barra lateral some */
   @media (max-width: 63.99rem) {
     .side {
-      order: -1;
+      display: none;
     }
-    .side .sticky-aside {
-      position: static;
-      max-height: none;
-    }
-    .toc-wrap {
+  }
+  @media (min-width: 64rem) {
+    .nav-narrow {
       display: none;
     }
   }

@@ -414,6 +414,7 @@ const pt = {
     'path.read': 'Lida',
     'path.progress': '{n} de {total} lidas',
     'lesson.read': 'Lição lida',
+    'lesson.of': 'de',
   },
   glossary,
   styles,

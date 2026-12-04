@@ -413,6 +413,7 @@ const en: LocaleDefinition = {
     'path.read': 'Read',
     'path.progress': '{n} of {total} read',
     'lesson.read': 'Lesson read',
+    'lesson.of': 'of',
   },
   glossary,
   styles,
