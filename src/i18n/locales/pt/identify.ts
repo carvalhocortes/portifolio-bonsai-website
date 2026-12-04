@@ -148,6 +148,14 @@ const identify = {
       'Agulhas curtas e achatadas, com duas linhas brancas no verso, em duas fileiras, e pinhas miúdas na ponta dos raminhos.',
     zelkova:
       'Folhas alternas e pontudas, com dentes regulares em toda a borda e nervuras retas e paralelas.',
+    'golden-dewdrop':
+      'Folhas opostas, amarelo-douradas nos brotos novos, às vezes serrilhadas perto da ponta, ramos que podem ter espinhos e cachos de frutinhos amarelos.',
+    eugenia:
+      'Folhas miúdas, opostas, brilhantes e de borda lisa, com cheiro ao amassar, e copa densa como a das cercas vivas.',
+    'strawberry-guava':
+      'Folhas opostas, grossas, lisas e brilhantes, casca clara que descama em placas e frutinhos redondos amarelos ou vermelhos.',
+    crabapple:
+      'Folhas alternas, ovais e serrilhadas, flores brancas ou rosadas de cinco pétalas nos ramos curtos e maçãzinhas penduradas no outono.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -236,6 +244,18 @@ const identify = {
       'O tamarindo tem folha dividida uma vez, com os folíolos direto no eixo; o pithecellobium tem folha dividida duas vezes, de folíolos ainda menores.',
     'hemlock|yew':
       'A tsuga tem agulhas curtas com duas linhas brancas no verso e pinhas pequenas; o teixo tem agulhas mais longas, sem linhas brancas, e frutos vermelhos.',
+    'golden-dewdrop|privet':
+      'O pingo-de-ouro tem brotos amarelo-dourados, folhas às vezes serrilhadas e ramos com espinhos; o ligustro tem folhas verdes, de borda sempre lisa, e não tem espinhos.',
+    'guava|strawberry-guava':
+      'A goiabeira tem folhas grandes, foscas e de nervuras salientes; o araçá tem folhas menores, grossas e lisas, muito brilhantes, e frutos menores.',
+    'common-myrtle|eugenia':
+      'A murta-comum tem folhas estreitas e pontudas, de cheiro forte de resina, e frutos azul-escuros; a eugênia tem folhas um pouco mais largas, de cheiro suave, e frutinhos avermelhados.',
+    'eugenia|surinam-cherry':
+      'A pitangueira tem folhas maiores, de cheiro forte, e frutos com gomos; a eugênia tem folhas bem menores e frutinhos lisos.',
+    'crabapple|flowering-cherry':
+      'A cerejeira tem flores de cabo longo, em cachos, e casca com faixas horizontais; a macieira tem flores com cinco estiletes no centro e dá maçãzinhas.',
+    'crabapple|flowering-quince':
+      'O marmeleiro-japonês tem espinhos, orelhas na base das folhas e flores quase coladas ao galho nu; a macieira não tem espinhos e floresce junto com as folhas novas.',
   },
 };
 
