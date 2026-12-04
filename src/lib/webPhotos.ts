@@ -32,6 +32,8 @@ export const webPhotoSchema = z.strictObject({
    * galeria e não aparece como exemplar na ficha. Sem o campo, a foto é de um bonsai.
    */
   kind: z.literal('detail').optional(),
+  /** Descrição da foto por idioma (texto alternativo); sem ela, a ficha usa o nome da espécie. */
+  alt: z.strictObject({ pt: text.optional(), en: text.optional(), es: text.optional() }).optional(),
 });
 
 /** Fotos por `key` de espécie. */
