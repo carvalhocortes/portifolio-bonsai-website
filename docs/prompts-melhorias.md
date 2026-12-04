@@ -46,7 +46,7 @@ e os testes procuram. Todo `pending="IMG-…"` das lições precisa de um bloco 
 
 ## Índice
 
-**157 imagens a gerar**, mais 9 fotos livres que não se geram (no fim).
+**158 imagens a gerar.** As pragas e doenças da lição de pragas usam fotos reais (`src/data/pest-photos.yaml`), fora desta lista.
 
 | Seção                                                                                                | Imagens |
 | ---------------------------------------------------------------------------------------------------- | ------- |
@@ -60,7 +60,7 @@ e os testes procuram. Todo `pending="IMG-…"` das lições precisa de um bloco 
 | &nbsp;&nbsp;Madeira morta                                                                            | 11      |
 | &nbsp;&nbsp;Ramificação e desfolha                                                                   | 4       |
 | &nbsp;&nbsp;Tronco e nebari                                                                          | 3       |
-| [2. Demais lições, na ordem da trilha](#2-demais-lições-na-ordem-da-trilha)                          | 85      |
+| [2. Demais lições, na ordem da trilha](#2-demais-lições-na-ordem-da-trilha)                          | 86      |
 | &nbsp;&nbsp;Ganhei um bonsai                                                                         | 6       |
 | &nbsp;&nbsp;Comprando um bonsai                                                                      | 2       |
 | &nbsp;&nbsp;Ferramentas e materiais                                                                  | 2       |
@@ -85,8 +85,7 @@ e os testes procuram. Todo `pending="IMG-…"` das lições precisa de um bloco 
 | &nbsp;&nbsp;Exposição                                                                                | 2       |
 | [3. Espécies novas: retrato e prancha](#3-espécies-novas-retrato-e-prancha)                          | 8       |
 | [4. Refações de imagens existentes fora da trilha](#4-refações-de-imagens-existentes-fora-da-trilha) | 7       |
-| **Total a gerar**                                                                                    | **157** |
-| [5. Fotos livres de pragas e doenças (não gerar)](#5-fotos-livres-de-pragas-e-doenças-não-gerar)     | 9       |
+| **Total a gerar**                                                                                    | **158** |
 
 ## 1. Lições de prioridade 1
 
@@ -704,7 +703,7 @@ Clean botanical instructional illustration, soft watercolor and fine ink line, m
 
 ## 2. Demais lições, na ordem da trilha
 
-Do iniciante ao avançado. "O que é bonsai", "Escolhendo a primeira espécie", "Design e estética" e "Pragas e doenças" não têm imagem a gerar (pragas usa foto livre, seção 5).
+Do iniciante ao avançado. "O que é bonsai", "Escolhendo a primeira espécie" e "Design e estética" não têm imagem a gerar; "Pragas e doenças" usa fotos reais e só a podridão de raiz é ilustração.
 
 ### Ganhei um bonsai · 6 imagens
 
@@ -935,6 +934,22 @@ Onde entra: `adubacao.mdx` / `fertilizing.mdx` / `abonado.mdx`, `<Step pending="
 
 ```
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. On a wooden bench, an adult hand holds a small plastic dosing syringe and squeezes a few drops of amber liquid fertilizer into the open top of a metal watering can full of water. A plain unlabeled bottle stands next to the can, and a small ficus bonsai in a shallow brown pot is in the background, slightly out of focus. Seen from the side at eye level with the can opening. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 4:3 aspect ratio.
+```
+
+### Pragas e doenças · 1 imagem
+
+Lição `pragas-e-doencas` (trilha: Iniciante 13), nos três idiomas. Id: `IMG-334`. As outras pragas e doenças da
+seção "Como cada um se parece" usam fotos reais do Wikimedia Commons aprovadas em 2026-12-04
+(`src/data/pest-photos.yaml`); a podridão de raiz ficou sem foto, porque as candidatas só mostravam folhas murchas, e
+virou ilustração.
+
+#### IMG-334 · L7 · Doenças, podridão de raiz · 4:3
+
+Arquivo: `IMG-334.jpg` (em `src/assets/generated/`)
+Onde entra: `pragas-e-doencas.mdx` / `pests-and-diseases.mdx` / `plagas-y-enfermedades.mdx`, `<Figure pending="IMG-334">`, seção "Como cada um se parece".
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Two young broadleaf bonsai trees of the same kind and size, each lifted out of its shallow brown pot and lying on its side on a plain wooden bench, roots toward the viewer, seen slightly from above. On the left, a healthy root ball: many fine, firm roots, pale cream to light tan, with white growing tips, holding the gritty granular soil together. On the right, a rotting root ball: the roots are dark brown to black, limp and mushy, the outer skin of some roots slipping off to leave bare stringy cores, few fine roots left, the soil wet, dark and clumped; its leaves droop and are slightly yellow, while the healthy tree's leaves are upright and green. Both empty pots stand behind the trees. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 4:3 aspect ratio.
 ```
 
 ### Frente e desenho · 2 imagens
@@ -1863,56 +1878,3 @@ pequenos (o modelo erra a conta com muitas árvores parecidas).
 ```
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Young leafless Chinese elms (Ulmus parvifolia) taken out of their pots in late winter, with bare washed roots and fine twiggy branches, seen slightly from above, lying flat side by side on a plain wooden table: a group of four on the left, ordered from the tallest to a shorter one, and a group of three on the right, ordered from medium to the shortest, all with their roots pointing the same way and their tops in a gently descending line. A little apart, at the far right edge of the table, two thinner rejected saplings lie crossed over each other. Count the trunks: four plus three, seven chosen trees, and two rejected ones. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
 ```
-
-## 5. Fotos livres de pragas e doenças (não gerar)
-
-Estes ids marcam o lugar de fotos reais e **não entram na contagem de imagens a gerar: não gerar aquarela.** Cada um
-recebe uma foto de licença livre (CC BY, CC BY-SA ou domínio público) do Wikimedia Commons, em close e bem focada; as
-candidatas já levantadas estão em [`inspiracao-candidatas.md`](inspiracao-candidatas.md#pragas-e-doenças-tabela-da-lição-de-pragas).
-Na lição, a `<Figure>` troca `pending` por `src` e ganha `credit` com autor e licença. Proporção prevista 4:3 (recortar se preciso). Onde entram: `pragas-e-doencas.mdx` /
-`pests-and-diseases.mdx` / `plagas-y-enfermedades.mdx`, seção "Como cada um se parece".
-
-#### IMG-326 · L7 · Pragas, cochonilha · 4:3 · foto livre
-
-Cochonilhas de carapaça (ex.: _Coccus hesperidum_, Coccidae) ou cochonilha-farinhenta (Pseudococcidae) grudadas num
-galho ou na nervura de uma folha. Busca sugerida: "Coccus hesperidum", "soft scale insects on stem", "Pseudococcidae
-mealybug".
-
-#### IMG-327 · L7 · Pragas, pulgão · 4:3 · foto livre
-
-Colônia de pulgões (Aphididae) na ponta de um broto, com folhas novas enroladas. Busca: "Aphids on shoot", "Aphis
-gossypii colony".
-
-#### IMG-328 · L7 · Pragas, ácaro · 4:3 · foto livre
-
-Folha com o salpicado claro do ácaro-rajado (_Tetranychus urticae_) e, se possível, a teia fina. Busca: "Tetranychus
-urticae damage", "spider mite webbing leaf".
-
-#### IMG-329 · L7 · Pragas, lagarta · 4:3 · foto livre
-
-Lagarta verde sobre folha roída, de preferência mostrando as bordas comidas. Busca: "caterpillar feeding on leaf",
-"leaf damage caterpillar".
-
-#### IMG-330 · L7 · Pragas, formiga · 4:3 · foto livre
-
-Formigas subindo um tronco ou cuidando de pulgões (mutualismo). Busca: "ants tending aphids", "ants on tree trunk";
-para cortadeiras, "Atta leaf-cutter ants".
-
-#### IMG-331 · L7 · Doenças, oídio · 4:3 · foto livre
-
-Folhas com o pó branco do oídio (Erysiphales). Busca: "powdery mildew leaves", "Erysiphe on leaf".
-
-#### IMG-332 · L7 · Doenças, fumagina · 4:3 · foto livre
-
-Folhas cobertas pela crosta preta da fumagina (_sooty mold_), de preferência em citros ou ficus. Busca: "sooty mold
-leaves", "Capnodium citrus leaf".
-
-#### IMG-333 · L7 · Doenças, ferrugem · 4:3 · foto livre
-
-Face de baixo de uma folha com pústulas alaranjadas de ferrugem (Pucciniales). Busca: "rust fungus underside leaf",
-"Puccinia pustules leaf".
-
-#### IMG-334 · L7 · Doenças, podridão de raiz · 4:3 · foto livre
-
-Torrão ou raízes com partes escuras e moles ao lado de raízes claras e sadias. Busca: "root rot roots", "Pythium root
-rot", "healthy vs rotten roots".

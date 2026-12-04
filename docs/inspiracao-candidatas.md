@@ -458,4 +458,4 @@ Expo Bonsai Capital para olhar; 21 para as sete pragas e doenças (3 por item).
 - Olhar as 42 fotos da Expo Bonsai Capital (SP) em busca de nativas.
 - Pedir autorização para nativas a clubes brasileiros (cruzar com o diretório do item 4).
 - Meta seguinte do plano: chegar a 4 fotos nas 24 espécies que já têm alguma.
-- Aprovar e baixar as fotos de pragas para a tabela da lição de pragas e doenças (seção "Fotos reais que faltam").
+- ~~Aprovar e baixar as fotos de pragas~~: feito em 2026-12-04. O dono aprovou 19 fotos de 8 pragas e doenças (`src/data/pest-photos.yaml`); a podridão de raiz não teve foto aprovada e virou ilustração (IMG-334).

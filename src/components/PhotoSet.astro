@@ -1,0 +1,101 @@
+---
+/**
+ * Grupo de fotos reais de terceiros lado a lado, com uma legenda e o crédito de cada foto. Usado na lição de pragas
+ * e doenças, onde cada praga pode ter mais de uma foto aprovada. Uso no MDX:
+ *   <PhotoSet set="IMG-326" caption="O que observar nas fotos." />
+ *
+ * Props:
+ * - `set`     id do grupo em src/data/pest-photos.yaml (o id que a figura tinha como imagem pendente).
+ * - `caption` legenda visível, obrigatória: diz o que observar, no idioma da página.
+ *
+ * O texto alternativo de cada foto vem do YAML, no idioma da página. O crédito leva o autor (link para a página
+ * do arquivo no Wikimedia Commons) e a licença (link para o texto da licença), como as licenças CC pedem.
+ * Cada foto abre ampliada no Lightbox.
+ */
+import { Image } from 'astro:assets';
+import { pestPhotos } from '../lib/pestPhotos';
+import { localeFromUrl } from '../config';
+import { useTranslations } from '../i18n';
+
+interface Props {
+  set: string;
+  caption: string;
+}
+
+const { set, caption } = Astro.props;
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const photos = pestPhotos(set);
+const licenseLabel = (license: string) =>
+  license === 'Public domain' ? t('figure.publicDomain') : license;
+const sources = [...new Set(photos.map((p) => p.source))].join(', ');
+---
+
+<figure class="photo-set">
+  <div class="grid">
+    {photos.map((p) => (
+      <Image
+        src={p.image}
+        alt={p.alt[locale]}
+        widths={[400, 800, 1200]}
+        sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw"
+        data-zoom
+      />
+    ))}
+  </div>
+  <figcaption>
+    <span>{caption} </span>
+    <span class="credit">
+      {t('figure.photos')}:{' '}
+      {photos.map((p, i) => (
+        <>
+          {i > 0 && ' · '}
+          <a href={p.url} rel="noopener" target="_blank">
+            {p.author}
+          </a>{' '}
+          (
+          {p.licenseUrl ? (
+            <a href={p.licenseUrl} rel="license noopener" target="_blank">
+              {licenseLabel(p.license)}
+            </a>
+          ) : (
+            licenseLabel(p.license)
+          )}
+          )
+        </>
+      ))}
+      , {sources}.
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .photo-set {
+    margin: 2rem 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.6rem;
+  }
+  .grid :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--surface-muted);
+  }
+  figcaption {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    text-align: left;
+    text-indent: 0;
+    overflow-wrap: anywhere;
+  }
+  .credit {
+    font-style: italic;
+  }
+</style>

@@ -5,6 +5,7 @@ import Compare from './Compare.astro';
 import Diagram from './Diagram.astro';
 import DisplayDiagram from './DisplayDiagram.astro';
 import Figure from './Figure.astro';
+import PhotoSet from './PhotoSet.astro';
 import Quote from './Quote.astro';
 import Ref from './Ref.astro';
 import RegionalNotice from './RegionalNotice.astro';
@@ -20,6 +21,7 @@ export const mdxComponents = {
   Diagram,
   DisplayDiagram,
   Figure,
+  PhotoSet,
   Quote,
   Ref,
   RegionalNotice,

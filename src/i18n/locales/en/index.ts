@@ -91,6 +91,8 @@ const en: LocaleDefinition = {
     'figure.previous': 'Previous image',
     'figure.next': 'Next image',
     'figure.pending': 'Illustration in progress',
+    'figure.photos': 'Photos',
+    'figure.publicDomain': 'public domain',
     'compare.correct': 'Right',
     'compare.wrong': 'Wrong',
     'compare.prefer': 'Prefer',

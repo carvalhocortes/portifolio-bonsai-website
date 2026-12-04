@@ -90,6 +90,8 @@ const es: LocaleDefinition = {
     'figure.previous': 'Imagen anterior',
     'figure.next': 'Imagen siguiente',
     'figure.pending': 'Ilustración en preparación',
+    'figure.photos': 'Fotos',
+    'figure.publicDomain': 'dominio público',
     'compare.correct': 'Correcto',
     'compare.wrong': 'Incorrecto',
     'compare.prefer': 'Prefiere',

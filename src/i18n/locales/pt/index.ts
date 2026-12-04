@@ -92,6 +92,8 @@ const pt = {
     'figure.previous': 'Imagem anterior',
     'figure.next': 'Próxima imagem',
     'figure.pending': 'Ilustração em preparo',
+    'figure.photos': 'Fotos',
+    'figure.publicDomain': 'domínio público',
     'compare.correct': 'Certo',
     'compare.wrong': 'Errado',
     'compare.prefer': 'Prefira',
