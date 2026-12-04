@@ -44,12 +44,12 @@ const xs = [85, 255, 425, 595];
   <!-- 1. primavera: velas. A do centro sai; a forte é encurtada -->
   <path d="M85 194V70" class="bad" stroke-width="9" />
   <path d="M85 194L58 104M85 194L112 120" class="wood" stroke-width="9" />
-  <path d="M50 140H82" class="guide" />
+  <path d="M44 140H88" class="guide cut" />
 
   <!-- 2. verão: mekiri, corte rente às agulhas velhas -->
   <path d="M255 194V84" class="wood" stroke-width="6" />
   <path d={needles(255, 190, 90, 5)} class="needle" />
-  <path d="M215 188H295" class="guide" />
+  <path d="M210 186H300" class="guide cut" />
 
   <!-- 3. um mês depois: ficam dois brotos de lado -->
   <path d="M425 194V186" class="wood" stroke-width="6" />
@@ -71,6 +71,9 @@ const xs = [85, 255, 425, 595];
 </DiagramSvg>
 
 <style>
+  .cut.cut.cut {
+    stroke-width: 3.5;
+  }
   .needle {
     stroke-width: 1.4;
   }

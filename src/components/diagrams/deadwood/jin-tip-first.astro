@@ -11,13 +11,16 @@ type Props = DiagramDrawingProps;
 <DiagramSvg viewBox="0 0 300 240" {...Astro.props}>
   <path d="M30 236C36 170 40 100 44 4H92C92 100 96 170 104 236Z" class="wood" />
   <path
-    d="M94 168C140 150 186 118 228 82L246 60L242 76L262 54L252 80L272 68L246 100C206 132 154 166 98 198Z"
+    d="M94 146C142 132 188 108 228 82L246 60L242 76L262 54L252 80L272 68L246 100C206 136 156 180 98 210Z"
     class="dead"
   />
-  <path d="M104 182C150 160 196 128 236 90M110 190C160 166 206 132 246 96" class="grain" />
+  <path d="M104 166C150 148 196 120 236 90M108 194C160 170 206 136 246 96" class="grain" />
 </DiagramSvg>
 
 <style>
+  .wood.wood.wood {
+    fill-opacity: 0.45;
+  }
   .dead {
     fill: var(--surface);
   }
