@@ -71,7 +71,8 @@ const pageName = (p: string) => pageLabel(p, t('references.page'));
     font-size: 0.9rem;
     line-height: 1.55;
     color: var(--text-muted);
-    max-width: var(--measure);
+    /* Ocupa a coluna toda, como o texto; referência não se justifica nem se hifeniza (nomes e títulos de obra). */
+    text-align: left;
   }
   h2 {
     font-size: 1.15rem;
@@ -103,6 +104,11 @@ const pageName = (p: string) => pageLabel(p, t('references.page'));
   li:target .n {
     color: var(--primary-strong);
     font-weight: 600;
+  }
+  li,
+  p {
+    text-align: left;
+    hyphens: manual;
   }
   p {
     margin: 0;
