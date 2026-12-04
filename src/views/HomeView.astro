@@ -5,7 +5,8 @@ import { levels } from '../lib/taxonomy';
 import { getLessons, getSpecies } from '../lib/content';
 import { speciesImage } from '../lib/speciesImages';
 import { lessonUrl, pageUrl, speciesUrl } from '../i18n/routes';
-import { useTranslations, type Locale, type MessageKey } from '../i18n';
+import { htmlLang, useTranslations, type Locale, type MessageKey } from '../i18n';
+import { websiteLd } from '../layouts/jsonLd';
 
 interface Props {
   locale: Locale;
@@ -14,6 +15,12 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const pathUrl = pageUrl(locale, 'path');
 const lessons = await getLessons(locale);
+const structured = websiteLd({
+  name: t('site.name'),
+  description: t('site.description'),
+  url: pageUrl(locale, 'home'),
+  lang: htmlLang[locale],
+});
 // Todas as espécies com retrato vão para a página; um script sorteia 4 a cada carga.
 // Sem JS, aparecem as 4 primeiras (nativas na frente).
 const featured = (await getSpecies(locale))
@@ -21,6 +28,7 @@ const featured = (await getSpecies(locale))
   .sort((a, b) => Number(b.species.data.native) - Number(a.species.data.native));
 ---
 
+<script type="application/ld+json" set:html={structured} />
 <section class="container hero">
   <div class="hero-text">
     <h1>{t('home.title')}</h1>
@@ -97,18 +105,6 @@ const featured = (await getSpecies(locale))
       </li>
     ))}
   </ul>
-  <script is:inline>
-    (() => {
-      const list = document.getElementById('featured-species');
-      if (!list) return;
-      const items = Array.from(list.children);
-      for (let i = items.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [items[i], items[j]] = [items[j], items[i]];
-      }
-      list.append(...items);
-    })();
-  </script>
 </section>
 
 <section class="container">
@@ -122,6 +118,19 @@ const featured = (await getSpecies(locale))
     </a>
   </div>
 </section>
+
+<script>
+  // Sorteia a ordem das espécies em destaque a cada carga (o CSS mostra só as primeiras).
+  const list = document.getElementById('featured-species');
+  if (list) {
+    const items = Array.from(list.children);
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    list.append(...items);
+  }
+</script>
 
 <style>
   .hero {

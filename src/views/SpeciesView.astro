@@ -16,9 +16,10 @@ import InspirationPhoto from '../components/InspirationPhoto.astro'; // inspirac
 import SourceList from '../components/SourceList.astro';
 import { mdxComponents } from '../components/mdx';
 import { provideCitations, refsInMdx } from '../layouts/citations';
+import { articleLd } from '../layouts/jsonLd';
 import type { Species } from '../lib/content';
 import { pageUrl } from '../i18n/routes';
-import { useTranslations, type Locale, type MessageKey } from '../i18n';
+import { htmlLang, useTranslations, type Locale, type MessageKey } from '../i18n';
 // identificador
 import LookalikesBox from '../components/LookalikesBox.astro';
 import SpeciesProjects from '../components/SpeciesProjects.astro'; // projetos
@@ -42,6 +43,18 @@ const { single: specimens, progressions } = splitProgressions(photos.filter(isSp
 const details = photos.filter((p) => !isSpecimen(p));
 const photoAlt = `${d.commonName} (${d.scientificName})`;
 const bookSource = fromBook ? getSource(fromBook.source) : undefined;
+const structured = articleLd({
+  title: `${d.commonName} (${d.scientificName})`,
+  description: d.description,
+  url: Astro.url.pathname,
+  lang: htmlLang[locale],
+  updated: d.updated,
+  image: portrait?.src,
+  crumbs: [
+    { name: t('species.title'), url: pageUrl(locale, 'species') },
+    { name: d.commonName, url: Astro.url.pathname },
+  ],
+});
 // A foto de livro (na barra lateral) vem antes do texto na página.
 provideCitations(Astro.locals, [
   ...(fromBook ? [{ source: fromBook.source, page: fromBook.page }] : []),
@@ -55,6 +68,7 @@ const bookTitle = !bookSource
     : bookSource.title;
 ---
 
+<script type="application/ld+json" set:html={structured} />
 <div class="container species">
   <header class="species-header">
     <ol class="crumbs">

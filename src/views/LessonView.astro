@@ -10,9 +10,10 @@ import TranslationNotice from '../components/TranslationNotice.astro';
 import SourceList from '../components/SourceList.astro';
 import { mdxComponents } from '../components/mdx';
 import { provideCitations, refsInMdx } from '../layouts/citations';
+import { articleLd } from '../layouts/jsonLd';
 import { readingMinutes, type Lesson } from '../lib/content';
 import { pageUrl } from '../i18n/routes';
-import { useTranslations, type Locale, type MessageKey } from '../i18n';
+import { htmlLang, useTranslations, type Locale, type MessageKey } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -26,8 +27,21 @@ const { level, order, title, description, key } = lesson.data;
 const minutes = readingMinutes(lesson.body);
 const levelName = t(`level.${level}` as MessageKey);
 provideCitations(Astro.locals, refsInMdx(lesson.body));
+const structured = articleLd({
+  title,
+  description,
+  url: Astro.url.pathname,
+  lang: htmlLang[locale],
+  updated: lesson.data.updated,
+  crumbs: [
+    { name: t('nav.path'), url: pageUrl(locale, 'path') },
+    { name: levelName, url: `${pageUrl(locale, 'path')}#${level}` },
+    { name: title, url: Astro.url.pathname },
+  ],
+});
 ---
 
+<script type="application/ld+json" set:html={structured} />
 <div class="container reading lesson">
   <article data-pagefind-body>
     <header class="lesson-header">
