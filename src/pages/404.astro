@@ -8,7 +8,7 @@ const others = localeCodes.filter((l) => l !== defaultLocale);
 const m = messages[defaultLocale];
 ---
 
-<BaseLayout locale={defaultLocale} title={m['notFound.title']}>
+<BaseLayout locale={defaultLocale} title={m['notFound.title']} noindex>
   <div class="container page-top">
     <h1>{m['notFound.title']}</h1>
     <p>{m['notFound.text']}</p>

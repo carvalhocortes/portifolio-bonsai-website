@@ -93,12 +93,7 @@ let checked = 0;
 for (const [file, list] of pages) {
   const base = urlOf(file);
   const refs: string[] = [];
-  // A 404 é servida em qualquer URL inexistente e não tem endereço próprio: o canonical dela
-  // (que hoje sai como /404/) não conta. TODO(integração): com `noindex`, o BaseLayout deve omitir
-  // canonical e og:url, e esta exceção sai.
-  const is404 = relative(dist, file) === '404.html';
   for (const { name, attrs } of list) {
-    if (is404 && name === 'link' && attrs.rel === 'canonical') continue;
     if (attrs.href !== undefined && name !== 'base') refs.push(attrs.href);
     if (attrs.src !== undefined) refs.push(attrs.src);
     for (const set of [attrs.srcset, attrs.imagesrcset])

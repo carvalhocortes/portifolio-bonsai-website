@@ -167,7 +167,13 @@ if (route.kind === 'lesson') {
 const page = route.kind === 'page' ? route.page : undefined;
 ---
 
-<BaseLayout locale={locale} title={title} description={description} alternates={alternates}>
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={description}
+  alternates={alternates}
+  noindex={page === 'search'}
+>
   {route.kind === 'lesson' && (
     <LessonView locale={locale} lesson={route.lesson} isFallback={route.isFallback} />
   )}
