@@ -46,7 +46,7 @@ e os testes procuram. Todo `pending="IMG-…"` das lições precisa de um bloco 
 
 ## Índice
 
-**158 imagens a gerar.** As pragas e doenças da lição de pragas usam fotos reais (`src/data/pest-photos.yaml`), fora desta lista.
+**158 imagens a gerar.** As pragas e doenças da lição de pragas usam fotos reais (`src/data/photo-sets.yaml`), fora desta lista.
 
 | Seção                                                                                                | Imagens |
 | ---------------------------------------------------------------------------------------------------- | ------- |
@@ -940,7 +940,7 @@ Clean botanical instructional illustration, soft watercolor and fine ink line, m
 
 Lição `pragas-e-doencas` (trilha: Iniciante 13), nos três idiomas. Id: `IMG-334`. As outras pragas e doenças da
 seção "Como cada um se parece" usam fotos reais do Wikimedia Commons aprovadas em 2026-12-04
-(`src/data/pest-photos.yaml`); a podridão de raiz ficou sem foto, porque as candidatas só mostravam folhas murchas, e
+(`src/data/photo-sets.yaml`); a podridão de raiz ficou sem foto, porque as candidatas só mostravam folhas murchas, e
 virou ilustração.
 
 #### IMG-334 · L7 · Doenças, podridão de raiz · 4:3

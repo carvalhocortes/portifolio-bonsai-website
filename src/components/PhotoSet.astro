@@ -1,19 +1,20 @@
 ---
 /**
  * Grupo de fotos reais de terceiros lado a lado, com uma legenda e o crédito de cada foto. Usado na lição de pragas
- * e doenças, onde cada praga pode ter mais de uma foto aprovada. Uso no MDX:
+ * e doenças e nas páginas de artes relacionadas. Uso no MDX:
  *   <PhotoSet set="IMG-326" caption="O que observar nas fotos." />
  *
  * Props:
- * - `set`     id do grupo em src/data/pest-photos.yaml (o id que a figura tinha como imagem pendente).
+ * - `set`     id do grupo em src/data/photo-sets.yaml.
  * - `caption` legenda visível, obrigatória: diz o que observar, no idioma da página.
  *
  * O texto alternativo de cada foto vem do YAML, no idioma da página. O crédito leva o autor (link para a página
- * do arquivo no Wikimedia Commons) e a licença (link para o texto da licença), como as licenças CC pedem.
+ * do arquivo no Wikimedia Commons) e a licença (link para o texto da licença), como as licenças CC pedem. Fotos do
+ * mesmo autor e licença se agrupam, com o número de cada uma (a posição na grade).
  * Cada foto abre ampliada no Lightbox.
  */
 import { Image } from 'astro:assets';
-import { pestPhotos } from '../lib/pestPhotos';
+import { photoSet } from '../lib/photoSets';
 import { localeFromUrl } from '../config';
 import { useTranslations } from '../i18n';
 
@@ -25,10 +26,30 @@ interface Props {
 const { set, caption } = Astro.props;
 const locale = localeFromUrl(Astro.url);
 const t = useTranslations(locale);
-const photos = pestPhotos(set);
+const photos = photoSet(set);
 const licenseLabel = (license: string) =>
   license === 'Public domain' ? t('figure.publicDomain') : license;
 const sources = [...new Set(photos.map((p) => p.source))].join(', ');
+/**
+ * Créditos agrupados por autor e licença, na ordem em que aparecem. Com uma foto só, o nome do autor leva à
+ * página do arquivo; com várias, o nome fica sem link e cada foto ganha um número (a posição na grade) que leva
+ * à sua página.
+ */
+const credits = [
+  ...photos
+    .reduce((acc, p, i) => {
+      const key = `${p.author}|${p.license}`;
+      const group = acc.get(key) ?? {
+        author: p.author,
+        license: p.license,
+        licenseUrl: p.licenseUrl,
+        items: [],
+      };
+      group.items.push({ n: i + 1, url: p.url });
+      return acc.set(key, group);
+    }, new Map<string, { author: string; license: string; licenseUrl?: string; items: { n: number; url: string }[] }>())
+    .values(),
+];
 ---
 
 <figure class="photo-set">
@@ -47,19 +68,38 @@ const sources = [...new Set(photos.map((p) => p.source))].join(', ');
     <span>{caption} </span>
     <span class="credit">
       {t('figure.photos')}:{' '}
-      {photos.map((p, i) => (
+      {credits.map((c, i) => (
         <>
           {i > 0 && ' · '}
-          <a href={p.url} rel="noopener" target="_blank">
-            {p.author}
-          </a>{' '}
-          (
-          {p.licenseUrl ? (
-            <a href={p.licenseUrl} rel="license noopener" target="_blank">
-              {licenseLabel(p.license)}
+          {c.items.length === 1 ? (
+            <a href={c.items[0].url} rel="noopener" target="_blank">
+              {c.author}
             </a>
           ) : (
-            licenseLabel(p.license)
+            <>
+              {c.author}{' '}
+              {c.items.map((item, j) => (
+                <>
+                  {j > 0 && ', '}
+                  <a
+                    href={item.url}
+                    rel="noopener"
+                    target="_blank"
+                    aria-label={`${t('figure.photo')} ${item.n}`}
+                  >
+                    {item.n}
+                  </a>
+                </>
+              ))}
+            </>
+          )}{' '}
+          (
+          {c.licenseUrl ? (
+            <a href={c.licenseUrl} rel="license noopener" target="_blank">
+              {licenseLabel(c.license)}
+            </a>
+          ) : (
+            licenseLabel(c.license)
           )}
           )
         </>

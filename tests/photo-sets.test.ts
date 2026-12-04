@@ -1,15 +1,17 @@
-/** Fotos reais de pragas e doenças (src/data/pest-photos.yaml) e o uso delas nas lições (<PhotoSet>). */
+/** Grupos de fotos reais (src/data/photo-sets.yaml) e o uso deles em lições e páginas (<PhotoSet>). */
 import { describe, expect, it } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { allPestPhotoSets, pestPhotos } from '../src/lib/pestPhotos';
+import { allPhotoSets, photoSet } from '../src/lib/photoSets';
 
 const root = process.cwd();
-const sets = allPestPhotoSets();
+const sets = allPhotoSets();
 const ids = Object.values(sets).flatMap((list) => list.map((p) => p.id));
-const lessonFiles = ['pt', 'en', 'es'].flatMap((lang) =>
-  readdirSync(join(root, 'src/content/lessons', lang)).map((f) =>
-    join(root, 'src/content/lessons', lang, f),
+const lessonFiles = ['lessons', 'pages'].flatMap((collection) =>
+  ['pt', 'en', 'es'].flatMap((lang) =>
+    readdirSync(join(root, 'src/content', collection, lang)).map((f) =>
+      join(root, 'src/content', collection, lang, f),
+    ),
   ),
 );
 const used = lessonFiles.flatMap((file) =>
@@ -19,14 +21,14 @@ const used = lessonFiles.flatMap((file) =>
   })),
 );
 
-describe('fotos de pragas e doenças', () => {
-  it('cada foto tem o arquivo em src/assets/pest-photos', () => {
+describe('grupos de fotos reais', () => {
+  it('cada foto tem o arquivo em src/assets/photo-sets', () => {
     for (const id of ids)
-      expect(existsSync(join(root, 'src/assets/pest-photos', `${id}.jpg`)), id).toBe(true);
+      expect(existsSync(join(root, 'src/assets/photo-sets', `${id}.jpg`)), id).toBe(true);
   });
 
   it('nenhum arquivo sobra sem entrada no YAML', () => {
-    const files = readdirSync(join(root, 'src/assets/pest-photos')).map((f) =>
+    const files = readdirSync(join(root, 'src/assets/photo-sets')).map((f) =>
       f.replace(/\.jpg$/, ''),
     );
     expect(files.sort()).toEqual([...ids].sort());
@@ -36,9 +38,9 @@ describe('fotos de pragas e doenças', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('todo <PhotoSet> das lições aponta para um grupo que existe', () => {
+  it('todo <PhotoSet> de lições e páginas aponta para um grupo que existe', () => {
     expect(used.length).toBeGreaterThan(0);
-    for (const u of used) expect(() => pestPhotos(u.set), `${u.file}: ${u.set}`).not.toThrow();
+    for (const u of used) expect(() => photoSet(u.set), `${u.file}: ${u.set}`).not.toThrow();
   });
 
   it('cada grupo é usado nos três idiomas', () => {

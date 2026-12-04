@@ -1,0 +1,410 @@
+# Grupos de fotos reais do Wikimedia Commons, aprovados pelo dono em 2026-12-04 em páginas de revisão com as
+# candidatas. Chave: o id que a figura tinha como imagem pendente (IMG-326…, lição "Pragas e doenças") ou o nome do
+# grupo (suiseki, kusamono, shitakusa, kokedama, páginas de artes relacionadas). A imagem fica em
+# src/assets/photo-sets/<id>.jpg, reduzida a no máximo 1600 px,
+# sem recorte nem outra alteração. Licença conferida na página de cada arquivo; o crédito (autor com link para o
+# arquivo, licença com link) aparece na legenda da lição.
+# alt: descrição em pt, en e es, escrita olhando a foto.
+# A podridão de raiz (IMG-334) não entrou: as candidatas só mostravam folhas murchas; virou ilustração.
+
+IMG-326:
+  - id: scale-1
+    alt:
+      pt: 'Cochonilhas de carapaça marrom e arredondada grudadas ao longo da nervura de uma folha de ficus, com gotas de melada brilhante.'
+      en: 'Soft scale insects with rounded brown shells stuck along the midrib of a ficus leaf, with drops of shiny honeydew.'
+      es: 'Cochinillas de caparazón marrón y redondeado pegadas a lo largo del nervio de una hoja de ficus, con gotas de melaza brillante.'
+    author: 'Whitney Cranshaw'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Coccus_hesperidum01.jpg'
+    license: 'CC BY 3.0 US'
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0/us/deed.en'
+  - id: scale-2
+    alt:
+      pt: 'Duas cochonilhas-farinhentas, cobertas de cera branca em filamentos, presas a um caule verde.'
+      en: 'Two mealybugs covered in white, filamentous wax, clinging to a green stem.'
+      es: 'Dos cochinillas algodonosas, cubiertas de cera blanca en filamentos, pegadas a un tallo verde.'
+    author: 'Crisco 1492'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Mealybugs_on_flower_stem,_Yogyakarta,_2014-10-31.jpg'
+    license: 'CC BY-SA 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+  - id: scale-3
+    alt:
+      pt: 'Cochonilhas-australianas brancas e estriadas enfileiradas no galho de uma planta envasada.'
+      en: 'White, ridged cottony cushion scales lined up along the branch of a potted plant.'
+      es: 'Cochinillas acanaladas blancas en fila sobre la rama de una planta en maceta.'
+    author: 'Julien Lepage'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Icerya_purchasi_410533660.jpg'
+    license: 'CC BY 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
+
+IMG-327:
+  - id: aphid-1
+    alt:
+      pt: 'Broto novo de roseira, de folhas avermelhadas, com pulgões agrupados no caule macio logo abaixo da ponta.'
+      en: 'A young rose shoot with reddish leaves and aphids clustered on the soft stem just below the tip.'
+      es: 'Brote nuevo de rosal, de hojas rojizas, con pulgones agrupados en el tallo tierno justo bajo la punta.'
+    author: 'Natalka Ukraine'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Macrosiphum_rosae_rose_aphid_colony_on_a_young_rose_shoot_in_Dnipro_by_baby-bear.org.jpg'
+    license: 'CC BY-SA 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+  - id: aphid-2
+    alt:
+      pt: 'Colônia densa de pulgões amarelo-alaranjados cobrindo o caule e a base de uma folha nova.'
+      en: 'A dense colony of yellow-orange aphids covering the stem and the base of a young leaf.'
+      es: 'Colonia densa de pulgones amarillo anaranjados que cubre el tallo y la base de una hoja nueva.'
+    author: 'Juan Carlos Fonseca Mata'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Aphis_nerii_colony.jpg'
+    license: 'CC BY-SA 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+
+IMG-328:
+  - id: mite-1
+    alt:
+      pt: 'Ácaros minúsculos andando sobre fios de teia estendidos entre o caule e uma folha, vistos de perto.'
+      en: 'Tiny spider mites walking on strands of webbing stretched between a stem and a leaf, seen close up.'
+      es: 'Ácaros diminutos caminando sobre hilos de tela tendidos entre el tallo y una hoja, vistos de cerca.'
+    author: 'Clemson University, USDA Cooperative Extension Slide Series'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_-_spider_mite_-Clemson_University_-_USDA.jpg'
+    license: 'CC BY 3.0 US'
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0/us/deed.en'
+  - id: mite-2
+    alt:
+      pt: 'Folhas verdes salpicadas de pontinhos e manchas claras, o dano de ácaros ou tripes visto a olho nu.'
+      en: 'Green leaves speckled with pale dots and patches, the damage of mites or thrips seen with the naked eye.'
+      es: 'Hojas verdes salpicadas de puntitos y manchas claras, el daño de ácaros o trips visto a simple vista.'
+    author: 'Natalka Ukraine'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_leaves_with_spider_mite_or_thrips_damage_in_Dnipro_by_baby-bear.org.jpg'
+    license: 'CC BY 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
+
+IMG-329:
+  - id: caterpillar-1
+    alt:
+      pt: 'Lagarta peluda, marrom-avermelhada, sobre a face de baixo de uma folha já roída na ponta.'
+      en: 'A hairy reddish-brown caterpillar on the underside of a leaf already chewed at the tip.'
+      es: 'Oruga peluda, marrón rojiza, sobre el envés de una hoja ya roída en la punta.'
+    author: 'Toby Hudson'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Spilosoma_canescens_caterpillar.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: caterpillar-2
+    alt:
+      pt: 'Folha verde com dezenas de furos alongados em fileiras, o dano de lagartas pequenas.'
+      en: 'A green leaf with dozens of elongated holes in rows, the damage of small caterpillars.'
+      es: 'Hoja verde con decenas de agujeros alargados en hileras, el daño de orugas pequeñas.'
+    author: 'Jidanni'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Leaf_holes_in_lines.jpg'
+    license: 'CC BY-SA 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+
+IMG-330:
+  - id: ant-1
+    alt:
+      pt: 'Formiga preta subindo um ramo verde no meio de pulgões claros, que ela protege em troca da melada.'
+      en: 'A black ant climbing a green twig among pale aphids, which it guards in exchange for honeydew.'
+      es: 'Hormiga negra subiendo por una ramita verde entre pulgones claros, que protege a cambio de melaza.'
+    author: 'Jules Verne Times Two'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Black_garden_ant_(Lasius_niger)_and_green_peach_aphids_(Myzus_persicae)_on_a_branch,_Jardim_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian,_Lisbon,_Portugal_julesvernex2.jpg'
+    license: 'CC BY-SA 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+  - id: ant-2
+    alt:
+      pt: 'Duas formigas escuras sobre uma colônia de pulgões verde-claros num caule.'
+      en: 'Two dark ants on a colony of pale green aphids on a stem.'
+      es: 'Dos hormigas oscuras sobre una colonia de pulgones verde claro en un tallo.'
+    author: 'Judy Gallagher'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Ants_tending_aphids,_Julie_Metz_Wetlands,_Woodbridge,_Virginia.jpg'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+
+IMG-331:
+  - id: powdery-mildew-1
+    alt:
+      pt: 'Ramo de carvalho com todas as folhas cobertas de um pó branco-acinzentado de oídio.'
+      en: 'An oak shoot with every leaf coated in greyish-white powdery mildew.'
+      es: 'Rama de roble con todas las hojas cubiertas de un polvo blanco grisáceo de oídio.'
+    author: 'S. Rae'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Erysiphe_alphitoides_(Oak_powdery_mildew)_-_Flickr_-_S._Rae.jpg'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+  - id: powdery-mildew-2
+    alt:
+      pt: 'Folhas lobadas de carvalho com manchas brancas de oídio espalhadas sobre o verde.'
+      en: 'Lobed oak leaves with white patches of powdery mildew spread over the green.'
+      es: 'Hojas lobuladas de roble con manchas blancas de oídio extendidas sobre el verde.'
+    author: 'Roger Griffith'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Oak_Mildew.JPG'
+    license: 'Public domain'
+
+IMG-332:
+  - id: sooty-mold-1
+    alt:
+      pt: 'Folhas de cheflera sujas de manchas pretas de fumagina, mais densas no centro das folhas.'
+      en: 'Schefflera leaves smudged with black patches of sooty mould, densest in the middle of the leaves.'
+      es: 'Hojas de cheflera manchadas de negro por la negrilla, más densa en el centro de las hojas.'
+    author: 'Amnon Shavit'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Sooty_mold_Schefflera_1.JPG'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: sooty-mold-2
+    alt:
+      pt: 'Ramo de amoreira com as folhas escurecidas por uma película preta de fumagina.'
+      en: 'A mulberry shoot with its leaves darkened by a black film of sooty mould.'
+      es: 'Rama de morera con las hojas oscurecidas por una película negra de negrilla.'
+    author: 'Wee Hong'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Sooty_mould_on_leaves_of_Morus_nigra.jpg'
+    license: 'CC BY-SA 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+  - id: sooty-mold-3
+    alt:
+      pt: 'Folha grande de berinjela coberta por um pó preto de fumagina, que cresce sobre a melada dos pulgões.'
+      en: 'A large aubergine leaf covered in black sooty mould, which grows on the honeydew left by aphids.'
+      es: 'Hoja grande de berenjena cubierta por un polvo negro de negrilla, que crece sobre la melaza de los pulgones.'
+    author: 'Jochen Kreiselmaier'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Auberginen_Blattl%C3%A4use-Ru%C3%9Ftau-1-DLR-NW-Jochen_Kreiselmaier.jpg'
+    license: 'CC BY 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
+
+IMG-333:
+  - id: rust-1
+    alt:
+      pt: 'Botão de uma eugênia tomado por pústulas amarelas de ferrugem das mirtáceas, entre folhas verdes.'
+      en: 'A flower bud of a Eugenia covered in the yellow pustules of myrtle rust, among green leaves.'
+      es: 'Botón de una eugenia cubierto de pústulas amarillas de roya de las mirtáceas, entre hojas verdes.'
+    author: 'Steve Fitzgerald'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Eugenia-reinwardtiana-SF24307-01.jpg'
+    license: 'CC BY-SA 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+  - id: rust-2
+    alt:
+      pt: 'Duas folhas novas, avermelhadas, salpicadas de pústulas amarelas de ferrugem das mirtáceas.'
+      en: 'Two young reddish leaves dotted with the yellow pustules of myrtle rust.'
+      es: 'Dos hojas nuevas, rojizas, salpicadas de pústulas amarillas de roya de las mirtáceas.'
+    author: 'Peter de Lange'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Myrtle_rust_on_Ramarama_1.jpg'
+    license: 'CC0'
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en'
+  - id: rust-3
+    alt:
+      pt: 'Folha estreita e comprida com quatro grupos de pústulas amarelas de ferrugem das mirtáceas.'
+      en: 'A long, narrow leaf with four clusters of yellow myrtle rust pustules.'
+      es: 'Hoja larga y estrecha con cuatro grupos de pústulas amarillas de roya de las mirtáceas.'
+    author: 'John Tann'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Myrtle_Rust_on_Broad-leaved_Paperbark_(48656135227).jpg'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
+
+suiseki:
+  - id: suiseki-1
+    alt:
+      pt: 'Pedra cinzenta e pontiaguda, como um promontório de costa, num suiban oval com areia clara sobre uma mesa de madeira.'
+      en: 'A grey, jagged stone like a coastal headland, in an oval suiban with pale sand on a wooden table.'
+      es: 'Piedra gris y puntiaguda, como un promontorio costero, en un suiban ovalado con arena clara sobre una mesa de madera.'
+    author: 'Sage Ross'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Cape_San_Martin_suiseki,_October_10,_2008.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: suiseki-2
+    alt:
+      pt: 'Pedra clara e erodida, cheia de buracos e uma abertura ao centro, como uma ruína no deserto, sobre uma tábua escura.'
+      en: 'A pale, eroded stone full of holes with an opening in the middle, like a desert ruin, on a dark board.'
+      es: 'Piedra clara y erosionada, llena de agujeros y con una abertura en el centro, como una ruina en el desierto, sobre una tabla oscura.'
+    author: 'Sage Ross'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:The_Ruins_suiseki,_October_10,_2008.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: suiseki-3
+    alt:
+      pt: 'Pedra escura, lisa e alta, de forma abstrata, de pé sobre uma tábua de madeira com fundo preto.'
+      en: 'A tall, smooth dark stone with an abstract shape, standing on a wooden board against a black background.'
+      es: 'Piedra oscura, lisa y alta, de forma abstracta, de pie sobre una tabla de madera con fondo negro.'
+    author: 'Sage Ross'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Monolith_suiseki,_October_10,_2008.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: suiseki-4
+    alt:
+      pt: 'Pedra marrom em camadas, com pequenas aberturas, como um morro do deserto, num suiban oval com areia.'
+      en: 'A layered brown stone with small openings, like a desert hill, in an oval suiban with sand.'
+      es: 'Piedra marrón en capas, con pequeñas aberturas, como un cerro del desierto, en un suiban ovalado con arena.'
+    author: 'Sage Ross'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Windows_West_suiseki,_October_10,_2008.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: suiseki-5
+    alt:
+      pt: 'Pedra escura e rugosa, como uma figura sentada, sobre uma mesinha de madeira avermelhada e entalhada.'
+      en: 'A dark, rough stone like a seated figure, on a small carved reddish wooden stand.'
+      es: 'Piedra oscura y rugosa, como una figura sentada, sobre una mesita de madera rojiza y tallada.'
+    author: 'Sage Ross'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Daruma_at_Naraya_suiseki,_December_24,_2008.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: suiseki-6
+    alt:
+      pt: 'Pedra em camadas escuras e avermelhadas, como uma montanha com encostas estriadas, sobre areia clara num suiban.'
+      en: 'A stone in dark and reddish layers, like a mountain with striated slopes, on pale sand in a suiban.'
+      es: 'Piedra en capas oscuras y rojizas, como una montaña de laderas estriadas, sobre arena clara en un suiban.'
+    author: 'Karelj'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Exhibition_Suiseki_and_Shangshi_Prague_2011_2246.jpg'
+    license: 'Public domain'
+  - id: suiseki-7
+    alt:
+      pt: 'Pedra preta e recortada, em forma de barco, numa daiza de madeira, diante da caixa de madeira e da plaqueta com o nome em japonês.'
+      en: 'A black, jagged boat-shaped stone in a wooden daiza, in front of its wooden box and a plaque with its name in Japanese.'
+      es: 'Piedra negra y recortada, con forma de barco, en una daiza de madera, delante de su caja de madera y de la placa con el nombre en japonés.'
+    author: 'Escuadro'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Japanese_Suiseki.jpg'
+    license: 'CC BY-SA 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+  - id: suiseki-8
+    alt:
+      pt: 'Pedra cinza-azulada e retorcida, numa base escura sobre um pedestal de pedra, entre bambus.'
+      en: 'A twisted, blue-grey stone on a dark base atop a stone pedestal, among bamboo.'
+      es: 'Piedra gris azulada y retorcida, en una base oscura sobre un pedestal de piedra, entre bambúes.'
+    author: 'Sage Ross'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Suiseki_and_bamboo.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+
+kusamono:
+  - id: kusamono-1
+    alt:
+      pt: 'Kusamono de samambaias miúdas, morango-silvestre e musgos num vaso raso redondo, esmaltado de verde-escuro.'
+      en: 'A kusamono of small ferns, wild strawberry and mosses in a shallow round pot with a dark green glaze.'
+      es: 'Kusamono de helechos pequeños, fresa silvestre y musgos en una maceta redonda y baja, esmaltada en verde oscuro.'
+    author: 'Sage Ross'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Kusamono_with_fern_and_strawberry,_side_view,_4_July_2009.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: kusamono-2
+    alt:
+      pt: 'Trevo-azedo de folhas vermelhas e verdes com uma flor amarela, sobre musgo num vasinho redondo escuro.'
+      en: 'Wood sorrel with red and green leaves and a yellow flower, over moss in a small dark round pot.'
+      es: 'Vinagrillo de hojas rojas y verdes con una flor amarilla, sobre musgo en una macetita redonda oscura.'
+    author: 'Inner Bushman'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Kusamono_Oxalis_in_flower_16_July_2008.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: kusamono-3
+    alt:
+      pt: 'Montinho de sempre-vivas (Sempervivum) transbordando de um vaso de barro sobre um muro.'
+      en: 'A mound of houseleeks (Sempervivum) spilling over a terracotta pot on a wall.'
+      es: 'Montículo de siemprevivas (Sempervivum) desbordando una maceta de barro sobre un muro.'
+    author: 'Keinmy'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Siempreviva_-_Sempervivum_sp_(Bonsai_Kusamono_).JPG'
+    license: 'CC BY-SA 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+  - id: kusamono-4
+    alt:
+      pt: 'Samambaia delicada crescendo sobre um emaranhado de raízes claras, sem vaso aparente, numa tábua.'
+      en: 'A delicate fern growing on a tangle of pale roots, with no visible pot, on a board.'
+      es: 'Helecho delicado que crece sobre una maraña de raíces claras, sin maceta visible, sobre una tabla.'
+    author: 'Sage Ross'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Little_fern_accent_planting,_2011-05-29.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: kusamono-5
+    alt:
+      pt: 'Amaranto de espigas vermelhas sobre uma almofada de musgo, num vaso retangular raso de barro.'
+      en: 'Amaranth with red spikes over a cushion of moss, in a shallow rectangular clay pot.'
+      es: 'Amaranto de espigas rojas sobre un cojín de musgo, en una maceta rectangular baja de barro.'
+    author: 'Inner Bushman'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Kusamono_Amaranthus_cruentus.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+
+shitakusa:
+  - id: shitakusa-1
+    alt:
+      pt: 'Planta de acompanhamento com flores rosadas pendentes, num vasinho raso sobre uma tábua, ao pé do vaso de um bonsai.'
+      en: 'An accent plant with drooping pink flowers, in a small shallow pot on a board, at the foot of a bonsai pot.'
+      es: 'Planta de acompañamiento con flores rosadas colgantes, en una macetita baja sobre una tabla, al pie de la maceta de un bonsái.'
+    author: 'Sage Ross'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Accent_planting_near_pine_bonsai,_2011-05-29.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: shitakusa-2
+    alt:
+      pt: 'Lariço em bonsai, inclinado, sobre uma mesa de madeira, com um vasinho de planta de acompanhamento ao lado, mais baixo.'
+      en: 'A slanting larch bonsai on a wooden stand, with a small accent plant pot beside it, set lower.'
+      es: 'Alerce en bonsái, inclinado, sobre una mesa de madera, con una macetita de planta de acompañamiento al lado, más baja.'
+    author: 'Sage Ross'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:American_Larch_bonsai_with_shitakusa,_12_July_2009.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: shitakusa-3
+    alt:
+      pt: 'Exposição com um olmo em bonsai na mesa, um rolo pintado pendurado na parede e uma hosta miniatura no chão, à esquerda.'
+      en: 'A display with an elm bonsai on a stand, a painted scroll hanging on the wall and a miniature hosta on the floor to the left.'
+      es: 'Exposición con un olmo en bonsái sobre la mesa, un rollo pintado colgado en la pared y una hosta miniatura en el suelo, a la izquierda.'
+    author: 'Sage Ross'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Bonsai_display_with_Seiju_elm,_miniature_hosta_and_hanging_scroll,_12_July_2009.jpg'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+
+kokedama:
+  - id: kokedama-1
+    alt:
+      pt: 'Kokedama com uma haworthia de folhas pontudas sobre uma bola de musgo verde, num pratinho de barro.'
+      en: 'A kokedama with a pointed-leaved haworthia on a green moss ball, on a small clay saucer.'
+      es: 'Kokedama con una haworthia de hojas puntiagudas sobre una bola de musgo verde, en un platito de barro.'
+    author: 'La Florida studio'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Kokedama_Haworthia.JPG'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  - id: kokedama-2
+    alt:
+      pt: 'Kokedama com violeta-africana em flor, a bola de musgo amarrada com fio, apoiada numa tigela de cerâmica.'
+      en: 'A kokedama with an African violet in flower, its moss ball tied with string, resting in a ceramic bowl.'
+      es: 'Kokedama con violeta africana en flor, la bola de musgo atada con hilo, apoyada en un cuenco de cerámica.'
+    author: 'Zahrada na niti'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Kokedama_with_Saintpaulia.jpg'
+    license: 'CC BY-SA 4.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+  - id: kokedama-3
+    alt:
+      pt: 'Oliveira jovem numa bola grande de musgo, ao ar livre, à beira de um laguinho de jardim.'
+      en: 'A young olive tree in a large moss ball, outdoors, at the edge of a garden pond.'
+      es: 'Olivo joven en una gran bola de musgo, al aire libre, al borde de un estanque de jardín.'
+    author: 'La Florida studio'
+    source: 'Wikimedia Commons'
+    url: 'https://commons.wikimedia.org/wiki/File:Kokedama_Olea_europaea.JPG'
+    license: 'CC BY-SA 3.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
