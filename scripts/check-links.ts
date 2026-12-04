@@ -67,13 +67,15 @@ const files = walk(dist).filter((f) => f.endsWith('.html'));
 const pages = new Map<string, Tag[]>(files.map((f) => [f, tags(readFileSync(f, 'utf8'))]));
 const idsCache = new Map<string, Set<string>>();
 function idsOf(file: string): Set<string> {
-  let ids = idsCache.get(file);
-  if (!ids) {
-    const list = pages.get(file) ?? tags(readFileSync(file, 'utf8'));
-    ids = new Set(list.flatMap((t) => [t.attrs.id, t.name === 'a' ? t.attrs.name : undefined]));
-    ids.delete(undefined as unknown as string);
-    idsCache.set(file, ids);
+  const cached = idsCache.get(file);
+  if (cached) return cached;
+  const list = pages.get(file) ?? tags(readFileSync(file, 'utf8'));
+  const ids = new Set<string>();
+  for (const t of list) {
+    if (t.attrs.id) ids.add(t.attrs.id);
+    if (t.name === 'a' && t.attrs.name) ids.add(t.attrs.name);
   }
+  idsCache.set(file, ids);
   return ids;
 }
 
