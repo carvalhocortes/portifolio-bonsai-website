@@ -74,6 +74,14 @@ export function pageText(page: string | number | undefined) {
   return page === undefined ? '' : String(page).trim();
 }
 
+/**
+ * Página como aparece ao leitor: "p. 15" para número ou intervalo; o resto ("n. 2, p. 66", "v. 2, p. 55",
+ * "n. 19") já traz a própria abreviação e sai como está. `abbr` é a abreviação do idioma ("p.").
+ */
+export function pageLabel(page: string, abbr: string) {
+  return /^\d/.test(page) ? `${abbr} ${page}` : page;
+}
+
 const slug = (text: string) =>
   text
     .normalize('NFD')

@@ -12,7 +12,7 @@ import { getSource, sourceAnchor } from '../lib/sources';
 import { localeFromUrl } from '../config';
 import { pageUrl } from '../i18n/routes';
 import { useTranslations } from '../i18n';
-import { nextCite, pageCitations, pageText, workAnchor } from '../layouts/citations';
+import { nextCite, pageCitations, pageLabel, pageText, workAnchor } from '../layouts/citations';
 
 interface Props {
   source: string;
@@ -25,10 +25,10 @@ const source = getSource(key);
 const locale = localeFromUrl(Astro.url);
 const t = useTranslations(locale);
 const p = pageText(page);
-const pageLabel = p ? `, ${/^(p\.|n\.)/.test(p) ? '' : `${t('references.page')} `}${p}` : '';
+const pageSuffix = p ? `, ${pageLabel(p, t('references.page'))}` : '';
 const citations = pageCitations(Astro.locals);
 const cite = citations ? nextCite(citations, key, page) : undefined;
-const description = `${source.citation}${pageLabel}`;
+const description = `${source.citation}${pageSuffix}`;
 const href = `${pageUrl(locale, 'references')}#${sourceAnchor(key)}`;
 ---
 
@@ -46,7 +46,7 @@ const href = `${pageUrl(locale, 'references')}#${sourceAnchor(key)}`;
 )}
 {!cite && (
   <span class="ref">
-    <a href={href} title={source.title}>{`${source.citation}${pageLabel}`}</a>
+    <a href={href} title={source.title}>{`${source.citation}${pageSuffix}`}</a>
   </span>
 )}
 
