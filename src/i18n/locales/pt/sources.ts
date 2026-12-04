@@ -26,6 +26,12 @@ const sources = {
   kobayashi2012: 'Tradução para o inglês da edição japonesa de 2007.',
   'clark-tanuki-pt':
     'Tradução de Bergson de Mendonça Vasconcelos para o artigo de 2000 (CLARK, 2000).',
+  'bertoldo-estaquia':
+    'Relato de estaquia de mudas recém-germinadas de pinheiro-negro, com a contagem de mudas pegas com e sem o tratamento.',
+  edinger1973:
+    'Consultado no trecho sobre o solo das azaleias, em tradução para o português feita por um bonsaísta (Nelson).',
+  'morro-velho-substrato-padrao':
+    'Tabela de misturas de substrato por tipo de árvore (geral, pinheiros e coníferas, juníperos, frutíferas, azaleia).',
 };
 
 export default sources;

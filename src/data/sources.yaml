@@ -655,9 +655,15 @@ ratto-floresta:
   language: pt
 
 morro-velho-tronco:
-  citation: BONSAI MORRO VELHO, [s.d.]
+  citation: BONSAI MORRO VELHO, [s.d.]a
   author: BONSAI MORRO VELHO
   title: Formação do tronco
+  language: pt
+
+morro-velho-substrato-padrao:
+  citation: BONSAI MORRO VELHO, [s.d.]b
+  author: BONSAI MORRO VELHO
+  title: Substrato padrão por espécie
   language: pt
 
 naka-shari:
@@ -765,3 +771,26 @@ beck2023:
   year: 2023
   language: en
   url: https://doi.org/10.6084/m9.figshare.21789074
+
+bertoldo-estaquia:
+  citation: BERTOLDO, [s.d.]
+  author: BERTOLDO, Adalberto; BERTOLDO, Ligia
+  title: Técnica de estaquia em pinheiro negro
+  subtitle: com uso de soro glicosado
+  publisher: Casa do Bonsai
+  language: pt
+
+bci-basic-care:
+  citation: BONSAI CLUBS INTERNATIONAL, [s.d.]
+  author: BONSAI CLUBS INTERNATIONAL
+  title: Basic bonsai care
+  language: en
+
+edinger1973:
+  citation: EDINGER, 1973
+  author: EDINGER, Philip (ed.)
+  title: Rhododendrons and azaleas
+  place: Menlo Park
+  publisher: Lane Books
+  year: 1973
+  language: en
