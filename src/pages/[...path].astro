@@ -158,9 +158,10 @@ if (route.kind === 'lesson') {
   textPage = await getContentPage(route.page, locale);
   title = textPage.page.data.title;
   description = textPage.page.data.description;
-} else if (route.page !== 'home') {
+} else {
   // A página inicial fica com o título do site (nome · lema), sem prefixo.
-  title = t(pageMessages[route.page].title);
+  if (route.page !== 'home') title = t(pageMessages[route.page].title);
+  description = t(pageMessages[route.page].description);
 }
 
 const page = route.kind === 'page' ? route.page : undefined;

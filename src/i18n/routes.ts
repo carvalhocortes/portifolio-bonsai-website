@@ -39,24 +39,29 @@ export function isTextPage(page: Page): page is TextPage {
 }
 
 /**
- * Páginas fixas cujo título vem dos textos de interface. Toda página fixa está aqui ou em
+ * Páginas fixas cujo título e descrição (meta description e imagem de compartilhamento) vêm
+ * dos textos de interface. Toda página fixa está aqui ou em
  * `textPages`: página nova que não entrar em nenhum dos dois quebra a checagem de tipos.
  * Usada pela rota única e pelas imagens de compartilhamento (src/pages/og).
  */
-export const pageMessages: Record<Exclude<Page, TextPage>, { title: MessageKey }> = {
-  home: { title: 'home.title' },
-  path: { title: 'path.title' },
-  references: { title: 'references.title' },
-  species: { title: 'species.title' },
-  glossary: { title: 'glossary.title' },
-  styles: { title: 'styles.title' },
-  sizes: { title: 'sizes.title' },
-  calendar: { title: 'calendar.title' },
-  search: { title: 'search.title' },
-  start: { title: 'start.title' },
-  places: { title: 'places.title' },
-  identify: { title: 'identify.title' },
-  projects: { title: 'projects.title' },
+export const pageMessages: Record<
+  Exclude<Page, TextPage>,
+  { title: MessageKey; description: MessageKey }
+> = {
+  // A página inicial é a do site: a descrição geral é a dela.
+  home: { title: 'home.title', description: 'site.description' },
+  path: { title: 'path.title', description: 'path.description' },
+  references: { title: 'references.title', description: 'references.description' },
+  species: { title: 'species.title', description: 'species.description' },
+  glossary: { title: 'glossary.title', description: 'glossary.description' },
+  styles: { title: 'styles.title', description: 'styles.description' },
+  sizes: { title: 'sizes.title', description: 'sizes.description' },
+  calendar: { title: 'calendar.title', description: 'calendar.description' },
+  search: { title: 'search.title', description: 'search.description' },
+  start: { title: 'start.title', description: 'start.description' },
+  places: { title: 'places.title', description: 'places.description' },
+  identify: { title: 'identify.title', description: 'identify.description' },
+  projects: { title: 'projects.title', description: 'projects.description' },
 };
 
 /** Prefixo do idioma: o português fica na raiz. */

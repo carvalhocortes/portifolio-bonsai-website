@@ -64,6 +64,8 @@ const en: LocaleDefinition = {
       'From nursery stock to pre-bonsai, ramification, styles, forests and pots.',
     'level.advanced.text': 'Deadwood, responsible collecting, pines, design and display.',
     'path.title': 'Learning path',
+    'path.description':
+      'A step-by-step bonsai learning path, from beginner to advanced: watering, pruning, wiring, repotting and design, adapted to the climates of Brazil.',
     'path.intro':
       'Lessons are in order: each one builds on the previous. New lessons are added over time.',
     'path.comingSoon': 'Coming soon',
@@ -73,6 +75,8 @@ const en: LocaleDefinition = {
     'notice.text':
       'This advice was written for the Brazilian climate and Southern Hemisphere seasons. If you live in the Northern Hemisphere, shift every season by six months (Brazilian spring is September to November). Climate, altitude and microclimate change everything: adapt to where you live and watch your tree.',
     'references.title': 'References',
+    'references.description':
+      'The Nebari bibliography: bonsai books, magazines and articles consulted, with a note on each work and the photo credits.',
     'references.intro':
       'Works consulted to write this site. The texts are our own: when an idea comes from a work, it is cited where it appears. No work is offered for download.',
     'references.availableAt': 'Available at:',
@@ -107,6 +111,8 @@ const en: LocaleDefinition = {
     'nav.glossary': 'Glossary',
     'notice.findZone': 'Which climate zone am I in?',
     'species.title': 'Species',
+    'species.description':
+      'Care sheets for bonsai species grown in Brazil, native and exotic: light, watering, pruning and the climate zones each one suits.',
     'species.intro':
       'Care sheets for the species most grown in Brazil, native and exotic. Each sheet shows which climate zones suit the species.',
     'species.filterZone': 'My zone',
@@ -147,6 +153,8 @@ const en: LocaleDefinition = {
     'species.plateCaptionConifer':
       'Left to right: shoot with foliage, male (pollen) cone and female cone, or the fruit in species that do not form one.',
     'glossary.title': 'Glossary',
+    'glossary.description':
+      'Bonsai glossary: Japanese and botanical terms such as nebari, jin, shari and akadama, explained in plain English.',
     'glossary.intro':
       'Japanese and botanical terms used on this site, with their equivalents in each language.',
     'glossary.japanese': 'Japanese',
@@ -155,10 +163,14 @@ const en: LocaleDefinition = {
     'nav.calendar': 'Calendar',
     'nav.zones': 'Climate zones',
     'styles.title': 'Classic styles',
+    'styles.description':
+      'The classic bonsai styles, from formal upright (chokkan) to cascade (kengai), with a diagram, the Japanese name and what defines each shape.',
     'styles.intro':
       'Styles are names for shapes trees take in nature. They are a vocabulary and a starting point, not rules: the design comes from the tree in your hands.',
     'styles.diagramNote': 'Schematic diagrams drawn for this site.',
     'sizes.title': 'Bonsai sizes',
+    'sizes.description':
+      'Bonsai size classes, from keshitsubu to hachi-uye: approximate height, how the tree is carried and what each Japanese name means.',
     'sizes.intro':
       'The Japanese size names say, above all, how the tree is carried: on a fingertip, in the palm, with one hand, in both arms or by two people. The measurements change from author to author; read them as ranges, not rules.',
     'sizes.measure':
@@ -168,6 +180,8 @@ const en: LocaleDefinition = {
     'sizes.height': 'Height',
     'sizes.handling': 'How it is carried',
     'calendar.title': 'Calendar by zone',
+    'calendar.description':
+      'Bonsai calendar for the Southern Hemisphere: what to do each season in each climate zone of Brazil, from pruning and wiring to repotting and feeding.',
     'calendar.intro':
       'What to do in each season, in the Southern Hemisphere, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',
     'calendar.chooseZone': 'Show zone',
@@ -229,6 +243,8 @@ const en: LocaleDefinition = {
     'social.readMore': 'Read it all on the website',
     'social.basedOn': 'Based on',
     'search.title': 'Search',
+    'search.description':
+      'Search lessons, species sheets, styles and glossary terms across Nebari.',
     'search.intro': 'Search for a technique, species or term across the site.',
     'nav.search': 'Search',
     'ask.title': 'Send us your question',
@@ -245,6 +261,8 @@ const en: LocaleDefinition = {
     'nav.start': 'Start here',
     'nav.faq': 'FAQ',
     'start.title': 'Start here',
+    'start.description':
+      'New to bonsai? Two quick questions suggest the right species for your climate in Brazil and where to start the learning path.',
     'start.intro':
       'Two quick questions to suggest the right species for your climate and where to start the learning path.',
     'start.q1': '1. What is your climate zone?',
@@ -275,6 +293,8 @@ const en: LocaleDefinition = {
     'path.startLevel': 'Start this level',
     // locais
     'places.title': 'Bonsai in Brazil',
+    'places.description':
+      'Bonsai associations, clubs, nurseries, shops and schools in Brazil, by state, checked on their official sites and profiles. No ranking, nothing paid.',
     'places.intro':
       'Bonsai associations, clubs, nurseries, shops and schools in Brazil, by state. The list is alphabetical, with no ranking and nothing paid: each place was checked on its official website or profile on the date shown.',
     'places.filterState': 'State',
@@ -312,6 +332,8 @@ const en: LocaleDefinition = {
       'Flowers, leaves, buds and full-grown trees help you recognize the species and see what the bonsai imitates.',
     // identificador
     'identify.title': 'What tree is this?',
+    'identify.description':
+      'Got a bonsai with no name? Describe its leaves and branches and see which species match, with what sets each one apart.',
     'identify.intro':
       'Got a bonsai with no name? Answer what you can see on the leaves and branches. The species on this site that match will show up, with what sets each one apart.',
     'identify.step1': '1. What is the foliage like?',
@@ -380,6 +402,8 @@ const en: LocaleDefinition = {
       'The identifier only knows the species that have a profile on this site. If in doubt, compare with the photos in the profile and ask whoever sold you the tree.',
     // projetos
     'projects.title': 'Project diaries',
+    'projects.description':
+      'Bonsai project diaries: one tree followed from raw material to its first shape, stage by stage and season by season, with the technique behind each step.',
     'projects.intro':
       'One tree followed from raw material to its first shape, stage by stage, with what was done, when and why. Each stage links to the lesson on the technique used.',
     'projects.exampleTitle': 'Model project',

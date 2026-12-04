@@ -36,7 +36,14 @@ export const getStaticPaths = (async () => {
       if (isTextPage(page)) {
         const { page: p } = await getContentPage(page, locale);
         card = { title: p.data.title, description: p.data.description };
-      } else card = { title: t(pageMessages[page].title), description: t('site.tagline') };
+      } else {
+        const { title, description } = pageMessages[page];
+        card = {
+          title: t(title),
+          // Na inicial, o lema do site; nas outras, a descrição própria da página.
+          description: page === 'home' ? t('site.tagline') : t(description),
+        };
+      }
       paths.push({ params: { path: keyOf(pageUrl(locale, page)) }, props: card });
     }
     for (const { lesson, slug } of await getLessons(locale)) {
