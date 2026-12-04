@@ -1,0 +1,77 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+// O kit do primeiro ano, em traço, identificado por números (a legenda fica abaixo do desenho):
+// regador, tesoura, pinça, hashi, alicate de corte de arame, alicate côncavo, arame e tela.
+const callouts = [
+  { n: 1, x: 112, y: 244 },
+  { n: 2, x: 266, y: 244 },
+  { n: 3, x: 344, y: 244 },
+  { n: 4, x: 396, y: 244 },
+  { n: 5, x: 470, y: 244 },
+  { n: 6, x: 562, y: 244 },
+  { n: 7, x: 40, y: 330 },
+  { n: 8, x: 400, y: 330 },
+];
+const mesh = Array.from({ length: 9 }, (_, i) => 284 + i * 12);
+---
+
+<DiagramSvg viewBox="0 0 620 400" {...Astro.props}>
+  <g>
+    <path d="M44 96H134V196H44Z" class="soil" />
+    <path d="M64 96C64 44 120 44 120 96" />
+    <path d="M134 176L196 98" stroke-width="5" />
+    <ellipse cx="202" cy="90" rx="10" ry="16" transform="rotate(40 202 90)" class="soil" />
+  </g>
+  <g>
+    <path d="M258 30L264 110M276 30L270 110" stroke-width="3" />
+    <circle cx="267" cy="114" r="4" />
+    <path d="M264 118C252 142 240 150 238 166M270 118C282 142 294 150 296 166" stroke-width="3" />
+    <circle cx="232" cy="190" r="22" />
+    <circle cx="302" cy="190" r="22" />
+  </g>
+  <g stroke-width="2.5">
+    <path d="M336 30L344 194M354 30L346 194" />
+    <path d="M343 194L340 218H350L347 194" class="soil" />
+  </g>
+  <g stroke-width="5" class="wood">
+    <path d="M386 30L392 218M402 30L404 218" />
+  </g>
+  <g>
+    <path d="M470 94C454 74 456 44 470 34C484 44 486 74 470 94Z" class="soil" />
+    <path d="M470 40V88" stroke-width="1.5" />
+    <circle cx="470" cy="98" r="5" />
+    <path d="M466 102L450 218M474 102L490 218" stroke-width="4" />
+  </g>
+  <g>
+    <path d="M562 94C540 76 540 42 560 32C586 34 592 66 580 88Z" class="soil" />
+    <path d="M547 58A15 15 0 0 1 577 56" stroke-width="2.5" class="accent" />
+    <circle cx="566" cy="98" r="5" />
+    <path d="M562 102L540 218M570 102L592 218" stroke-width="4" />
+  </g>
+  <g class="accent">
+    <ellipse cx="150" cy="322" rx="76" ry="44" stroke-width="3" />
+    <ellipse cx="150" cy="322" rx="66" ry="36" stroke-width="3" />
+    <ellipse cx="150" cy="322" rx="56" ry="28" stroke-width="3" />
+    <path d="M226 322C250 316 262 300 272 284" stroke-width="3" />
+  </g>
+  <g stroke-width="1.5">
+    <path d="M440 284H536V380H440Z" stroke-width="2" />
+    {mesh.map((v) => (
+      <>
+        <path d={`M${v + 156} 284V380`} />
+        <path d={`M440 ${v}H536`} />
+      </>
+    ))}
+  </g>
+  {callouts.map(({ n, x, y }) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>
