@@ -230,13 +230,13 @@ const calendar: LocaleDefinition['calendar'] = {
   'semiarid-summer-6':
     'Injerta cuando la planta retome el crecimiento fuerte, al comienzo de las lluvias, y evita el período más caluroso y seco.',
   'highland-winter-8':
-    'En agosto, con las yemas hinchándose, haga la poda estructural de caducas y frondosas. Las coníferas quedan para la primavera.',
+    'En agosto, con las yemas hinchándose, haga la poda estructural de caducas y frondosas. Quite también las ramas de conífera que no sirven, con el árbol aún en reposo, dejando un tocón pequeño.',
   'subtropical-winter-9':
-    'En agosto, con las yemas hinchándose, haga la poda estructural de caducas y frondosas. Las coníferas quedan para la primavera.',
+    'En agosto, con las yemas hinchándose, haga la poda estructural de caducas y frondosas. Quite también las ramas de conífera que no sirven, con el árbol aún en reposo, dejando un tocón pequeño.',
   'highland-spring-10':
-    'De septiembre a noviembre, con el tiempo estable, haga la poda estructural de las coníferas y las demás perennes, dejando siempre follaje en cada rama.',
+    'En septiembre y octubre, con el árbol ya brotando, haga el corte drástico de las coníferas y las demás perennes, si hace falta, dejando siempre follaje en cada rama.',
   'subtropical-spring-10':
-    'De septiembre a noviembre, con el tiempo estable, haga la poda estructural de las coníferas y las demás perennes, dejando siempre follaje en cada rama.',
+    'En septiembre y octubre, con el árbol ya brotando, haga el corte drástico de las coníferas y las demás perennes, si hace falta, dejando siempre follaje en cada rama.',
   'coastal-spring-7':
     'Haga la poda estructural al comienzo del periodo de crecimiento más fuerte, con el árbol brotando bien.',
   'highland-winter-9':

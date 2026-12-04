@@ -219,13 +219,13 @@ const calendar: LocaleDefinition['calendar'] = {
   'semiarid-summer-6':
     'Graft when the plant resumes strong growth, at the start of the rains, and avoid the hottest, driest period.',
   'highland-winter-8':
-    'In August, as the buds swell, do the structural pruning of deciduous and broadleaf trees. Leave conifers for spring.',
+    "In August, with the buds swelling, do the structural pruning of deciduous and broadleaf trees. Also remove the conifer branches you don't need, while the tree is still dormant, leaving a small stub.",
   'subtropical-winter-9':
-    'In August, as the buds swell, do the structural pruning of deciduous and broadleaf trees. Leave conifers for spring.',
+    "In August, with the buds swelling, do the structural pruning of deciduous and broadleaf trees. Also remove the conifer branches you don't need, while the tree is still dormant, leaving a small stub.",
   'highland-spring-10':
-    'From September to November, once the weather is settled, do the structural pruning of conifers and other evergreens, always leaving foliage on every branch.',
+    'In September and October, with the tree already budding, make any drastic cut on conifers and other evergreens, always leaving foliage on every branch.',
   'subtropical-spring-10':
-    'From September to November, once the weather is settled, do the structural pruning of conifers and other evergreens, always leaving foliage on every branch.',
+    'In September and October, with the tree already budding, make any drastic cut on conifers and other evergreens, always leaving foliage on every branch.',
   'coastal-spring-7':
     'Do the structural pruning at the start of the strongest growth period, while the tree is budding well.',
   'highland-winter-9':

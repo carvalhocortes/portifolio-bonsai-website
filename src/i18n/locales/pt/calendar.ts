@@ -216,13 +216,13 @@ const calendar = {
   'semiarid-summer-6':
     'Enxerte quando a planta retomar o crescimento forte, no início das chuvas, e evite o período mais quente e seco.',
   'highland-winter-8':
-    'Em agosto, com as gemas inchando, faça a poda estrutural das caducas e folhosas. As coníferas ficam para a primavera.',
+    'Em agosto, com as gemas inchando, faça a poda estrutural das caducas e folhosas. Tire também os galhos de conífera que não servem, com a árvore ainda parada, deixando um toquinho.',
   'subtropical-winter-9':
-    'Em agosto, com as gemas inchando, faça a poda estrutural das caducas e folhosas. As coníferas ficam para a primavera.',
+    'Em agosto, com as gemas inchando, faça a poda estrutural das caducas e folhosas. Tire também os galhos de conífera que não servem, com a árvore ainda parada, deixando um toquinho.',
   'highland-spring-10':
-    'De setembro a novembro, com o tempo firme, faça a poda estrutural das coníferas e das outras perenes, sempre deixando folhagem em cada galho.',
+    'Em setembro e outubro, com a árvore já brotando, faça o corte drástico das coníferas e das outras perenes, se for preciso, sempre deixando folhagem em cada galho.',
   'subtropical-spring-10':
-    'De setembro a novembro, com o tempo firme, faça a poda estrutural das coníferas e das outras perenes, sempre deixando folhagem em cada galho.',
+    'Em setembro e outubro, com a árvore já brotando, faça o corte drástico das coníferas e das outras perenes, se for preciso, sempre deixando folhagem em cada galho.',
   'coastal-spring-7':
     'Faça a poda estrutural no começo do período de crescimento mais forte, com a árvore brotando bem.',
   'highland-winter-9':
