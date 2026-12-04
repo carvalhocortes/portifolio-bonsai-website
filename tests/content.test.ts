@@ -126,3 +126,30 @@ describe('fotos de exemplares de outras fontes', () => {
     },
   );
 });
+
+describe('textos alternativos', () => {
+  const photos = readYaml('web-photos.yaml') as unknown as Record<
+    string,
+    { id: string; alt?: Record<string, string> }[]
+  >;
+  it.each(Object.values(photos).flatMap((list) => list.map((p) => [p.id, p] as const)))(
+    '%s tem alt em pt, en e es',
+    (_, p) => {
+      for (const locale of ['pt', 'en', 'es'])
+        expect(p.alt?.[locale]?.trim(), `${p.id}: alt.${locale}`).toBeTruthy();
+    },
+  );
+
+  it.each(readCollection('projects').map((f) => [f.file, f] as const))(
+    '%s: um alt por imagem em cada etapa',
+    (_, f) => {
+      const stages = (f.frontmatter.stages ?? []) as {
+        title: string;
+        images?: unknown[];
+        alts?: unknown[];
+      }[];
+      for (const stage of stages)
+        expect((stage.alts ?? []).length, stage.title).toBe((stage.images ?? []).length);
+    },
+  );
+});
