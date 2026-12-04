@@ -19,8 +19,12 @@
   --surface-muted: #eef1eb;
   --text: #17201a;
   --text-muted: #4d5a50;
-  --text-faint: #6b776d;
+  /* ≥ 4,5:1 sobre --bg, --surface-muted e --primary-soft */
+  --text-faint: #5f6b61;
+  /* Linhas decorativas (separadores, cartões) */
   --line: #dde3da;
+  /* Bordas de campos, pílulas e botões secundários: ≥ 3:1 sobre os fundos */
+  --border-strong: #7a857c;
   --primary: var(--moss);
   --primary-strong: var(--moss-strong);
   --primary-soft: var(--moss-soft);
@@ -55,8 +59,9 @@
     --surface-muted: #1c241d;
     --text: #e8ede6;
     --text-muted: #aab5ab;
-    --text-faint: #87938a;
+    --text-faint: #919d93;
     --line: #2a332b;
+    --border-strong: #6e796f;
     --primary: #8fbf84;
     --primary-strong: #a9d39e;
     --primary-soft: #223024;
