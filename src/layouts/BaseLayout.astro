@@ -35,7 +35,7 @@ const ogImage = absolute(`/og/${ogKey}.png`);
  * Política de segurança de conteúdo (CSP). O Astro (security.csp no astro.config.mjs) calcula os hashes dos
  * scripts e estilos que ele mesmo gera e escreve a <meta http-equiv="content-security-policy">; aqui entram as
  * outras diretivas e as origens externas, só quando a chave correspondente de src/config.ts está preenchida.
- * Ver ADR 0017.
+ * Ver ADR 0018.
  */
 const goatcounter = siteConfig.goatcounterCode
   ? `https://${siteConfig.goatcounterCode}.goatcounter.com`
@@ -46,7 +46,10 @@ const csp = Astro.csp;
 if (csp) {
   const list = (...items: string[]) => items.filter(Boolean).join(' ');
   csp.insertDirective("default-src 'self'");
-  csp.insertDirective(`img-src ${list("'self'", 'data:', goatcounter)}`);
+  // Blocos do mapa de zonas (ZoneFinder, ADR 0016).
+  csp.insertDirective(
+    `img-src ${list("'self'", 'data:', 'https://tile.openstreetmap.org', goatcounter)}`,
+  );
   csp.insertDirective("font-src 'self'");
   csp.insertDirective(`connect-src ${list("'self'", goatcounter, web3forms)}`);
   csp.insertDirective(`frame-src ${giscus ? 'https://giscus.app' : "'none'"}`);

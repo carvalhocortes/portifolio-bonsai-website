@@ -20,5 +20,6 @@ Para mudar uma decisão, crie um ADR novo que a substitua e marque o antigo como
 | [0013](0013-grade-de-leitura-menu-e-logo.md)                      | Grade de leitura única, menu no topo e logo original                | Aceito                      |
 | [0014](0014-todo-texto-traduzivel-em-locales.md)                  | Todo texto traduzível em `src/i18n/locales`, uma pasta por idioma   | Aceito                      |
 | [0015](0015-dados-de-descoberta-e-inspiracao.md)                  | Dados do identificador, inspiração, lugares e projetos              | Aceito                      |
-| [0016](0016-citacoes-numeradas.md)                                | Citações numeradas por obra, lista de fontes no fim da página       | Aceito                      |
-| [0017](0017-leitura-menu-rodape-e-csp.md)                         | Linha de leitura, menu que abre no celular, rodapé e CSP com hashes | Aceito                      |
+| [0016](0016-mapa-de-zonas.md)                                     | Mapa de zonas: grade de Köppen no navegador, mapa do OpenStreetMap  | Aceito                      |
+| [0017](0017-citacoes-numeradas.md)                                | Citações numeradas por obra, lista de fontes no fim da página       | Aceito                      |
+| [0018](0018-leitura-menu-rodape-e-csp.md)                         | Linha de leitura, menu que abre no celular, rodapé e CSP com hashes | Aceito                      |

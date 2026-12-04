@@ -13,7 +13,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 
 const dist = join(process.cwd(), 'dist');
 
-/** Páginas-modelo: início, índice da trilha, uma lição, índice de espécies e uma ficha. */
+/** Páginas-modelo: início, índice da trilha, uma lição, índice de espécies, uma ficha, zonas (mapa) e calendário. */
 const pages = [
   '/',
   '/trilha/',
@@ -21,6 +21,8 @@ const pages = [
   '/especies/',
   '/especies/acerola/',
   '/en/path/',
+  '/zonas/',
+  '/calendario/',
 ];
 
 /** Regras do WCAG 2.x A e AA (as que o axe consegue conferir sozinho). */

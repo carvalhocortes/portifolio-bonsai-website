@@ -20,5 +20,5 @@ Trechos que valem só para algumas zonas usam `<ZoneNote zones={[...]}>`, e toda
 ## Consequências
 
 - ✅ Dicas mais corretas e uma base para um calendário por zona no futuro.
-- ⚠️ O leitor precisa descobrir a própria zona (falta uma página explicando, com mapa).
+- ⚠️ O leitor precisa descobrir a própria zona. Resolvido pela página de zonas, com mapa (ver 0016).
 - ⚠️ As fontes quase não cobrem a zona equatorial: exige pesquisa externa.

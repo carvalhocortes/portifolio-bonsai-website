@@ -1,4 +1,4 @@
-# 0017. Linha de leitura, menu que abre no celular, rodapé de volta e CSP com hashes
+# 0018. Linha de leitura, menu que abre no celular, rodapé de volta e CSP com hashes
 
 Data: 2026-12-04 · Status: Aceito (ajusta a 0012 e a 0013)
 

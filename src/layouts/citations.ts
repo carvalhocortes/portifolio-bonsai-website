@@ -1,5 +1,5 @@
 /**
- * Citações numeradas por página (ADR 0016).
+ * Citações numeradas por página (ADR 0017).
  *
  * Cada obra citada numa página recebe um número, na ordem em que aparece pela primeira vez. A chamada no texto
  * (`<Ref>`) mostra só o número; a página da obra vai no rótulo acessível, na dica e na lista de fontes do fim da

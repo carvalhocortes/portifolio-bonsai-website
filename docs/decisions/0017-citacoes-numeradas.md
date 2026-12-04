@@ -1,4 +1,4 @@
-# 0016. Citações numeradas por obra, com a lista de fontes no fim da página
+# 0017. Citações numeradas por obra, com a lista de fontes no fim da página
 
 Data: 2026-12-04 · Status: Aceito (ajusta a 0004 na forma de exibir; a regra de citar continua)
 

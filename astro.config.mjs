@@ -12,7 +12,7 @@ const pathOf = (url) => new URL(url).pathname;
 export default defineConfig({
   site: 'https://bonsai.carvalhocortes.com.br',
   trailingSlash: 'ignore',
-  // CSP por <meta>, com hash dos scripts e estilos do Astro; as diretivas ficam em BaseLayout.astro (ADR 0017).
+  // CSP por <meta>, com hash dos scripts e estilos do Astro; as diretivas ficam em BaseLayout.astro (ADR 0018).
   security: { csp: true },
   integrations: [
     mdx(),
