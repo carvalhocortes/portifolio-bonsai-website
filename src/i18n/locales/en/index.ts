@@ -424,6 +424,8 @@ const en: LocaleDefinition = {
     'footer.codeLicense': 'Code under the MIT license.',
     'footer.reserved':
       'Brand, illustrations, photos and quoted excerpts: all rights reserved by their authors.',
+    'species.countOne': '1 species',
+    'species.countMany': '{n} species',
   },
   glossary,
   styles,

@@ -425,6 +425,8 @@ const es: LocaleDefinition = {
     'footer.codeLicense': 'Código bajo la licencia MIT.',
     'footer.reserved':
       'Marca, ilustraciones, fotos y fragmentos de obras citadas: todos los derechos reservados a sus autores.',
+    'species.countOne': '1 especie',
+    'species.countMany': '{n} especies',
   },
   glossary,
   styles,

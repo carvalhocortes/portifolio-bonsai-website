@@ -87,14 +87,28 @@ provideCitations(
   const form = document.querySelector<HTMLFormElement>('[data-calendar-filter]');
   const sections = document.querySelectorAll<HTMLElement>('[data-zone]');
   const KEY = 'nebari:zone';
+  const recall = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+  const remember = (zone: string) => {
+    try {
+      localStorage.setItem(KEY, zone);
+    } catch {
+      /* sem armazenamento, só não lembra a zona */
+    }
+  };
   function apply() {
     if (!form) return;
     const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
-    localStorage.setItem(KEY, zone);
+    remember(zone);
     sections.forEach((s) => (s.hidden = Boolean(zone) && s.dataset.zone !== zone));
   }
   if (form) {
-    const saved = localStorage.getItem(KEY);
+    const saved = recall();
     if (saved) (form.elements.namedItem('zone') as HTMLSelectElement).value = saved;
     form.addEventListener('change', apply);
     apply();

@@ -425,6 +425,8 @@ const pt = {
     'footer.codeLicense': 'Código sob a licença MIT.',
     'footer.reserved':
       'Marca, ilustrações, fotos e trechos de obras citadas: todos os direitos reservados aos seus autores.',
+    'species.countOne': '1 espécie',
+    'species.countMany': '{n} espécies',
   },
   glossary,
   styles,
