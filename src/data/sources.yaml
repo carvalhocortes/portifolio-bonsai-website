@@ -423,6 +423,44 @@ zane2003:
   year: 2003
   language: en
 
+buehler2009:
+  citation: BUEHLER, 2009
+  author: BUEHLER, George
+  title: 'Bonsai: your guide to creating stands and benches'
+  place: Passumpsic
+  publisher: Stone Lantern
+  year: 2009
+  language: en
+
+ferri-organografia1967:
+  citation: FERRI, 1967
+  author: FERRI, Mário Guimarães
+  title: 'Botânica: morfologia externa das plantas (organografia)'
+  edition: 6. ed.
+  place: São Paulo
+  publisher: Melhoramentos
+  year: 1967
+  language: pt
+
+ferri-anatomia1999:
+  citation: FERRI, 1999
+  author: FERRI, Mário Guimarães
+  title: 'Botânica: morfologia interna das plantas (anatomia)'
+  edition: 9. ed.
+  place: São Paulo
+  publisher: Nobel
+  year: 1999
+  language: pt
+
+kobayashi2012:
+  citation: KOBAYASHI, 2012
+  author: KOBAYASHI, Kenji
+  title: Keshiki bonsai
+  place: Portland
+  publisher: Timber Press
+  year: 2012
+  language: en
+
 # --- Revistas ---
 
 bonsai-today:
@@ -636,6 +674,21 @@ clube-algarve-dicionario:
   citation: CLUBE BONSAI DO ALGARVE, [s.d.]
   author: CLUBE BONSAI DO ALGARVE
   title: Dicionário de termos bonsaístas
+  language: pt
+
+clark-tanuki2000:
+  citation: CLARK, 2000
+  author: CLARK, Randy
+  title: 'Creating a tanuki bonsai: a western approach'
+  place: Charlotte
+  publisher: Bonsai Learning Center
+  year: 2000
+  language: en
+
+clark-tanuki-pt:
+  citation: CLARK, [s.d.]
+  author: CLARK, Randy
+  title: Criando um tanuki bonsai
   language: pt
 
 # --- Legislação (para a lição de coleta) ---

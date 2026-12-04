@@ -23,6 +23,9 @@ const sources = {
   'naka-shari': 'Artigo traduzido, em duas partes.',
   'concha-suiseki': 'Apostila complementar da série Bonsái, arte viviente. Usada só para suiseki.',
   'plantas-acompanhamento': 'Texto sem autor identificado, em português de Portugal.',
+  kobayashi2012: 'Tradução para o inglês da edição japonesa de 2007.',
+  'clark-tanuki-pt':
+    'Tradução de Bergson de Mendonça Vasconcelos para o artigo de 2000 (CLARK, 2000).',
 };
 
 export default sources;
