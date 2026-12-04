@@ -1,0 +1,43 @@
+---
+/**
+ * Zonas de vigor numa árvore de crescimento ereto: ápice forte, meio, galhos baixos e de dentro
+ * fracos. A seta à esquerda mostra a força subindo.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 640 420" {...Astro.props}>
+  <!-- limites das zonas -->
+  <path d="M110 150 H540 M110 262 H540" class="guide" />
+
+  <!-- copa: maior e mais densa no alto, mais rala embaixo -->
+  <ellipse cx="320" cy="96" rx="96" ry="44" class="foliage" />
+  <ellipse cx="300" cy="78" rx="52" ry="22" class="foliage" />
+  <ellipse cx="232" cy="196" rx="70" ry="22" class="foliage" />
+  <ellipse cx="408" cy="212" rx="72" ry="22" class="foliage" />
+  <ellipse cx="190" cy="300" rx="62" ry="16" class="foliage" />
+  <ellipse cx="452" cy="318" rx="54" ry="14" class="foliage" />
+
+  <!-- galhos -->
+  <path d="M316 206 C280 204 250 200 226 196" stroke-width="6" />
+  <path d="M324 220 C356 218 384 214 406 212" stroke-width="6" />
+  <path d="M312 304 C270 304 230 302 192 300" stroke-width="7" />
+  <path d="M330 322 C380 322 420 320 450 318" stroke-width="7" />
+
+  <!-- tronco -->
+  <path d="M302 372 C304 300 310 200 316 110 L326 110 C330 200 336 300 342 372 Z" class="wood" />
+
+  <!-- vaso -->
+  <path d="M196 372 H448 M202 372 L214 404 H430 L442 372" />
+
+  <!-- a força sobe -->
+  <path d="M76 370 V64" class="accent" stroke-width="3" />
+  <path d="M64 80 L76 64 L88 80" class="accent" stroke-width="3" />
+
+  <g class="callout"><circle cx="578" cy="96" r="16" /><text x="578" y="96">1</text></g>
+  <g class="callout"><circle cx="578" cy="206" r="16" /><text x="578" y="206">2</text></g>
+  <g class="callout"><circle cx="578" cy="312" r="16" /><text x="578" y="312">3</text></g>
+  <g class="callout"><circle cx="76" cy="36" r="16" /><text x="76" y="36">4</text></g>
+</DiagramSvg>

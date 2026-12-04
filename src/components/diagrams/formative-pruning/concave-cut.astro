@@ -1,0 +1,43 @@
+---
+/**
+ * Corte côncavo × corte reto ao tirar um galho inteiro, visto em corte (tronco cortado ao meio
+ * no sentido do comprimento). Em cima, logo depois do corte; embaixo, anos depois: o côncavo
+ * fecha liso, o reto deixa um calombo.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- separação entre "logo depois" (em cima) e "anos depois" (embaixo) -->
+  <path d="M30 200 H610" class="guide" />
+
+  <!-- A1: corte côncavo, logo depois -->
+  <path d="M232 92 L290 62 L300 80 L232 128 Z" class="wood muted" />
+  <path d="M110 40 H230 V90 C214 98 210 122 230 130 V180 H110 Z" class="wood" />
+  <path d="M230 90 C214 98 210 122 230 130" class="accent" stroke-width="3" />
+
+  <!-- A2: corte côncavo, anos depois: a casca fechou por cima e o tronco ficou liso -->
+  <path d="M110 220 H230 V370 H110 Z" class="wood" />
+  <path d="M230 274 C216 282 214 308 230 316" class="muted" />
+  <path d="M230 266 V324" class="accent" stroke-width="3" />
+
+  <!-- B1: corte reto, logo depois -->
+  <path d="M532 92 L590 62 L600 80 L532 128 Z" class="wood muted" />
+  <path d="M410 40 H530 V180 H410 Z" class="wood" />
+  <path d="M530 90 V130" class="accent" stroke-width="3" />
+
+  <!-- B2: corte reto, anos depois: a cicatriz inchou -->
+  <path d="M410 220 H530 V272 C556 280 556 318 530 326 V370 H410 Z" class="wood" />
+  <path d="M530 272 C556 280 556 318 530 326" class="bad" stroke-width="3" />
+  <g class="bad" stroke-width="3" style="stroke-dasharray: none">
+    <path d="M572 276 L590 294" />
+    <path d="M590 276 L572 294" />
+  </g>
+
+  <g class="callout"><circle cx="70" cy="110" r="16" /><text x="70" y="110">1</text></g>
+  <g class="callout"><circle cx="70" cy="295" r="16" /><text x="70" y="295">2</text></g>
+  <g class="callout"><circle cx="370" cy="110" r="16" /><text x="370" y="110">3</text></g>
+  <g class="callout"><circle cx="370" cy="295" r="16" /><text x="370" y="295">4</text></g>
+</DiagramSvg>

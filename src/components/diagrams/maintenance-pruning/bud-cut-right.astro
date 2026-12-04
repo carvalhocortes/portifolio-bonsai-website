@@ -1,0 +1,31 @@
+---
+/**
+ * Corte certo para encurtar um ramo: em diagonal, uns 3 mm acima de uma gema voltada para fora.
+ * A parte tirada aparece apagada; a seta mostra para onde o broto novo vai crescer.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 320 320" {...Astro.props}>
+  <!-- parte tirada pelo corte -->
+  <path d="M152 112 L168 104 V36 H152 Z" class="wood muted" />
+  <!-- ramo que fica, com o corte inclinado -->
+  <path d="M152 300 H168 V104 L152 112 Z" class="wood" />
+  <!-- corte -->
+  <path d="M144 116 L176 100" class="accent" stroke-width="3" />
+  <!-- gema voltada para fora, logo abaixo do corte -->
+  <path d="M168 132 C176 128 184 122 188 114 C180 114 172 118 168 124 Z" class="foliage" />
+  <!-- folhas alternas mais abaixo, com gema na axila -->
+  <path d="M152 196 L130 186" />
+  <ellipse cx="104" cy="178" rx="28" ry="11" transform="rotate(18 104 178)" class="foliage" />
+  <path d="M168 262 L190 252" />
+  <ellipse cx="216" cy="244" rx="28" ry="11" transform="rotate(-18 216 244)" class="foliage" />
+  <!-- direção do broto novo -->
+  <path d="M192 108 C206 96 220 86 238 78" class="accent" />
+  <path d="M226 74 L238 78 L230 88" class="accent" />
+
+  <g class="callout"><circle cx="112" cy="104" r="16" /><text x="112" y="104">1</text></g>
+  <g class="callout"><circle cx="262" cy="70" r="16" /><text x="262" y="70">2</text></g>
+</DiagramSvg>
