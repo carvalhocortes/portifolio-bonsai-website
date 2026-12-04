@@ -271,6 +271,96 @@ const glossary = {
     definition:
       'Estilo floresta. Várias árvores, em geral da mesma espécie e em número ímpar, plantadas juntas num vaso raso para sugerir um bosque.',
   },
+  cambium: {
+    term: 'Câmbio',
+    definition:
+      'Camada fina de células vivas logo abaixo da casca, que forma madeira para dentro e casca para fora. É por ela que o tronco engrossa, que os cortes cicatrizam e que o enxerto pega, quando o câmbio do cavalo encosta no do cavaleiro.',
+  },
+  'sacrifice-branch': {
+    term: 'Galho de sacrifício',
+    definition:
+      'Galho deixado crescer livre por uma ou mais estações para engrossar o tronco ou a base de um galho, ou para ajudar a fechar uma cicatriz. Quando cumpre o papel, é cortado.',
+  },
+  lifeline: {
+    term: 'Veio vivo',
+    definition:
+      'Faixa de casca viva que liga as raízes a uma parte da copa e a mantém viva. Nas árvores com shari, é o que sobra do tronco vivo: não pode ser cortado nem estrangulado pelo arame.',
+  },
+  npk: {
+    term: 'NPK',
+    definition:
+      'Sigla dos três nutrientes principais do adubo: nitrogênio (N), que puxa folhas e brotos; fósforo (P), ligado a raízes, flores e frutos; e potássio (K), que dá resistência. Os números do rótulo, como 10-10-10, são as porcentagens de cada um.',
+  },
+  rootstock: {
+    term: 'Cavalo (porta-enxerto)',
+    definition:
+      'Na enxertia, a planta que recebe o enxerto e fornece as raízes. Costuma ser uma muda vigorosa da mesma espécie ou de uma parente próxima.',
+  },
+  scion: {
+    term: 'Cavaleiro (enxerto)',
+    definition:
+      'Na enxertia, o pedaço de ramo ou a gema que se prende ao cavalo e vai formar a parte de cima da planta, com as folhas, flores e frutos da variedade escolhida.',
+  },
+  mekiri: {
+    term: 'Mekiri',
+    definition:
+      'Corte dos brotos novos (velas) do pinheiro-negro e de outros pinheiros que brotam duas vezes por ano, feito no começo do verão. A segunda brotação sai com agulhas mais curtas e o vigor fica mais igual na copa.',
+  },
+  metsumi: {
+    term: 'Metsumi',
+    definition:
+      'Pinçamento dos brotos novos com os dedos, sobretudo das velas dos pinheiros na primavera, para reduzir o vigor e o comprimento dos novos ramos.',
+  },
+  mekaki: {
+    term: 'Mekaki',
+    definition:
+      'Retirada das gemas ou brotos em excesso, deixando só os que interessam, em geral dois por ponto. Evita nós engrossados e deixa a luz entrar na copa; no pinheiro-negro, vem depois do mekiri.',
+  },
+  raffia: {
+    term: 'Ráfia',
+    definition:
+      'Fita de fibra de palmeira, ou sintética, usada molhada para enrolar galhos e troncos antes de uma dobra forte. Protege a casca e ajuda a madeira a não rachar.',
+  },
+  internode: {
+    term: 'Entrenó',
+    definition:
+      'Trecho do ramo entre dois nós, os pontos de onde saem folhas e gemas. Entrenós curtos dão ramificação fina e compacta; pouca luz e excesso de nitrogênio os alongam.',
+  },
+  'lime-sulfur': {
+    term: 'Calda sulfocálcica',
+    definition:
+      'Mistura de cal e enxofre usada na fruticultura e, no bonsai, para clarear e conservar jin e shari. É cáustica: use luvas e não deixe escorrer para a casca viva.',
+  },
+  'apical-dominance': {
+    term: 'Dominância apical',
+    definition:
+      'Tendência da planta a mandar mais vigor para as pontas e para o alto, que crescem mais que os ramos de baixo e de dentro. Poda e pinçamento mais fortes no topo equilibram essa força.',
+  },
+  tanuki: {
+    term: 'Tanuki',
+    definition:
+      'Bonsai montado ao encaixar uma planta viva, em geral um junípero, num sulco aberto num tronco de madeira morta, até a planta parecer parte dele. É aceito como composição, mas não deve ser apresentado como árvore única.',
+  },
+  mycorrhiza: {
+    term: 'Micorriza',
+    definition:
+      'Associação entre as raízes e fungos benéficos: o fungo leva água e nutrientes à raiz e recebe açúcares em troca. Nos pinheiros, aparece como um mofo branco entre as raízes, que não deve ser lavado no transplante.',
+  },
+  spur: {
+    term: 'Esporão',
+    definition:
+      'Ramo muito curto, de entrenós curtíssimos, onde nascem as flores e os frutos de espécies como macieira, ameixeira e marmeleiro. Podar sem reconhecê-lo tira a florada do ano seguinte.',
+  },
+  petiole: {
+    term: 'Pecíolo',
+    definition:
+      'O cabinho que prende a folha ao ramo. Na desfolha, muitas vezes se corta a folha e deixa o pecíolo, que seca e cai sozinho sem ferir a gema.',
+  },
+  'perched-water-table': {
+    term: 'Lençol suspenso',
+    definition:
+      'Camada de água que fica parada no fundo do vaso, onde o substrato não consegue mais drenar. É mais alta em substrato fino e ocupa uma parte maior do vaso raso; uma camada de pedrisco no fundo não a elimina, só a empurra para cima.',
+  },
 };
 
 export default glossary;

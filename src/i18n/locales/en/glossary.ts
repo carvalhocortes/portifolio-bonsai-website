@@ -272,6 +272,96 @@ const glossary: LocaleDefinition['glossary'] = {
     definition:
       'Forest style. Several trees, usually of the same species and in odd numbers, planted together in a shallow pot to suggest a woodland.',
   },
+  cambium: {
+    term: 'Cambium',
+    definition:
+      "A thin layer of living cells just under the bark that makes wood on the inside and bark on the outside. It is how the trunk thickens, how cuts heal and how a graft takes, when the rootstock's cambium touches the scion's.",
+  },
+  'sacrifice-branch': {
+    term: 'Sacrifice branch',
+    definition:
+      'A branch left to grow freely for one or more seasons to thicken the trunk or the base of a branch, or to help close a scar. Once it has done its job, it is cut off.',
+  },
+  lifeline: {
+    term: 'Live vein',
+    definition:
+      'A strip of living bark that connects the roots to part of the canopy and keeps it alive. On trees with shari, it is what remains of the living trunk: it must not be cut or strangled by wire.',
+  },
+  npk: {
+    term: 'NPK',
+    definition:
+      'The three main fertilizer nutrients: nitrogen (N), which drives leaves and shoots; phosphorus (P), linked to roots, flowers and fruit; and potassium (K), which gives resilience. The numbers on the label, such as 10-10-10, are the percentage of each.',
+  },
+  rootstock: {
+    term: 'Rootstock',
+    definition:
+      'In grafting, the plant that receives the graft and provides the roots. It is usually a vigorous seedling of the same species or a close relative.',
+  },
+  scion: {
+    term: 'Scion',
+    definition:
+      'In grafting, the piece of shoot or the bud attached to the rootstock that will form the top of the plant, with the leaves, flowers and fruit of the chosen variety.',
+  },
+  mekiri: {
+    term: 'Mekiri',
+    definition:
+      'Cutting off the new shoots (candles) of Japanese black pine and other pines that can flush twice a year, done in early summer. The second flush has shorter needles and vigour evens out across the canopy.',
+  },
+  metsumi: {
+    term: 'Metsumi',
+    definition:
+      'Pinching new shoots with the fingers, especially pine candles in spring, to reduce vigour and the length of the new shoots.',
+  },
+  mekaki: {
+    term: 'Mekaki',
+    definition:
+      'Removing surplus buds or shoots and keeping only the ones you want, usually two at each point. It prevents swollen knuckles and lets light into the canopy; on black pine, it follows mekiri.',
+  },
+  raffia: {
+    term: 'Raffia',
+    definition:
+      'A palm-fibre or synthetic tape, used wet to wrap branches and trunks before a hard bend. It protects the bark and helps keep the wood from splitting.',
+  },
+  internode: {
+    term: 'Internode',
+    definition:
+      'The stretch of shoot between two nodes, the points where leaves and buds emerge. Short internodes give fine, compact ramification; poor light and too much nitrogen lengthen them.',
+  },
+  'lime-sulfur': {
+    term: 'Lime sulphur',
+    definition:
+      'A mix of lime and sulphur used in fruit growing and, in bonsai, to whiten and preserve jin and shari. It is caustic: wear gloves and do not let it run onto living bark.',
+  },
+  'apical-dominance': {
+    term: 'Apical dominance',
+    definition:
+      "A plant's tendency to send more vigour to the tips and the top, which grow more than the lower and inner shoots. Harder pruning and pinching at the top balance it out.",
+  },
+  tanuki: {
+    term: 'Tanuki',
+    definition:
+      'A bonsai built by fitting a living plant, usually a juniper, into a groove cut in a deadwood trunk until the plant looks part of it. It is accepted as a composition but should not be passed off as a single tree.',
+  },
+  mycorrhiza: {
+    term: 'Mycorrhiza',
+    definition:
+      'A partnership between roots and beneficial fungi: the fungus brings water and nutrients to the root and receives sugars in return. In pines it shows as a white mould among the roots, which should not be washed off at repotting.',
+  },
+  spur: {
+    term: 'Spur',
+    definition:
+      "A very short shoot with tiny internodes that carries the flowers and fruit of species such as apple, apricot and quince. Pruning without recognising it removes next year's bloom.",
+  },
+  petiole: {
+    term: 'Petiole',
+    definition:
+      'The little stalk that attaches the leaf to the shoot. In defoliation the leaf is often cut and the petiole left behind; it dries and falls by itself without harming the bud.',
+  },
+  'perched-water-table': {
+    term: 'Perched water table',
+    definition:
+      'A layer of water that stays in the bottom of the pot, where the soil can no longer drain. It is higher in fine soil and takes up a larger share of a shallow pot; a layer of gravel at the bottom does not remove it, it only pushes it upward.',
+  },
 };
 
 export default glossary;

@@ -205,3 +205,59 @@ nearai:
 keto:
   japanese: Keto (ケト)
   related: [ishitsuki, kokedama]
+
+cambium:
+  related: [grafting, air-layering, lifeline]
+
+sacrifice-branch:
+  japanese: Gisei-eda (犠牲枝)
+  related: [taper, apical-dominance]
+
+lifeline:
+  related: [shari, jin, cambium]
+
+rootstock:
+  related: [scion, grafting, cambium]
+
+scion:
+  related: [rootstock, grafting, cambium]
+
+mekiri:
+  japanese: Mekiri (芽切り)
+  related: [metsumi, mekaki]
+
+metsumi:
+  japanese: Metsumi (芽摘み)
+  related: [pinching, mekiri]
+
+mekaki:
+  japanese: Mekaki (芽かき)
+  related: [mekiri, pinching]
+
+raffia:
+  related: [wiring]
+
+internode:
+  related: [pinching, defoliation]
+
+lime-sulfur:
+  related: [jin, shari]
+
+apical-dominance:
+  related: [apex, pinching, sacrifice-branch]
+
+tanuki:
+  japanese: Tanuki (狸)
+  related: [jin, shari]
+
+mycorrhiza:
+  related: [repotting, root-pruning]
+
+spur:
+  related: [internode]
+
+petiole:
+  related: [defoliation]
+
+perched-water-table:
+  related: [repotting]

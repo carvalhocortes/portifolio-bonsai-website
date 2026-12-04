@@ -272,6 +272,96 @@ const glossary: LocaleDefinition['glossary'] = {
     definition:
       'Estilo bosque. Varios árboles, por lo general de la misma especie y en número impar, plantados juntos en una maceta baja para sugerir un bosque.',
   },
+  cambium: {
+    term: 'Cámbium',
+    definition:
+      'Capa fina de células vivas justo debajo de la corteza, que forma madera hacia dentro y corteza hacia fuera. Por ella engrosa el tronco, cicatrizan los cortes y prende el injerto, cuando el cámbium del patrón toca el del injerto.',
+  },
+  'sacrifice-branch': {
+    term: 'Rama de sacrificio',
+    definition:
+      'Rama que se deja crecer libre durante una o más estaciones para engrosar el tronco o la base de una rama, o para ayudar a cerrar una cicatriz. Cuando cumple su papel, se corta.',
+  },
+  lifeline: {
+    term: 'Vena viva',
+    definition:
+      'Franja de corteza viva que une las raíces con una parte de la copa y la mantiene viva. En los árboles con shari, es lo que queda del tronco vivo: no se puede cortar ni estrangular con el alambre.',
+  },
+  npk: {
+    term: 'NPK',
+    definition:
+      'Sigla de los tres nutrientes principales del abono: nitrógeno (N), que impulsa hojas y brotes; fósforo (P), ligado a raíces, flores y frutos; y potasio (K), que da resistencia. Los números de la etiqueta, como 10-10-10, son el porcentaje de cada uno.',
+  },
+  rootstock: {
+    term: 'Patrón (portainjerto)',
+    definition:
+      'En el injerto, la planta que recibe el injerto y aporta las raíces. Suele ser un plantón vigoroso de la misma especie o de una pariente cercana.',
+  },
+  scion: {
+    term: 'Injerto (púa)',
+    definition:
+      'En el injerto, el trozo de rama o la yema que se une al patrón y formará la parte de arriba de la planta, con las hojas, flores y frutos de la variedad elegida.',
+  },
+  mekiri: {
+    term: 'Mekiri',
+    definition:
+      'Corte de los brotes nuevos (velas) del pino negro y de otros pinos que brotan dos veces al año, hecho a comienzos del verano. La segunda brotación sale con acículas más cortas y el vigor se reparte mejor en la copa.',
+  },
+  metsumi: {
+    term: 'Metsumi',
+    definition:
+      'Pinzado de los brotes nuevos con los dedos, sobre todo de las velas de los pinos en primavera, para reducir el vigor y el largo de las ramas nuevas.',
+  },
+  mekaki: {
+    term: 'Mekaki',
+    definition:
+      'Eliminación de las yemas o brotes sobrantes, dejando solo los que interesan, en general dos por punto. Evita nudos engrosados y deja entrar la luz en la copa; en el pino negro, viene después del mekiri.',
+  },
+  raffia: {
+    term: 'Rafia',
+    definition:
+      'Cinta de fibra de palmera, o sintética, que se usa mojada para envolver ramas y troncos antes de una curva fuerte. Protege la corteza y ayuda a que la madera no se raje.',
+  },
+  internode: {
+    term: 'Entrenudo',
+    definition:
+      'Tramo de la rama entre dos nudos, los puntos de donde salen hojas y yemas. Los entrenudos cortos dan una ramificación fina y compacta; la poca luz y el exceso de nitrógeno los alargan.',
+  },
+  'lime-sulfur': {
+    term: 'Caldo sulfocálcico',
+    definition:
+      'Mezcla de cal y azufre usada en fruticultura y, en el bonsái, para blanquear y conservar jin y shari. Es cáustica: usa guantes y no dejes que escurra hacia la corteza viva.',
+  },
+  'apical-dominance': {
+    term: 'Dominancia apical',
+    definition:
+      'Tendencia de la planta a enviar más vigor a las puntas y a la parte alta, que crecen más que las ramas bajas e interiores. Una poda y un pinzado más fuertes arriba equilibran esa fuerza.',
+  },
+  tanuki: {
+    term: 'Tanuki',
+    definition:
+      'Bonsái montado al encajar una planta viva, en general un enebro, en una ranura abierta en un tronco de madera muerta, hasta que la planta parece parte de él. Se acepta como composición, pero no debe presentarse como un árbol único.',
+  },
+  mycorrhiza: {
+    term: 'Micorriza',
+    definition:
+      'Asociación entre las raíces y hongos beneficiosos: el hongo lleva agua y nutrientes a la raíz y recibe azúcares a cambio. En los pinos aparece como un moho blanco entre las raíces, que no se debe lavar en el trasplante.',
+  },
+  spur: {
+    term: 'Dardo',
+    definition:
+      'Rama muy corta, de entrenudos cortísimos, donde nacen las flores y los frutos de especies como el manzano, el albaricoquero y el membrillero. Podar sin reconocerla quita la floración del año siguiente.',
+  },
+  petiole: {
+    term: 'Pecíolo',
+    definition:
+      'El rabillo que une la hoja a la rama. En la defoliación muchas veces se corta la hoja y se deja el pecíolo, que se seca y cae solo sin dañar la yema.',
+  },
+  'perched-water-table': {
+    term: 'Capa freática colgada',
+    definition:
+      'Capa de agua que queda quieta en el fondo de la maceta, donde el sustrato ya no puede drenar. Es más alta en sustrato fino y ocupa una parte mayor de la maceta baja; una capa de grava en el fondo no la elimina, solo la empuja hacia arriba.',
+  },
 };
 
 export default glossary;
