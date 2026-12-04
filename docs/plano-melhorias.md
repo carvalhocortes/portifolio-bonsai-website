@@ -67,7 +67,8 @@ Regras para todos os agentes:
 
 - Rótulos de diagrama: um arquivo por lição em `src/i18n/locales/<idioma>/diagrams/<key>.ts`, agregados por um índice
   gerado por glob (nenhuma frente edita arquivo comum).
-- Prompts: cada frente escreve em `docs/prompts-pendentes/<frente>.md`, no formato de `docs/prompts-de-imagem.md`
+- Prompts: cada frente escreve em `docs/prompts-pendentes/<frente>.md` (na Onda 2, juntados em
+  `docs/prompts-melhorias.md`), no formato de `docs/prompts-de-imagem.md`
   (prefixo de estilo, proporção, frase final "completely wordless", nome do arquivo). Quadros de passo: **sem texto e
   sem número na imagem**; o número vem do HTML.
 - Faixas de id de imagem: L1 `IMG-200…219`, L2 `220…239`, L3 `240…259`, L4 `260…279`, L5 `280…299`, L6 `300…319`,
@@ -145,7 +146,7 @@ sequências e corrige `level`/`order`. Dona de: os `.mdx` listados nos três idi
 `locales` desses dois.
 
 - Zonas: picea, bétula e tsuga de `good` para `careful` no subtropical; revisar as outras coníferas de clima frio.
-- Fichas novas: pingo-de-ouro, eugênia, araçá, macieira (prompts de retrato e prancha em `docs/prompts-pendentes/E.md`).
+- Fichas novas: pingo-de-ouro, eugênia, araçá, macieira (prompts de retrato e prancha em `docs/prompts-melhorias.md`, seção 3).
 - Reforçar as fichas de fonte fraca: juazeiro, rosa-do-deserto, cerejeira-do-rio-grande, tamarindo.
 - Glossário: câmbio, galho de sacrifício, veio vivo, NPK, cavalo e cavaleiro, mekiri, metsumi, mekaki, ráfia, entrenó,
   calda sulfocálcica, dominância apical, mais o que as frentes L pedirem.

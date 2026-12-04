@@ -112,8 +112,8 @@ sempre abrindo com a recomendação.
   material de terceiros na mesma galeria.
 - **Imagem que ainda não existe entra como pendente**: `pending="IMG-204"` no lugar de `src`/`img`, com `ratio` e o
   `alt` da imagem final. O site mostra um marcador discreto ("Ilustração em preparo") do tamanho certo. O prompt vai
-  no arquivo de prompts com o mesmo id (nesta rodada, `docs/prompts-pendentes/<frente>.md`; formato no
-  [README](prompts-pendentes/README.md)). Quando o arquivo chegar em `src/assets/generated/`, troque
+  no arquivo de prompts com o mesmo id, num bloco que começa por `#### IMG-204 ` (nesta rodada,
+  [`docs/prompts-melhorias.md`](prompts-melhorias.md), onde estão o formato e as regras). Quando o arquivo chegar em `src/assets/generated/`, troque
   `pending="IMG-204"` por `img={img204}` (ou `src={img204}`) e importe a imagem. `npm run images:pending` lista o que
   falta.
 - Quadros de passo a passo não têm texto nem número na imagem: o número vem do `<Steps>`. Todos os quadros de uma
