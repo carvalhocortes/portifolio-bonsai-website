@@ -1,0 +1,13 @@
+---
+/** Corte de galho em azaleia com alicate côncavo: cova no lenho que a azaleia não preenche. */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 320 240" {...Astro.props}>
+  <path d="M110 230V10M210 230V94M210 146V230" stroke-width="3" />
+  <path d="M110 230V10H210V94Q176 120 210 146V230Z" class="wood" stroke="none" />
+  <path d="M210 94Q176 120 210 146" class="bad" stroke-width="3" />
+  <path d="M230 120h60" class="muted" stroke-dasharray="4 6" />
+</DiagramSvg>

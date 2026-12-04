@@ -1,0 +1,56 @@
+---
+/**
+ * Poda depois da floração (futame-futaba-nokoshi): à esquerda, a ponta de um galho com vários
+ * brotos novos; à direita, a mesma ponta com dois brotos de força parecida, cortados acima da
+ * segunda folha.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const before = [-60, -30, 0, 30, 60];
+const callouts = [
+  [1, 150, 40],
+  [2, 470, 40],
+  [3, 560, 120],
+  [4, 470, 330],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 360" {...Astro.props}>
+  <!-- antes -->
+  <path d="M40 300 150 240" stroke-width="6" />
+  {before.map((a) => (
+    <g transform={`rotate(${a} 150 240)`}>
+      <path d="M150 240V110" stroke-width="2.5" />
+      <path
+        d="M150 200q14-14 30-6q-14 14-30 6ZM150 170q-14-14-30-6q14 14 30 6ZM150 140q14-14 30-6q-14 14-30 6ZM150 115q-14-14-30-6q14 14 30 6Z"
+        class="foliage"
+      />
+    </g>
+  ))}
+  <path d="M300 200h40M328 188l14 12-14 12" class="accent" stroke-width="3" />
+  <!-- depois -->
+  <path d="M360 300 470 240" stroke-width="6" />
+  {[-25, 25].map((a) => (
+    <g transform={`rotate(${a} 470 240)`}>
+      <path d="M470 240V150" stroke-width="2.5" />
+      <path d="M470 200q14-14 30-6q-14 14-30 6ZM470 170q-14-14-30-6q14 14 30 6Z" class="foliage" />
+      <path d="M455 158h30" class="guide" stroke-width="2" />
+      <path d="M470 150V100" class="bad" stroke-width="2" />
+    </g>
+  ))}
+  {[-60, 0, 60].map((a) => (
+    <g transform={`rotate(${a} 470 240)`}>
+      <path d="M470 236V210" class="bad" stroke-width="2" />
+    </g>
+  ))}
+  {callouts.map(([n, x, y]) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>
