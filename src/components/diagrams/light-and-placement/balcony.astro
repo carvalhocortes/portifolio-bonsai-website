@@ -1,0 +1,56 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 640 360" {...Astro.props}>
+  <!-- parede do fundo, laje de cima e piso da varanda, em corte -->
+  <path d="M60 30V330" stroke-width="3"></path>
+  <path d="M60 70H470V86H60" class="wood"></path>
+  <path d="M60 300H470V316H60" class="wood"></path>
+  <!-- guarda-corpo -->
+  <path d="M462 300V236H478V300"></path>
+
+  <!-- raios de sol vindo de fora, alto e inclinado -->
+  <path d="M620 40L420 300M600 20L380 300M640 70L460 300" class="accent"></path>
+  <!-- limite da sombra da laje -->
+  <path d="M470 86L310 300" class="guide"></path>
+  <g class="muted" stroke-width="1.2">
+    <path d="M90 300L170 196M140 300L240 170M190 300L290 140M240 300L300 222"></path>
+  </g>
+
+  <!-- bancada na beirada, com o bonsai ao sol -->
+  <path d="M370 240H450M380 240V300M440 240V300" stroke-width="3"></path>
+  <path d="M388 240l4-18h36l4 18" class="soil"></path>
+  <path d="M410 222c0-14-2-22 2-34" class="wood" stroke-width="5"></path>
+  <ellipse cx="412" cy="182" rx="30" ry="14" class="foliage"></ellipse>
+
+  <!-- bonsai encostado na parede: sombra e calor refletido -->
+  <path d="M84 300l4-18h36l4 18" class="soil"></path>
+  <path d="M106 282c0-14-2-22 2-34" class="wood" stroke-width="5"></path>
+  <ellipse cx="108" cy="242" rx="28" ry="13" class="foliage"></ellipse>
+  <path d="M150 262l22-8M150 276l22 0" class="bad"></path>
+  <path d="M184 252l14 14M198 252l-14 14" class="bad" style="stroke-dasharray: none"></path>
+
+  <g class="callout" transform="translate(412 140)">
+    <circle r="16"></circle>
+    <text>1</text>
+  </g>
+  <g class="callout" transform="translate(108 206)">
+    <circle r="16"></circle>
+    <text>2</text>
+  </g>
+  <g class="callout" transform="translate(340 270)">
+    <circle r="16"></circle>
+    <text>3</text>
+  </g>
+  <g class="callout" transform="translate(600 120)">
+    <circle r="16"></circle>
+    <text>4</text>
+  </g>
+  <g class="callout" transform="translate(300 120)">
+    <circle r="16"></circle>
+    <text>5</text>
+  </g>
+</DiagramSvg>
