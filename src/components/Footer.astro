@@ -1,0 +1,166 @@
+---
+/**
+ * Rodapé: autoria, licenças, repositório, contato, idiomas e as páginas de apoio (Sobre, Referências).
+ * Os dados vêm de src/config.ts; os textos, de locales.
+ */
+import { siteConfig } from '../config';
+import { htmlLang, localeCodes, localeName, useTranslations, type Locale } from '../i18n';
+import { pageUrl } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  /** URL da página atual em cada idioma. */
+  alternates: Record<Locale, string>;
+}
+const { locale, alternates } = Astro.props;
+const t = useTranslations(locale);
+const deed = { pt: 'deed.pt-br', en: 'deed.en', es: 'deed.es' }[locale] ?? 'deed.en';
+const licenseUrl = `https://creativecommons.org/licenses/by-nc-sa/4.0/${deed}`;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="about">
+      <p class="name">{t('site.name')}</p>
+      <p>{t('site.tagline')}</p>
+      <p>
+        {t('footer.by')} <a href={siteConfig.authorUrl}>{siteConfig.author}</a>, {year}.
+      </p>
+    </div>
+
+    <nav aria-label={t('footer.site')}>
+      <p class="head">{t('footer.site')}</p>
+      <ul>
+        <li>
+          <a href={pageUrl(locale, 'about')}>{t('nav.about')}</a>
+        </li>
+        <li>
+          <a href={pageUrl(locale, 'references')}>{t('nav.references')}</a>
+        </li>
+        <li>
+          <a href={pageUrl(locale, 'faq')}>{t('nav.faq')}</a>
+        </li>
+        <li>
+          <a href={pageUrl(locale, 'search')}>{t('nav.search')}</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div>
+      <p class="head">{t('footer.contact')}</p>
+      <ul>
+        <li>
+          <a href={`${siteConfig.repository}/issues`}>{t('footer.issues')}</a>
+        </li>
+        <li>
+          <a href={siteConfig.authorLinkedin}>LinkedIn</a>
+        </li>
+        <li>
+          <a href={siteConfig.repository}>{t('footer.repository')}</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="head" id="footer-languages">
+        {t('nav.language')}
+      </p>
+      <ul aria-labelledby="footer-languages">
+        {localeCodes.map((l) => (
+          <li>
+            <a
+              href={alternates[l]}
+              hreflang={htmlLang[l]}
+              lang={htmlLang[l]}
+              aria-current={l === locale ? 'true' : undefined}
+            >
+              {localeName[l]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="license">
+      <span>
+        {t('footer.textsLicense')}{' '}
+        <a href={licenseUrl} rel="license">
+          CC BY-NC-SA 4.0
+        </a>
+        .
+      </span>{' '}
+      <span>{t('footer.codeLicense')}</span> <span>{t('footer.reserved')}</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(3rem, 8vw, 6rem);
+    padding: 2.5rem 0 2rem;
+    border-top: 1px solid var(--line);
+    background: var(--surface-muted);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  p {
+    margin: 0 0 0.4rem;
+  }
+  .name {
+    font-weight: 650;
+    font-size: 1.05rem;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .about {
+    max-width: 24rem;
+  }
+  .head {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.3rem;
+  }
+  a {
+    color: var(--text-muted);
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    color: var(--primary-strong);
+  }
+  a[aria-current] {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .license {
+    grid-column: 1 / -1;
+    margin: 0.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    max-width: none;
+  }
+  @media (max-width: 48rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .about,
+    .license {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
