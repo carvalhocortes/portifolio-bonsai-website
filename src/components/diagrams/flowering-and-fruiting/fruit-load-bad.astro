@@ -1,0 +1,26 @@
+---
+/** Galho vergado por um cacho de frutos, que esgota o galho e pesa na copa. */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+const fruits = [
+  [120, 168],
+  [150, 180],
+  [180, 186],
+  [208, 182],
+  [236, 172],
+  [165, 208],
+  [196, 212],
+];
+---
+
+<DiagramSvg viewBox="0 0 320 240" {...Astro.props}>
+  <path d="M20 120Q140 150 290 150" stroke-width="5" />
+  <path d="M20 120Q140 110 290 70" class="bad" stroke-width="2" />
+  {fruits.map(([x, y]) => (
+    <>
+      <path d={`M${x} 146V${y - 13}`} stroke-width="1.6" />
+      <circle cx={x} cy={y} r="13" class="wood" />
+    </>
+  ))}
+</DiagramSvg>
