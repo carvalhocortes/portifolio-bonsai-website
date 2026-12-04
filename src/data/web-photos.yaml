@@ -4,10 +4,16 @@
 # Campos opcionais da seção Inspiração (só quando dá para afirmar pela foto ou pela página de origem):
 #   style: key de styles.yaml · size: key de sizes.yaml · collection: coleção ou exposição · year: ano da foto
 #   progression: id que agrupa fotos da mesma árvore em anos diferentes (pelo menos duas, todas com `year`)
+# alt: descrição da foto em pt, en e es (estilo, porte, estação, vaso), lida pelo leitor de tela no lugar do nome
+#   da espécie. Escrita olhando a imagem; sem ela, o site usa o nome comum e o científico.
 # Candidatas ainda não baixadas: docs/inspiracao-candidatas.md.
 
 acerola:
   - id: acerola-1
+    alt:
+      pt: 'Acerola de tronco grosso e retorcido, em formal sinuoso, com frutos vermelhos na copa e no musgo, em vaso marrom retangular raso.'
+      en: 'Barbados cherry with a thick, twisted trunk in informal upright style, red fruit in the canopy and on the moss, in a shallow brown rectangular pot.'
+      es: 'Acerola de tronco grueso y retorcido, en estilo informal erguido, con frutos rojos en la copa y sobre el musgo, en maceta marrón rectangular baja.'
     author: 'Bonsai Empire'
     source: 'Bonsai Empire'
     url: 'https://www.bonsaiempire.com.br/especies/acerola'
@@ -16,6 +22,10 @@ acerola:
     style: moyogi
 azalea:
   - id: azalea-1
+    alt:
+      pt: 'Azaleia satsuki em plena floração branca e rosada, copa em cúpula larga sobre tronco curto e nodoso, em vaso azul esmaltado sobre mesa de madeira.'
+      en: 'Satsuki azalea in full white and pale pink bloom, a broad dome-shaped crown over a short, gnarled trunk, in a blue glazed pot on a wooden stand.'
+      es: 'Azalea satsuki en plena floración blanca y rosada, copa en cúpula ancha sobre tronco corto y nudoso, en maceta azul esmaltada sobre mesa de madera.'
     author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Satsuki_Azalea,_Curator%27s_Collection_2,_May_29_2011_-_Stierch.jpg'
@@ -23,6 +33,10 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
     year: 2011
   - id: azalea-2
+    alt:
+      pt: 'Azaleia satsuki inclinada, de tronco fino e copa em camadas com flores brancas e salmão, em vaso raso escuro sobre mesa alta de exposição.'
+      en: 'Slanting Satsuki azalea with a slender trunk and a layered crown of white and salmon flowers, in a dark shallow pot on a tall display table.'
+      es: 'Azalea satsuki inclinada, de tronco fino y copa en capas con flores blancas y salmón, en maceta baja oscura sobre mesa alta de exposición.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Satsuki_Azalea_(Rhododendron_indicum)_Asahi-no-izumi_(3561668592).jpg'
@@ -30,6 +44,10 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
     style: shakan
   - id: azalea-3
+    alt:
+      pt: 'Azaleia satsuki em formal sinuoso, copa cônica em camadas com flores brancas e rosa entre a folhagem, em vaso oval creme.'
+      en: 'Satsuki azalea in informal upright style, a conical layered crown with white and pink flowers among the foliage, in a cream oval pot.'
+      es: 'Azalea satsuki en estilo informal erguido, copa cónica en capas con flores blancas y rosadas entre el follaje, en maceta oval crema.'
     author: 'Shisma'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Satzuki_Azalee_Bonsai.png'
@@ -37,6 +55,10 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
     style: moyogi
   - id: azalea-4
+    alt:
+      pt: 'Flor de azaleia rosa-lilás aberta, com uma mamangava pousada no centro, entre folhas verdes.'
+      en: 'Open lilac-pink azalea flower with a bumblebee at its centre, among green leaves.'
+      es: 'Flor de azalea rosa lila abierta, con un abejorro posado en el centro, entre hojas verdes.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/48041062396/'
@@ -44,6 +66,10 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-5
+    alt:
+      pt: 'Close de flores de azaleia rosa-avermelhadas, com pétalas pintalgadas de vermelho-escuro na garganta.'
+      en: 'Close-up of reddish-pink azalea flowers, with dark red speckles in the throat.'
+      es: 'Primer plano de flores de azalea rosa rojizo, con pétalas moteadas de rojo oscuro en la garganta.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/47973315573/'
@@ -51,6 +77,10 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-6
+    alt:
+      pt: 'Arbusto de azaleia no jardim, com flores rosa-pink entre folhas alongadas.'
+      en: 'Garden azalea shrub with bright pink flowers among elongated leaves.'
+      es: 'Arbusto de azalea en el jardín, con flores rosa intenso entre hojas alargadas.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/47946361441/'
@@ -58,6 +88,10 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-7
+    alt:
+      pt: 'Maciço de azaleias de flores brancas num jardim sombreado, com arbustos podados ao fundo.'
+      en: 'A mass of white-flowered azaleas in a shaded garden, with clipped shrubs behind.'
+      es: 'Macizo de azaleas de flores blancas en un jardín sombreado, con arbustos podados al fondo.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/47939724946/'
@@ -65,6 +99,10 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-8
+    alt:
+      pt: 'Touceira de azaleia coberta de flores vermelho-coral junto a uma calçada.'
+      en: 'Azalea shrub covered in coral-red flowers beside a pavement.'
+      es: 'Mata de azalea cubierta de flores rojo coral junto a una acera.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/46789183215/'
@@ -72,6 +110,10 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-9
+    alt:
+      pt: 'Flor de rododendro lilás de pétalas onduladas e estames longos, entre folhas largas molhadas.'
+      en: 'Lilac rhododendron flower with wavy petals and long stamens, among broad wet leaves.'
+      es: 'Flor de rododendro lila de pétalos ondulados y estambres largos, entre hojas anchas mojadas.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/40570214373/'
@@ -79,6 +121,10 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-10
+    alt:
+      pt: 'Flor branca de azaleia num raminho com folhas novas, dentro de casa.'
+      en: 'White azalea flower on a small sprig with new leaves, indoors.'
+      es: 'Flor blanca de azalea en una ramita con hojas nuevas, en interior.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/39378548355/'
@@ -86,12 +132,20 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: azalea-11
+    alt:
+      pt: 'Azaleia de tronco inclinado e copa achatada em camadas, florida de rosa miúdo, em vaso retangular azul-claro com musgo.'
+      en: 'Azalea with a leaning trunk and a flat, layered crown in small pink blooms, in a light blue rectangular pot with moss.'
+      es: 'Azalea de tronco inclinado y copa aplanada en capas, florecida de rosa menudo, en maceta rectangular azul claro con musgo.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/33813871108/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
   - id: azalea-12
+    alt:
+      pt: 'Azaleia de tronco curvo coberta de flores pink, copa larga em camadas e um galho pendente à esquerda, diante de um painel de ripas.'
+      en: 'Azalea with a curved trunk covered in hot pink flowers, a wide layered crown and one branch hanging to the left, in front of a slatted screen.'
+      es: 'Azalea de tronco curvo cubierta de flores fucsia, copa ancha en capas y una rama colgante a la izquierda, delante de un panel de listones.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/40950597485/'
@@ -99,6 +153,10 @@ azalea:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
 bald-cypress:
   - id: bald-cypress-1
+    alt:
+      pt: 'Floresta de cipreste-calvo com troncos altos e finos em folhagem de verão, plantada sobre uma laje coberta de musgo.'
+      en: 'Bald cypress forest of tall, slender trunks in summer foliage, planted on a moss-covered slab.'
+      es: 'Bosque de ciprés calvo con troncos altos y finos en follaje de verano, plantado sobre una losa cubierta de musgo.'
     author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bald_Cypress_-_National_Bonsai_%26_Penjing_Museum_-_Washington,_D.C._-_Sarah_Stierch.jpg'
@@ -108,6 +166,10 @@ bald-cypress:
     collection: 'National Bonsai & Penjing Museum'
     year: 2011
   - id: bald-cypress-2
+    alt:
+      pt: 'Floresta de cipreste-calvo sem folhas, com troncos finos de alturas variadas, em bandeja oval branca com pedras e musgo.'
+      en: 'Leafless bald cypress forest with slender trunks of varied heights, in a white oval tray with rocks and moss.'
+      es: 'Bosque de ciprés calvo sin hojas, con troncos finos de alturas variadas, en bandeja oval blanca con piedras y musgo.'
     author: 'Daderot'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:North_Carolina_Arboretum_-_bonsai_3.JPG'
@@ -115,6 +177,10 @@ bald-cypress:
     licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/'
     year: 2009
   - id: bald-cypress-3
+    alt:
+      pt: 'Grupo de ciprestes-calvos jovens em folhagem verde e plumosa, num vaso de treino retangular grande.'
+      en: 'Group of young bald cypresses with feathery green foliage in a large rectangular training container.'
+      es: 'Grupo de cipreses calvos jóvenes con follaje verde y plumoso, en un contenedor de entrenamiento rectangular grande.'
     author: 'Liné1'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Taxodium_distichum_Bonzai_by_Line1.jpg'
@@ -123,6 +189,10 @@ bald-cypress:
     year: 2007
 beech:
   - id: beech-1
+    alt:
+      pt: 'Faia de tronco robusto e copa ovalada densa em folhagem de verão, em vaso oval raso verde-claro.'
+      en: 'Beech with a sturdy trunk and a dense oval crown in summer foliage, in a shallow pale green oval pot.'
+      es: 'Haya de tronco robusto y copa ovalada densa en follaje de verano, en maceta oval baja verde claro.'
     author: 'Chris Light'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Beech_2015-06_105.jpg'
@@ -131,6 +201,10 @@ beech:
     collection: 'Pacific Bonsai Museum'
     year: 2015
   - id: beech-2
+    alt:
+      pt: 'Faia em cores de outono, folhas amarelas e alaranjadas na copa larga, exposta num jardim.'
+      en: 'Beech in autumn colour, yellow and orange leaves on a broad crown, displayed in a garden.'
+      es: 'Haya con colores de otoño, hojas amarillas y anaranjadas en la copa ancha, expuesta en un jardín.'
     author: 'Daderot'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Fagus_sylvatica_-_Portland_Japanese_Garden_-_Portland,_Oregon_-_DSC08155.jpg'
@@ -138,6 +212,10 @@ beech:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
     year: 2017
   - id: beech-3
+    alt:
+      pt: 'Ramo de faia na primavera, com folhas novas plissadas e franjas de pelos brancos saindo das gemas.'
+      en: 'Beech twig in spring, with pleated new leaves edged in fine white hairs emerging from the buds.'
+      es: 'Ramita de haya en primavera, con hojas nuevas plisadas y bordes de pelos blancos saliendo de las yemas.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/47770224162/'
@@ -145,12 +223,20 @@ beech:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: beech-4
+    alt:
+      pt: 'Várias pessoas agachadas trabalham juntas na ramagem fina e sem folhas de uma faia grande.'
+      en: 'Several people crouch together working on the fine, leafless twigs of a large beech.'
+      es: 'Varias personas agachadas trabajan juntas en el ramaje fino y sin hojas de una haya grande.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/33654061528/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
   - id: beech-5
+    alt:
+      pt: 'Floresta de faias com troncos claros e copa verde de verão, em bandeja oval rasa sobre bancada de madeira.'
+      en: 'Beech forest of pale trunks with a green summer canopy, in a shallow oval tray on a wooden bench.'
+      es: 'Bosque de hayas de troncos claros y copa verde de verano, en bandeja oval baja sobre un banco de madera.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Beech_(Fagus_crenata)_(3504277201).jpg'
@@ -159,6 +245,10 @@ beech:
     collection: 'National Bonsai & Penjing Museum'
 birch:
   - id: birch-1
+    alt:
+      pt: 'Base de bétula de dois troncos, com casca branca descamando e áspera no pé, sobre musgo espesso.'
+      en: 'Base of a twin-trunk birch, with white peeling bark that turns rough near the soil, on thick moss.'
+      es: 'Base de abedul de dos troncos, con corteza blanca que se descama y se vuelve áspera abajo, sobre musgo espeso.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/45125701394/'
@@ -166,12 +256,20 @@ birch:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
 black-olive:
   - id: black-olive-1
+    alt:
+      pt: 'Bucida de tronco fino e sinuoso com copa em almofadas, uma pedra pequena junto à base, em vaso redondo marrom ao lado de uma planta de acompanhamento.'
+      en: 'Black olive with a slender, sinuous trunk and cloud-like pads, a small rock at its base, in a round brown pot beside an accent plant.'
+      es: 'Bucida de tronco fino y sinuoso con copa en almohadillas, una piedra pequeña junto a la base, en maceta redonda marrón junto a una planta de acompañamiento.'
     author: 'kodachi ken senshi'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/38384987@N05/9616952219/'
     permission: granted
     contact: 'Flickr mail: https://www.flickr.com/people/38384987@N05/'
   - id: black-olive-2
+    alt:
+      pt: 'Bucida de copa arredondada e densa em vaso redondo raso, exposta sobre um pedestal de granito num jardim.'
+      en: 'Black olive with a dense rounded crown in a shallow round pot, displayed on a granite pedestal in a garden.'
+      es: 'Bucida de copa redondeada y densa en maceta redonda baja, expuesta sobre un pedestal de granito en un jardín.'
     author: 'IM3847'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bucida_Spinosa_(Bonsai)_in_VUDA_City_Central_Park.jpg'
@@ -179,6 +277,10 @@ black-olive:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
 black-pine:
   - id: black-pine-1
+    alt:
+      pt: 'Pinheiro-negro de tronco grosso e inclinado, raízes expostas e copa em almofadas de agulhas, em vaso retangular marrom.'
+      en: 'Japanese black pine with a thick, leaning trunk, exposed roots and pads of needles, in a brown rectangular pot.'
+      es: 'Pino negro de tronco grueso e inclinado, raíces expuestas y copa en almohadillas de acículas, en maceta rectangular marrón.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Black_Pine_(Pinus_thunbergii)_(3509422908).jpg'
@@ -186,6 +288,10 @@ black-pine:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
     style: moyogi
   - id: black-pine-2
+    alt:
+      pt: 'Pinheiro-negro de tronco muito torcido em S, com casca escamosa e galhos longos de agulhas claras, em vaso oval cinza.'
+      en: 'Japanese black pine with a strongly twisted S-shaped trunk, scaly bark and long branches of pale needles, in a grey oval pot.'
+      es: 'Pino negro de tronco muy torcido en S, con corteza escamosa y ramas largas de acículas claras, en maceta oval gris.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Black_Pine_bonsai,_2011-05-29.jpg'
@@ -194,6 +300,10 @@ black-pine:
     style: moyogi
     year: 2011
   - id: black-pine-3
+    alt:
+      pt: 'Pinheiro-negro de tronco escuro e curvo com copa em almofadas de agulhas verde-escuras, em vaso retangular, diante de um muro claro.'
+      en: 'Japanese black pine with a dark, curving trunk and pads of dark green needles, in a rectangular pot against a pale wall.'
+      es: 'Pino negro de tronco oscuro y curvo con copa en almohadillas de acículas verde oscuro, en maceta rectangular, delante de un muro claro.'
     author: 'APK'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_black_pine,_United_States_National_Bonsai_%26_Penjing_Museum.jpg'
@@ -202,6 +312,10 @@ black-pine:
     style: moyogi
     collection: 'National Bonsai & Penjing Museum'
   - id: black-pine-4
+    alt:
+      pt: 'Pinheiro-negro de tronco curvo e baixo, com a copa larga em almofadas inclinada para a esquerda, em vaso oval cinza.'
+      en: 'Japanese black pine with a low, curving trunk and a wide crown of pads leaning to the left, in a grey oval pot.'
+      es: 'Pino negro de tronco bajo y curvo, con la copa ancha en almohadillas inclinada a la izquierda, en maceta oval gris.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Black_Pine,_1936-2007.jpg'
@@ -210,6 +324,10 @@ black-pine:
     year: 2007
     progression: black-pine-wu-1936
   - id: black-pine-5
+    alt:
+      pt: 'Pinheiro-negro de tronco grosso e retorcido, de casca rugosa, com galhos em almofadas de agulhas escuras, em vaso oval.'
+      en: 'Japanese black pine with a thick, twisting, rough-barked trunk and branches in pads of dark needles, in an oval pot.'
+      es: 'Pino negro de tronco grueso y retorcido, de corteza rugosa, con ramas en almohadillas de acículas oscuras, en maceta oval.'
     author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Black_Pine_bonsai_-_National_Bonsai_&_Penjing_Museum_-_Washington,_D.C._-_Stierch.jpg'
@@ -219,6 +337,10 @@ black-pine:
     year: 2011
     progression: black-pine-wu-1936
   - id: black-pine-6
+    alt:
+      pt: 'Close de uma gema de pinheiro-negro, com as bainhas das agulhas novas e brácteas castanhas.'
+      en: 'Close-up of a Japanese black pine bud, showing the sheaths of the new needles and brown bracts.'
+      es: 'Primer plano de una yema de pino negro, con las vainas de las acículas nuevas y brácteas castañas.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/49143733647/'
@@ -227,6 +349,10 @@ black-pine:
     kind: detail
 bougainvillea:
   - id: bougainvillea-1
+    alt:
+      pt: 'Primavera de tronco sinuoso com copa em camadas de folhagem verde e poucas brácteas rosadas, em vaso retangular marrom numa estufa.'
+      en: 'Bougainvillea with a sinuous trunk and a layered green crown with a few pink bracts, in a brown rectangular pot in a conservatory.'
+      es: 'Buganvilla de tronco sinuoso con copa en capas de follaje verde y pocas brácteas rosadas, en maceta rectangular marrón en un invernadero.'
     author: 'Chris Light'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bouganvillia_2015-06_101.jpg'
@@ -234,12 +360,20 @@ bougainvillea:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
     style: moyogi
   - id: bougainvillea-2
+    alt:
+      pt: 'Primavera de tronco claro e retorcido, coberta de brácteas rosa-lilás, com galhos presos por fios, em vaso quadrado verde.'
+      en: 'Bougainvillea with a pale, twisted trunk covered in lilac-pink bracts, branches held by guy wires, in a green square pot.'
+      es: 'Buganvilla de tronco claro y retorcido, cubierta de brácteas rosa lila, con ramas sujetas por tirantes, en maceta cuadrada verde.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bougainvillea_(Bougainvillea_glabra)_(3509557492).jpg'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
   - id: bougainvillea-3
+    alt:
+      pt: 'Primavera de tronco inclinado com copa aberta e algumas brácteas pink, em vaso quadrado escuro junto a uma janela.'
+      en: 'Bougainvillea with a leaning trunk and an open crown with a few pink bracts, in a dark square pot by a window.'
+      es: 'Buganvilla de tronco inclinado con copa abierta y algunas brácteas fucsia, en maceta cuadrada oscura junto a una ventana.'
     author: 'Joanna'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bougainvillea_Bonsai.jpg'
@@ -247,6 +381,10 @@ bougainvillea:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
 boxwood:
   - id: boxwood-1
+    alt:
+      pt: 'Buxinho de folhas miúdas com raízes aéreas sobre o substrato, copa larga e densa, em vaso redondo marrom.'
+      en: 'Small-leaved boxwood with exposed surface roots and a wide, dense crown, in a round brown pot.'
+      es: 'Boj de hojas menudas con raíces expuestas sobre el sustrato, copa ancha y densa, en maceta redonda marrón.'
     author: 'Daderot'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Buxus_microphylla_%27Compacta%27_bonsai_-_Dawes_Arboretum_-_DSC03005.JPG'
@@ -254,12 +392,20 @@ boxwood:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en'
     collection: 'Dawes Arboretum'
   - id: boxwood-2
+    alt:
+      pt: 'Buxinho baixo de tronco duplo com duas almofadas de folhagem, em vaso oval verde com pés.'
+      en: 'Low twin-trunk boxwood with two foliage pads, in a green oval pot with feet.'
+      es: 'Boj bajo de tronco doble con dos almohadillas de follaje, en maceta oval verde con patas.'
     author: 'Ryan Somma'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bonzai_Dwarf_Boxwood_(3889156411).jpg'
     license: 'CC BY-SA 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0'
   - id: boxwood-3
+    alt:
+      pt: 'Buxinho de tronco curto e copa arredondada em camadas, em vaso oval marrom sobre uma tábua de madeira rústica.'
+      en: 'Boxwood with a short trunk and a rounded, layered crown, in a brown oval pot on a slab of rustic wood.'
+      es: 'Boj de tronco corto y copa redondeada en capas, en maceta oval marrón sobre una tabla de madera rústica.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Compact_Littleleaf_Boxwood_(Buxus_microphylla)_%22Compacta%22_(3501619643).jpg'
@@ -268,6 +414,10 @@ boxwood:
     style: moyogi
 brazilian-peppertree:
   - id: brazilian-peppertree-1
+    alt:
+      pt: 'Aroeira de tronco grosso e curvo com copa ampla e arredondada de folhas verde-claras, em vaso oval cinza.'
+      en: 'Brazilian peppertree with a thick, curving trunk and a broad, rounded crown of light green leaves, in a grey oval pot.'
+      es: 'Aroeira de tronco grueso y curvo con copa amplia y redondeada de hojas verde claro, en maceta oval gris.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Christmas_Berry_bonsai_260,_October_10,_2008.jpg'
@@ -275,6 +425,10 @@ brazilian-peppertree:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2008
   - id: brazilian-peppertree-2
+    alt:
+      pt: 'Aroeira de tronco sinuoso com uma faixa de madeira morta clara e copa aberta e irregular, em vaso oval escuro.'
+      en: 'Brazilian peppertree with a sinuous trunk bearing a pale strip of deadwood and an open, irregular crown, in a dark oval pot.'
+      es: 'Aroeira de tronco sinuoso con una franja de madera muerta clara y copa abierta e irregular, en maceta oval oscura.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Christmas_Berry,_1973-2007.jpg'
@@ -283,6 +437,10 @@ brazilian-peppertree:
     style: moyogi
     year: 2007
   - id: brazilian-peppertree-3
+    alt:
+      pt: 'Aroeira de tronco curvo e copa densa e arredondada, em vaso oval cinza com musgo.'
+      en: 'Brazilian peppertree with a curving trunk and a dense, rounded crown, in a grey oval pot with moss.'
+      es: 'Aroeira de tronco curvo y copa densa y redondeada, en maceta oval gris con musgo.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Christmas_Berry_(Schinus_terebinthifolius)_(3509559544).jpg'
@@ -291,6 +449,10 @@ brazilian-peppertree:
     style: moyogi
 brazilian-raintree:
   - id: brazilian-raintree-1
+    alt:
+      pt: 'Sete-cascas alto, de tronco reto e galhos em camadas horizontais de folhagem miúda, em vaso retangular creme.'
+      en: 'Tall Brazilian raintree with an upright trunk and horizontal layers of fine foliage, in a cream rectangular pot.'
+      es: 'Árbol de lluvia brasileño alto, de tronco recto y ramas en capas horizontales de follaje menudo, en maceta rectangular crema.'
     author: 'Daderot'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chloroleucon_tortum_-_Marie_Selby_Botanical_Gardens_-_Sarasota,_Florida_-_DSC01059.jpg'
@@ -299,12 +461,20 @@ brazilian-raintree:
     style: moyogi
     collection: 'Marie Selby Botanical Gardens'
   - id: brazilian-raintree-2
+    alt:
+      pt: 'Sete-cascas de tronco curto e retorcido sob uma copa larga em guarda-chuva de folhas verde-claras, em vaso oval raso, com fundo preto.'
+      en: 'Brazilian raintree with a short, twisted trunk under a broad umbrella crown of light green leaves, in a shallow oval pot, on a black background.'
+      es: 'Árbol de lluvia brasileño de tronco corto y retorcido bajo una copa ancha en paraguas de hojas verde claro, en maceta oval baja, con fondo negro.'
     author: 'Bonsai Empire'
     source: 'Bonsai Empire'
     url: 'https://www.bonsaiempire.com.br/especies/pithecellobium-tortum'
     permission: granted
     contact: 'https://www.bonsaiempire.com.br/contato'
   - id: brazilian-raintree-3
+    alt:
+      pt: 'Sete-cascas pequeno, de copa em camadas de folhas finas, em vaso oval raso sobre mesinha, com um tufo de capim ao lado.'
+      en: 'Small Brazilian raintree with a layered crown of fine leaves, in a shallow oval pot on a low stand, with a clump of grass beside it.'
+      es: 'Árbol de lluvia brasileño pequeño, de copa en capas de hojas finas, en maceta oval baja sobre una mesita, con una mata de hierba al lado.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Brazilian_Rain_Tree_(Chloroleucon_torum)_(3502433154).jpg'
@@ -312,6 +482,10 @@ brazilian-raintree:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
 calliandra:
   - id: calliandra-1
+    alt:
+      pt: 'Caliandra de tronco reto e copa em cúpula coberta de flores rosa em pompom, em vaso oval branco, com fundo preto.'
+      en: 'Calliandra with a straight trunk and a domed crown covered in pink powder-puff flowers, in a white oval pot, on a black background.'
+      es: 'Calliandra de tronco recto y copa en cúpula cubierta de flores rosadas en pompón, en maceta oval blanca, con fondo negro.'
     author: 'Bonsai Empire'
     source: 'Bonsai Empire'
     url: 'https://www.bonsaiempire.com.br/especies/calliandra'
@@ -319,6 +493,10 @@ calliandra:
     contact: 'https://www.bonsaiempire.com.br/contato'
 camellia:
   - id: camellia-1
+    alt:
+      pt: 'Camélia de tronco curto com flores pink abertas entre folhas escuras e brilhantes, em vaso retangular verde decorado.'
+      en: 'Camellia with a short trunk and open hot pink flowers among dark glossy leaves, in a decorated green rectangular pot.'
+      es: 'Camelia de tronco corto con flores fucsia abiertas entre hojas oscuras y brillantes, en maceta rectangular verde decorada.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Camellia_bonsai_55,_December_24,_2008.jpg'
@@ -326,6 +504,10 @@ camellia:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     collection: 'National Bonsai & Penjing Museum'
   - id: camellia-2
+    alt:
+      pt: 'Camélia de tronco reto e claro, raízes expostas e copa arredondada de folhas verde-claras, em vaso redondo creme.'
+      en: 'Camellia with a straight, pale trunk, exposed roots and a rounded crown of light green leaves, in a cream round pot.'
+      es: 'Camelia de tronco recto y claro, raíces expuestas y copa redondeada de hojas verde claro, en maceta redonda crema.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_camellia_japonica,_stile_moyohi_(eretto_informale),_dal_giappone,_circa_40_anni.jpg'
@@ -335,6 +517,10 @@ camellia:
     collection: 'Museo del Bonsai de Pescia'
     year: 2018
   - id: camellia-3
+    alt:
+      pt: 'Camélia de tronco curto e copa larga em camadas, sem flores, em vaso retangular verde-esmeralda decorado.'
+      en: 'Camellia with a short trunk and a broad, layered crown, not in flower, in a decorated emerald green rectangular pot.'
+      es: 'Camelia de tronco corto y copa ancha en capas, sin flores, en maceta rectangular verde esmeralda decorada.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Camellia_bonsai_55,_October_10,_2008.jpg'
@@ -342,6 +528,10 @@ camellia:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2008
   - id: camellia-4
+    alt:
+      pt: 'Flores dobradas de camélia rosa-claro e um botão branco num arbusto de folhas brilhantes.'
+      en: 'Pale pink double camellia flowers and a white bud on a shrub with glossy leaves.'
+      es: 'Flores dobles de camelia rosa claro y un capullo blanco en un arbusto de hojas brillantes.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/46744443994/'
@@ -349,6 +539,10 @@ camellia:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: camellia-5
+    alt:
+      pt: 'Close de uma flor dobrada de camélia pink, de pétalas em camadas.'
+      en: 'Close-up of a hot pink double camellia flower with layered petals.'
+      es: 'Primer plano de una flor doble de camelia fucsia, de pétalos en capas.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/45969850044/'
@@ -356,6 +550,10 @@ camellia:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: camellia-6
+    alt:
+      pt: 'Flor simples de camélia branca com bordas rosa e um tufo de estames amarelos.'
+      en: 'Single white camellia flower with pink edges and a cluster of yellow stamens.'
+      es: 'Flor simple de camelia blanca con bordes rosados y un ramillete de estambres amarillos.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/45048183235/'
@@ -363,6 +561,10 @@ camellia:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: camellia-7
+    alt:
+      pt: 'Raminho com uma flor vermelha simples de camélia e três folhas, preso à lapela de uma jaqueta.'
+      en: 'Small sprig with a single red camellia flower and three leaves, pinned to a jacket lapel.'
+      es: 'Ramita con una flor roja simple de camelia y tres hojas, prendida en la solapa de una chaqueta.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/32328497907/'
@@ -370,6 +572,10 @@ camellia:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: camellia-8
+    alt:
+      pt: 'Flor dobrada de camélia rosa com gotas de chuva, entre folhas serrilhadas e brilhantes.'
+      en: 'Pink double camellia flower with raindrops, among glossy serrated leaves.'
+      es: 'Flor doble de camelia rosada con gotas de lluvia, entre hojas aserradas y brillantes.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/38633108082/'
@@ -378,6 +584,10 @@ camellia:
     kind: detail
 carmona:
   - id: carmona-1
+    alt:
+      pt: 'Carmona de tronco inclinado e copa em almofadas de folhas miúdas, em vaso oval azul-cobalto.'
+      en: 'Fukien tea with a leaning trunk and pads of tiny leaves, in a cobalt blue oval pot.'
+      es: 'Carmona de tronco inclinado y copa en almohadillas de hojas menudas, en maceta oval azul cobalto.'
     author: 'Daderot'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Ehretia_microphylla_-_Marie_Selby_Botanical_Gardens_-_Sarasota,_Florida_-_DSC01071.jpg'
@@ -386,6 +596,10 @@ carmona:
     style: moyogi
     collection: 'Marie Selby Botanical Gardens'
   - id: carmona-2
+    alt:
+      pt: 'Carmona de tronco claro e sinuoso com copa assimétrica e um galho longo à direita, em vaso oval verde-azulado.'
+      en: 'Fukien tea with a pale, sinuous trunk and an asymmetric crown with a long branch to the right, in a teal oval pot.'
+      es: 'Carmona de tronco claro y sinuoso con copa asimétrica y una rama larga a la derecha, en maceta oval verde azulada.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Fukien_Tea_(Carmona_retusa)_(3509560490).jpg'
@@ -393,6 +607,10 @@ carmona:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
     style: moyogi
   - id: carmona-3
+    alt:
+      pt: 'Carmona de tronco muito retorcido e nodoso, com copa em camadas densas, em vaso retangular verde-água sobre mesa baixa.'
+      en: 'Fukien tea with a strongly twisted, knotty trunk and dense layered foliage, in a pale green rectangular pot on a low stand.'
+      es: 'Carmona de tronco muy retorcido y nudoso, con copa en capas densas, en maceta rectangular verde agua sobre mesa baja.'
     author: 'Jennifer'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Fukien_Tea.jpg'
@@ -401,6 +619,10 @@ carmona:
     style: moyogi
 cedar:
   - id: cedar-1
+    alt:
+      pt: 'Cedro de agulhas azul-acinzentadas em cascata, com o galho principal descendo abaixo do vaso alto marrom, sobre um banco de madeira.'
+      en: 'Cedar with blue-grey needles in cascade style, the main branch falling below a tall brown pot, on a wooden stand.'
+      es: 'Cedro de acículas azul grisáceo en cascada, con la rama principal cayendo por debajo de la maceta alta marrón, sobre un taburete de madera.'
     author: 'Drew Avery'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Blue_Atlas_Cedar_(Cedrus_atlantica)_TD1960_(5644390273).jpg'
@@ -408,6 +630,10 @@ cedar:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     collection: 'National Bonsai & Penjing Museum'
   - id: cedar-2
+    alt:
+      pt: 'Cedro de vários troncos retos e claros, com folhagem verde-clara em almofadas, em vaso oval raso.'
+      en: 'Multi-trunk cedar with straight, pale trunks and light green foliage in pads, in a shallow oval pot.'
+      es: 'Cedro de varios troncos rectos y claros, con follaje verde claro en almohadillas, en maceta oval baja.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Atlas_Cedar,_GSBF-CN_120,_September_12,_2008.jpg'
@@ -415,6 +641,10 @@ cedar:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
 chinese-elm:
   - id: chinese-elm-1
+    alt:
+      pt: 'Olmo-chinês de tronco grosso e base larga com raízes expostas, copa em camadas densas, em vaso retangular marrom.'
+      en: 'Chinese elm with a thick trunk, a wide base with exposed roots and dense layered foliage, in a brown rectangular pot.'
+      es: 'Olmo chino de tronco grueso y base ancha con raíces expuestas, copa en capas densas, en maceta rectangular marrón.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_ulmus_parvifolia,_stile_moyogi_(eretto_informale),_dalla_cina,_circa_80_anni.jpg'
@@ -423,6 +653,10 @@ chinese-elm:
     style: moyogi
     collection: 'Museo del Bonsai de Pescia'
   - id: chinese-elm-2
+    alt:
+      pt: 'Olmo-chinês de tronco inclinado, com casca rugosa e raízes à mostra, copa voltada para a esquerda, em vaso retangular marrom.'
+      en: 'Chinese elm with a slanting trunk, rough bark and visible roots, the crown leaning left, in a brown rectangular pot.'
+      es: 'Olmo chino de tronco inclinado, con corteza rugosa y raíces a la vista, copa hacia la izquierda, en maceta rectangular marrón.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Elm_(Ulmus_parvifolia)_(3563766578).jpg'
@@ -430,6 +664,10 @@ chinese-elm:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
     style: shakan
   - id: chinese-elm-3
+    alt:
+      pt: 'Olmo-chinês de tronco curto e muito grosso, com copa larga em guarda-chuva, em vaso oval raso.'
+      en: 'Chinese elm with a short, very thick trunk and a broad umbrella crown, in a shallow oval pot.'
+      es: 'Olmo chino de tronco corto y muy grueso, con copa ancha en paraguas, en maceta oval baja.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Ulmus_parvifolia_bonsai_at_the_BBG,_August_2,_2008.jpg'
@@ -438,6 +676,10 @@ chinese-elm:
     collection: 'Brooklyn Botanic Garden'
     year: 2008
   - id: chinese-elm-4
+    alt:
+      pt: 'Olmo-chinês sem folhas, de tronco inclinado e ramificação fina em almofadas, em vaso oval creme.'
+      en: 'Leafless Chinese elm with a slanting trunk and fine ramification in pads, in a cream oval pot.'
+      es: 'Olmo chino sin hojas, de tronco inclinado y ramificación fina en almohadillas, en maceta oval crema.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Elm_bonsai_110,_December_24,_2008.jpg'
@@ -445,6 +687,10 @@ chinese-elm:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2008
   - id: chinese-elm-5
+    alt:
+      pt: 'Olmo-chinês plantado junto a uma pedra alta e pontuda, com as raízes descendo pela pedra, em vaso retangular verde-claro.'
+      en: 'Chinese elm planted against a tall, pointed rock, its roots running down the stone, in a pale green rectangular pot.'
+      es: 'Olmo chino plantado junto a una piedra alta y puntiaguda, con las raíces bajando por la piedra, en maceta rectangular verde claro.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Elm_clinging_to_Ying_Tak_Stone,_1961-2007.jpg'
@@ -455,6 +701,10 @@ chinese-elm:
     year: 2007
 citrus:
   - id: citrus-1
+    alt:
+      pt: 'Cítrico de tronco baixo e quase horizontal, com copa densa e frutos alaranjados, em vaso retangular marrom numa estufa.'
+      en: 'Citrus with a low, almost horizontal trunk, a dense crown and orange fruit, in a brown rectangular pot in a greenhouse.'
+      es: 'Cítrico de tronco bajo y casi horizontal, con copa densa y frutos anaranjados, en maceta rectangular marrón en un invernadero.'
     author: 'smallcurio'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/107480180@N03/53575167175'
@@ -463,6 +713,10 @@ citrus:
     year: 2024
 common-myrtle:
   - id: common-myrtle-1
+    alt:
+      pt: 'Murta jovem de tronco fino com duas almofadas de folhagem miúda, em vaso de treino, numa bancada de viveiro.'
+      en: 'Young myrtle with a slender trunk and two pads of fine foliage, in a training pot on a nursery bench.'
+      es: 'Mirto joven de tronco fino con dos almohadillas de follaje menudo, en maceta de entrenamiento, en un banco de vivero.'
     author: 'Tangopaso'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Myrtus_communis_bonsai.jpg'
@@ -471,6 +725,10 @@ common-myrtle:
     year: 2021
 cotoneaster:
   - id: cotoneaster-1
+    alt:
+      pt: 'Cotoneaster em semicascata, com folhagem densa e frutinhos alaranjados caindo pela lateral de um vaso alto azul-claro, sobre mesinha vermelha.'
+      en: 'Cotoneaster in semi-cascade, dense foliage and small orange berries spilling over the side of a tall light blue pot, on a red stand.'
+      es: 'Cotoneaster en semicascada, con follaje denso y frutitos anaranjados cayendo por el lado de una maceta alta azul claro, sobre mesita roja.'
     author: 'Roger Ferrer Ibáñez'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Semi-cascade_cotoneaster_bonsai.jpg'
@@ -479,6 +737,10 @@ cotoneaster:
     style: han-kengai
     year: 2008
   - id: cotoneaster-2
+    alt:
+      pt: 'Cotoneaster de tronco fino e inclinado, com frutinhos vermelhos, plantado sobre uma pedra escura e larga.'
+      en: 'Cotoneaster with a slender, leaning trunk and small red berries, planted on top of a wide dark rock.'
+      es: 'Cotoneaster de tronco fino e inclinado, con frutitos rojos, plantado sobre una piedra oscura y ancha.'
     author: 'phillipbonsai'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Cotoneaster_bonsai_at_Capel_Manor_Autumn_Show_2007.jpg'
@@ -487,6 +749,10 @@ cotoneaster:
     style: ishitsuki
     year: 2007
   - id: cotoneaster-3
+    alt:
+      pt: 'Cotoneaster em cascata, com uma longa queda de folhagem miúda descendo bem abaixo do vaso hexagonal sobre suporte alto.'
+      en: 'Cotoneaster in full cascade, a long fall of fine foliage descending well below a hexagonal pot on a tall stand.'
+      es: 'Cotoneaster en cascada, con una larga caída de follaje menudo que baja muy por debajo de la maceta hexagonal sobre un soporte alto.'
     author: 'judy dean'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Cotoneaster_Cascade_Bonsai.jpg'
@@ -495,6 +761,10 @@ cotoneaster:
     style: kengai
 crape-myrtle:
   - id: crape-myrtle-1
+    alt:
+      pt: 'Resedá florido de rosa-lilás, de tronco retorcido e copa aberta, em vaso retangular decorado.'
+      en: 'Crape myrtle in lilac-pink bloom, with a twisted trunk and an open crown, in a decorated rectangular pot.'
+      es: 'Árbol de Júpiter florecido de rosa lila, de tronco retorcido y copa abierta, en maceta rectangular decorada.'
     author: 'Sandstein'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Lagerstroemia_indica_bonsai,_JBM.jpg'
@@ -502,12 +772,20 @@ crape-myrtle:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
     style: moyogi
   - id: crape-myrtle-2
+    alt:
+      pt: 'Resedá de tronco liso e fino, com copa aberta e irregular sem flores, em vaso retangular raso.'
+      en: 'Crape myrtle with a smooth, slender trunk and an open, irregular crown not in flower, in a shallow rectangular pot.'
+      es: 'Árbol de Júpiter de tronco liso y fino, con copa abierta e irregular sin flores, en maceta rectangular baja.'
     author: 'Mark Pellegrini'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Lagerstroemia_indica_bonsai.jpg'
     license: 'CC BY-SA 2.5'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5'
   - id: crape-myrtle-3
+    alt:
+      pt: 'Resedá de vários troncos claros e copa larga e solta de folhas pequenas, em vaso retangular raso.'
+      en: 'Multi-trunk crape myrtle with pale stems and a wide, loose crown of small leaves, in a shallow rectangular pot.'
+      es: 'Árbol de Júpiter de varios troncos claros y copa ancha y suelta de hojas pequeñas, en maceta rectangular baja.'
     author: 'David J. Stang'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Lagerstroemia_indica_16zz.jpg'
@@ -515,6 +793,10 @@ crape-myrtle:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
 cryptomeria:
   - id: cryptomeria-1
+    alt:
+      pt: 'Floresta de criptoméria com troncos retos de alturas diferentes e copas em camadas, em vaso oval raso.'
+      en: 'Cryptomeria forest of straight trunks of different heights with layered crowns, in a shallow oval pot.'
+      es: 'Bosque de criptomeria con troncos rectos de alturas distintas y copas en capas, en maceta oval baja.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Cedar_(Cryptomeria_japonica)_(3505588924).jpg'
@@ -522,6 +804,10 @@ cryptomeria:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     year: 2009
   - id: cryptomeria-2
+    alt:
+      pt: 'Criptoméria de dois troncos com folhagem plumosa e pendente, em vaso oval raso.'
+      en: 'Twin-trunk cryptomeria with feathery, drooping foliage, in a shallow oval pot.'
+      es: 'Criptomeria de dos troncos con follaje plumoso y colgante, en maceta oval baja.'
     author: 'Montrealais'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Cryptomeria_japonica_-_JBM.jpg'
@@ -529,6 +815,10 @@ cryptomeria:
     licenseUrl: 'https://creativecommons.org/licenses/by/3.0/'
     year: 2008
   - id: cryptomeria-3
+    alt:
+      pt: 'Criptoméria pequena de tronco curto e copa cônica densa, em vaso retangular marrom sobre mesa de exposição.'
+      en: 'Small cryptomeria with a short trunk and a dense conical crown, in a brown rectangular pot on a display table.'
+      es: 'Criptomeria pequeña de tronco corto y copa cónica densa, en maceta rectangular marrón sobre mesa de exposición.'
     author: 'Derzsi Elekes Andor'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:8._Japán_ciprus_-_bonsai,_Bartusek_László.JPG'
@@ -536,6 +826,10 @@ cryptomeria:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
     year: 2015
   - id: cryptomeria-4
+    alt:
+      pt: 'Criptoméria alta de tronco reto, com a copa em andares de almofadas verdes bem separados, em vaso retangular marrom ao ar livre.'
+      en: 'Tall cryptomeria with a straight trunk and its crown in well-spaced tiers of green pads, in a brown rectangular pot outdoors.'
+      es: 'Criptomeria alta de tronco recto, con la copa en pisos de almohadillas verdes bien separados, en maceta rectangular marrón al aire libre.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/48366998196/'
@@ -544,6 +838,10 @@ cryptomeria:
     kind: detail
 cypress:
   - id: cypress-1
+    alt:
+      pt: 'Cipreste de tronco grosso e copa cônica densa de folhagem escamosa, em vaso oval raso, num jardim.'
+      en: 'Cypress with a thick trunk and a dense conical crown of scale-like foliage, in a shallow oval pot, in a garden.'
+      es: 'Ciprés de tronco grueso y copa cónica densa de follaje escamoso, en maceta oval baja, en un jardín.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Monterey_Cypress,_GSBF-CN_140,_September_12,_2008.jpg'
@@ -551,6 +849,10 @@ cypress:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     style: moyogi
   - id: cypress-2
+    alt:
+      pt: 'Cipreste de tronco retorcido com faixas de madeira morta e folhagem solta, em vaso oval de terracota, numa bancada externa.'
+      en: 'Cypress with a twisted trunk bearing strips of deadwood and loose foliage, in a terracotta oval pot on an outdoor bench.'
+      es: 'Ciprés de tronco retorcido con franjas de madera muerta y follaje suelto, en maceta oval de terracota, en un banco exterior.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Livorno,_museo_di_storia_naturale_del_mediterraneo,_bonsai,_cipresso.jpg'
@@ -558,6 +860,10 @@ cypress:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
     year: 2024
   - id: cypress-3
+    alt:
+      pt: 'Cipreste alto de folhagem fina e pendente, em vaso oval escuro sobre um caixote de madeira, ao ar livre.'
+      en: 'Tall cypress with fine, drooping foliage, in a dark oval pot on a wooden crate, outdoors.'
+      es: 'Ciprés alto de follaje fino y colgante, en maceta oval oscura sobre un cajón de madera, al aire libre.'
     author: 'Daniel Di Palma'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Morikami_Museum_and_Gardens_-_Bonsai_01.jpg'
@@ -566,6 +872,10 @@ cypress:
     year: 2017
 dawn-redwood:
   - id: dawn-redwood-1
+    alt:
+      pt: 'Metassequoia jovem plantada no jardim, com folhagem plumosa verde-clara em galhos pendentes.'
+      en: 'Young dawn redwood planted in a garden, with feathery light green foliage on drooping branches.'
+      es: 'Metasecuoya joven plantada en el jardín, con follaje plumoso verde claro en ramas colgantes.'
     author: 'Katherine Wagner-Reiss'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_%27Bonsai%27.jpg'
@@ -573,6 +883,10 @@ dawn-redwood:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
     year: 2020
   - id: dawn-redwood-2
+    alt:
+      pt: 'Metassequoia de tronco reto, base alargada e copa cônica estreita, em vaso oval raso sobre mesa baixa.'
+      en: 'Dawn redwood with a straight trunk, a flared base and a narrow conical crown, in a shallow oval pot on a low stand.'
+      es: 'Metasecuoya de tronco recto, base ensanchada y copa cónica estrecha, en maceta oval baja sobre mesa baja.'
     author: 'Charlesdrakew'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Metasequoia_bonsai.JPG'
@@ -582,6 +896,10 @@ dawn-redwood:
     year: 2008
 desert-rose:
   - id: desert-rose-1
+    alt:
+      pt: 'Rosa-do-deserto de base inchada e galhos curtos cobertos de flores pink, em vaso redondo de cimento.'
+      en: 'Desert rose with a swollen base and short branches covered in pink flowers, in a round concrete pot.'
+      es: 'Rosa del desierto de base engrosada y ramas cortas cubiertas de flores rosadas, en maceta redonda de cemento.'
     author: 'Fernanda Giroldo'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Rosa_do_deserto.jpg'
@@ -591,6 +909,10 @@ desert-rose:
     year: 2016
 ficus-microcarpa:
   - id: ficus-microcarpa-1
+    alt:
+      pt: 'Ficus de tronco formado por muitas raízes aéreas entrelaçadas, com copa larga e arredondada, em vaso redondo marrom.'
+      en: 'Ficus with a trunk made of many intertwined aerial roots and a wide, rounded crown, in a round brown pot.'
+      es: 'Ficus de tronco formado por muchas raíces aéreas entrelazadas, con copa ancha y redondeada, en maceta redonda marrón.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Banyan,_1906-2007.jpg'
@@ -598,6 +920,10 @@ ficus-microcarpa:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
     year: 2007
   - id: ficus-microcarpa-2
+    alt:
+      pt: 'Ficus em forma de figueira-de-bengala, com várias raízes aéreas sustentando uma copa achatada e larga, em vaso oval raso coberto de musgo.'
+      en: 'Ficus in banyan style, several aerial roots supporting a wide, flat canopy, in a shallow moss-covered oval pot.'
+      es: 'Ficus en estilo banyan, con varias raíces aéreas que sostienen una copa ancha y aplanada, en maceta oval baja cubierta de musgo.'
     author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Banyan_-_National_Bonsai_%26_Penjing_Museum_-_Washington,_D.C._-_Sarah_Stierch.jpg'
@@ -605,12 +931,20 @@ ficus-microcarpa:
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
     collection: 'National Bonsai & Penjing Museum'
   - id: ficus-microcarpa-3
+    alt:
+      pt: 'Ficus de tronco grosso e nodoso, com copa em camadas e um galho longo à direita, em vaso redondo azul.'
+      en: 'Ficus with a thick, knobbly trunk, layered foliage and a long branch to the right, in a round blue pot.'
+      es: 'Ficus de tronco grueso y nudoso, con copa en capas y una rama larga a la derecha, en maceta redonda azul.'
     author: 'Krzysztof Ziarnek, Kenraiz'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Ficus_microcarpa_kz1.jpg'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
   - id: ficus-microcarpa-4
+    alt:
+      pt: 'Ficus de tronco baixo e muito largo, com copa achatada em guarda-chuva, em vaso oval raso grande com capim na base.'
+      en: 'Ficus with a low, very wide trunk and a flat umbrella crown, in a large shallow oval pot with grass at the base.'
+      es: 'Ficus de tronco bajo y muy ancho, con copa aplanada en paraguas, en maceta oval baja grande con hierba en la base.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Banyan,_1971-2007.jpg'
@@ -619,6 +953,10 @@ ficus-microcarpa:
     year: 2007
     progression: ficus-uyeno-1971
   - id: ficus-microcarpa-5
+    alt:
+      pt: 'Ficus com uma cortina de raízes aéreas sob a copa achatada, em vaso oval raso coberto de musgo, visto de outro ângulo.'
+      en: 'Ficus with a curtain of aerial roots beneath its flat canopy, in a shallow moss-covered oval pot, seen from another angle.'
+      es: 'Ficus con una cortina de raíces aéreas bajo la copa aplanada, en maceta oval baja cubierta de musgo, vista desde otro ángulo.'
     author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Banyan_-_National_Bonsai_&_Penjing_Museum_-_Washington,_D.C._-_Sarah_Stierch.jpg'
@@ -629,6 +967,10 @@ ficus-microcarpa:
     progression: ficus-uyeno-1971
 flowering-cherry:
   - id: flowering-cherry-1
+    alt:
+      pt: 'Cerejeira pequena de tronco curto e nodoso, com galhos carregados de flores rosa-claro, em vaso redondo azul.'
+      en: 'Small flowering cherry with a short, gnarled trunk and branches laden with pale pink blossoms, in a round blue pot.'
+      es: 'Cerezo pequeño de tronco corto y nudoso, con ramas cargadas de flores rosa claro, en maceta redonda azul.'
     author: 'rumpleteaser'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Sakura_Bonsai_(4467001238).jpg'
@@ -636,6 +978,10 @@ flowering-cherry:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     year: 2010
   - id: flowering-cherry-2
+    alt:
+      pt: 'Cerejeira florida de branco no meio de um bosque de troncos escuros, com musgo iluminado pelo sol no chão.'
+      en: 'White-flowering cherry among dark forest trunks, with sunlit moss on the ground.'
+      es: 'Cerezo florecido de blanco en medio de un bosque de troncos oscuros, con musgo iluminado por el sol en el suelo.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/32632885137/'
@@ -643,6 +989,10 @@ flowering-cherry:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: flowering-cherry-3
+    alt:
+      pt: 'Cerejeira-chorona de galhos pendentes cobertos de flores rosa sobre um jardim de cascalho.'
+      en: 'Weeping cherry with hanging branches covered in pink blossoms over a gravel garden.'
+      es: 'Cerezo llorón de ramas colgantes cubiertas de flores rosadas sobre un jardín de grava.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/32631322607/'
@@ -650,6 +1000,10 @@ flowering-cherry:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: flowering-cherry-4
+    alt:
+      pt: 'Cerejeira-chorona em flor num jardim japonês, vista de uma varanda de madeira, com cascalho rastelado.'
+      en: 'Weeping cherry in bloom in a Japanese garden, seen from a wooden veranda, with raked gravel.'
+      es: 'Cerezo llorón en flor en un jardín japonés, visto desde una galería de madera, con grava rastrillada.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/49670832318/'
@@ -657,6 +1011,10 @@ flowering-cherry:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: flowering-cherry-5
+    alt:
+      pt: 'Close de flores e botões de cerejeira rosa-claro contra o céu azul.'
+      en: 'Close-up of pale pink cherry blossoms and buds against a blue sky.'
+      es: 'Primer plano de flores y capullos de cerezo rosa claro contra el cielo azul.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/46784361984/'
@@ -664,6 +1022,10 @@ flowering-cherry:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     kind: detail
   - id: flowering-cherry-6
+    alt:
+      pt: 'Copa de cerejeira adulta coberta de flores brancas e rosadas contra o céu azul.'
+      en: 'Crown of a mature cherry tree covered in white and pale pink blossoms against a blue sky.'
+      es: 'Copa de cerezo adulto cubierta de flores blancas y rosadas contra el cielo azul.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/32561934457/'
@@ -672,6 +1034,10 @@ flowering-cherry:
     kind: detail
 flowering-quince:
   - id: flowering-quince-1
+    alt:
+      pt: 'Marmeleiro-do-japão baixo, de copa em moita verde, plantado sobre um monte de musgo e capim num vaso redondo branco.'
+      en: 'Low flowering quince with a bushy green crown, planted on a mound of moss and grass in a round white pot.'
+      es: 'Membrillero japonés bajo, de copa en mata verde, plantado sobre un montículo de musgo y hierba en una maceta redonda blanca.'
     author: 'IvanA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Айва_японская_бонсай_в_Ельцин-центре_2019_год.jpg'
@@ -680,6 +1046,10 @@ flowering-quince:
     collection: 'Ieltsin Center'
     year: 2019
   - id: flowering-quince-2
+    alt:
+      pt: 'Galho retorcido de marmeleiro-do-japão com flores vermelhas abertas e botões, antes das folhas.'
+      en: 'Twisted flowering quince branch with open red flowers and buds, before the leaves.'
+      es: 'Rama retorcida de membrillero japonés con flores rojas abiertas y capullos, antes de las hojas.'
     author: 'Allison Meier'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/astrozombie/33516473695'
@@ -689,6 +1059,10 @@ flowering-quince:
     year: 2017
 ginkgo:
   - id: ginkgo-1
+    alt:
+      pt: 'Ginkgo de tronco grosso e curto com copa alta e estreita de folhas em leque verdes, em vaso oval marrom.'
+      en: 'Ginkgo with a short, thick trunk and a tall, narrow crown of green fan-shaped leaves, in a brown oval pot.'
+      es: 'Ginkgo de tronco corto y grueso con copa alta y estrecha de hojas verdes en abanico, en maceta oval marrón.'
     author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Ginkgo_bonsai_-_National_Bonsai_%26_Penjing_Museum_-_Washington,_D.C._-_Stierch.jpg'
@@ -697,6 +1071,10 @@ ginkgo:
     collection: 'National Bonsai & Penjing Museum'
     year: 2011
   - id: ginkgo-2
+    alt:
+      pt: 'Ginkgo de base nodosa e vários troncos subindo juntos, com copa colunar de folhas em leque, em vaso redondo marrom.'
+      en: 'Ginkgo with a knobbly base and several trunks rising together into a columnar crown of fan-shaped leaves, in a round brown pot.'
+      es: 'Ginkgo de base nudosa y varios troncos que suben juntos, con copa columnar de hojas en abanico, en maceta redonda marrón.'
     author: 'Daderot'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Ginkgo_biloba_bonsai_-_Longwood_Gardens_-_DSC01260.JPG'
@@ -705,6 +1083,10 @@ ginkgo:
     collection: 'Longwood Gardens'
     year: 2013
   - id: ginkgo-3
+    alt:
+      pt: 'Ginkgo de tronco reto e claro, com folhas em leque começando a amarelar no outono, em vaso oval creme.'
+      en: 'Ginkgo with a straight, pale trunk and fan-shaped leaves starting to turn yellow in autumn, in a cream oval pot.'
+      es: 'Ginkgo de tronco recto y claro, con hojas en abanico que empiezan a amarillear en otoño, en maceta oval crema.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_gingko_biloba,_stile_chokkan_(eretto_formale),_dal_giappone,_circa_50_anni.jpg'
@@ -715,6 +1097,10 @@ ginkgo:
     year: 2018
 guava:
   - id: guava-1
+    alt:
+      pt: 'Goiabeira de troncos lisos e alaranjados, com galhos abertos e folhas ovais claras, em vaso oval amarelo.'
+      en: 'Guava with smooth orange-tan trunks, open branches and pale oval leaves, in a yellow oval pot.'
+      es: 'Guayabo de troncos lisos y anaranjados, con ramas abiertas y hojas ovales claras, en maceta oval amarilla.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_psidium_guajava,_stile_moyogi_(eretto_informale),_dalla_cina,_circa_80_anni.jpg'
@@ -724,6 +1110,10 @@ guava:
     collection: 'Museo del Bonsai de Pescia'
     year: 2018
   - id: guava-2
+    alt:
+      pt: 'Fruto vermelho e redondo num ramo de goiabeira em vaso, entre folhas ovais brilhantes, com musgo na base.'
+      en: 'Round red fruit on a potted guava branch, among glossy oval leaves, with moss at the base.'
+      es: 'Fruto rojo y redondo en una rama de guayabo en maceta, entre hojas ovales brillantes, con musgo en la base.'
     author: 'Allison Meier'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/7527891@N04/37381409962'
@@ -733,6 +1123,10 @@ guava:
     year: 2017
 hackberry:
   - id: hackberry-1
+    alt:
+      pt: 'Lódão de tronco alto com raízes expostas sobre o substrato e copa aberta, em vaso retangular, num pavilhão de exposição.'
+      en: 'Hackberry with a tall trunk, exposed surface roots and an open crown, in a rectangular pot inside a display pavilion.'
+      es: 'Almez de tronco alto con raíces expuestas sobre el sustrato y copa abierta, en maceta rectangular, en un pabellón de exposición.'
     author: 'Liné1'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Celtis_sinensis_01_by_Line1.jpg'
@@ -740,6 +1134,10 @@ hackberry:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2012
   - id: hackberry-2
+    alt:
+      pt: 'Lódão de tronco grosso e curvo com copa densa e arredondada, em vaso retangular escuro.'
+      en: 'Hackberry with a thick, curving trunk and a dense, rounded crown, in a dark rectangular pot.'
+      es: 'Almez de tronco grueso y curvo con copa densa y redondeada, en maceta rectangular oscura.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chinese_Hackenberry_(Celtis_sinensis)_(3506628762).jpg'
@@ -748,6 +1146,10 @@ hackberry:
     collection: 'National Bonsai & Penjing Museum'
 hemlock:
   - id: hemlock-1
+    alt:
+      pt: 'Tsuga de tronco baixo e copa densa e arredondada de agulhas curtas, em vaso retangular marrom sobre um pedestal no jardim.'
+      en: 'Hemlock with a low trunk and a dense, rounded crown of short needles, in a brown rectangular pot on a garden pedestal.'
+      es: 'Tsuga de tronco bajo y copa densa y redondeada de acículas cortas, en maceta rectangular marrón sobre un pedestal en el jardín.'
     author: 'Z3lvs'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Hemlock_bonsai_on_a_display_stand_before_a_stone_wall,_Bonsai_Terrace,_Portland_Japanese_Garden.jpg'
@@ -755,6 +1157,10 @@ hemlock:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
     year: 2022
   - id: hemlock-2
+    alt:
+      pt: 'Tsuga de tronco reto e copa cônica em andares de galhos horizontais, em vaso retangular marrom.'
+      en: 'Hemlock with a straight trunk and a conical crown in tiers of horizontal branches, in a brown rectangular pot.'
+      es: 'Tsuga de tronco recto y copa cónica en pisos de ramas horizontales, en maceta rectangular marrón.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Hemlock_(Tsuga_diyersfolia)_(3504779591).jpg'
@@ -763,6 +1169,10 @@ hemlock:
     collection: 'National Bonsai & Penjing Museum'
 hinoki:
   - id: hinoki-1
+    alt:
+      pt: 'Hinoki bunjin de tronco fino, longo e retorcido, quase todo de madeira morta branca, com uma pequena copa no alto, em vaso redondo.'
+      en: 'Literati hinoki cypress with a long, thin, twisting trunk, mostly white deadwood, and a small crown at the top, in a round pot.'
+      es: 'Hinoki bunjin de tronco fino, largo y retorcido, casi todo de madera muerta blanca, con una copa pequeña arriba, en maceta redonda.'
     author: 'Shuvaev'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Chamaecyparis_obtusa_bonsai,_Longwood_Gardens_2023.jpg'
@@ -771,6 +1181,10 @@ hinoki:
     collection: 'Longwood Gardens'
     year: 2023
   - id: hinoki-2
+    alt:
+      pt: 'Hinoki de folhagem verde-clara em camadas soltas, em vaso retangular escuro sobre um pedestal ao ar livre.'
+      en: 'Hinoki cypress with light green foliage in loose layers, in a dark rectangular pot on an outdoor pedestal.'
+      es: 'Hinoki de follaje verde claro en capas sueltas, en maceta rectangular oscura sobre un pedestal al aire libre.'
     author: 'Daderot'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Hinoki_bonsai_-_Dawes_Arboretum_-_DSC02976.JPG'
@@ -778,6 +1192,10 @@ hinoki:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
     year: 2013
   - id: hinoki-3
+    alt:
+      pt: 'Hinoki de tronco curto e curvo sob uma copa larga e densa em almofadas, em vaso hexagonal verde-acinzentado.'
+      en: 'Hinoki cypress with a short, curving trunk under a broad, dense crown of pads, in a grey-green hexagonal pot.'
+      es: 'Hinoki de tronco corto y curvo bajo una copa ancha y densa en almohadillas, en maceta hexagonal verde grisácea.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Cypress_(Chamaecyparis_obtusa)_(3505589392).jpg'
@@ -787,12 +1205,20 @@ hinoki:
     year: 2009
 holly:
   - id: holly-1
+    alt:
+      pt: 'Azevinho de tronco retorcido com madeira morta exposta e copa densa de folhas escuras, em vaso retangular vermelho-tijolo.'
+      en: 'Holly with a twisted trunk showing exposed deadwood and a dense crown of dark leaves, in a brick-red rectangular pot.'
+      es: 'Acebo de tronco retorcido con madera muerta expuesta y copa densa de hojas oscuras, en maceta rectangular rojo ladrillo.'
     author: 'Ryan Somma'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bonzai_Japanese_Holly_(3889943278).jpg'
     license: 'CC BY-SA 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/'
   - id: holly-2
+    alt:
+      pt: 'Azevinho de tronco grosso e sinuoso com copa em andares de folhagem escura, em vaso retangular marrom.'
+      en: 'Holly with a thick, sinuous trunk and tiers of dark foliage, in a brown rectangular pot.'
+      es: 'Acebo de tronco grueso y sinuoso con copa en pisos de follaje oscuro, en maceta rectangular marrón.'
     author: 'Ebyabe'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Sarasota_FL_Selby_Gardens_bonsai_ilex_v01.jpg'
@@ -801,6 +1227,10 @@ holly:
     year: 2011
 hornbeam:
   - id: hornbeam-1
+    alt:
+      pt: 'Floresta de carpinos com troncos claros e retos e folhagem verde densa, sobre uma laje rasa.'
+      en: 'Hornbeam forest of straight, pale trunks with dense green foliage, on a shallow slab.'
+      es: 'Bosque de carpes con troncos claros y rectos y follaje verde denso, sobre una losa baja.'
     author: 'Daderot'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Carpinus_laxiflora_bonsai_-_Longwood_Gardens_-_DSC01262.JPG'
@@ -809,6 +1239,10 @@ hornbeam:
     collection: 'Longwood Gardens'
     year: 2013
   - id: hornbeam-2
+    alt:
+      pt: 'Carpino de tronco grosso e sinuoso, com raízes largas na base e copa em camadas de folhas verde-claras, em vaso oval creme.'
+      en: 'Hornbeam with a thick, sinuous trunk, broad surface roots and layered light green foliage, in a cream oval pot.'
+      es: 'Carpe de tronco grueso y sinuoso, con raíces anchas en la base y copa en capas de hojas verde claro, en maceta oval crema.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_carpinus_laxiflora,_stile_moyogi_(eretto_informale),_dal_giappone,_circa_60_anni.jpg'
@@ -818,6 +1252,10 @@ hornbeam:
     collection: 'Museo del Bonsai de Pescia'
     year: 2018
   - id: hornbeam-3
+    alt:
+      pt: 'Carpino de tronco claro e muito sinuoso, com copa em camadas de folhas verde-escuras, em vaso oval marrom.'
+      en: 'Hornbeam with a pale, strongly sinuous trunk and layered dark green foliage, in a brown oval pot.'
+      es: 'Carpe de tronco claro y muy sinuoso, con copa en capas de hojas verde oscuro, en maceta oval marrón.'
     author: 'j. lindsay'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Korean_Beech_Bonsai_Tree.jpg'
@@ -825,6 +1263,10 @@ hornbeam:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     year: 2007
   - id: hornbeam-4
+    alt:
+      pt: 'Grupo baixo de carpinos com troncos finos e copa larga e solta, em vaso oval raso.'
+      en: 'Low group of hornbeams with slender trunks and a wide, loose canopy, in a shallow oval pot.'
+      es: 'Grupo bajo de carpes con troncos finos y copa ancha y suelta, en maceta oval baja.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Carpinus_japonica_bonsai_at_the_BBG,_August_2,_2008.jpg'
@@ -834,6 +1276,10 @@ hornbeam:
     collection: 'Brooklyn Botanic Garden'
 jaboticaba:
   - id: jaboticaba-1
+    alt:
+      pt: 'Jabuticabeira de copa grande, densa e arredondada de folhas miúdas escuras, em vaso oval raso sobre mesa de ripas.'
+      en: 'Jaboticaba with a large, dense, rounded crown of small dark leaves, in a shallow oval pot on a slatted bench.'
+      es: 'Jabuticaba de copa grande, densa y redondeada de hojas menudas oscuras, en maceta oval baja sobre mesa de listones.'
     author: 'APK'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Jaboticaba,_United_States_National_Bonsai_%26_Penjing_Museum.jpg'
@@ -841,12 +1287,20 @@ jaboticaba:
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
     collection: 'National Bonsai & Penjing Museum'
   - id: jaboticaba-2
+    alt:
+      pt: 'Jabuticabeira de tronco liso e curto que se abre em vários galhos, com copa larga em cúpula, em vaso redondo marrom.'
+      en: 'Jaboticaba with a short, smooth trunk dividing into several branches under a wide domed crown, in a round brown pot.'
+      es: 'Jabuticaba de tronco liso y corto que se abre en varias ramas, con copa ancha en cúpula, en maceta redonda marrón.'
     author: 'Bonsai Empire'
     source: 'Bonsai Empire'
     url: 'https://www.bonsaiempire.com.br/especies/jabuticabeira-bonsai'
     permission: granted
     contact: 'https://www.bonsaiempire.com.br/contato'
   - id: jaboticaba-3
+    alt:
+      pt: 'Jabuticabeira de tronco claro, alto e sinuoso, com galhos esparsos e folhas novas avermelhadas, em vaso oval raso.'
+      en: 'Jaboticaba with a tall, pale, sinuous trunk, sparse branches and reddish new leaves, in a shallow oval pot.'
+      es: 'Jabuticaba de tronco claro, alto y sinuoso, con ramas escasas y hojas nuevas rojizas, en maceta oval baja.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Jaboticaba_bonsai,_June_7,_2008.jpg'
@@ -855,6 +1309,10 @@ jaboticaba:
     year: 2008
 jade-plant:
   - id: jade-plant-1
+    alt:
+      pt: 'Planta-jade de tronco grosso e inclinado com raízes expostas, galhos longos de folhas carnudas, em vaso redondo raso com musgo.'
+      en: 'Jade plant with a thick, leaning trunk and exposed roots, long branches of fleshy leaves, in a shallow round pot with moss.'
+      es: 'Árbol de jade de tronco grueso e inclinado con raíces expuestas, ramas largas de hojas carnosas, en maceta redonda baja con musgo.'
     author: 'Allison Meier'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/7527891@N04/35840483914'
@@ -864,6 +1322,10 @@ jade-plant:
     year: 2017
 japanese-apricot:
   - id: japanese-apricot-1
+    alt:
+      pt: 'Damasqueiro-japonês de tronco tortuoso, em folhagem verde de verão, em vaso redondo marrom ao ar livre.'
+      en: 'Japanese apricot with a gnarled trunk in green summer leaf, in a round brown pot outdoors.'
+      es: 'Albaricoquero japonés de tronco tortuoso, con follaje verde de verano, en maceta redonda marrón al aire libre.'
     author: 'Liné1'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Prunus_mume_01_by_Line1.jpg'
@@ -871,6 +1333,10 @@ japanese-apricot:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2012
   - id: japanese-apricot-2
+    alt:
+      pt: 'Damasqueiro-japonês de tronco quase horizontal, cheio de madeira morta, florido de branco antes das folhas, em vaso hexagonal escuro.'
+      en: 'Japanese apricot with an almost horizontal trunk full of deadwood, in white bloom before the leaves, in a dark hexagonal pot.'
+      es: 'Albaricoquero japonés de tronco casi horizontal, lleno de madera muerta, florecido de blanco antes de las hojas, en maceta hexagonal oscura.'
     author: 'サフィル'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:JapaneseDwarfedPlumTree_UmeBonsai.jpg'
@@ -878,6 +1344,10 @@ japanese-apricot:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
     year: 2018
   - id: japanese-apricot-3
+    alt:
+      pt: 'Flores e botões rosa-claro de damasqueiro-japonês num galho fino, num jardim no fim do inverno.'
+      en: 'Pale pink Japanese apricot flowers and buds on a thin branch in a garden at the end of winter.'
+      es: 'Flores y capullos rosa claro de albaricoquero japonés en una rama fina, en un jardín a finales del invierno.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/40022958433/'
@@ -886,6 +1356,10 @@ japanese-apricot:
     kind: detail
 japanese-white-pine:
   - id: japanese-white-pine-1
+    alt:
+      pt: 'Pinheiro-branco-japonês de tronco grosso e curto sob uma copa larga e baixa em almofadas densas, em vaso retangular cinza.'
+      en: 'Japanese white pine with a short, thick trunk under a broad, low crown of dense pads, in a grey rectangular pot.'
+      es: 'Pino blanco japonés de tronco corto y grueso bajo una copa ancha y baja en almohadillas densas, en maceta rectangular gris.'
     author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_White_Pine_at_National_Bonsai_%26_Penjing_Museum,_May_29_2011_-_Stierch.jpg'
@@ -894,6 +1368,10 @@ japanese-white-pine:
     collection: 'National Bonsai & Penjing Museum'
     year: 2011
   - id: japanese-white-pine-2
+    alt:
+      pt: 'Pinheiro-branco-japonês de tronco fino e sinuoso com copa arredondada de agulhas azuladas, em vaso retangular marrom.'
+      en: 'Japanese white pine with a slender, sinuous trunk and a rounded crown of bluish needles, in a brown rectangular pot.'
+      es: 'Pino blanco japonés de tronco fino y sinuoso con copa redondeada de acículas azuladas, en maceta rectangular marrón.'
     author: 'Tortie tude'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pinus_parviflora_bonsai.jpg'
@@ -901,6 +1379,10 @@ japanese-white-pine:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
     year: 2013
   - id: japanese-white-pine-3
+    alt:
+      pt: 'Pinheiro-branco-japonês de copa larga em andares de agulhas verde-azuladas, em vaso retangular marrom decorado.'
+      en: 'Japanese white pine with a wide crown in tiers of blue-green needles, in a decorated brown rectangular pot.'
+      es: 'Pino blanco japonés de copa ancha en pisos de acículas verde azuladas, en maceta rectangular marrón decorada.'
     author: 'Jean-Pierre Dalbéra'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bonsa%C3%AF_sokan_de_160_ans_dans_l%27Arboretum_de_la_Vall%C3%A9e-aux-Loups_(Chatenay-Malabry)_(44017801604).jpg'
@@ -911,6 +1393,10 @@ japanese-white-pine:
     year: 2018
 jasmine:
   - id: jasmine-1
+    alt:
+      pt: 'Jasmim-de-inverno de tronco curto e retorcido, com galhos finos e flores amarelas caídas ao redor do vaso redondo verde.'
+      en: 'Winter jasmine with a short, twisted trunk and thin branches, yellow flowers fallen around its round green pot.'
+      es: 'Jazmín de invierno de tronco corto y retorcido, con ramas finas y flores amarillas caídas alrededor de la maceta redonda verde.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Jasmine_(Jasminum_odoratissimum)_(3504773944).jpg'
@@ -919,6 +1405,10 @@ jasmine:
     collection: 'National Bonsai & Penjing Museum'
     year: 2009
   - id: jasmine-2
+    alt:
+      pt: 'Ramagem de jasmim com folhas pontudas brilhantes e botões brancos estreitos, à noite.'
+      en: 'Jasmine foliage with glossy pointed leaves and narrow white buds, at night.'
+      es: 'Follaje de jazmín con hojas puntiagudas brillantes y capullos blancos estrechos, de noche.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/47941481778/'
@@ -927,6 +1417,10 @@ jasmine:
     kind: detail
 juniper:
   - id: juniper-1
+    alt:
+      pt: 'Junípero de tronco alto e torcido com veios de madeira viva e morta, copa densa e arredondada, em vaso retangular marrom.'
+      en: 'Juniper with a tall, twisting trunk showing live veins and deadwood, and a dense rounded crown, in a brown rectangular pot.'
+      es: 'Enebro de tronco alto y torcido con vetas de madera viva y muerta, copa densa y redondeada, en maceta rectangular marrón.'
     author: 'Peter coxhead'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Juniperus_chinensis_bonsai.jpg'
@@ -934,6 +1428,10 @@ juniper:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en'
     style: moyogi
   - id: juniper-2
+    alt:
+      pt: 'Junípero de tronco grosso e espiralado com grandes áreas de madeira morta branca e copa em almofadas, em vaso retangular cinza.'
+      en: 'Juniper with a thick, spiralling trunk with large areas of white deadwood and foliage pads, in a grey rectangular pot.'
+      es: 'Enebro de tronco grueso y en espiral con grandes zonas de madera muerta blanca y copa en almohadillas, en maceta rectangular gris.'
     author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Dwarf_Japanese_Juniper_-_National_Bonsai_%26_Penjing_Museum_-_Washington,_D.C._-_Sarah_Stierch.jpg'
@@ -942,12 +1440,20 @@ juniper:
     style: moyogi
     collection: 'National Bonsai & Penjing Museum'
   - id: juniper-3
+    alt:
+      pt: 'Junípero de tronco largo e muito retorcido, quase todo em madeira morta clara, com galhos jin e copa no alto, em vaso retangular cinza.'
+      en: 'Juniper with a broad, heavily twisted trunk, mostly pale deadwood, with jin branches and a crown on top, in a grey rectangular pot.'
+      es: 'Enebro de tronco ancho y muy retorcido, casi todo de madera muerta clara, con ramas jin y copa en lo alto, en maceta rectangular gris.'
     author: 'DC Gardens'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:National_Arboretum_in_April_(23277748340).jpg'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
   - id: juniper-4
+    alt:
+      pt: 'Um senhor idoso de terno sentado ao lado de uma floresta de juníperos de troncos retos com pontas de jin brancas, em bandeja oval rasa.'
+      en: 'An elderly man in a suit seated beside a forest of straight-trunked junipers with white jin tips, in a shallow oval tray.'
+      es: 'Un señor mayor de traje sentado junto a un bosque de enebros de troncos rectos con puntas de jin blancas, en bandeja oval baja.'
     author: 'The National Bonsai Foundation'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Naka-with-goshin.jpg'
@@ -957,6 +1463,10 @@ juniper:
     year: 2004
     progression: juniper-goshin
   - id: juniper-5
+    alt:
+      pt: 'Floresta de juníperos de troncos retos e finos, com pontas de jin brancas acima de copas em almofadas, em bandeja oval rasa.'
+      en: 'Forest of straight, slender junipers, white jin tips rising above pads of foliage, in a shallow oval tray.'
+      es: 'Bosque de enebros de troncos rectos y finos, con puntas de jin blancas sobre copas en almohadillas, en bandeja oval baja.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: "https://commons.wikimedia.org/wiki/File:John_Naka's_Goshin,_October_10,_2008.jpg"
@@ -965,6 +1475,10 @@ juniper:
     year: 2008
     progression: juniper-goshin
   - id: juniper-6
+    alt:
+      pt: 'A mesma floresta de juníperos com os troncos mais grossos e avermelhados e as copas em camadas mais definidas, em bandeja oval rasa.'
+      en: 'The same juniper forest with thicker, reddish trunks and more defined layers of foliage, in a shallow oval tray.'
+      es: 'El mismo bosque de enebros con troncos más gruesos y rojizos y copas en capas más definidas, en bandeja oval baja.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Goshin,_30_April_2012.JPG'
@@ -973,6 +1487,10 @@ juniper:
     year: 2012
     progression: juniper-goshin
   - id: juniper-7
+    alt:
+      pt: 'Floresta de juníperos de folhagem verde-escura e densa, com jins brancos no alto, em bandeja oval rasa sobre um banco de madeira.'
+      en: 'Juniper forest with dense dark green foliage and white jins on top, in a shallow oval tray on a wooden bench.'
+      es: 'Bosque de enebros de follaje verde oscuro y denso, con jins blancos arriba, en bandeja oval baja sobre un banco de madera.'
     author: 'APK'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Goshin.jpg'
@@ -981,6 +1499,10 @@ juniper:
     year: 2026
     progression: juniper-goshin
   - id: juniper-8
+    alt:
+      pt: 'Floresta de juníperos de troncos retos de várias alturas, um deles todo em madeira morta, em bandeja oval rasa.'
+      en: 'Juniper forest of straight trunks of several heights, one of them entirely deadwood, in a shallow oval tray.'
+      es: 'Bosque de enebros de troncos rectos de varias alturas, uno de ellos todo de madera muerta, en bandeja oval baja.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Goshin,_2007.jpg'
@@ -991,12 +1513,20 @@ juniper:
     progression: juniper-goshin
 larch:
   - id: larch-1
+    alt:
+      pt: 'Lariço de tronco fino e torcido com madeira morta e copa estreita de agulhas curtas, em vaso redondo raso com musgo.'
+      en: 'Larch with a thin, twisted trunk with deadwood and a narrow crown of short needles, in a shallow round pot with moss.'
+      es: 'Alerce de tronco fino y torcido con madera muerta y copa estrecha de acículas cortas, en maceta redonda baja con musgo.'
     author: '1000Faces'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Larix_laricina_bonsai_by_Nick_Lenz.jpg'
     license: 'domínio público'
     licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/'
   - id: larch-2
+    alt:
+      pt: 'Lariço de galhos longos e pendentes com tufos de agulhas verdes, em vaso retangular, num jardim de cascalho.'
+      en: 'Larch with long drooping branches and tufts of green needles, in a rectangular pot, in a gravel garden.'
+      es: 'Alerce de ramas largas y colgantes con mechones de acículas verdes, en maceta rectangular, en un jardín de grava.'
     author: 'Liné1'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Larix_decidua_Bonzai_01_by_Line1.jpg'
@@ -1004,6 +1534,10 @@ larch:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2007
   - id: larch-3
+    alt:
+      pt: 'Lariço bunjin de tronco fino e inclinado, com poucas almofadas de agulhas no alto, em vaso redondo sobre mesinha de madeira, com uma planta de acompanhamento.'
+      en: 'Literati larch with a thin, leaning trunk and a few needle pads near the top, in a round pot on a small wooden table, with an accent plant.'
+      es: 'Alerce bunjin de tronco fino e inclinado, con pocas almohadillas de acículas arriba, en maceta redonda sobre una mesita de madera, con una planta de acompañamiento.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:American_Larch_bonsai_with_shitakusa,_12_July_2009.jpg'
@@ -1012,6 +1546,10 @@ larch:
     year: 2009
 maple:
   - id: maple-1
+    alt:
+      pt: 'Ácer de tronco curvo e base larga com copa ampla e arredondada de folhas verde-claras, em vaso oval marrom.'
+      en: 'Maple with a curving trunk, a broad base and a wide, rounded crown of light green leaves, in a brown oval pot.'
+      es: 'Arce de tronco curvo y base ancha con copa amplia y redondeada de hojas verde claro, en maceta oval marrón.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Trident_Maple_bonsai_52,_October_10,_2008.jpg'
@@ -1019,6 +1557,10 @@ maple:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     year: 2008
   - id: maple-2
+    alt:
+      pt: 'Ácer de tronco reto, grosso e cônico, com copa em camadas de folhas verde-amareladas, em vaso retangular de terracota.'
+      en: 'Maple with a straight, thick, tapering trunk and layered yellow-green foliage, in a terracotta rectangular pot.'
+      es: 'Arce de tronco recto, grueso y cónico, con copa en capas de hojas verde amarillento, en maceta rectangular de terracota.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Trident_Maple_bonsai_202,_October_10,_2008.jpg'
@@ -1027,6 +1569,10 @@ maple:
     style: chokkan
     year: 2008
   - id: maple-3
+    alt:
+      pt: 'Ácer de tronco curto e copa larga e baixa em camadas de folhas claras, em vaso oval raso verde-azulado.'
+      en: 'Maple with a short trunk and a wide, low crown in layers of pale leaves, in a shallow teal oval pot.'
+      es: 'Arce de tronco corto y copa ancha y baja en capas de hojas claras, en maceta oval baja verde azulada.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Maple_bonsai,_2011-05-29.jpg'
@@ -1035,6 +1581,10 @@ maple:
     year: 2011
 mulberry:
   - id: mulberry-1
+    alt:
+      pt: 'Amoreira de tronco grosso e nodoso com folhas amarelas de outono, algumas caídas no vaso oval marrom.'
+      en: 'Mulberry with a thick, knobbly trunk and yellow autumn leaves, some fallen into its brown oval pot.'
+      es: 'Morera de tronco grueso y nudoso con hojas amarillas de otoño, algunas caídas en la maceta oval marrón.'
     author: 'Teresa Grau Ros'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Morus_alba_(40577476020).jpg'
@@ -1043,6 +1593,10 @@ mulberry:
     year: 2015
 oak:
   - id: oak-1
+    alt:
+      pt: 'Carvalho de tronco grosso e copa larga e arredondada de folhas amareladas, em vaso oval verde.'
+      en: 'Oak with a thick trunk and a broad, rounded crown of yellowing leaves, in a green oval pot.'
+      es: 'Roble de tronco grueso y copa ancha y redondeada de hojas amarillentas, en maceta oval verde.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_quercus_robur,_stile_hokidachi_(a_scopa),_da_italia,_circa_50_anni.jpg'
@@ -1052,6 +1606,10 @@ oak:
     collection: 'Museo del Bonsai de Pescia'
     year: 2018
   - id: oak-2
+    alt:
+      pt: 'Carvalho de copa densa e arredondada em vaso retangular, sobre um pedestal de pedra ao ar livre.'
+      en: 'Oak with a dense, rounded crown in a rectangular pot, on a stone pedestal outdoors.'
+      es: 'Roble de copa densa y redondeada en maceta rectangular, sobre un pedestal de piedra al aire libre.'
     author: 'Xemenendura'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bonsai_Quercus_ilex.jpg'
@@ -1059,6 +1617,10 @@ oak:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
     year: 2022
   - id: oak-3
+    alt:
+      pt: 'Floresta de carvalhos jovens de troncos finos e folhagem clara, com pedras e musgo, em bandeja oval rasa sobre mesa de madeira.'
+      en: 'Forest of young, slender oaks with pale foliage, with rocks and moss, in a shallow oval tray on a wooden table.'
+      es: 'Bosque de robles jóvenes de troncos finos y follaje claro, con piedras y musgo, en bandeja oval baja sobre mesa de madera.'
     author: 'Hutch10'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Gloria_Stuart-French_black_oak_forest.jpg'
@@ -1068,6 +1630,10 @@ oak:
     year: 2010
 olive:
   - id: olive-1
+    alt:
+      pt: 'Oliveira de tronco grosso e retorcido com cavidades, copa larga em camadas horizontais, em vaso retangular marrom.'
+      en: 'Olive with a thick, twisted, hollowed trunk and a wide crown in horizontal layers, in a brown rectangular pot.'
+      es: 'Olivo de tronco grueso y retorcido con cavidades, copa ancha en capas horizontales, en maceta rectangular marrón.'
     author: 'Escuadro'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Mallorca_Wild_Olive.jpg'
@@ -1075,6 +1641,10 @@ olive:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
     style: moyogi
   - id: olive-2
+    alt:
+      pt: 'Oliveira de tronco escuro e inclinado com madeira morta e copa em almofadas de folhas cinza-esverdeadas, em vaso retangular verde.'
+      en: 'Olive with a dark, leaning trunk with deadwood and pads of grey-green leaves, in a green rectangular pot.'
+      es: 'Olivo de tronco oscuro e inclinado con madera muerta y copa en almohadillas de hojas gris verdosas, en maceta rectangular verde.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:European_Olive_(Olea_europea)_(3505821009).jpg'
@@ -1082,6 +1652,10 @@ olive:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
     style: moyogi
   - id: olive-3
+    alt:
+      pt: 'Oliveira de tronco grosso e claro com copa densa de folhas pequenas, em vaso retangular verde-esmeralda.'
+      en: 'Olive with a thick, pale trunk and a dense crown of small leaves, in an emerald green rectangular pot.'
+      es: 'Olivo de tronco grueso y claro con copa densa de hojas pequeñas, en maceta rectangular verde esmeralda.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Common_Olive,_GSBF-CN_175,_September_12,_2008.jpg'
@@ -1091,12 +1665,20 @@ olive:
     year: 2008
 orange-jasmine:
   - id: orange-jasmine-1
+    alt:
+      pt: 'Murta-de-cheiro de tronco claro e sulcado com copa densa de folhas brilhantes, em vaso oval marrom, num pavilhão chinês.'
+      en: 'Orange jasmine with a pale, fluted trunk and a dense crown of glossy leaves, in a brown oval pot, in a Chinese pavilion.'
+      es: 'Murraya de tronco claro y acanalado con copa densa de hojas brillantes, en maceta oval marrón, en un pabellón chino.'
     author: 'Sandstein'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Murraya_paniculata_bonsai,_JBM.jpg'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
   - id: orange-jasmine-2
+    alt:
+      pt: 'Murta-de-cheiro de tronco claro e retorcido, quase deitado na base, com copa larga de folhas verde-claras, em vaso retangular marrom.'
+      en: 'Orange jasmine with a pale, twisted trunk lying almost flat at the base and a broad crown of light green leaves, in a brown rectangular pot.'
+      es: 'Murraya de tronco claro y retorcido, casi tumbado en la base, con copa ancha de hojas verde claro, en maceta rectangular marrón.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_murraya_paniculata,_stile_moyogi_(eretto_informale),_dalla_cina,_circa_150_anni.jpg'
@@ -1106,6 +1688,10 @@ orange-jasmine:
     collection: 'Museo del Bonsai de Pescia'
 podocarpus:
   - id: podocarpus-1
+    alt:
+      pt: 'Podocarpo de tronco avermelhado e raízes grossas expostas, com copa em camadas de folhas estreitas, em vaso retangular marrom.'
+      en: 'Podocarpus with a reddish trunk and thick exposed roots, with a layered crown of narrow leaves, in a brown rectangular pot.'
+      es: 'Podocarpo de tronco rojizo y raíces gruesas expuestas, con copa en capas de hojas estrechas, en maceta rectangular marrón.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_podocarpus_macrophyllus,_stile_moyogi_(eretto_informale),_dalla_cina,_circa_70_anni_01.jpg'
@@ -1115,6 +1701,10 @@ podocarpus:
     collection: 'Museo del Bonsai de Pescia'
     year: 2018
   - id: podocarpus-2
+    alt:
+      pt: 'Podocarpo de tronco claro e grosso com copa aberta de folhas longas e estreitas, em vaso retangular vermelho-escuro.'
+      en: 'Podocarpus with a thick, pale trunk and an open crown of long, narrow leaves, in a dark red rectangular pot.'
+      es: 'Podocarpo de tronco claro y grueso con copa abierta de hojas largas y estrechas, en maceta rectangular rojo oscuro.'
     author: 'Daderot'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Podocarpus_macrophyllus_-_Marie_Selby_Botanical_Gardens_-_Sarasota,_Florida_-_DSC01063.jpg'
@@ -1122,6 +1712,10 @@ podocarpus:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
     year: 2017
   - id: podocarpus-3
+    alt:
+      pt: 'Podocarpo de tronco reto com raízes abertas e copa cônica em camadas, em vaso oval branco.'
+      en: 'Podocarpus with a straight trunk, spreading roots and a conical, layered crown, in a white oval pot.'
+      es: 'Podocarpo de tronco recto con raíces abiertas y copa cónica en capas, en maceta oval blanca.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Buddhist_Pine_(Podocarpus_macrophyllus)_(3563769064).jpg'
@@ -1130,6 +1724,10 @@ podocarpus:
     year: 2009
 pomegranate:
   - id: pomegranate-1
+    alt:
+      pt: 'Romãzeira de tronco grosso e torcido com casca fissurada, copa em camadas de folhas verde-claras, em vaso lobado marrom.'
+      en: 'Pomegranate with a thick, twisted trunk and fissured bark, layered light green foliage, in a lobed brown pot.'
+      es: 'Granado de tronco grueso y torcido con corteza fisurada, copa en capas de hojas verde claro, en maceta lobulada marrón.'
     author: 'Krzysztof Ziarnek, Kenraiz'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Punica_granatum_kz3.jpg'
@@ -1137,6 +1735,10 @@ pomegranate:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
     style: moyogi
   - id: pomegranate-2
+    alt:
+      pt: 'Romãzeira de tronco retorcido com copa em andares de folhas verde-claras, em vaso redondo creme.'
+      en: 'Pomegranate with a twisted trunk and tiers of light green leaves, in a cream round pot.'
+      es: 'Granado de tronco retorcido con copa en pisos de hojas verde claro, en maceta redonda crema.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_punica_granatum,_stile_moyogi_(eretto_informale),_dal_giappone,_circa_50_anni.jpg'
@@ -1145,6 +1747,10 @@ pomegranate:
     style: moyogi
     collection: 'Museo del Bonsai de Pescia'
   - id: pomegranate-3
+    alt:
+      pt: 'Romãzeira de copa densa e escura com flores vermelho-alaranjadas, em vaso retangular cinza sobre pedestal.'
+      en: 'Pomegranate with a dense, dark crown and orange-red flowers, in a grey rectangular pot on a pedestal.'
+      es: 'Granado de copa densa y oscura con flores rojo anaranjadas, en maceta rectangular gris sobre pedestal.'
     author: 'APK'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pomegranate,_United_States_National_Bonsai_%26_Penjing_Museum.jpg'
@@ -1153,6 +1759,10 @@ pomegranate:
     collection: 'National Bonsai & Penjing Museum'
 portulacaria:
   - id: portulacaria-1
+    alt:
+      pt: 'Portulacária de tronco grosso e inclinado com copa larga e densa de folhinhas carnudas, em vaso oval cinza, com planta de acompanhamento.'
+      en: 'Portulacaria with a thick, leaning trunk and a broad, dense crown of tiny fleshy leaves, in a grey oval pot, with an accent plant.'
+      es: 'Portulacaria de tronco grueso e inclinado con copa ancha y densa de hojitas carnosas, en maceta oval gris, con planta de acompañamiento.'
     author: 'Joey McCoy'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/9290304@N06/5791827353'
@@ -1162,18 +1772,30 @@ portulacaria:
     year: 2011
 privet:
   - id: privet-1
+    alt:
+      pt: 'Ligustro de tronco baixo e ramificado com copa larga e irregular de folhas pequenas, em vaso redondo marrom.'
+      en: 'Privet with a low, branching trunk and a broad, irregular crown of small leaves, in a round brown pot.'
+      es: 'Aligustre de tronco bajo y ramificado con copa ancha e irregular de hojas pequeñas, en maceta redonda marrón.'
     author: 'Cephas'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Ligustrum_sinense_penjing_JB.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
   - id: privet-2
+    alt:
+      pt: 'Ligustro de tronco grosso e nodoso com copa inclinada para a direita, em vaso retangular raso, com fundo preto.'
+      en: 'Privet with a thick, knobbly trunk and a crown leaning to the right, in a shallow rectangular pot, on a black background.'
+      es: 'Aligustre de tronco grueso y nudoso con copa inclinada hacia la derecha, en maceta rectangular baja, con fondo negro.'
     author: 'Bonsai Empire'
     source: 'Bonsai Empire'
     url: 'https://www.bonsaiempire.com.br/especies/ligustrum'
     permission: granted
     contact: 'https://www.bonsaiempire.com.br/contato'
   - id: privet-3
+    alt:
+      pt: 'Ligustro de tronco grosso e curvo com galhos baixos e copa em camadas de folhas claras, em vaso oval verde-água, num jardim.'
+      en: 'Privet with a thick, curving trunk, low branches and layered pale foliage, in a pale green oval pot, in a garden.'
+      es: 'Aligustre de tronco grueso y curvo con ramas bajas y copa en capas de hojas claras, en maceta oval verde agua, en un jardín.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Privet_at_GSBF_Collection_North,_number_236,_September_12,_2008.jpg'
@@ -1183,6 +1805,10 @@ privet:
     year: 2008
 pyracantha:
   - id: pyracantha-1
+    alt:
+      pt: 'Piracanta jovem de tronco fino e inclinado com galhos ascendentes, em vaso redondo azul-escuro.'
+      en: 'Young pyracantha with a thin, leaning trunk and rising branches, in a dark blue round pot.'
+      es: 'Piracanta joven de tronco fino e inclinado con ramas ascendentes, en maceta redonda azul oscuro.'
     author: 'Montrealais'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pyracantha_crenulata_-_JBM.jpg'
@@ -1190,6 +1816,10 @@ pyracantha:
     licenseUrl: 'https://creativecommons.org/licenses/by/3.0/'
     year: 2008
   - id: pyracantha-2
+    alt:
+      pt: 'Piracanta coberta de cachos de flores brancas, em vaso retangular, num jardim.'
+      en: 'Pyracantha covered in clusters of white flowers, in a rectangular pot, in a garden.'
+      es: 'Piracanta cubierta de ramilletes de flores blancas, en maceta rectangular, en un jardín.'
     author: 'Vladaig'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pyracantha_coccinea.jpg'
@@ -1198,6 +1828,10 @@ pyracantha:
     year: 2006
 sageretia:
   - id: sageretia-1
+    alt:
+      pt: 'Sagerécia de tronco alto e sinuoso com copa em várias camadas de folhas miúdas, em vaso retangular branco, com uma figurinha junto à base.'
+      en: 'Sageretia with a tall, sinuous trunk and several layers of tiny leaves, in a white rectangular pot, with a small figurine at the base.'
+      es: 'Sageretia de tronco alto y sinuoso con copa en varias capas de hojas menudas, en maceta rectangular blanca, con una figurita junto a la base.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pauper%27s_Tea_bonsai_115,_October_10,_2008.jpg'
@@ -1206,6 +1840,10 @@ sageretia:
     style: moyogi
     year: 2008
   - id: sageretia-2
+    alt:
+      pt: 'Sagerécia de tronco inclinado com casca descamando e copa achatada de folhas verde-claras, em vaso retangular de terracota.'
+      en: 'Sageretia with a slanting trunk, flaking bark and a flat crown of light green leaves, in a terracotta rectangular pot.'
+      es: 'Sageretia de tronco inclinado con corteza que se descama y copa aplanada de hojas verde claro, en maceta rectangular de terracota.'
     author: 'Cephas'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Sageretia_thea_JB.jpg'
@@ -1213,6 +1851,10 @@ sageretia:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
     style: shakan
   - id: sageretia-3
+    alt:
+      pt: 'Sagerécia de tronco sinuoso com copa em andares de folhagem densa, em vaso retangular branco, com uma figurinha junto à base.'
+      en: 'Sageretia with a sinuous trunk and tiers of dense foliage, in a white rectangular pot, with a small figurine at the base.'
+      es: 'Sageretia de tronco sinuoso con copa en pisos de follaje denso, en maceta rectangular blanca, con una figurita junto a la base.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Paupers_Tea_(Sageretia_thea)_(3563792264).jpg'
@@ -1221,6 +1863,10 @@ sageretia:
     style: moyogi
 schefflera:
   - id: schefflera-1
+    alt:
+      pt: 'Cheflera de muitos troncos e raízes aéreas, com copa larga e baixa de folhas claras, em vaso oval raso com musgo.'
+      en: 'Schefflera with many trunks and aerial roots, with a broad, low canopy of pale leaves, in a shallow oval pot with moss.'
+      es: 'Schefflera de muchos troncos y raíces aéreas, con copa ancha y baja de hojas claras, en maceta oval baja con musgo.'
     author: 'Joe Mabel'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pacific_Bonsai_Museum_306_-_Dwarf_schefflera.jpg'
@@ -1229,6 +1875,10 @@ schefflera:
     collection: 'Pacific Bonsai Museum'
     year: 2020
   - id: schefflera-2
+    alt:
+      pt: 'Cheflera de copa larga em guarda-chuva de folhas palmadas escuras, sustentada por troncos e raízes aéreas, em vaso redondo raso.'
+      en: 'Schefflera with a broad umbrella crown of dark palmate leaves, held up by trunks and aerial roots, in a shallow round pot.'
+      es: 'Schefflera de copa ancha en paraguas de hojas palmeadas oscuras, sostenida por troncos y raíces aéreas, en maceta redonda baja.'
     author: 'Cbaile19'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Schefflera_arboricola_(bonsai),_Phipps_Conservatory,_2014-03-01.jpg'
@@ -1238,6 +1888,10 @@ schefflera:
     year: 2014
 serissa:
   - id: serissa-1
+    alt:
+      pt: 'Floresta de serissas com muitos troncos finos e folhagem miúda, em vaso redondo raso com musgo.'
+      en: 'Serissa forest of many slender trunks with fine foliage, in a shallow round pot with moss.'
+      es: 'Bosque de serissas con muchos troncos finos y follaje menudo, en maceta redonda baja con musgo.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Boxthorn,_1951-2007.jpg'
@@ -1246,6 +1900,10 @@ serissa:
     style: yose-ue
     year: 2007
   - id: serissa-2
+    alt:
+      pt: 'Floresta de serissas de troncos claros e finos com copas leves em camadas, em vaso redondo raso escuro.'
+      en: 'Serissa forest of pale, slender trunks with light, layered crowns, in a dark shallow round pot.'
+      es: 'Bosque de serissas de troncos claros y finos con copas ligeras en capas, en maceta redonda baja oscura.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Boxthorn_(Serissa_japonica)_(3562958141).jpg'
@@ -1253,6 +1911,10 @@ serissa:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
     style: yose-ue
   - id: serissa-3
+    alt:
+      pt: 'Floresta de serissas de troncos inclinados e folhagem escura, em bandeja retangular branca muito rasa sobre mesa baixa entalhada.'
+      en: 'Serissa forest of leaning trunks with dark foliage, in a very shallow white rectangular tray on a low carved stand.'
+      es: 'Bosque de serissas de troncos inclinados y follaje oscuro, en bandeja rectangular blanca muy baja sobre una mesa baja tallada.'
     author: 'Bonsai Empire'
     source: 'Bonsai Empire'
     url: 'https://www.bonsaiempire.com.br/especies/serissa'
@@ -1261,6 +1923,10 @@ serissa:
     style: yose-ue
 spruce:
   - id: spruce-1
+    alt:
+      pt: 'Abeto-vermelho de copa larga e densa em forma de nuvem, com o tronco escondido, em vaso retangular raso sobre estrado de madeira.'
+      en: 'Spruce with a broad, dense, cloud-shaped crown hiding the trunk, in a shallow rectangular pot on a wooden platform.'
+      es: 'Picea de copa ancha y densa en forma de nube, con el tronco oculto, en maceta rectangular baja sobre una tarima de madera.'
     author: 'Sarah Stierch'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Ezo_Spruce_-_National_Bonsai_%26_Penjing_Museum_-_Washington,_D.C._-_Sarah_Stierch.jpg'
@@ -1269,6 +1935,10 @@ spruce:
     collection: 'National Bonsai & Penjing Museum'
     year: 2011
   - id: spruce-2
+    alt:
+      pt: 'Abeto-vermelho baixo e largo, de copa triangular compacta em camadas que quase cobrem o vaso oval.'
+      en: 'Low, wide spruce with a compact triangular crown in layers that almost cover its oval pot.'
+      es: 'Picea baja y ancha, de copa triangular compacta en capas que casi cubren la maceta oval.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Ezo_Spruce,_1925-2007.jpg'
@@ -1276,6 +1946,10 @@ spruce:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
     year: 2007
   - id: spruce-3
+    alt:
+      pt: 'Abeto-vermelho de tronco duplo e grosso, com copa larga e irregular, em vaso retangular de terracota com musgo, ao ar livre.'
+      en: 'Spruce with a thick double trunk and a broad, irregular crown, in a terracotta rectangular pot with moss, outdoors.'
+      es: 'Picea de tronco doble y grueso, con copa ancha e irregular, en maceta rectangular de terracota con musgo, al aire libre.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_picea_abies,_stile_sokan_(doppio_tronco),_da_italia,_circa_80_anni.jpg'
@@ -1285,12 +1959,20 @@ spruce:
     collection: 'Museo del Bonsai de Pescia'
     year: 2018
   - id: spruce-4
+    alt:
+      pt: 'Abeto-vermelho de tronco alto e torcido com madeira morta clara no alto, galhos curtos em camadas, em vaso redondo de terracota.'
+      en: 'Spruce with a tall, twisting trunk with pale deadwood at the top and short layered branches, in a round terracotta pot.'
+      es: 'Picea de tronco alto y torcido con madera muerta clara arriba, ramas cortas en capas, en maceta redonda de terracota.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/32689493407/'
     license: 'CC BY 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
   - id: spruce-5
+    alt:
+      pt: 'Floresta de abetos-vermelhos altos e estreitos sobre um monte de musgo, diante de um painel de ripas.'
+      en: 'Forest of tall, narrow spruces on a mound of moss, in front of a slatted screen.'
+      es: 'Bosque de piceas altas y estrechas sobre un montículo de musgo, delante de un panel de listones.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/26508440307/'
@@ -1298,6 +1980,10 @@ spruce:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
 surinam-cherry:
   - id: surinam-cherry-1
+    alt:
+      pt: 'Pitangueira de tronco curto e retorcido com copa pendente e frutos vermelhos, em vaso oval marrom sobre mesinha, com fundo preto.'
+      en: 'Surinam cherry with a short, twisted trunk, a drooping crown and red fruit, in a brown oval pot on a small stand, on a black background.'
+      es: 'Pitanga de tronco corto y retorcido con copa colgante y frutos rojos, en maceta oval marrón sobre una mesita, con fondo negro.'
     author: 'Bonsai Empire'
     source: 'Bonsai Empire'
     url: 'https://www.bonsaiempire.com.br/especies/pitanga'
@@ -1305,6 +1991,10 @@ surinam-cherry:
     contact: 'https://www.bonsaiempire.com.br/contato'
 tamarind:
   - id: tamarind-1
+    alt:
+      pt: 'Tamarindeiro de copa alta e solta de folhas compostas finas e pendentes, em vaso oval avermelhado.'
+      en: 'Tamarind with a tall, loose crown of fine, drooping compound leaves, in a reddish oval pot.'
+      es: 'Tamarindo de copa alta y suelta de hojas compuestas finas y colgantes, en maceta oval rojiza.'
     author: 'Daderot'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Tamarindus_indica_-_Morikami_Museum_and_Japanese_Gardens_-_Palm_Beach_County,_Florida_-_DSC03480.jpg'
@@ -1312,12 +2002,20 @@ tamarind:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en'
     collection: 'Morikami Museum and Japanese Gardens'
   - id: tamarind-2
+    alt:
+      pt: 'Tamarindeiro de tronco reto e curto com copa larga e pendente em guarda-chuva, em vaso retangular verde-claro.'
+      en: 'Tamarind with a short, straight trunk and a broad, drooping umbrella crown, in a light green rectangular pot.'
+      es: 'Tamarindo de tronco recto y corto con copa ancha y colgante en paraguas, en maceta rectangular verde claro.'
     author: 'Mmrsafy'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bonsai_of_Tamarindus_indica.jpg'
     license: 'CC BY-SA 4.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
   - id: tamarind-3
+    alt:
+      pt: 'Tamarindeiro de tronco grosso e curto com copa pequena e arredondada, em vaso oval raso, diante de uma cerca de bambu.'
+      en: 'Tamarind with a short, thick trunk and a small, rounded crown, in a shallow oval pot, in front of a bamboo fence.'
+      es: 'Tamarindo de tronco corto y grueso con copa pequeña y redondeada, en maceta oval baja, delante de una cerca de bambú.'
     author: 'Ebyabe'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Sarasota_FL_Selby_Gardens_bonsai_tamarindus_i01.jpg'
@@ -1326,6 +2024,10 @@ tamarind:
     collection: 'Marie Selby Botanical Gardens'
 weeping-fig:
   - id: weeping-fig-1
+    alt:
+      pt: 'Grupo de ficus-benjamina de troncos claros e lisos que se abrem em leque, com copa leve, em vaso retangular raso.'
+      en: 'Group of weeping figs with smooth, pale trunks fanning outward under a light canopy, in a shallow rectangular pot.'
+      es: 'Grupo de ficus benjamina de troncos claros y lisos que se abren en abanico, con copa ligera, en maceta rectangular baja.'
     author: 'PierreSelim'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:BBG_-_Ficus_benjamina_-_Forrest.jpg'
@@ -1335,6 +2037,10 @@ weeping-fig:
     collection: 'Brooklyn Botanic Garden'
     year: 2012
   - id: weeping-fig-2
+    alt:
+      pt: 'Ficus-benjamina de tronco grosso com raízes largas sobre uma laje rasa coberta de musgo, copa ampla e arredondada, numa estufa.'
+      en: 'Weeping fig with a thick trunk and broad roots on a shallow moss-covered slab, with a wide, rounded crown, in a greenhouse.'
+      es: 'Ficus benjamina de tronco grueso con raíces anchas sobre una losa baja cubierta de musgo, copa amplia y redondeada, en un invernadero.'
     author: 'smallcurio'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/107480180@N03/51936932755'
@@ -1342,6 +2048,10 @@ weeping-fig:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     year: 2022
   - id: weeping-fig-3
+    alt:
+      pt: 'Ficus-benjamina de base larga e vários troncos com copa baixa e larga, em vaso oval azul-cobalto.'
+      en: 'Weeping fig with a wide base and several trunks under a low, broad canopy, in a cobalt blue oval pot.'
+      es: 'Ficus benjamina de base ancha y varios troncos con copa baja y ancha, en maceta oval azul cobalto.'
     author: 'smallcurio'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/107480180@N03/51935338422'
@@ -1350,6 +2060,10 @@ weeping-fig:
     year: 2022
 wisteria:
   - id: wisteria-1
+    alt:
+      pt: 'Glicínia de tronco grosso e curvo com copa densa de folhas verdes, em vaso redondo marrom com pés.'
+      en: 'Wisteria with a thick, curving trunk and a dense crown of green leaves, in a round brown pot with feet.'
+      es: 'Glicinia de tronco grueso y curvo con copa densa de hojas verdes, en maceta redonda marrón con patas.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Wisteria,_1925-2007.jpg'
@@ -1357,6 +2071,10 @@ wisteria:
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
     collection: 'National Bonsai & Penjing Museum'
   - id: wisteria-2
+    alt:
+      pt: 'Glicínia em flor, com cachos lilases pendentes de um tronco curto e grosso, em vaso hexagonal marrom.'
+      en: 'Wisteria in bloom, with hanging lilac clusters from a short, thick trunk, in a brown hexagonal pot.'
+      es: 'Glicinia en flor, con racimos lilas colgantes de un tronco corto y grueso, en maceta hexagonal marrón.'
     author: 'Z3lvs'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Wisteria_bonsai_in_bloom,_Bonsai_Terrace,_Portland_Japanese_Garden.jpg'
@@ -1364,6 +2082,10 @@ wisteria:
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
     year: 2022
   - id: wisteria-3
+    alt:
+      pt: 'Glicínia de tronco torcido e inclinado com copa arredondada de folhas verde-claras, em vaso redondo marrom.'
+      en: 'Wisteria with a twisted, leaning trunk and a rounded crown of light green leaves, in a round brown pot.'
+      es: 'Glicinia de tronco torcido e inclinado con copa redondeada de hojas verde claro, en maceta redonda marrón.'
     author: 'Cliff from Arlington, Virginia, USA'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Wisteria_(Wisteria_floribunda)_(3503528270).jpg'
@@ -1371,6 +2093,10 @@ wisteria:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     year: 2009
   - id: wisteria-4
+    alt:
+      pt: 'Glicínia em plena floração, com cachos roxos caindo para fora do vaso redondo escuro sobre uma mesa de madeira.'
+      en: 'Wisteria in full bloom, purple clusters cascading out of a dark round pot on a wooden table.'
+      es: 'Glicinia en plena floración, con racimos morados que caen fuera de la maceta redonda oscura sobre una mesa de madera.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/41084629385/'
@@ -1378,12 +2104,20 @@ wisteria:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
 yew:
   - id: yew-1
+    alt:
+      pt: 'Teixo com grande tronco de madeira morta branca e um veio vivo que sustenta a copa inclinada à direita, em vaso retangular de terracota.'
+      en: 'Yew with a large white deadwood trunk and a live vein carrying a crown leaning to the right, in a terracotta rectangular pot.'
+      es: 'Tejo con un gran tronco de madera muerta blanca y una veta viva que sostiene la copa inclinada a la derecha, en maceta rectangular de terracota.'
     author: 'Sage Ross'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Japanese_Yew_bonsai,_2011-05-29.jpg'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
   - id: yew-2
+    alt:
+      pt: 'Teixo de tronco quase horizontal e todo retorcido em madeira morta branca, com copa compacta, em vaso retangular de terracota, diante de uma sebe.'
+      en: 'Yew with an almost horizontal trunk twisted into white deadwood and a compact crown, in a terracotta rectangular pot, in front of a hedge.'
+      es: 'Tejo de tronco casi horizontal y todo retorcido en madera muerta blanca, con copa compacta, en maceta rectangular de terracota, delante de un seto.'
     author: 'Tim Sheerman-Chase'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Taxus_Cuspidata_Bonsai.jpg'
@@ -1391,6 +2125,10 @@ yew:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
     year: 2012
   - id: yew-3
+    alt:
+      pt: 'Teixo de tronco largo e baixo com madeira morta clara e copa em cúpula densa, em vaso retangular de terracota, numa exposição.'
+      en: 'Yew with a broad, low trunk with pale deadwood and a dense domed crown, in a terracotta rectangular pot, at an exhibition.'
+      es: 'Tejo de tronco ancho y bajo con madera muerta clara y copa en cúpula densa, en maceta rectangular de terracota, en una exposición.'
     author: 'Order of the Rose'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bonsai,_Kenshin_Toge.jpg'
@@ -1398,6 +2136,10 @@ yew:
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/'
     year: 2023
   - id: yew-4
+    alt:
+      pt: 'Teixo de tronco alto com longa faixa de madeira morta clara e copa em almofadas escuras, em vaso retangular preto.'
+      en: 'Yew with a tall trunk bearing a long strip of pale deadwood and dark foliage pads, in a black rectangular pot.'
+      es: 'Tejo de tronco alto con una larga franja de madera muerta clara y copa en almohadillas oscuras, en maceta rectangular negra.'
     author: 'Evan P. Cordes'
     source: 'Flickr'
     url: 'https://www.flickr.com/photos/pheezy/26835101337/'
@@ -1405,6 +2147,10 @@ yew:
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
 zelkova:
   - id: zelkova-1
+    alt:
+      pt: 'Floresta de zelkovas de folhagem densa e verde-clara plantada sobre uma laje de pedra, ao ar livre.'
+      en: 'Zelkova forest of dense, light green foliage planted on a stone slab, outdoors.'
+      es: 'Bosque de zelkovas de follaje denso y verde claro plantado sobre una losa de piedra, al aire libre.'
     author: 'Sailko'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Pescia,_museo_del_bonsai,_zelkova_serrata,_stile_yosu-ue_(boschetto),_dal_giappone,_circa_40_anni.jpg'
@@ -1414,6 +2160,10 @@ zelkova:
     collection: 'Museo del Bonsai de Pescia'
     year: 2018
   - id: zelkova-2
+    alt:
+      pt: 'Floresta densa de zelkovas com dezenas de troncos finos e retos sob uma copa contínua, em bandeja oval muito rasa.'
+      en: 'Dense zelkova forest of dozens of thin, straight trunks under a continuous canopy, in a very shallow oval tray.'
+      es: 'Bosque denso de zelkovas con decenas de troncos finos y rectos bajo una copa continua, en bandeja oval muy baja.'
     author: 'Armin Kübelbeck'
     source: 'Wikimedia Commons'
     url: 'https://commons.wikimedia.org/wiki/File:Bonsai_Yose-ue.jpg'
