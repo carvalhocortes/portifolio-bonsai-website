@@ -8,7 +8,7 @@ Para mudar uma decisão, crie um ADR novo que a substitua e marque o antigo como
 | [0001](0001-site-estatico-astro-github-pages.md)                  | Site estático em Astro, publicado no GitHub Pages                   | Aceito                      |
 | [0002](0002-i18n-um-arquivo-por-idioma-e-paridade-obrigatoria.md) | i18n: um arquivo por idioma e paridade obrigatória no deploy        | Aceito (ajustado pela 0014) |
 | [0003](0003-conteudo-em-mdx-ligado-por-key.md)                    | Conteúdo em MDX, traduções ligadas por `key`                        | Aceito                      |
-| [0004](0004-citacao-de-fontes-e-direitos-autorais.md)             | Citação de fontes (ABNT) e limites de direitos autorais             | Aceito                      |
+| [0004](0004-citacao-de-fontes-e-direitos-autorais.md)             | Citação de fontes (ABNT) e limites de direitos autorais             | Aceito (chamada pela 0017)  |
 | [0005](0005-zonas-climaticas.md)                                  | Zonas climáticas em vez de regiões do país                          | Aceito                      |
 | [0006](0006-identificadores-em-ingles.md)                         | Identificadores do código em inglês                                 | Aceito                      |
 | [0007](0007-acervo-local-fora-do-repositorio.md)                  | Acervo e OCR só na máquina local                                    | Aceito                      |

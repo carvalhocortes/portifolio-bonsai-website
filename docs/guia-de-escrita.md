@@ -15,7 +15,10 @@ agentes de IA. As decisões por trás delas estão em [`docs/decisions/`](decisi
 
 - **Escreva com as suas palavras.** Leia a fonte, feche e escreva. Nunca copie frases nem a estrutura de um capítulo.
 - **Toda informação específica de uma obra leva `<Ref>`** logo depois da frase:
-  `<Ref source="noronha2010" page="112" />`. Conhecimento geral de cultivo não precisa de referência.
+  `<Ref source="noronha2010" page="112" />`. Na página, ele vira uma chamada numerada discreta ("[1]") que leva à
+  lista de fontes no fim da página, com a referência ABNT completa e a página citada
+  ([ADR 0017](decisions/0017-citacoes-numeradas.md)); cada obra tem um número só, na ordem em que aparece.
+  Conhecimento geral de cultivo não precisa de referência.
 - **Página:** use o número **impresso** da página quando ele aparecer no texto extraído (no OCR, é a linha com só um
   número no fim de cada `=== p.N ===`). Se não der para identificar, **omita `page`**. Nunca invente página.
   Revistas: `page="n. 5, p. 3"`.
