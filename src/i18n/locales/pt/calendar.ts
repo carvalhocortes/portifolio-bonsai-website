@@ -156,7 +156,8 @@ const calendar = {
   'subtropical-summer-3':
     'Regue de manhã cedo ou no fim da tarde e dê sombra à tarde para bordos e azaleias.',
   'subtropical-summer-4': 'Faça estacas semilenhosas em meados de janeiro.',
-  'subtropical-summer-5': 'Aproveite a casca solta para trabalhar jin e shari, e não para aramar.',
+  'subtropical-summer-5':
+    'Aproveite a casca solta para pequenos acertos de jin e shari, e não para aramar. O trabalho pesado de madeira morta fica para o inverno, com a seiva mais lenta.',
   'subtropical-summer-6':
     'Inspecione os brotos toda semana; lagartas, pulgões e ácaros aparecem com o calor.',
   'subtropical-autumn-1':
@@ -177,6 +178,42 @@ const calendar = {
     'Suspenda a adubação, ou pelo menos o nitrogênio, enquanto a árvore estiver parada.',
   'subtropical-winter-5': 'Arame e faça podas de galhos grossos, sobretudo nas coníferas.',
   'subtropical-winter-6': 'No fim do inverno, transplante juníperos e pinheiros-negros.',
+  'subtropical-spring-7':
+    'Pinheiro-negro: em novembro, quebre parte das velas fortes (metsumi) e deixe as fracas crescerem. Não faça em árvore recém-transplantada nem no galho que você quer engrossar.',
+  'subtropical-spring-8':
+    'Faça alporques de outubro a dezembro, com as folhas novas já abertas. Separe quando as raízes aparecerem no saco e as folhas novas tiverem endurecido.',
+  'subtropical-spring-9':
+    'Enxerte as perenes no fim da primavera, em novembro, quando o calor se aproxima.',
+  'subtropical-summer-7':
+    'Pinheiro-negro forte e bem adubado: faça o mekiri, cortando todo o broto do ano. Árvore grande em dezembro, pequena até fevereiro; nunca no ano do transplante.',
+  'subtropical-summer-8':
+    'Satsuki: logo depois da floração, tire as flores murchas com o pedúnculo, pode, arame e transplante. Podar mais tarde tira os botões do ano seguinte.',
+  'subtropical-autumn-6':
+    'Pinheiro-negro: cerca de um mês depois do mekiri, deixe dois brotos por ponto (mekaki) e desbaste as agulhas, mais nas zonas fortes, começando por baixo.',
+  'subtropical-winter-7':
+    'Pinheiro-negro: tire as agulhas velhas, arame e pode os galhos grossos, sempre deixando um toco.',
+  'subtropical-winter-8':
+    'No fim do inverno, em agosto, enxerte as caducas, com as gemas começando a inchar.',
+  'highland-spring-7':
+    'Pinheiro-negro: em novembro, quebre parte das velas fortes (metsumi) e deixe as fracas crescerem. Não faça em árvore recém-transplantada nem no galho que você quer engrossar.',
+  'highland-spring-8':
+    'Faça alporques de outubro a dezembro, com as folhas novas já abertas. Separe quando as raízes aparecerem no saco e as folhas novas tiverem endurecido.',
+  'highland-spring-9':
+    'Enxerte as perenes no fim da primavera, em novembro, quando o calor se aproxima.',
+  'highland-summer-7':
+    'Pinheiro-negro forte e bem adubado: faça o mekiri, cortando todo o broto do ano. Árvore grande em dezembro, pequena até fevereiro; nunca no ano do transplante.',
+  'highland-summer-8':
+    'Satsuki: logo depois da floração, tire as flores murchas com o pedúnculo, pode, arame e transplante. Podar mais tarde tira os botões do ano seguinte.',
+  'highland-autumn-6':
+    'Pinheiro-negro: cerca de um mês depois do mekiri, deixe dois brotos por ponto (mekaki) e desbaste as agulhas, mais nas zonas fortes, começando por baixo.',
+  'highland-winter-7':
+    'No fim do inverno, em agosto, enxerte as caducas, com as gemas começando a inchar.',
+  'coastal-spring-6':
+    'Enxerte quando a planta retomar o crescimento forte, no início das chuvas, e evite o período mais quente e seco.',
+  'equatorial-summer-6':
+    'Enxerte quando a planta retomar o crescimento forte, no início das chuvas, e evite o período mais quente e seco.',
+  'semiarid-summer-6':
+    'Enxerte quando a planta retomar o crescimento forte, no início das chuvas, e evite o período mais quente e seco.',
 };
 
 export default calendar;

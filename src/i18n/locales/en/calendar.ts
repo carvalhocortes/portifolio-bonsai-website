@@ -161,7 +161,8 @@ const calendar: LocaleDefinition['calendar'] = {
   'subtropical-summer-3':
     'Water early in the morning or late in the afternoon, and give maples and azaleas afternoon shade.',
   'subtropical-summer-4': 'Take semi-hardwood cuttings in mid-January.',
-  'subtropical-summer-5': 'Take advantage of the loose bark to work on jin and shari, not to wire.',
+  'subtropical-summer-5':
+    'Take advantage of the loose bark for small touches to jin and shari, not to wire. Heavy deadwood work waits for winter, when the sap is slower.',
   'subtropical-summer-6':
     'Inspect the shoots every week; caterpillars, aphids and spider mites appear with the heat.',
   'subtropical-autumn-1':
@@ -182,6 +183,40 @@ const calendar: LocaleDefinition['calendar'] = {
     'Stop fertilizing, or at least cut out nitrogen, while the tree is dormant.',
   'subtropical-winter-5': 'Wire and prune thick branches, especially on conifers.',
   'subtropical-winter-6': 'At the end of winter, repot junipers and Japanese black pines.',
+  'subtropical-spring-7':
+    'Japanese black pine: in November, break back part of the strong candles (metsumi) and let the weak ones grow. Do not do it on a freshly repotted tree or on a branch you want to thicken.',
+  'subtropical-spring-8':
+    'Air-layer from October to December, once the new leaves are fully open. Sever when roots show in the bag and the new leaves have hardened.',
+  'subtropical-spring-9': 'Graft evergreens in late spring, in November, as the heat approaches.',
+  'subtropical-summer-7':
+    "Strong, well-fed Japanese black pine: do the mekiri, cutting off the whole year's shoot. Large trees in December, small ones up to February; never in the year of repotting.",
+  'subtropical-summer-8':
+    "Satsuki: right after flowering, remove spent flowers with their stalks, then prune, wire and repot. Pruning later removes next year's buds.",
+  'subtropical-autumn-6':
+    'Japanese black pine: about a month after mekiri, keep two shoots at each point (mekaki) and thin the needles, more in the strong areas, starting from the bottom.',
+  'subtropical-winter-7':
+    'Japanese black pine: remove old needles, wire and prune thick branches, always leaving a stub.',
+  'subtropical-winter-8':
+    'In late winter, in August, graft deciduous trees as the buds begin to swell.',
+  'highland-spring-7':
+    'Japanese black pine: in November, break back part of the strong candles (metsumi) and let the weak ones grow. Do not do it on a freshly repotted tree or on a branch you want to thicken.',
+  'highland-spring-8':
+    'Air-layer from October to December, once the new leaves are fully open. Sever when roots show in the bag and the new leaves have hardened.',
+  'highland-spring-9': 'Graft evergreens in late spring, in November, as the heat approaches.',
+  'highland-summer-7':
+    "Strong, well-fed Japanese black pine: do the mekiri, cutting off the whole year's shoot. Large trees in December, small ones up to February; never in the year of repotting.",
+  'highland-summer-8':
+    "Satsuki: right after flowering, remove spent flowers with their stalks, then prune, wire and repot. Pruning later removes next year's buds.",
+  'highland-autumn-6':
+    'Japanese black pine: about a month after mekiri, keep two shoots at each point (mekaki) and thin the needles, more in the strong areas, starting from the bottom.',
+  'highland-winter-7':
+    'In late winter, in August, graft deciduous trees as the buds begin to swell.',
+  'coastal-spring-6':
+    'Graft when the plant resumes strong growth, at the start of the rains, and avoid the hottest, driest period.',
+  'equatorial-summer-6':
+    'Graft when the plant resumes strong growth, at the start of the rains, and avoid the hottest, driest period.',
+  'semiarid-summer-6':
+    'Graft when the plant resumes strong growth, at the start of the rains, and avoid the hottest, driest period.',
 };
 
 export default calendar;

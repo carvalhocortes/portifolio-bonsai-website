@@ -169,7 +169,7 @@ const calendar: LocaleDefinition['calendar'] = {
     'Riegue temprano por la mañana o al final de la tarde, y dé sombra por la tarde a arces y azaleas.',
   'subtropical-summer-4': 'Haga esquejes semileñosos a mediados de enero.',
   'subtropical-summer-5':
-    'Aproveche que la corteza se suelta para trabajar jin y shari, no para alambrar.',
+    'Aproveche que la corteza se suelta para pequeños retoques de jin y shari, no para alambrar. El trabajo fuerte de madera muerta queda para el invierno, con la savia más lenta.',
   'subtropical-summer-6':
     'Revise los brotes cada semana; las orugas, los pulgones y los ácaros aparecen con el calor.',
   'subtropical-autumn-1':
@@ -191,6 +191,42 @@ const calendar: LocaleDefinition['calendar'] = {
     'Suspenda el abonado, o al menos el nitrógeno, mientras el árbol esté parado.',
   'subtropical-winter-5': 'Alambre y pode ramas gruesas, sobre todo en las coníferas.',
   'subtropical-winter-6': 'Al final del invierno, trasplante enebros y pinos negros japoneses.',
+  'subtropical-spring-7':
+    'Pino negro: en noviembre, quiebra parte de las velas fuertes (metsumi) y deja crecer las débiles. No lo hagas en un árbol recién trasplantado ni en la rama que quieres engrosar.',
+  'subtropical-spring-8':
+    'Haz acodos aéreos de octubre a diciembre, con las hojas nuevas ya abiertas. Sepáralos cuando las raíces asomen en la bolsa y las hojas nuevas se hayan endurecido.',
+  'subtropical-spring-9':
+    'Injerta las perennes a fines de la primavera, en noviembre, cuando se acerca el calor.',
+  'subtropical-summer-7':
+    'Pino negro fuerte y bien abonado: haz el mekiri, cortando todo el brote del año. Árbol grande en diciembre, pequeño hasta febrero; nunca el año del trasplante.',
+  'subtropical-summer-8':
+    'Satsuki: justo después de la floración, quita las flores marchitas con el pedúnculo, poda, alambra y trasplanta. Podar más tarde quita los botones del año siguiente.',
+  'subtropical-autumn-6':
+    'Pino negro: alrededor de un mes después del mekiri, deja dos brotes por punto (mekaki) y aclara las acículas, más en las zonas fuertes, empezando por abajo.',
+  'subtropical-winter-7':
+    'Pino negro: quita las acículas viejas, alambra y poda las ramas gruesas, dejando siempre un tocón.',
+  'subtropical-winter-8':
+    'A fines del invierno, en agosto, injerta las caducas, con las yemas empezando a hincharse.',
+  'highland-spring-7':
+    'Pino negro: en noviembre, quiebra parte de las velas fuertes (metsumi) y deja crecer las débiles. No lo hagas en un árbol recién trasplantado ni en la rama que quieres engrosar.',
+  'highland-spring-8':
+    'Haz acodos aéreos de octubre a diciembre, con las hojas nuevas ya abiertas. Sepáralos cuando las raíces asomen en la bolsa y las hojas nuevas se hayan endurecido.',
+  'highland-spring-9':
+    'Injerta las perennes a fines de la primavera, en noviembre, cuando se acerca el calor.',
+  'highland-summer-7':
+    'Pino negro fuerte y bien abonado: haz el mekiri, cortando todo el brote del año. Árbol grande en diciembre, pequeño hasta febrero; nunca el año del trasplante.',
+  'highland-summer-8':
+    'Satsuki: justo después de la floración, quita las flores marchitas con el pedúnculo, poda, alambra y trasplanta. Podar más tarde quita los botones del año siguiente.',
+  'highland-autumn-6':
+    'Pino negro: alrededor de un mes después del mekiri, deja dos brotes por punto (mekaki) y aclara las acículas, más en las zonas fuertes, empezando por abajo.',
+  'highland-winter-7':
+    'A fines del invierno, en agosto, injerta las caducas, con las yemas empezando a hincharse.',
+  'coastal-spring-6':
+    'Injerta cuando la planta retome el crecimiento fuerte, al comienzo de las lluvias, y evita el período más caluroso y seco.',
+  'equatorial-summer-6':
+    'Injerta cuando la planta retome el crecimiento fuerte, al comienzo de las lluvias, y evita el período más caluroso y seco.',
+  'semiarid-summer-6':
+    'Injerta cuando la planta retome el crecimiento fuerte, al comienzo de las lluvias, y evita el período más caluroso y seco.',
 };
 
 export default calendar;
