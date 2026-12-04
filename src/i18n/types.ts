@@ -36,6 +36,24 @@ export interface StyleText {
   description: string;
 }
 
+/**
+ * Textos de um diagrama SVG de lição (ver src/components/Diagram.astro). Ficam em
+ * src/i18n/locales/<idioma>/diagrams/<key-da-lição>.ts, um arquivo por lição.
+ */
+export interface DiagramText {
+  /** Nome curto do desenho: vira o <title> do SVG (o que o leitor de tela anuncia). */
+  title: string;
+  /** O que o desenho mostra, em uma ou duas frases: vira o <desc> do SVG. */
+  desc: string;
+  /** Rótulos escritos dentro do desenho, por nome (o SVG usa `labels.trunk`). */
+  labels?: Record<string, string>;
+  /** Legenda numerada abaixo do desenho; o SVG desenha só os números 1, 2, 3… */
+  legend?: string[];
+}
+
+/** Os diagramas de uma lição, pelo nome do diagrama (em inglês, kebab-case). */
+export type DiagramTexts = Record<string, DiagramText>;
+
 export interface SizeText {
   name: string;
   /** Altura da árvore, do nível da terra ao ápice, sem o vaso. */
@@ -72,4 +90,9 @@ export interface LocaleDefinition {
   };
   /** Encontros de cada lugar do diretório, pelo `id` em src/data/places.yaml. */
   places: Record<PlaceMeetingKey, string>;
+  /**
+   * Textos dos diagramas das lições, pela key da lição. Montado sozinho a partir dos arquivos de
+   * ./locales/<idioma>/diagrams/ (ver src/i18n/diagrams.ts).
+   */
+  diagrams: Record<string, DiagramTexts>;
 }

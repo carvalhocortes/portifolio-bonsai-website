@@ -6,6 +6,7 @@ import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
 import places from './places';
+import diagrams from './diagrams';
 
 /** Espanhol. Precisa ter exatamente as mesmas chaves e rotas do português. */
 const es: LocaleDefinition = {
@@ -402,6 +403,7 @@ const es: LocaleDefinition = {
   sources,
   identify,
   places,
+  diagrams,
 };
 
 export default es;

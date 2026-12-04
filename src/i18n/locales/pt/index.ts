@@ -5,6 +5,7 @@ import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
 import places from './places';
+import diagrams from './diagrams';
 
 /**
  * Português (original). As chaves deste arquivo (e dos arquivos ao lado) definem o que todo
@@ -402,6 +403,7 @@ const pt = {
   sources,
   identify,
   places,
+  diagrams,
 };
 
 export default pt;

@@ -6,6 +6,7 @@ import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
 import places from './places';
+import diagrams from './diagrams';
 
 /** Inglês. Precisa ter exatamente as mesmas chaves e rotas do português. */
 const en: LocaleDefinition = {
@@ -401,6 +402,7 @@ const en: LocaleDefinition = {
   sources,
   identify,
   places,
+  diagrams,
 };
 
 export default en;

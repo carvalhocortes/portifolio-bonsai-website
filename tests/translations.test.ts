@@ -113,7 +113,7 @@ function leaves(value: unknown, path = ''): [string, unknown][] {
   return [[path, value]];
 }
 
-describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes, identificador, lugares)', () => {
+describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes, identificador, lugares, diagramas)', () => {
   const sections = [
     'glossary',
     'styles',
@@ -122,6 +122,8 @@ describe('textos de dados (glossário, estilos, tamanhos, calendário, fontes, i
     'sources',
     'identify',
     'places',
+    // diagramas das lições (locales/<idioma>/diagrams/<key>.ts)
+    'diagrams',
   ] as const;
 
   it.each(localeCodes)('"%s" tem exatamente os mesmos textos que o português', (locale) => {
