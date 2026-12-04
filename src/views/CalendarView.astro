@@ -3,7 +3,8 @@ import Ref from '../components/Ref.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import { zones } from '../lib/taxonomy';
 import { seasons, tasksFor } from '../lib/calendar';
-import { pageUrl } from '../i18n/routes';
+import { lessonUrl, pageUrl } from '../i18n/routes';
+import { getLessons } from '../lib/content';
 import SourceList from '../components/SourceList.astro';
 import { provideCitations } from '../layouts/citations';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
@@ -14,6 +15,13 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const zonesUrl = pageUrl(locale, 'zones');
+/** Lição de cada key, no idioma da página, para o link "como fazer" das tarefas. */
+const lessons = new Map(
+  (await getLessons(locale)).map(({ lesson, slug }) => [
+    lesson.data.key,
+    { url: lessonUrl(locale, slug), title: lesson.data.title },
+  ]),
+);
 provideCitations(
   Astro.locals,
   zones.flatMap((zone) =>
@@ -62,17 +70,25 @@ provideCitations(
                 <span class="months">{t(`season.${season}.months` as MessageKey)}</span>
               </h3>
               <ul>
-                {tasks.map((task) => (
-                  <li>
-                    {task.text}
-                    {task.source && (
-                      <>
-                        {' '}
-                        <Ref source={task.source} page={task.page} />
-                      </>
-                    )}
-                  </li>
-                ))}
+                {tasks.map((task) => {
+                  const lesson = task.lesson ? lessons.get(task.lesson) : undefined;
+                  return (
+                    <li>
+                      {task.text}
+                      {task.source && (
+                        <>
+                          {' '}
+                          <Ref source={task.source} page={task.page} />
+                        </>
+                      )}
+                      {lesson && (
+                        <span class="how">
+                          {t('calendar.lesson')}: <a href={lesson.url}>{lesson.title}</a>
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           );
@@ -158,5 +174,10 @@ provideCitations(
   }
   li {
     margin-bottom: 0.35rem;
+  }
+  .how {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
   }
 </style>

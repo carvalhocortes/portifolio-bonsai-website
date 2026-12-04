@@ -184,6 +184,7 @@ const es: LocaleDefinition = {
     'calendar.intro':
       'Qué hacer en cada estación, en el hemisferio sur, para cada zona climática. Es una guía general: la especie y el ritmo de tu árbol importan más que el calendario.',
     'calendar.chooseZone': 'Mostrar la zona',
+    'calendar.lesson': 'Cómo hacerlo',
     'season.spring': 'Primavera',
     'season.summer': 'Verano',
     'season.autumn': 'Otoño',

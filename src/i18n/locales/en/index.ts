@@ -185,6 +185,7 @@ const en: LocaleDefinition = {
     'calendar.intro':
       'What to do in each season, in the Southern Hemisphere, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',
     'calendar.chooseZone': 'Show zone',
+    'calendar.lesson': 'How to',
     'season.spring': 'Spring',
     'season.summer': 'Summer',
     'season.autumn': 'Autumn',

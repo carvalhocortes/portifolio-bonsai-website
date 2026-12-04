@@ -186,6 +186,7 @@ const pt = {
     'calendar.intro':
       'O que fazer em cada estação, no hemisfério sul, para cada zona climática. É um guia geral: a espécie e o ritmo da sua árvore mandam mais que o calendário.',
     'calendar.chooseZone': 'Mostrar a zona',
+    'calendar.lesson': 'Como fazer',
     'season.spring': 'Primavera',
     'season.summer': 'Verão',
     'season.autumn': 'Outono',

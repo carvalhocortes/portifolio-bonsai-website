@@ -78,6 +78,19 @@ describe('referências nos dados', () => {
     ];
     for (const key of keys) expect(sources, `obra "${key}"`).toHaveProperty(key as string);
   });
+
+  it('tarefas do calendário só ligam para lições que existem', () => {
+    const calendar = readYaml('calendar.yaml') as Record<string, Record<string, unknown[]>>;
+    const lessonKeys = new Set(readCollection('lessons').map((f) => String(f.frontmatter.key)));
+    const linked = Object.values(calendar).flatMap((bySeason) =>
+      Object.values(bySeason).flatMap((tasks) =>
+        ((tasks ?? []) as { id: string; lesson?: string }[]).filter((t) => t.lesson),
+      ),
+    );
+    expect(linked.length).toBeGreaterThan(0);
+    for (const task of linked)
+      expect(lessonKeys.has(task.lesson!), `${task.id}: ${task.lesson}`).toBe(true);
+  });
 });
 
 describe('fotos das obras nas fichas', () => {

@@ -12,6 +12,8 @@ const calendarTaskSchema = z.strictObject({
   id: text,
   source: text.optional(),
   page: pageRef.optional(),
+  /** Key da lição que ensina a tarefa (PLANO.md, seção 7); o calendário liga para ela. */
+  lesson: text.optional(),
 });
 export type CalendarTask = Omit<z.infer<typeof calendarTaskSchema>, 'id'> & {
   id: CalendarTaskKey;
@@ -43,5 +45,6 @@ export function tasksFor(zone: Zone, season: Season, locale: Locale) {
     text: locales[locale].calendar[t.id],
     source: t.source,
     page: t.page,
+    lesson: t.lesson,
   }));
 }
