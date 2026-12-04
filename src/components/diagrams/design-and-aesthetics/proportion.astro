@@ -1,0 +1,59 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 660 440" {...Astro.props}>
+  <path d="M20 400 H640" class="soil" stroke-width="3" />
+  <!-- 1:6, árvore maciça -->
+  <path
+    d="M70 400 C90 392 96 370 98 340 C100 300 104 230 112 166 L140 164 C146 230 150 300 152 340 C154 370 160 392 180 400 Z"
+    class="wood"
+  />
+  <ellipse cx="126" cy="168" rx="96" ry="56" class="foliage" />
+  <path d="M98 350 H152" class="guide" stroke-width="2.4" />
+  <path d="M200 400 V112" class="guide" />
+  <!-- 1:10–12, árvore elegante -->
+  <path
+    d="M296 400 C308 394 312 376 313 350 C315 280 320 200 326 96 L340 96 C344 200 346 280 347 350 C348 376 352 394 364 400 Z"
+    class="wood"
+  />
+  <ellipse cx="300" cy="240" rx="50" ry="20" class="foliage" />
+  <ellipse cx="368" cy="196" rx="44" ry="18" class="foliage" />
+  <ellipse cx="334" cy="100" rx="56" ry="34" class="foliage" />
+  <path d="M313 360 H347" class="guide" stroke-width="2.4" />
+  <path d="M410 400 V66" class="guide" />
+  <!-- bunjin, tronco longo e fino -->
+  <path
+    d="M500 400 C510 340 520 280 512 220 C506 170 530 110 560 70"
+    class="wood"
+    stroke-width="9"
+  />
+  <ellipse cx="572" cy="66" rx="48" ry="20" class="foliage" />
+  <path d="M492 380 H512" class="guide" stroke-width="2.4" />
+  <g class="callout">
+    <circle cx="70" cy="326" r="16" />
+    <text x="70" y="326">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="226" cy="256" r="16" />
+    <text x="226" y="256">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="436" cy="236" r="16" />
+    <text x="436" y="236">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="600" cy="200" r="16" />
+    <text x="600" y="200">
+      4
+    </text>
+  </g>
+</DiagramSvg>
