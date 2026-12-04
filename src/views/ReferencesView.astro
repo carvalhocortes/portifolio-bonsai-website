@@ -126,6 +126,8 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   .references li {
     padding: 0.9rem 0;
     border-bottom: 1px solid var(--line);
+    /* URLs longas quebram em qualquer ponto em vez de alargar a página no celular */
+    overflow-wrap: anywhere;
   }
   .references li:target {
     background: var(--bg-muted);

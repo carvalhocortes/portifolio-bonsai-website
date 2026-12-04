@@ -16,6 +16,9 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const works = pageCitations(Astro.locals)?.works ?? [];
 const referencesUrl = pageUrl(locale, 'references');
+/** Páginas em ordem numérica (a obra sem página primeiro); números de revista ("n. 45, p. 37") também. */
+const sortPages = (pages: string[]) =>
+  [...pages].sort((a, b) => a.localeCompare(b, 'pt', { numeric: true }));
 const pageName = (p: string) => (/^(p\.|n\.)/.test(p) ? p : `${t('references.page')} ${p}`);
 ---
 
@@ -31,7 +34,7 @@ const pageName = (p: string) => (/^(p\.|n\.)/.test(p) ? p : `${t('references.pag
               {w.n}
             </span>
             <p>
-              {author}. <strong>{title}</strong>. {imprint}
+              {author.replace(/\.$/, '')}. <strong>{title}</strong>. {imprint}
               {url && (
                 <>
                   {' '}
@@ -39,7 +42,7 @@ const pageName = (p: string) => (/^(p\.|n\.)/.test(p) ? p : `${t('references.pag
                 </>
               )}
               <span class="back">
-                {w.pages.map((p) => (
+                {sortPages(w.pages).map((p) => (
                   <a
                     href={`#${citeAnchor(w.n, p)}`}
                     aria-label={p ? `${t('sources.back')}: ${pageName(p)}` : t('sources.back')}
