@@ -204,5 +204,6 @@ O código usa identificadores em inglês; comentários e documentação ficam em
 
 ## Licença
 
-Textos sob [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Código sob MIT. Imagens
-de obras citadas pertencem aos seus autores e editoras.
+Código sob [AGPL v3](LICENSE): quem modificar e publicar precisa abrir o código também. Textos sob
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Imagens de obras citadas pertencem
+aos seus autores e editoras. O que cada licença cobre está em [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md).
