@@ -703,3 +703,12 @@ papas2026:
   year: 2026
   language: en
   url: https://extension.psu.edu/the-art-of-kokedama
+
+beck2023:
+  citation: BECK et al., 2023
+  author: BECK, H. E. et al.
+  title: High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections
+  subtitle: Scientific Data, v. 10, n. 724
+  year: 2023
+  language: en
+  url: https://doi.org/10.6084/m9.figshare.21789074

@@ -5,6 +5,7 @@ import Figure from './Figure.astro';
 import Quote from './Quote.astro';
 import Ref from './Ref.astro';
 import RegionalNotice from './RegionalNotice.astro';
+import ZoneFinder from './ZoneFinder.astro';
 import ZoneNote from './ZoneNote.astro';
 
 export const mdxComponents = {
@@ -14,5 +15,6 @@ export const mdxComponents = {
   Quote,
   Ref,
   RegionalNotice,
+  ZoneFinder,
   ZoneNote,
 };

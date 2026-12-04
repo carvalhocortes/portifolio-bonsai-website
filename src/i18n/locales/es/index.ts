@@ -90,6 +90,36 @@ const es: LocaleDefinition = {
     'zone.coastal': 'Tropical costera',
     'zone.highland': 'Tropical de altura / Cerrado',
     'zone.subtropical': 'Subtropical',
+    'zoneFinder.mapLabel': 'Mapa para marcar el lugar donde vives',
+    'zoneFinder.locate': 'Usar mi ubicación',
+    'zoneFinder.locating': 'Buscando…',
+    'zoneFinder.overlay': 'Mostrar las zonas en el mapa',
+    'zoneFinder.hint':
+      'Toca el mapa en el lugar donde están tus plantas, o usa el botón de ubicación.',
+    'zoneFinder.result': 'Según el mapa, tu zona parece ser',
+    'zoneFinder.details': 'Ver qué cambia en el bonsái',
+    'zoneFinder.border':
+      'Ese punto queda en una franja de transición con la zona {zone}. Si tu clima se parece más a ella, quédate con ella.',
+    'zoneFinder.confirm': 'Es esa: {zone}',
+    'zoneFinder.useAlt': 'Prefiero {zone}',
+    'zoneFinder.saved':
+      'Zona guardada: {zone}. El calendario y la lista de especies ya se abren en ella.',
+    'zoneFinder.manual': 'O elige directamente:',
+    'zoneFinder.outside':
+      'No hay datos de clima para ese punto (mar abierto o región polar). Marca un lugar en tierra firme.',
+    'climate.coldArid': 'Árido frío',
+    'climate.cold': 'Templado frío, con invierno de nieve',
+    'climate.polar': 'Polar o de alta montaña',
+    'zoneFinder.noData':
+      'Según el mapa, tu clima es: {zone}. El sitio todavía no tiene datos para ese clima: los consejos, el calendario y la lista de especies se escribieron para las cinco zonas descritas abajo.',
+    'zoneFinder.noDataLegend': 'Climas sin datos en el sitio',
+    'zoneFinder.north':
+      'Estás en el hemisferio norte: las estaciones quedan invertidas respecto a los meses que usa el sitio.',
+    'zoneFinder.locateError': 'No fue posible obtener tu ubicación. Marca el lugar en el mapa.',
+    'zoneFinder.privacy':
+      'El cálculo se hace en tu navegador: tu ubicación no se envía al sitio. Las imágenes del mapa vienen de OpenStreetMap.',
+    'zoneFinder.credit':
+      'Zonas calculadas a partir del mapa de Köppen-Geiger de Beck et al. (2023), CC BY 4.0.',
     'translation.pending':
       'Esta página aún no está traducida al español. Estás leyendo el original en portugués.',
     'comments.title': 'Comentarios y dudas',
