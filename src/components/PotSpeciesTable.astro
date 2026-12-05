@@ -1,0 +1,124 @@
+---
+/**
+ * Tabela "vaso por espécie" do guia de vasos (sem import no MDX: <PotSpeciesTable />), em quatro
+ * grupos: coníferas, caducas de folhagem, flor ou fruto, perenes de folha larga. Os dados vêm de
+ * src/data/pots.yaml; as fichas mostram a mesma indicação na barra lateral.
+ */
+import SourceRefs from './SourceRefs.astro';
+import { localeFromUrl } from '../config';
+import { locales, useTranslations } from '../i18n';
+import { speciesUrl } from '../i18n/routes';
+import { getSpecies } from '../lib/content';
+import { potColorHex, potForSpecies, potGroupKeys, potSummary } from '../lib/pots';
+
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const l = locales[locale].pots;
+const all = await getSpecies(locale);
+const rows = all.flatMap(({ species, slug }) => {
+  const pot = potForSpecies(species.data.key);
+  return pot
+    ? [
+        {
+          key: species.data.key,
+          name: species.data.commonName,
+          url: speciesUrl(locale, slug),
+          pot,
+          ...potSummary(locale, pot),
+        },
+      ]
+    : [];
+});
+---
+
+{potGroupKeys.map((g) => (
+  <section class="pot-group not-prose">
+    <h3>{l.groups[g]}</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t('pots.colSpecies')}</th>
+            <th scope="col">{t('pots.colShape')}</th>
+            <th scope="col">{t('pots.colFinish')}</th>
+            <th scope="col">{t('pots.colColors')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows
+            .filter((r) => r.pot.group === g)
+            .map((r) => (
+              <tr id={`pot-for-${r.key}`}>
+                <th scope="row">
+                  <a href={r.url}>{r.name}</a>
+                  {r.pot.refs && <SourceRefs refs={r.pot.refs} />}
+                </th>
+                <td>{r.shapes}</td>
+                <td>{r.finish}</td>
+                <td>
+                  <span class="swatches" aria-hidden="true">
+                    {r.pot.colors.map((c) => (
+                      <svg viewBox="0 0 12 12">
+                        <rect x="0.5" y="0.5" width="11" height="11" rx="3" fill={potColorHex[c]} />
+                      </svg>
+                    ))}
+                  </span>
+                  {r.colors}
+                </td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+))}
+
+<style>
+  .pot-group h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.1rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    text-align: left;
+  }
+  th,
+  td {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  thead th {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody th :global(.source-refs) {
+    margin-left: 0.25rem;
+    font-weight: 400;
+  }
+  tr:target {
+    background: var(--primary-soft);
+  }
+  .swatches {
+    display: inline-flex;
+    gap: 2px;
+    margin-right: 0.4rem;
+    vertical-align: -1px;
+  }
+  .swatches svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+  .swatches rect {
+    stroke: var(--line);
+  }
+</style>

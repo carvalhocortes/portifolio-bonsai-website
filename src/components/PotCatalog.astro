@@ -1,0 +1,88 @@
+---
+/**
+ * Catálogo de modelos de vaso, para o MDX do guia de vasos (sem import: <PotCatalog />).
+ * Cada cartão traz o desenho (de lado e de cima), o nome japonês, para que árvore serve,
+ * os estilos que costuma receber e as fontes. Textos em src/i18n/locales/<idioma>/pots.ts.
+ */
+import PotShape from './PotShape.astro';
+import SourceRefs from './SourceRefs.astro';
+import { localeFromUrl } from '../config';
+import { useTranslations, locales } from '../i18n';
+import { pageUrl } from '../i18n/routes';
+import { potShapesFor } from '../lib/pots';
+
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const list = potShapesFor(locale);
+const stylesUrl = pageUrl(locale, 'styles');
+const styleName = (k: keyof (typeof locales)['pt']['styles']) => locales[locale].styles[k].name;
+---
+
+<ul class="pot-catalog not-prose">
+  {list.map((s) => (
+    <li id={`pot-${s.key}`}>
+      <PotShape shape={s.key} title={s.name} />
+      <h3>{s.name}</h3>
+      <p class="jp">{s.japanese}</p>
+      <p>{s.description}</p>
+      <p class="styles">
+        <span>{t('pots.styles')}:</span>{' '}
+        {s.styles.map((k, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={`${stylesUrl}#${k}`}>{styleName(k)}</a>
+          </>
+        ))}
+      </p>
+      <SourceRefs refs={s.refs} />
+    </li>
+  ))}
+</ul>
+<p class="pot-note">{t('pots.drawingNote')}</p>
+
+<style>
+  .pot-catalog {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+  .pot-catalog li {
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+    hyphens: auto;
+  }
+  .pot-catalog li:target {
+    border-color: var(--accent);
+  }
+  .pot-catalog :global(.pot-shape) {
+    color: var(--primary);
+    margin: 0 auto 0.75rem;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .jp {
+    margin: 0.1rem 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  p {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+  }
+  .styles span {
+    color: var(--text-muted);
+  }
+  .pot-note {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+</style>

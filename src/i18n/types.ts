@@ -1,6 +1,7 @@
 import type pt from './locales/pt';
 import type { StyleKey } from '../lib/styles';
 import type { SizeKey } from '../lib/sizes';
+import type { PotColorKey, PotFinishKey, PotGroupKey, PotShapeKey } from '../lib/pots';
 
 /** As chaves de texto vêm do português, que é o original. */
 export type MessageKey = keyof typeof pt.messages;
@@ -65,6 +66,28 @@ export interface SizeText {
   description: string;
 }
 
+/** Textos do guia de vasos (src/lib/pots.ts). */
+export interface PotsText {
+  shapes: Record<
+    PotShapeKey,
+    {
+      /** Nome no catálogo, ex.: "Retangular de cantos vivos". */
+      name: string;
+      /** Nome curto nas frases da tabela de espécies, ex.: "retangular". */
+      short: string;
+      /** Como é e para que árvore serve, em duas ou três frases. */
+      description: string;
+    }
+  >;
+  finishes: Record<PotFinishKey, string>;
+  colors: Record<PotColorKey, string>;
+  groups: Record<PotGroupKey, string>;
+  /** "a, b ou c" no idioma. */
+  joinOr: (items: string[]) => string;
+  /** "a, b e c" no idioma. */
+  joinAnd: (items: string[]) => string;
+}
+
 /**
  * O que cada pasta em src/i18n/locales/ precisa definir. Todo texto traduzível do site mora
  * aqui; src/data/ guarda só os fatos (fontes, páginas, imagens, grafia japonesa).
@@ -80,6 +103,7 @@ export interface LocaleDefinition {
   glossary: Record<GlossaryKey, GlossaryText>;
   styles: Record<StyleKey, StyleText>;
   sizes: Record<SizeKey, SizeText>;
+  pots: PotsText;
   calendar: Record<CalendarTaskKey, string>;
   /** Observação de cada obra na página de Referências. */
   sources: Record<SourceNoteKey, string>;

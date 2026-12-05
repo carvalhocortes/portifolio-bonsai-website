@@ -7,6 +7,7 @@ import TranslationNotice from '../components/TranslationNotice.astro';
 import SourceList from '../components/SourceList.astro';
 import { mdxComponents } from '../components/mdx';
 import { provideCitations, refsInMdx } from '../layouts/citations';
+import { refsWithPotComponents } from '../lib/pots';
 import type { ContentPage } from '../lib/content';
 import { pageUrl } from '../i18n/routes';
 import { useTranslations, type Locale } from '../i18n';
@@ -18,7 +19,7 @@ interface Props {
 }
 const { locale, page, isFallback } = Astro.props;
 const t = useTranslations(locale);
-provideCitations(Astro.locals, refsInMdx(page.body));
+provideCitations(Astro.locals, refsWithPotComponents(page.body ?? '', refsInMdx));
 const { Content, headings: mdHeadings } = await render(page);
 /**
  * Títulos escritos como <h2 id="…"> no MDX (id fixo, igual nas três línguas, para links de outras páginas)

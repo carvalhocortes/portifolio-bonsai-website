@@ -46,7 +46,7 @@ e os testes procuram. Todo `pending="IMG-…"` das lições precisa de um bloco 
 
 ## Índice
 
-**158 imagens a gerar.** As pragas e doenças da lição de pragas usam fotos reais (`src/data/photo-sets.yaml`), fora desta lista.
+**161 imagens a gerar.** As pragas e doenças da lição de pragas usam fotos reais (`src/data/photo-sets.yaml`), fora desta lista.
 
 | Seção                                                                                                | Imagens |
 | ---------------------------------------------------------------------------------------------------- | ------- |
@@ -85,6 +85,7 @@ e os testes procuram. Todo `pending="IMG-…"` das lições precisa de um bloco 
 | &nbsp;&nbsp;Exposição                                                                                | 2       |
 | [3. Espécies novas: retrato e prancha](#3-espécies-novas-retrato-e-prancha)                          | 8       |
 | [4. Refações de imagens existentes fora da trilha](#4-refações-de-imagens-existentes-fora-da-trilha) | 7       |
+| [5. Guia de vasos](#5-guia-de-vasos)                                                                 | 3       |
 | **Total a gerar**                                                                                    | **158** |
 
 ## 1. Lições de prioridade 1
@@ -1877,4 +1878,37 @@ pequenos (o modelo erra a conta com muitas árvores parecidas).
 
 ```
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Young leafless Chinese elms (Ulmus parvifolia) taken out of their pots in late winter, with bare washed roots and fine twiggy branches, seen slightly from above, lying flat side by side on a plain wooden table: a group of four on the left, ordered from the tallest to a shorter one, and a group of three on the right, ordered from medium to the shortest, all with their roots pointing the same way and their tops in a gently descending line. A little apart, at the far right edge of the table, two thinner rejected saplings lie crossed over each other. Count the trunks: four plus three, seven chosen trees, and two rejected ones. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Portrait 4:5 aspect ratio.
+```
+
+## 5. Guia de vasos
+
+Página `guia-de-vasos.mdx` (pt), `pot-guide.mdx` (en), `guia-de-macetas.mdx` (es), em `src/content/pages/`. Ids:
+`IMG-380` a `IMG-382`. São figuras (`<Figure pending>`) em proporções próprias, indicadas em cada bloco. Os vasos
+aparecem vazios, sem árvore: o que a imagem ensina é a forma e a superfície.
+
+#### IMG-380 · Guia de vasos, abertura (uma coleção de modelos) · 16:9
+
+Arquivo: `IMG-380.jpg` (em `src/assets/generated/`)
+Onde entra: guia de vasos (pt, en, es), logo depois da introdução.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A long low wooden shelf seen from the front at eye level, holding eight empty bonsai pots in a single row, evenly spaced, each one clearly different: a sharp-cornered rectangular pot in unglazed dark brown clay with straight walls and four small square feet; a shallow oval pot in unglazed gray clay; a round pot with a glossy cobalt blue glaze; a round drum pot in unglazed reddish clay with a bulging body and a row of small raised studs along the top and the bottom edge; a tall deep hexagonal cascade pot, taller than it is wide, in matte dark brown; a very long, very shallow tray in pale gray; a shallow crescent-moon-shaped pot in cream matte glaze; and a small irregular hand-built rustic bowl in rough blackish red clay. The pots are empty, with no soil, no plant and no tree. Proportions are realistic: the cascade pot is the tallest, the tray the lowest. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 16:9 aspect ratio.
+```
+
+#### IMG-381 · Guia de vasos, barros e esmaltes · 16:9
+
+Arquivo: `IMG-381.jpg` (em `src/assets/generated/`)
+Onde entra: guia de vasos (pt, en, es), seção "Barro sem esmalte ou esmaltado".
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Six small identical shallow oval bonsai pots in a single row on the plain paper background, seen slightly from above and from the front, evenly spaced, same shape and size, differing only in their surface, from left to right: unglazed orange-red terracotta clay with a fine matte texture; unglazed charcoal gray clay; unglazed ivory clay; a soft gray-green celadon glaze, smooth and slightly translucent; a deep blue glaze with paler blue and cream drips and speckles running down from the rim, like a namako glaze; and a cream matte glaze. The insides are empty, no soil and no plant. The difference between matte unglazed clay and the soft sheen of the glazes is clearly visible. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 16:9 aspect ratio.
+```
+
+#### IMG-382 · Guia de vasos, o fundo de um bom vaso · 4:3
+
+Arquivo: `IMG-382.jpg` (em `src/assets/generated/`)
+Onde entra: guia de vasos (pt, en, es), seção "Como reconhecer um bom vaso".
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. An empty rectangular bonsai pot in unglazed brown clay turned upside down on a plain wooden table, seen from above at an angle so its underside fills most of the picture: two large round drainage holes near the middle, four small round holes for tie-down wire near them, four short cloud-shaped feet at the corners, and a small square potter's seal pressed into the clay near one edge, shown only as an abstract square imprint with simple lines, never as readable writing. A loose square of plastic mesh and a short piece of aluminium wire lie beside the pot. Plain paper background with a soft shadow, no scenery. The image is completely wordless: do not write a title, captions, labels, numbers or any sentence from this description anywhere on the picture. Landscape 4:3 aspect ratio.
 ```

@@ -23,6 +23,7 @@ import { htmlLang, useTranslations, type Locale, type MessageKey } from '../i18n
 // identificador
 import LookalikesBox from '../components/LookalikesBox.astro';
 import SpeciesProjects from '../components/SpeciesProjects.astro'; // projetos
+import { potForSpecies, potSummary } from '../lib/pots';
 
 interface Props {
   locale: Locale;
@@ -42,6 +43,8 @@ const photos = webPhotos(d.key);
 const { single: specimens, progressions } = splitProgressions(photos.filter(isSpecimen));
 const details = photos.filter((p) => !isSpecimen(p));
 const photoAlt = `${d.commonName} (${d.scientificName})`;
+const potEntry = potForSpecies(d.key);
+const pot = potEntry ? potSummary(locale, potEntry) : undefined;
 const bookSource = fromBook ? getSource(fromBook.source) : undefined;
 const structured = articleLd({
   title: `${d.commonName} (${d.scientificName})`,
@@ -125,6 +128,15 @@ const bookTitle = !bookSource
             <dt>{t('species.difficulty')}</dt>
             <dd>{t(`difficulty.${d.difficulty}` as MessageKey)}</dd>
           </div>
+          {pot && (
+            <div class="wide">
+              <dt>{t('species.pot')}</dt>
+              <dd>
+                {pot.shapes} · {pot.finish} · {pot.colors}.{' '}
+                <a href={`${pageUrl(locale, 'pots')}#pot-for-${d.key}`}>{t('species.potMore')}</a>
+              </dd>
+            </div>
+          )}
           <div class="wide">
             <dt>{t('species.zonesGood')}</dt>
             <dd>

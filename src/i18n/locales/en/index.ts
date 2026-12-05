@@ -2,6 +2,7 @@ import type { LocaleDefinition } from '../../types';
 import glossary from './glossary';
 import styles from './styles';
 import sizes from './sizes';
+import pots from './pots';
 import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
@@ -26,6 +27,7 @@ const en: LocaleDefinition = {
     search: 'search',
     problems: 'problems',
     display: 'display',
+    pots: 'pot-guide',
     start: 'start-here',
     faq: 'faq',
     // artes
@@ -290,6 +292,16 @@ const en: LocaleDefinition = {
     'ask.error': 'Could not send right now. Please try again in a few minutes.',
     'nav.problems': 'Common problems',
     'nav.display': 'How to display',
+    'nav.pots': 'Pot guide',
+    'pots.styles': 'Styles',
+    'pots.drawingNote':
+      'Schematic drawings: on the left the pot from the side, on the right from above.',
+    'pots.colSpecies': 'Species',
+    'pots.colShape': 'Shape',
+    'pots.colFinish': 'Finish',
+    'pots.colColors': 'Colors',
+    'species.pot': 'Pot',
+    'species.potMore': 'See the pot guide',
     'nav.start': 'Start here',
     'nav.faq': 'FAQ',
     'start.title': 'Start here',
@@ -494,6 +506,7 @@ const en: LocaleDefinition = {
   glossary,
   styles,
   sizes,
+  pots,
   calendar,
   sources,
   identify,

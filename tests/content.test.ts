@@ -79,6 +79,21 @@ describe('referências nos dados', () => {
     for (const key of keys) expect(sources, `obra "${key}"`).toHaveProperty(key as string);
   });
 
+  it('guia de vasos: toda espécie tem vaso indicado, só espécies que existem e só obras cadastradas', () => {
+    const pots = readYaml('pots.yaml') as {
+      shapes: Record<string, { refs?: { source: string }[] }>;
+      species: Record<string, { refs?: { source: string }[] }>;
+    };
+    const speciesKeys = new Set(readCollection('species').map((f) => String(f.frontmatter.key)));
+    const potKeys = new Set(Object.keys(pots.species));
+    for (const key of speciesKeys) expect(potKeys.has(key), `vaso para "${key}"`).toBe(true);
+    for (const key of potKeys) expect(speciesKeys.has(key), `espécie "${key}"`).toBe(true);
+    const refs = [...Object.values(pots.shapes), ...Object.values(pots.species)].flatMap(
+      (e) => e.refs ?? [],
+    );
+    for (const r of refs) expect(sources, `obra "${r.source}"`).toHaveProperty(r.source);
+  });
+
   it('tarefas do calendário só ligam para lições que existem', () => {
     const calendar = readYaml('calendar.yaml') as Record<string, Record<string, unknown[]>>;
     const lessonKeys = new Set(readCollection('lessons').map((f) => String(f.frontmatter.key)));
