@@ -97,8 +97,7 @@ const calendar = {
     'No Nordeste, onde as chuvas costumam ir de maio a agosto, aproveite esse período para podas e transplantes.',
   'coastal-winter-2':
     'Onde chove forte nesta época, não adube durante os temporais, porque o adubo é lavado do vaso.',
-  'coastal-winter-3':
-    'Com o crescimento mais lento, arame e faça podas de estrutura; o arame demora mais a marcar.',
+  'coastal-winter-3': 'Com o crescimento mais lento, arame: o arame demora mais a marcar a casca.',
   'coastal-winter-4': 'Adube de forma moderada, sem suspender, se a árvore continuar brotando.',
   'coastal-winter-5': 'No litoral do Sudeste, onde o inverno é mais seco, não descuide da rega.',
   'highland-spring-1':
@@ -137,7 +136,8 @@ const calendar = {
     'Para os bordos entrarem em dormência, reduza a água, sem deixar o torrão secar.',
   'highland-winter-4':
     'Continue adubando de forma moderada se a árvore seguir brotando; se ela parou, pare também.',
-  'highland-winter-5': 'Aproveite o crescimento lento para aramar e fazer podas de estrutura.',
+  'highland-winter-5':
+    'Aproveite o crescimento lento para aramar; o arame demora mais a marcar a casca.',
   'highland-winter-6':
     'Molhe a copa nas horas frescas e procure ácaros no verso das folhas, porque o ar seco os favorece.',
   'subtropical-spring-1':
@@ -156,7 +156,8 @@ const calendar = {
   'subtropical-summer-3':
     'Regue de manhã cedo ou no fim da tarde e dê sombra à tarde para bordos e azaleias.',
   'subtropical-summer-4': 'Faça estacas semilenhosas em meados de janeiro.',
-  'subtropical-summer-5': 'Aproveite a casca solta para trabalhar jin e shari, e não para aramar.',
+  'subtropical-summer-5':
+    'Aproveite a casca solta para pequenos acertos de jin e shari, e não para aramar. O trabalho pesado de madeira morta fica para o inverno, com a seiva mais lenta.',
   'subtropical-summer-6':
     'Inspecione os brotos toda semana; lagartas, pulgões e ácaros aparecem com o calor.',
   'subtropical-autumn-1':
@@ -175,8 +176,99 @@ const calendar = {
     'Nos dias mais frios, regue só pela manhã e só se o substrato estiver secando.',
   'subtropical-winter-4':
     'Suspenda a adubação, ou pelo menos o nitrogênio, enquanto a árvore estiver parada.',
-  'subtropical-winter-5': 'Arame e faça podas de galhos grossos, sobretudo nas coníferas.',
+  'subtropical-winter-5':
+    'Arame agora, com a árvore parada; nas caducas, dobre com cuidado nos dias de geada, quando a madeira fica mais quebradiça.',
   'subtropical-winter-6': 'No fim do inverno, transplante juníperos e pinheiros-negros.',
+  'subtropical-spring-7':
+    'Pinheiro-negro: em novembro, quebre parte das velas fortes (metsumi) e deixe as fracas crescerem. Não faça em árvore recém-transplantada nem no galho que você quer engrossar.',
+  'subtropical-spring-8':
+    'Faça alporques de outubro a dezembro, com as folhas novas já abertas. Separe quando as raízes aparecerem no saco e as folhas novas tiverem endurecido.',
+  'subtropical-spring-9':
+    'Enxerte as perenes no fim da primavera, em novembro, quando o calor se aproxima.',
+  'subtropical-summer-7':
+    'Pinheiro-negro forte e bem adubado: faça o mekiri, cortando todo o broto do ano. Árvore grande em dezembro, pequena até fevereiro; nunca no ano do transplante.',
+  'subtropical-summer-8':
+    'Satsuki: logo depois da floração, tire as flores murchas com o pedúnculo, pode, arame e transplante. Podar mais tarde tira os botões do ano seguinte.',
+  'subtropical-autumn-6':
+    'Pinheiro-negro: cerca de um mês depois do mekiri, deixe dois brotos por ponto (mekaki) e desbaste as agulhas, mais nas zonas fortes, começando por baixo.',
+  'subtropical-winter-7':
+    'Pinheiro-negro: tire as agulhas velhas, arame e pode os galhos grossos, sempre deixando um toco.',
+  'subtropical-winter-8':
+    'No fim do inverno, em agosto, enxerte as caducas, com as gemas começando a inchar.',
+  'highland-spring-7':
+    'Pinheiro-negro: em novembro, quebre parte das velas fortes (metsumi) e deixe as fracas crescerem. Não faça em árvore recém-transplantada nem no galho que você quer engrossar.',
+  'highland-spring-8':
+    'Faça alporques de outubro a dezembro, com as folhas novas já abertas. Separe quando as raízes aparecerem no saco e as folhas novas tiverem endurecido.',
+  'highland-spring-9':
+    'Enxerte as perenes no fim da primavera, em novembro, quando o calor se aproxima.',
+  'highland-summer-7':
+    'Pinheiro-negro forte e bem adubado: faça o mekiri, cortando todo o broto do ano. Árvore grande em dezembro, pequena até fevereiro; nunca no ano do transplante.',
+  'highland-summer-8':
+    'Satsuki: logo depois da floração, tire as flores murchas com o pedúnculo, pode, arame e transplante. Podar mais tarde tira os botões do ano seguinte.',
+  'highland-autumn-6':
+    'Pinheiro-negro: cerca de um mês depois do mekiri, deixe dois brotos por ponto (mekaki) e desbaste as agulhas, mais nas zonas fortes, começando por baixo.',
+  'highland-winter-7':
+    'No fim do inverno, em agosto, enxerte as caducas, com as gemas começando a inchar.',
+  'coastal-spring-6':
+    'Enxerte quando a planta retomar o crescimento forte, no início das chuvas, e evite o período mais quente e seco.',
+  'equatorial-summer-6':
+    'Enxerte quando a planta retomar o crescimento forte, no início das chuvas, e evite o período mais quente e seco.',
+  'semiarid-summer-6':
+    'Enxerte quando a planta retomar o crescimento forte, no início das chuvas, e evite o período mais quente e seco.',
+  'highland-winter-8':
+    'Em agosto, com as gemas inchando, faça a poda estrutural das caducas e folhosas. Tire também os galhos de conífera que não servem, com a árvore ainda parada, deixando um toquinho.',
+  'subtropical-winter-9':
+    'Em agosto, com as gemas inchando, faça a poda estrutural das caducas e folhosas. Tire também os galhos de conífera que não servem, com a árvore ainda parada, deixando um toquinho.',
+  'highland-spring-10':
+    'Em setembro e outubro, com a árvore já brotando, faça o corte drástico das coníferas e das outras perenes, se for preciso, sempre deixando folhagem em cada galho.',
+  'subtropical-spring-10':
+    'Em setembro e outubro, com a árvore já brotando, faça o corte drástico das coníferas e das outras perenes, se for preciso, sempre deixando folhagem em cada galho.',
+  'coastal-spring-7':
+    'Faça a poda estrutural no começo do período de crescimento mais forte, com a árvore brotando bem.',
+  'highland-winter-9':
+    'Junípero: em agosto e começo de setembro, faça a aramação de estrutura e o transplante, com as gemas inchando, e limpe os galhos junto com a aramação.',
+  'subtropical-winter-10':
+    'Junípero: em agosto e começo de setembro, faça a aramação de estrutura e o transplante, com as gemas inchando, e limpe os galhos junto com a aramação. Aqui a primavera chega mais tarde: guie-se pelas gemas.',
+  'highland-spring-11': 'Junípero: de outubro a março, pince o que passar do contorno da copa.',
+  'subtropical-spring-11': 'Junípero: de outubro a março, pince o que passar do contorno da copa.',
+  'highland-summer-9':
+    'Junípero: no fim do verão, faça a segunda limpeza do ano, tirando os brotos que crescem para baixo e os que sobem retos.',
+  'subtropical-summer-9':
+    'Junípero: no fim do verão, faça a segunda limpeza do ano, tirando os brotos que crescem para baixo e os que sobem retos.',
+  'coastal-winter-6':
+    'Junípero: transplante na época mais amena, entre maio e julho, e faça o teste do papel com frequência, porque o tempo seco favorece o ácaro.',
+  'highland-spring-12':
+    'Floríferas: faça a poda principal logo depois da floração, e não depois do meio do verão; as que florescem em ramo velho não se podam no inverno.',
+  'subtropical-spring-12':
+    'Floríferas: faça a poda principal logo depois da floração, e não depois do meio do verão; as que florescem em ramo velho não se podam no inverno.',
+  'highland-summer-10':
+    'Frutíferas: quando os frutos firmarem, desbaste: no máximo um fruto por galho, nos galhos mais fortes.',
+  'subtropical-summer-10':
+    'Frutíferas: quando os frutos firmarem, desbaste: no máximo um fruto por galho, nos galhos mais fortes.',
+  'equatorial-spring-5':
+    'Floríferas tropicais podem florir em mais de uma onda no ano: pode depois de cada florada principal e mantenha o adubo pobre em nitrogênio.',
+  'coastal-spring-8':
+    'Floríferas tropicais podem florir em mais de uma onda no ano: pode depois de cada florada principal e mantenha o adubo pobre em nitrogênio.',
+  'semiarid-summer-7':
+    'Floríferas: pode depois de cada florada principal e, na floração e na frutificação, não deixe faltar água.',
+  'highland-winter-10':
+    'Coleta (yamadori): de agosto a outubro, assim que as gemas incham, evitando as semanas de geada. Nunca no verão.',
+  'subtropical-winter-11':
+    'Coleta (yamadori): de agosto a outubro, assim que as gemas incham, evitando as semanas de geada. Nunca no verão.',
+  'equatorial-summer-7':
+    'Coleta (yamadori): no início da estação chuvosa, quando a planta retoma o crescimento; nunca no período mais quente e seco.',
+  'semiarid-summer-8':
+    'Coleta (yamadori): só no início das chuvas, e com tudo preparado antes, porque a janela é curta; nunca no calor seco.',
+  'coastal-spring-9':
+    'Coleta (yamadori): no início da estação chuvosa da sua região, quando a planta retoma o crescimento; nunca no período mais quente e seco.',
+  'highland-spring-13':
+    'Corte de tronco: o primeiro corte de um tronco grosso se faz na primavera, antes da brotação, inclinado e logo acima de um par de brotos.',
+  'subtropical-spring-13':
+    'Corte de tronco: o primeiro corte de um tronco grosso se faz na primavera, antes da brotação, inclinado e logo acima de um par de brotos.',
+  'highland-summer-11':
+    'No fim do verão, em fevereiro, corte o líder que cresceu solto para engrossar o tronco, deixando um broto para continuar a conicidade.',
+  'subtropical-summer-11':
+    'No fim do verão, em fevereiro, corte o líder que cresceu solto para engrossar o tronco, deixando um broto para continuar a conicidade.',
 };
 
 export default calendar;

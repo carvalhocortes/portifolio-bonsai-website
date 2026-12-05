@@ -142,6 +142,14 @@ const identify: LocaleDefinition['identify'] = {
       'Agujas cortas y aplanadas, con dos líneas blancas en el envés, en dos hileras, y piñas diminutas en la punta de las ramitas.',
     zelkova:
       'Hojas alternas y puntiagudas, con dientes regulares en todo el borde y nervios rectos y paralelos.',
+    'golden-dewdrop':
+      'Hojas opuestas, amarillo doradas en los brotes nuevos, a veces aserradas cerca de la punta, ramas que pueden tener espinas y racimos de frutitos amarillos.',
+    eugenia:
+      'Hojas diminutas, opuestas, brillantes y de borde liso, con olor al estrujarlas, y copa densa como la de los setos.',
+    'strawberry-guava':
+      'Hojas opuestas, gruesas, lisas y muy brillantes, corteza clara que se descama en placas y frutitos redondos amarillos o rojos.',
+    crabapple:
+      'Hojas alternas, ovaladas y aserradas, flores blancas o rosadas de cinco pétalos en las ramas cortas y manzanitas colgando en otoño.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -230,6 +238,18 @@ const identify: LocaleDefinition['identify'] = {
       'El tamarindo tiene hoja dividida una vez, con los folíolos directo en el eje; el pithecellobium tiene hoja dividida dos veces, de folíolos aún más pequeños.',
     'hemlock|yew':
       'La tsuga tiene agujas cortas con dos líneas blancas en el envés y piñas pequeñas; el tejo tiene agujas más largas, sin líneas blancas, y frutos rojos.',
+    'golden-dewdrop|privet':
+      'La duranta dorada tiene brotes amarillo dorados, hojas a veces aserradas y ramas con espinas; el ligustro tiene hojas verdes, de borde siempre liso, y no tiene espinas.',
+    'guava|strawberry-guava':
+      'El guayabo tiene hojas grandes, mates y de nervios marcados; el arazá tiene hojas más pequeñas, gruesas, lisas y muy brillantes, y frutos más pequeños.',
+    'common-myrtle|eugenia':
+      'El mirto tiene hojas estrechas y puntiagudas, de olor fuerte a resina, y frutos azul oscuro; la eugenia tiene hojas algo más anchas, de olor suave, y frutitos rojizos.',
+    'eugenia|surinam-cherry':
+      'La pitanga tiene hojas más grandes, de olor fuerte, y frutos con gajos; la eugenia tiene hojas mucho más pequeñas y frutitos lisos.',
+    'crabapple|flowering-cherry':
+      'El cerezo tiene flores de pedúnculo largo, en racimos, y corteza con bandas horizontales; el manzano tiene flores con cinco estilos en el centro y da manzanitas.',
+    'crabapple|flowering-quince':
+      'El membrillero japonés tiene espinas, orejuelas en la base de las hojas y flores casi pegadas a la rama desnuda; el manzano no tiene espinas y florece junto con las hojas nuevas.',
   },
 };
 

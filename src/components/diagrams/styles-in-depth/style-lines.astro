@@ -1,0 +1,73 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 700 300" {...Astro.props}>
+  <!-- 1 bunjin: tronco longo e nu, folhagem só no alto -->
+  <path d="M60 270 C70 220 50 180 66 140 C80 100 70 70 96 46" class="wood" stroke-width="6" />
+  <ellipse cx="104" cy="44" rx="34" ry="12" class="foliage" />
+  <path d="M30 270 H100 L96 284 H34 Z" class="soil" />
+  <!-- 2 neagari: raízes altas e expostas -->
+  <path d="M196 140 C200 100 206 70 210 50" class="wood" stroke-width="8" />
+  <ellipse cx="210" cy="52" rx="46" ry="24" class="foliage" />
+  <path
+    d="M196 140 C180 180 172 220 164 266 M200 140 C204 190 200 230 210 266 M206 142 C226 180 236 220 248 266"
+    class="wood"
+    stroke-width="5"
+  />
+  <path d="M150 266 H262 L256 284 H156 Z" class="soil" />
+  <!-- 3 varrido pelo vento: tronco inclinado, galhos todos para um lado -->
+  <path d="M310 270 C320 220 340 170 360 130" class="wood" stroke-width="8" />
+  <path d="M352 146 L410 136 M346 170 L402 172 M360 130 L414 104" class="wood" stroke-width="3" />
+  <ellipse cx="410" cy="132" rx="24" ry="9" class="foliage" />
+  <ellipse cx="406" cy="172" rx="22" ry="8" class="foliage" />
+  <ellipse cx="420" cy="102" rx="22" ry="9" class="foliage" />
+  <path d="M296 270 H392 L388 280 H300 Z" class="soil" />
+  <!-- 4 tronco duplo: dois troncos da mesma base, o menor atrás -->
+  <path d="M488 268 C492 200 496 140 500 70" class="wood" stroke-width="10" />
+  <path d="M496 250 C510 210 520 170 528 120" class="wood muted" stroke-width="6" />
+  <ellipse cx="500" cy="72" rx="40" ry="22" class="foliage" />
+  <ellipse cx="530" cy="120" rx="28" ry="14" class="foliage muted" />
+  <path d="M450 268 H560 L554 282 H456 Z" class="soil" />
+  <!-- 5 vassoura: tronco reto, galhos em leque do mesmo ponto -->
+  <path d="M630 268 V170" class="wood" stroke-width="10" />
+  <path
+    d="M630 172 L594 110 M630 172 L614 96 M630 172 L646 96 M630 172 L666 110"
+    class="wood"
+    stroke-width="4"
+  />
+  <ellipse cx="630" cy="96" rx="58" ry="40" class="foliage" />
+  <path d="M590 268 H670 L666 280 H594 Z" class="soil" />
+  <g class="callout">
+    <circle cx="30" cy="150" r="14" />
+    <text x="30" y="150">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="150" cy="200" r="14" />
+    <text x="150" y="200">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="300" cy="150" r="14" />
+    <text x="300" y="150">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="462" cy="150" r="14" />
+    <text x="462" y="150">
+      4
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="676" cy="190" r="14" />
+    <text x="676" y="190">
+      5
+    </text>
+  </g>
+</DiagramSvg>

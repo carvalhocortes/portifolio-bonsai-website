@@ -3,7 +3,6 @@ export const zones = ['equatorial', 'semiarid', 'coastal', 'highland', 'subtropi
 export type Zone = (typeof zones)[number];
 
 export const levels = ['beginner', 'intermediate', 'advanced'] as const;
-export type Level = (typeof levels)[number];
 
 export const lights = ['fullSun', 'sunOrPartialShade', 'partialShade'] as const;
 export const difficulties = ['easy', 'medium', 'hard'] as const;
@@ -30,5 +29,4 @@ export const marks = [
   'aromatic',
   'succulent',
 ] as const;
-export type LeafType = (typeof leafTypes)[number];
 export type Mark = (typeof marks)[number];

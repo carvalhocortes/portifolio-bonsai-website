@@ -8,6 +8,7 @@ import { zones } from '../lib/taxonomy';
 import { getLessons, getSpecies } from '../lib/content';
 import { lessonUrl, pageUrl, speciesUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
+import { safeJson } from '../layouts/jsonLd';
 
 interface Props {
   locale: Locale;
@@ -115,7 +116,7 @@ const data = {
   </p>
 </div>
 
-<script type="application/json" id="start-data" set:html={JSON.stringify(data)} />
+<script type="application/json" id="start-data" set:html={safeJson(data)} />
 <script>
   type Sp = {
     name: string;
@@ -137,6 +138,21 @@ const data = {
   const speciesList = document.querySelector<HTMLElement>('[data-species]')!;
   const lessonsList = document.querySelector<HTMLElement>('[data-lessons]')!;
   const KEY = 'nebari:zone';
+  // localStorage pode estar bloqueado (aba anônima, cookies desligados): a página funciona sem ele.
+  const recall = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+  const remember = (zone: string) => {
+    try {
+      localStorage.setItem(KEY, zone);
+    } catch {
+      /* sem armazenamento, só não lembra a zona */
+    }
+  };
   const ease = { easy: 0, medium: 1, hard: 2 };
 
   function el(tag: string, attrs: Record<string, string> = {}, text = '') {
@@ -149,7 +165,7 @@ const data = {
   function render() {
     const zone = (form.elements.namedItem('zone') as RadioNodeList).value;
     const exp = (form.elements.namedItem('experience') as RadioNodeList).value;
-    if (zone) localStorage.setItem(KEY, zone);
+    if (zone) remember(zone);
     if (!zone || !exp) return;
     // Iniciantes: só espécies que vão bem na zona; quem já pratica vê também as "com cuidados".
     const fits = data.species.filter(
@@ -187,9 +203,11 @@ const data = {
     result.hidden = false;
   }
 
-  const saved = localStorage.getItem(KEY);
+  const saved = recall();
   if (saved) {
-    const input = form.querySelector<HTMLInputElement>(`input[name="zone"][value="${saved}"]`);
+    const input = form.querySelector<HTMLInputElement>(
+      `input[name="zone"][value="${CSS.escape(saved)}"]`,
+    );
     if (input) input.checked = true;
   }
   form.addEventListener('change', render);
@@ -222,7 +240,7 @@ const data = {
   .option span {
     display: inline-block;
     padding: 0.5rem 1rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
     cursor: pointer;
   }

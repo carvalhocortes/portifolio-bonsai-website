@@ -23,6 +23,15 @@ const sources: LocaleDefinition['sources'] = {
   'concha-suiseki':
     'Anexo complementario de la serie Bonsái, arte viviente. Usado solo para suiseki.',
   'plantas-acompanhamento': 'Texto sin autor identificado, en portugués de Portugal.',
+  kobayashi2012: 'Traducción al inglés de la edición japonesa de 2007.',
+  'clark-tanuki-pt':
+    'Traducción al portugués de Bergson de Mendonça Vasconcelos del artículo de 2000 (CLARK, 2000).',
+  'bertoldo-estaquia':
+    'Relato del enraizamiento como esqueje de plántulas recién germinadas de pino negro, con el recuento de las que prendieron con y sin el tratamiento.',
+  edinger1973:
+    'Consultado en el fragmento sobre el suelo de las azaleas, en una traducción al portugués hecha por un bonsaísta (Nelson).',
+  'morro-velho-substrato-padrao':
+    'Tabla de mezclas de sustrato por tipo de árbol (general, pinos y coníferas, enebros, frutales, azalea).',
 };
 
 export default sources;

@@ -1,0 +1,54 @@
+---
+/**
+ * Encurtar um galho grosso trocando a ponta por um ramo lateral, em dois cortes. À esquerda, o
+ * primeiro corte, logo depois do ramo lateral, deixando um ombro curto; à direita, um ano ou
+ * mais depois, o ombro tirado em diagonal e o ramo lateral já como nova ponta.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 640 300" {...Astro.props}>
+  <!-- 1º corte -->
+  <path d="M20 40 H50 V280 H20 Z" class="wood" />
+  <path d="M182 130 C220 129 260 128 290 128 V146 C260 147 220 149 182 151 Z" class="wood muted" />
+  <ellipse cx="300" cy="124" rx="30" ry="15" class="foliage muted" />
+  <path d="M50 136 C110 133 150 131 182 130 V151 C140 153 100 158 50 166 Z" class="wood" />
+  <path d="M158 132 C180 118 205 106 232 96" stroke-width="5" />
+  <ellipse cx="246" cy="90" rx="34" ry="15" class="foliage" />
+  <path d="M182 114 V166" class="guide" />
+
+  <!-- 2º corte, depois que o ramo lateral engrossou -->
+  <path d="M340 40 H370 V280 H340 Z" class="wood" />
+  <path d="M462 132 L494 131 V150 L478 150" class="muted" />
+  <path d="M370 136 C410 134 440 133 462 132 L478 150 C440 152 410 156 370 166 Z" class="wood" />
+  <path d="M462 128 L482 154" class="accent" stroke-width="3" />
+  <path d="M456 136 C486 118 520 104 560 94" stroke-width="9" />
+  <ellipse cx="576" cy="88" rx="44" ry="18" class="foliage" />
+
+  <g class="callout">
+    <circle cx="292" cy="172" r="16" />
+    <text x="292" y="172">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="282" cy="62" r="16" />
+    <text x="282" y="62">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="182" cy="188" r="16" />
+    <text x="182" y="188">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="500" cy="184" r="16" />
+    <text x="500" y="184">
+      4
+    </text>
+  </g>
+</DiagramSvg>

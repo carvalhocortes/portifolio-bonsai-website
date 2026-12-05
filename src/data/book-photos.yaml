@@ -1,7 +1,8 @@
 # Fotos das espécies tiradas das obras do acervo (uma por espécie), recortadas da página citada.
 # A imagem fica em src/assets/book-photos/<key>.jpg; `source` é uma chave de sources.yaml e `page` a página impressa.
-# Sem foto aproveitável nas obras: acerola, aroeira, bucida, figueira-branca, ipê, juazeiro, pau-ferro, pithecellobium,
-# pitangueira, tamarindo, ácer e resedá.
+# Fotos reduzidas a no máximo 800 px no lado maior: o recorte ilustra a ficha e remete à obra, não a reproduz.
+# Sem foto aproveitável nas obras: acerola, aroeira, bucida, cerejeira-do-rio-grande (o scan P&B de Noronha, p. 164,
+# saiu em 2026-12-04), figueira-branca, ipê, juazeiro, pau-ferro, pithecellobium, pitangueira, tamarindo, ácer e resedá.
 
 azalea:
   source: liang
@@ -48,9 +49,6 @@ portulacaria:
 privet:
   source: prescott
   page: 150
-rio-grande-cherry:
-  source: noronha2010
-  page: 164
 sageretia:
   source: lewis-survival
   page: 144

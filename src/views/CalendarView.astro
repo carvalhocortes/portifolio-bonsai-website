@@ -3,7 +3,10 @@ import Ref from '../components/Ref.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import { zones } from '../lib/taxonomy';
 import { seasons, tasksFor } from '../lib/calendar';
-import { pageUrl } from '../i18n/routes';
+import { lessonUrl, pageUrl } from '../i18n/routes';
+import { getLessons } from '../lib/content';
+import SourceList from '../components/SourceList.astro';
+import { provideCitations } from '../layouts/citations';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
 
 interface Props {
@@ -12,6 +15,23 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const zonesUrl = pageUrl(locale, 'zones');
+/** Lição de cada key, no idioma da página, para o link "como fazer" das tarefas. */
+const lessons = new Map(
+  (await getLessons(locale)).map(({ lesson, slug }) => [
+    lesson.data.key,
+    { url: lessonUrl(locale, slug), title: lesson.data.title },
+  ]),
+);
+provideCitations(
+  Astro.locals,
+  zones.flatMap((zone) =>
+    seasons.flatMap((season) =>
+      tasksFor(zone, season, locale).flatMap((task) =>
+        task.source ? [{ source: task.source, page: task.page }] : [],
+      ),
+    ),
+  ),
+);
 ---
 
 <div class="container">
@@ -50,17 +70,25 @@ const zonesUrl = pageUrl(locale, 'zones');
                 <span class="months">{t(`season.${season}.months` as MessageKey)}</span>
               </h3>
               <ul>
-                {tasks.map((task) => (
-                  <li>
-                    {task.text}
-                    {task.source && (
-                      <>
-                        {' '}
-                        <Ref source={task.source} page={task.page} />
-                      </>
-                    )}
-                  </li>
-                ))}
+                {tasks.map((task) => {
+                  const lesson = task.lesson ? lessons.get(task.lesson) : undefined;
+                  return (
+                    <li>
+                      {task.text}
+                      {task.source && (
+                        <>
+                          {' '}
+                          <Ref source={task.source} page={task.page} />
+                        </>
+                      )}
+                      {lesson && (
+                        <span class="how">
+                          {t('calendar.lesson')}: <a href={lesson.url}>{lesson.title}</a>
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           );
@@ -68,20 +96,35 @@ const zonesUrl = pageUrl(locale, 'zones');
       </div>
     </section>
   ))}
+  <SourceList locale={locale} />
 </div>
 
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-calendar-filter]');
   const sections = document.querySelectorAll<HTMLElement>('[data-zone]');
   const KEY = 'nebari:zone';
+  const recall = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+  const remember = (zone: string) => {
+    try {
+      localStorage.setItem(KEY, zone);
+    } catch {
+      /* sem armazenamento, só não lembra a zona */
+    }
+  };
   function apply() {
     if (!form) return;
     const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
-    localStorage.setItem(KEY, zone);
+    remember(zone);
     sections.forEach((s) => (s.hidden = Boolean(zone) && s.dataset.zone !== zone));
   }
   if (form) {
-    const saved = localStorage.getItem(KEY);
+    const saved = recall();
     if (saved) (form.elements.namedItem('zone') as HTMLSelectElement).value = saved;
     form.addEventListener('change', apply);
     apply();
@@ -97,7 +140,7 @@ const zonesUrl = pageUrl(locale, 'zones');
     font: inherit;
     padding: 0.3rem 0.5rem;
     border-radius: 6px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--border-strong);
     background: var(--bg);
     color: var(--text);
   }
@@ -131,5 +174,10 @@ const zonesUrl = pageUrl(locale, 'zones');
   }
   li {
     margin-bottom: 0.35rem;
+  }
+  .how {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
   }
 </style>

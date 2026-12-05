@@ -21,21 +21,7 @@ ficha, nos três idiomas, assim que o arquivo existir. Se preferir, deixe em Dow
   descartadas. Por isso todo prompt termina com a frase "The image is completely wordless…"; não a apague. Os rótulos também vinham do próprio prompt: ele dizia "Left, the leaves: … Centre, the flower: … Right, the fruit:", e o modelo copiava "LEAVES / FLOWER / FRUIT" embaixo dos estudos (aconteceu com o ginkgo). Agora os estudos são descritos só pela posição ("On the left, …") e uma frase pede o papel vazio embaixo de cada estudo. A primeira versão dessa frase listava as palavras proibidas ("leaves", "flower", "cone"…), e a metassequoia veio justamente com "leaves / flower / cone" escrito: citar a palavra, mesmo para proibir, faz o modelo escrevê-la. Pelo mesmo motivo saiu "Flowers and fruits shown enlarged", que virou "Enlarged view: tiny flowers" embaixo da zelkova. Não cite no prompt nenhuma palavra que não deva aparecer na imagem. Se vier
   qualquer letra, número, seta ou moldura, gere de novo.
 
-**Já no site** (em 2026-12-03), e por isso fora deste arquivo: as três ilustrações das categorias e as 73 pranchas de espécie. Só a da benjamina vai ser refeita: a versão atual fica no site até chegar a nova. Os prompts usados estão no histórico do git; as versões alternativas e as descartadas ficam no acervo.
+**Já no site** (em 2026-12-03), e por isso fora deste arquivo: as três ilustrações das categorias e as 73 pranchas de espécie. Só a da benjamina vai ser refeita: a versão atual fica no site até chegar a nova, e o prompt está em [`prompts-melhorias.md`](prompts-melhorias.md#4-refações-de-imagens-existentes-fora-da-trilha) (seção 4), junto com as outras refações. Novas pranchas entram aqui no mesmo formato. Os prompts usados estão no histórico do git; as versões alternativas e as descartadas ficam no acervo.
 
 As espécies estão agrupadas pelas categorias da lista de espécies. Para mudar a categoria de uma espécie, edite o
 campo `foliage` da ficha nos três idiomas.
-
----
-
-## Perenes de folhas largas
-
-### Ficus-benjamina · _Ficus benjamina_
-
-Arquivo: `weeping-fig.jpg` · Mostra: weeping fig (Ficus benjamina)
-
-**Refazer:** a primeira versão saiu igual às dos outros ficus; a segunda veio com "Fig size cleave of a peaa" escrito embaixo do figo, tirado de "the size of a pea" e "cut in half". O prompt agora descreve o figo sem comparar tamanho e sem essas expressões.
-
-```
-Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Three separate botanical studies of weeping fig (Ficus benjamina) side by side in a single row on the plain paper background, evenly spaced, each one filling about a third of the width, with no frames, no boxes, no dividing lines, no captions, no arrows and no scale bar. The flowers, cones and fruits are drawn larger than life so their shape is easy to see. On the left, a long arching twig hanging downward, with thin, glossy, slightly wavy-edged oval leaves that narrow into a long slender drip tip, all leaves pointing down. In the middle, one small fig with orange-red skin, drawn opened lengthwise so its cream-coloured inner flowers show, smaller than the leaves beside it. On the right, small figs in pairs in the leaf axils, ripening from yellow to orange to deep red, never purple. Each study floats on the paper with only a soft contact shadow: no pot, no whole tree, no hand, no vase, no insects, no scenery. This is a picture, not a labelled chart: the paper under, above and beside each study stays empty, with no word, caption or label of any kind, in any language, not even small or faint. The image is completely wordless: do not write the species name, a title, captions, labels, numbers or any sentence from this description anywhere on the picture; the paper around and below the studies stays blank. Landscape 3:2 aspect ratio.
-```

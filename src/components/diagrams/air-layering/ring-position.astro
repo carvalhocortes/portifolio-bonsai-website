@@ -1,0 +1,53 @@
+---
+/**
+ * Posição e largura do anel do alporque: começa logo abaixo da futura base do tronco, tem cerca de
+ * 1,5 vez o diâmetro, a borda de cima é irregular e a madeira fica nua, sem câmbio.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+// Tronco de x=290 a 350 (diâmetro 60); anel de y=190 a 280 (90 = 1,5 × 60).
+const callouts = [
+  { n: 1, x: 200, y: 190, to: [240, 190] },
+  { n: 2, x: 230, y: 150, to: [300, 189] },
+  { n: 3, x: 452, y: 235, to: [404, 235] },
+  { n: 4, x: 220, y: 250, to: [306, 250] },
+  { n: 5, x: 452, y: 340, to: [360, 340] },
+];
+---
+
+<DiagramSvg viewBox="0 0 640 420" {...Astro.props}>
+  <!-- copa -->
+  <path d="M320 120L420 76M320 150L222 108" stroke-width="5" />
+  <ellipse class="foliage" cx="430" cy="70" rx="56" ry="24" />
+  <ellipse class="foliage" cx="212" cy="100" rx="54" ry="22" />
+  <ellipse class="foliage" cx="320" cy="44" rx="64" ry="26" />
+  <!-- parte de cima do tronco, com a borda de baixo irregular -->
+  <path
+    class="wood"
+    d="M290 56V192L298 185L305 196L313 187L321 197L329 186L337 195L344 188L350 194V56"
+  />
+  <!-- madeira nua no anel -->
+  <path d="M296 192V280M344 192V280" />
+  <path class="muted" d="M306 200V276M316 202V276M326 200V276M336 202V276" />
+  <!-- parte de baixo do tronco, borda reta -->
+  <path class="wood" d="M290 280H350V404H290Z" />
+  <!-- futura base -->
+  <path class="guide" d="M240 190H290M350 190H400" />
+  <!-- largura do anel: 1,5 × diâmetro -->
+  <path class="accent" d="M404 190V280M396 190H412M396 280H412" />
+  <!-- diâmetro -->
+  <path class="accent" d="M290 340H350M290 330V350M350 330V350" />
+  {callouts.map((c) => (
+    <>
+      <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />
+      <g class="callout">
+        <circle cx={c.x} cy={c.y} r="16" />
+        <text x={c.x} y={c.y}>
+          {c.n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>

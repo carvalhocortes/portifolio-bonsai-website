@@ -1,0 +1,30 @@
+---
+/**
+ * Jin afinado do jeito errado: a base foi desbastada até ficar tão fina quanto a ponta, que
+ * termina lisa e cônica, como um lápis apontado. Quadro "errado" de um <Compare>; o trecho fino
+ * da base vai marcado em tracejado terracota.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 300 240" {...Astro.props}>
+  <path d="M30 236C36 170 40 100 44 4H92C92 100 96 170 104 236Z" class="wood" />
+  <path d="M96 176L104 172L240 94L268 74L246 104L108 186L98 190Z" class="dead" />
+  <path d="M110 180L242 96" class="grain" />
+  <ellipse cx="108" cy="180" rx="20" ry="20" class="bad" />
+</DiagramSvg>
+
+<style>
+  .wood.wood.wood {
+    fill-opacity: 0.45;
+  }
+  .dead {
+    fill: var(--surface);
+  }
+  .grain {
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+</style>

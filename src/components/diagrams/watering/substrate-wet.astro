@@ -1,0 +1,37 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 360 300" {...Astro.props}>
+  <!-- copa e tronco -->
+  <ellipse cx="150" cy="70" rx="80" ry="34" class="foliage" />
+  <path d="M150 182c0-30 -6-52 4-82" class="wood" stroke-width="10" />
+  <!-- vaso em corte: substrato úmido, escuro e hachurado -->
+  <path d="M40 180h220l-14 70H54z" />
+  <path d="M46 186h208l-12 58H58z" class="wood" stroke="none" />
+  <g stroke-width="1.4">
+    <path d="M60 210l24-24M76 226l40-40M92 242l56-56M124 242l56-56M156 242l56-56M188 242l56-56M220 242l30-30" />
+  </g>
+  <!-- gotas saindo pelo furo -->
+  <path d="M150 256c-4 6-4 10 0 10s4-4 0-10zM150 274c-4 6-4 10 0 10s4-4 0-10z" class="accent" />
+  <!-- palito tirado do substrato: ponta escura de umidade -->
+  <path d="M300 110v120" stroke-width="7" />
+  <path d="M300 110v76" stroke="var(--surface)" stroke-width="3" />
+  <path d="M286 186h28" class="guide" />
+  <!-- vaso pesado: seta grande para baixo -->
+  <path d="M206 254v32m-10-10 10 10 10-10" class="accent" stroke-width="3" />
+  <g class="callout" transform="translate(30 160)">
+    <circle r="16" />
+    <text>1</text>
+  </g>
+  <g class="callout" transform="translate(330 220)">
+    <circle r="16" />
+    <text>2</text>
+  </g>
+  <g class="callout" transform="translate(240 276)">
+    <circle r="16" />
+    <text>3</text>
+  </g>
+</DiagramSvg>

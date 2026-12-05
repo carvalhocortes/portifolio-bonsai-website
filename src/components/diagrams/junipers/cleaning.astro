@@ -1,0 +1,64 @@
+---
+/**
+ * Limpeza de um galho de junípero, de lado: o que sai (tracejado terracota) e o que fica. Brotos
+ * que descem, brotos que sobem retos e folhas grudadas na madeira grossa junto ao tronco saem; a
+ * ponta termina em dois brotos laterais, abrindo em V.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 520 280" {...Astro.props}>
+  <!-- tronco e galho -->
+  <path d="M36 280C40 200 44 120 48 20H84C84 120 88 200 94 280Z" class="wood" />
+  <path d="M84 150C180 146 290 140 400 132" class="wood" stroke-width="10" />
+
+  <!-- almofadas que ficam -->
+  <path d="M260 138L300 112M320 136L350 110M300 140L330 160" class="twig" />
+  <ellipse cx="310" cy="112" rx="40" ry="14" class="foliage" />
+  <ellipse cx="350" cy="152" rx="34" ry="12" class="foliage" />
+
+  <!-- ponta em V: dois brotos de lado -->
+  <path d="M400 132L456 104M400 132L460 150" class="accent" stroke-width="4" />
+  <ellipse cx="462" cy="100" rx="26" ry="10" class="foliage" />
+  <ellipse cx="466" cy="154" rx="26" ry="10" class="foliage" />
+
+  <!-- o que sai -->
+  <path d="M190 146L178 212" class="bad" stroke-width="3" />
+  <ellipse cx="176" cy="222" rx="18" ry="10" class="bad" />
+  <path d="M230 142V74" class="bad" stroke-width="3" />
+  <ellipse cx="230" cy="64" rx="12" ry="18" class="bad" />
+  <ellipse cx="116" cy="138" rx="16" ry="9" class="bad" />
+
+  <g class="callout">
+    <circle cx="140" cy="230" r="16" />
+    <text x="140" y="230">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="262" cy="56" r="16" />
+    <text x="262" y="56">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="122" cy="102" r="16" />
+    <text x="122" y="102">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="490" cy="216" r="16" />
+    <text x="490" y="216">
+      4
+    </text>
+  </g>
+</DiagramSvg>
+
+<style>
+  .twig {
+    stroke-width: 2.5;
+  }
+</style>

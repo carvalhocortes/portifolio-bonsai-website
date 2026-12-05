@@ -2,7 +2,7 @@
 
 /*
  * Sistema visual do Nebari
- * - Uma largura de página (--page) para todo o site; o texto corrido limita a linha (--measure).
+ * - Uma largura de página (--page) para todo o site; o texto corrido ocupa a coluna toda, justificado.
  * - Título e texto começam sempre na margem do logo. Barras laterais (índice, lições, ficha) ficam à direita,
  *   todas com a mesma largura (--aside), na grade .reading.
  * - Tipografia: só Geist. Títulos em 600 com tracking fechado; texto em 400.
@@ -19,8 +19,12 @@
   --surface-muted: #eef1eb;
   --text: #17201a;
   --text-muted: #4d5a50;
-  --text-faint: #6b776d;
+  /* ≥ 4,5:1 sobre --bg, --surface-muted e --primary-soft */
+  --text-faint: #5f6b61;
+  /* Linhas decorativas (separadores, cartões) */
   --line: #dde3da;
+  /* Bordas de campos, pílulas e botões secundários: ≥ 3:1 sobre os fundos */
+  --border-strong: #7a857c;
   --primary: var(--moss);
   --primary-strong: var(--moss-strong);
   --primary-soft: var(--moss-soft);
@@ -34,8 +38,11 @@
 
   --page: 80rem;
   --gutter: clamp(1.25rem, 3vw, 2.5rem);
-  --measure: 44rem;
+  /* Largura de leitura de blocos secundários (descrições do índice, lista de fontes, legenda ampliada) */
+  --measure: 36rem;
   --aside: 20rem;
+  /* Largura máxima de blocos largos fora da grade de leitura (índice da trilha) */
+  --column: 48rem;
   --width: var(--page);
   --width-prose: var(--measure);
   --radius-control: 8px;
@@ -52,8 +59,9 @@
     --surface-muted: #1c241d;
     --text: #e8ede6;
     --text-muted: #aab5ab;
-    --text-faint: #87938a;
+    --text-faint: #919d93;
     --line: #2a332b;
+    --border-strong: #6e796f;
     --primary: #8fbf84;
     --primary-strong: #a9d39e;
     --primary-soft: #223024;
@@ -169,7 +177,7 @@ img {
 }
 
 .lead {
-  font-size: 1.2rem;
+  font-size: clamp(1.08rem, 1rem + 0.5vw, 1.2rem);
   line-height: 1.55;
   color: var(--text-muted);
 }
@@ -195,20 +203,82 @@ img {
   font-size: 1.1rem;
 }
 
-/* Texto corrido justificado; a hifenização (pelo lang do <html>) evita buracos entre as palavras */
+/*
+ * Texto corrido justificado, com hifenização automática para não abrir buracos entre as palavras (o idioma vem do
+ * `lang` da página). O texto ocupa toda a coluna principal, até a barra lateral; figuras, passos, comparações e
+ * diagramas também. Componentes de coluna estreita (passos, comparações, legendas) voltam ao alinhamento à esquerda.
+ */
 .prose p,
 .prose li,
-.lead,
-.page-header p {
+.lead {
   text-align: justify;
   hyphens: auto;
-  -webkit-hyphens: auto;
   hyphenate-limit-chars: 7 3 3;
 }
 
-/* Recuo na primeira linha; o parágrafo logo após um título fica sem recuo */
-.prose p + p {
-  text-indent: 1.5em;
+.prose :where(li > ul, li > ol) {
+  max-width: none;
+}
+
+.prose p {
+  margin: 0 0 1.1em;
+}
+
+.prose :where(ul, ol) {
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 0.35em;
+}
+
+.prose h3 {
+  font-size: 1.22rem;
+  letter-spacing: -0.015em;
+  margin-top: 2.25rem;
+}
+
+.prose h2 + p,
+.prose h3 + p {
+  margin-top: 0;
+}
+
+/*
+ * Tabelas do texto (lições e fichas). No celular, as células quebram o texto em vez de alargar a página: uma
+ * tabela que rola de lado esconde colunas e precisaria de foco de teclado para ser lida.
+ */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.prose th {
+  font-weight: 600;
+  border-bottom-color: var(--border-strong);
+  background: var(--surface-muted);
+}
+
+@media (max-width: 40rem) {
+  .prose table {
+    font-size: 0.82rem;
+  }
+  .prose th,
+  .prose td {
+    padding: 0.4rem 0.35rem;
+  }
 }
 
 /* Trilha de navegação (breadcrumb) */
@@ -287,6 +357,7 @@ img {
 
 @media (min-width: 64rem) {
   .reading {
+    /* O texto ocupa todo o espaço até a barra lateral. */
     grid-template-columns: minmax(0, 1fr) var(--aside);
     column-gap: 3rem;
   }
@@ -320,4 +391,26 @@ img {
   main img {
     filter: brightness(0.86) contrast(1.02);
   }
+}
+
+/*
+ * Marca: o símbolo e o logotipo em letra são arquivos SVG externos (em cache, fora do HTML), aplicados como máscara
+ * sobre a cor do texto. Assim continuam herdando a cor (currentColor), inclusive no modo escuro.
+ */
+.brand-logo,
+.wordmark {
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.brand-logo {
+  mask-image: url('../assets/brand/logo-line.svg');
+}
+
+.wordmark {
+  mask-image: url('../assets/brand/wordmark.svg');
 }

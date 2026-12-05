@@ -3,7 +3,8 @@
  * Mapa "marque onde você mora": calcula a zona climática do ponto e deixa a pessoa confirmar.
  * A zona confirmada vai para localStorage (`nebari:zone`), que o calendário, a lista de espécies
  * e o "Comece aqui" já leem. O cálculo roda no navegador, com a grade de src/data/zone-grid.json.
- * Ver docs/decisions/0016-mapa-de-zonas.md.
+ * Ver docs/decisions/0016-mapa-de-zonas.md. Sem atributo `style` no HTML (a CSP não libera estilo inline,
+ * ADR 0018): a cor da legenda vai no `fill` de um SVG; os blocos do mapa vêm de tile.openstreetmap.org.
  */
 import 'leaflet/dist/leaflet.css';
 import { localeFromUrl } from '../config';
@@ -37,12 +38,16 @@ const names = Object.fromEntries([
   <ul class="legend" aria-label={t('nav.zones')}>
     {zones.map((z) => (
       <li>
-        <span class="swatch" style={`background:${zoneColors[z]}`} />
+        <svg class="swatch" viewBox="0 0 1 1" aria-hidden="true">
+          <rect width="1" height="1" fill={zoneColors[z]} />
+        </svg>
         {names[z]}
       </li>
     ))}
     <li>
-      <span class="swatch" style={`background:${noDataColor}`} />
+      <svg class="swatch" viewBox="0 0 1 1" aria-hidden="true">
+        <rect width="1" height="1" fill={noDataColor} />
+      </svg>
       {t('zoneFinder.noDataLegend')}
     </li>
   </ul>
@@ -60,7 +65,7 @@ const names = Object.fromEntries([
     <div data-result hidden>
       <p class="guess">
         {t('zoneFinder.result')} <strong data-zone-name />.{' '}
-        <a data-details href="#">
+        <a data-details href={`#${zones[0]}`}>
           {t('zoneFinder.details')}
         </a>
       </p>

@@ -1,0 +1,47 @@
+---
+/**
+ * Dois cortes errados para encurtar um ramo: rente demais (o corte passa pela gema) e longe
+ * demais (sobra um toco acima da gema). Erros em `.bad` com ✗ desenhado.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 320 320" {...Astro.props}>
+  <!-- 1: rente demais, o corte atravessa a gema -->
+  <path d="M82 300 H98 V126 H82 Z" class="wood" />
+  <path d="M98 134 C104 132 108 128 110 124 L98 124 Z" class="foliage" />
+  <path d="M68 132 L122 120" class="bad" stroke-width="3" />
+  <path d="M82 214 L60 204" />
+  <ellipse cx="38" cy="196" rx="24" ry="10" transform="rotate(18 38 196)" class="foliage" />
+  <g class="bad solid" stroke-width="3">
+    <path d="M52 76 L72 96" />
+    <path d="M72 76 L52 96" />
+  </g>
+
+  <!-- 2: longe demais, sobra um toco -->
+  <path d="M222 300 H238 V62 L222 70 Z" class="wood" />
+  <path d="M238 162 C246 158 254 152 258 144 C250 144 242 148 238 154 Z" class="foliage" />
+  <path d="M222 240 L200 230" />
+  <ellipse cx="178" cy="222" rx="24" ry="10" transform="rotate(18 178 222)" class="foliage" />
+  <path d="M252 64 V140" class="bad" stroke-width="3" />
+  <path d="M246 64 H258 M246 140 H258" class="bad" stroke-width="3" />
+  <g class="bad solid" stroke-width="3">
+    <path d="M274 50 L294 70" />
+    <path d="M294 50 L274 70" />
+  </g>
+
+  <g class="callout">
+    <circle cx="40" cy="128" r="16" />
+    <text x="40" y="128">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="284" cy="102" r="16" />
+    <text x="284" y="102">
+      2
+    </text>
+  </g>
+</DiagramSvg>

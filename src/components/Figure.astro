@@ -1,34 +1,75 @@
 ---
 /**
- * Toda imagem do site passa por aqui, e toda imagem tem crédito.
- * - Ilustração gerada: credit="Ilustração: Nebari (IMG-001)"
- * - Recorte de obra:   credit="Foto de Masakuni Kawasumi" source="kawasumi" page="72"
- * Os testes falham se `credit` faltar.
+ * Imagem com legenda. Uso no MDX:
+ *   <Figure src={img204} alt="…" caption="O que observar na imagem." />
+ *   <Figure pending="IMG-204" ratio="4:5" alt="…" caption="…" />        (imagem ainda não gerada)
+ *   <Figure src={foto} alt="…" credit="Foto de Masakuni Kawasumi" source="kawasumi" page="72" />
+ *
+ * Props:
+ * - `src`     imagem importada no topo do MDX (`import img204 from '../../../assets/generated/IMG-204.jpg'`).
+ * - `pending` no lugar de `src`, enquanto a ilustração não existe: o id do prompt ("IMG-204").
+ *             Mostra um marcador do tamanho certo (ver PendingImage.astro).
+ * - `ratio`   só com `pending`: proporção da imagem prevista, "largura:altura" (padrão "4:5").
+ * - `alt`     (obrigatório) descrição da imagem, para quem não a vê.
+ * - `caption` legenda visível. **Em lição é obrigatória** e diz o que observar ("Note o arame
+ *             ancorado no substrato, por trás do tronco"), não repete o alt.
+ * - `credit`, `source`, `page`: só para material de terceiros (foto de livro, revista, web).
+ *             Ilustração própria do site não leva crédito nem menção a como foi feita; o crédito
+ *             "Ilustração: Nebari" só entra onde for preciso distinguir de material de terceiros.
+ *             Figura com `source` exige `credit` (os testes conferem).
+ * - `width`   largura máxima gerada (padrão 960). O srcset vai de 480 até ela.
+ * - `sizes`   atributo `sizes` do <img>; o padrão segue a coluna de texto.
+ * - `side`    imagem estreita (retrato): no desktop fica ao lado do texto, à direita.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import PendingImage from './PendingImage.astro';
 import Ref from './Ref.astro';
 import { localeFromUrl } from '../config';
 import { useTranslations } from '../i18n';
 
 interface Props {
-  src: ImageMetadata;
+  src?: ImageMetadata;
+  pending?: string;
+  ratio?: string;
   alt: string;
   caption?: string;
   credit?: string;
   source?: string;
   page?: string | number;
   width?: number;
-  /** Imagem estreita (retrato): no desktop fica ao lado do texto, à direita. */
+  sizes?: string;
   side?: boolean;
 }
 
-const { src, alt, caption, credit, source, page, width = 960, side = false } = Astro.props;
+const {
+  src,
+  pending,
+  ratio,
+  alt,
+  caption,
+  credit,
+  source,
+  page,
+  width = 960,
+  side = false,
+} = Astro.props;
+if (!src && !pending) throw new Error(`<Figure alt="${alt}"> precisa de \`src\` ou \`pending\`.`);
+if (src && pending)
+  throw new Error(`<Figure> com \`src\` e \`pending\` (${pending}): fique com um.`);
+const sizes =
+  Astro.props.sizes ??
+  (side ? '(min-width: 48rem) 22rem, 100vw' : '(min-width: 48rem) 44rem, 100vw');
+const widths = [480, 800, width].filter((w, i, all) => w <= width && all.indexOf(w) === i);
 const t = useTranslations(localeFromUrl(Astro.url));
 ---
 
 <figure class:list={['figure', { side }]}>
-  <Image src={src} alt={alt} width={width} data-zoom />
+  {src ? (
+    <Image src={src} alt={alt} widths={widths} sizes={sizes} data-zoom />
+  ) : (
+    <PendingImage id={pending!} alt={alt} ratio={ratio} />
+  )}
   {(caption || credit) && (
     <figcaption>
       {caption && <span>{caption} </span>}
@@ -57,11 +98,14 @@ const t = useTranslations(localeFromUrl(Astro.url));
   .figure :global(img) {
     border-radius: var(--radius);
     display: block;
+    width: 100%;
+    height: auto;
   }
   figcaption {
     font-size: 0.88rem;
     color: var(--text-muted);
     margin-top: 0.5rem;
+    text-indent: 0;
   }
   .credit {
     font-style: italic;

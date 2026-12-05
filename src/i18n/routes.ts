@@ -1,4 +1,11 @@
-import { defaultLocale, localeCodes, locales, type Locale, type RoutedPage } from './index';
+import {
+  defaultLocale,
+  localeCodes,
+  locales,
+  type Locale,
+  type MessageKey,
+  type RoutedPage,
+} from './index';
 
 export type Page = 'home' | RoutedPage;
 
@@ -12,8 +19,53 @@ export const pageSlugs = Object.fromEntries(
   ]),
 ) as Record<Page, Record<Locale, string>>;
 
+/** Páginas fixas cujo título e descrição vêm da coleção `pages` (key = nome da página). */
+const textPages = [
+  'about',
+  'zones',
+  'problems',
+  'display',
+  'faq',
+  // artes
+  'arts',
+  'suiseki',
+  'kusamono',
+  'kokedama',
+] as const satisfies readonly Page[];
+type TextPage = (typeof textPages)[number];
+
+export function isTextPage(page: Page): page is TextPage {
+  return (textPages as readonly Page[]).includes(page);
+}
+
+/**
+ * Páginas fixas cujo título e descrição (meta description e imagem de compartilhamento) vêm
+ * dos textos de interface. Toda página fixa está aqui ou em
+ * `textPages`: página nova que não entrar em nenhum dos dois quebra a checagem de tipos.
+ * Usada pela rota única e pelas imagens de compartilhamento (src/pages/og).
+ */
+export const pageMessages: Record<
+  Exclude<Page, TextPage>,
+  { title: MessageKey; description: MessageKey }
+> = {
+  // A página inicial é a do site: a descrição geral é a dela.
+  home: { title: 'home.title', description: 'site.description' },
+  path: { title: 'path.title', description: 'path.description' },
+  references: { title: 'references.title', description: 'references.description' },
+  species: { title: 'species.title', description: 'species.description' },
+  glossary: { title: 'glossary.title', description: 'glossary.description' },
+  styles: { title: 'styles.title', description: 'styles.description' },
+  sizes: { title: 'sizes.title', description: 'sizes.description' },
+  calendar: { title: 'calendar.title', description: 'calendar.description' },
+  search: { title: 'search.title', description: 'search.description' },
+  start: { title: 'start.title', description: 'start.description' },
+  places: { title: 'places.title', description: 'places.description' },
+  identify: { title: 'identify.title', description: 'identify.description' },
+  projects: { title: 'projects.title', description: 'projects.description' },
+};
+
 /** Prefixo do idioma: o português fica na raiz. */
-export function localePrefix(locale: Locale): string {
+function localePrefix(locale: Locale): string {
   return locale === defaultLocale ? '' : locale;
 }
 

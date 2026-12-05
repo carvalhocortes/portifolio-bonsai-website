@@ -1,0 +1,20 @@
+---
+/** Floresta de frente, mal distribuída: troncos iguais, em fila, com espaços iguais e um tronco escondido. */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const xs = [60, 100, 140, 180, 220, 260];
+---
+
+<DiagramSvg viewBox="0 0 320 240" {...Astro.props}>
+  <path d="M20 196H300L292 216H28Z" class="soil" />
+  <path d="M160 196 162 80 166 80 168 196Z" class="bad" />
+  {xs.map((x) => (
+    <>
+      <path d={`M${x - 4} 196L${x - 1} 76L${x + 1} 76L${x + 4} 196Z`} class="wood" />
+      <ellipse cx={x} cy="84" rx="13" ry="7" class="foliage" />
+    </>
+  ))}
+  <path d="M40 60H280" class="bad" />
+</DiagramSvg>

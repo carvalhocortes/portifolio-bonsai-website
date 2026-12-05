@@ -13,10 +13,13 @@ import RegionalNotice from '../components/RegionalNotice.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
 import ZoneBadges from '../components/ZoneBadges.astro';
 import InspirationPhoto from '../components/InspirationPhoto.astro'; // inspiracao
+import SourceList from '../components/SourceList.astro';
 import { mdxComponents } from '../components/mdx';
+import { provideCitations, refsInMdx } from '../layouts/citations';
+import { articleLd } from '../layouts/jsonLd';
 import type { Species } from '../lib/content';
 import { pageUrl } from '../i18n/routes';
-import { useTranslations, type Locale, type MessageKey } from '../i18n';
+import { htmlLang, useTranslations, type Locale, type MessageKey } from '../i18n';
 // identificador
 import LookalikesBox from '../components/LookalikesBox.astro';
 import SpeciesProjects from '../components/SpeciesProjects.astro'; // projetos
@@ -40,6 +43,23 @@ const { single: specimens, progressions } = splitProgressions(photos.filter(isSp
 const details = photos.filter((p) => !isSpecimen(p));
 const photoAlt = `${d.commonName} (${d.scientificName})`;
 const bookSource = fromBook ? getSource(fromBook.source) : undefined;
+const structured = articleLd({
+  title: `${d.commonName} (${d.scientificName})`,
+  description: d.description,
+  url: Astro.url.pathname,
+  lang: htmlLang[locale],
+  updated: d.updated,
+  image: portrait?.src,
+  crumbs: [
+    { name: t('species.title'), url: pageUrl(locale, 'species') },
+    { name: d.commonName, url: Astro.url.pathname },
+  ],
+});
+// A foto de livro (na barra lateral) vem antes do texto na página.
+provideCitations(Astro.locals, [
+  ...(fromBook ? [{ source: fromBook.source, page: fromBook.page }] : []),
+  ...refsInMdx(species.body),
+]);
 // Obras sem autor (apostilas, revistas-guia) entram pelo título, guardado em `author`; `title` é só o subtítulo.
 const bookTitle = !bookSource
   ? ''
@@ -48,6 +68,7 @@ const bookTitle = !bookSource
     : bookSource.title;
 ---
 
+<script type="application/ld+json" set:html={structured} />
 <div class="container species">
   <header class="species-header">
     <ol class="crumbs">
@@ -74,6 +95,8 @@ const bookTitle = !bookSource
             alt={`${d.commonName} (${d.scientificName})`}
             widths={[360, 560, 720, 1024]}
             sizes="(min-width: 64rem) 20rem, 100vw"
+            loading="eager"
+            fetchpriority="high"
             data-zoom
           />
         )}
@@ -210,6 +233,7 @@ const bookTitle = !bookSource
         </section>
       )}
       <SpeciesProjects locale={locale} speciesKey={d.key} />
+      <SourceList locale={locale} />
       <Comments locale={locale} term={`species:${d.key}`} />
       <AskForm locale={locale} subject={d.commonName} />
     </article>

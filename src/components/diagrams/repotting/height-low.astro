@@ -1,0 +1,20 @@
+---
+/**
+ * Plantio fundo demais: a base do tronco fica abaixo da borda, escondida, e a água empoça em
+ * volta dela. Usado num <Compare> com height-right.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 320 240" {...Astro.props}>
+  <path class="soil" d="M46 168 H274 L270 196 H50 Z" />
+  <path d="M36 150 H284 L276 204 H44 Z" />
+  <path d="M60 204 V212 H80 V204 M240 204 V212 H260 V204" />
+  <path class="wood" d="M148 168 C 152 130 154 96 156 56 L 166 56 C 166 96 168 130 174 168 Z" />
+  <ellipse cx="160" cy="60" rx="58" ry="22" class="foliage" />
+  <path class="guide" d="M20 150 H300" />
+  <path class="bad" d="M126 174 H194" stroke-width="3" />
+</DiagramSvg>

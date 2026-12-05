@@ -1,0 +1,54 @@
+---
+/**
+ * Zonas de força do pinheiro-negro: topo e pontas fortes, meio intermediário, base e interior
+ * fracos. As linhas-guia separam as três faixas; os números ligam à legenda (ordem do mekiri e
+ * pares de agulhas que ficam no desbaste).
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 480 380" {...Astro.props}>
+  <path d="M120 344H360L346 372H134Z" class="soil" />
+  <path d="M226 344C230 280 236 200 240 70" class="wood" stroke-width="18" />
+
+  <!-- copas por altura -->
+  <ellipse cx="240" cy="70" rx="56" ry="26" class="foliage" />
+  <path
+    d="M238 160C210 150 180 146 150 142M242 140C270 132 300 128 330 126"
+    class="wood"
+    stroke-width="7"
+  />
+  <ellipse cx="140" cy="136" rx="52" ry="20" class="foliage" />
+  <ellipse cx="340" cy="120" rx="52" ry="20" class="foliage" />
+  <path
+    d="M234 250C196 240 150 236 100 232M236 230C276 222 320 218 380 214"
+    class="wood"
+    stroke-width="9"
+  />
+  <ellipse cx="90" cy="224" rx="62" ry="22" class="foliage" />
+  <ellipse cx="392" cy="206" rx="62" ry="22" class="foliage" />
+
+  <!-- faixas -->
+  <path d="M20 104H460M20 178H460" class="guide" />
+
+  <g class="callout">
+    <circle cx="440" cy="60" r="16" />
+    <text x="440" y="60">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="440" cy="146" r="16" />
+    <text x="440" y="146">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="440" cy="290" r="16" />
+    <text x="440" y="290">
+      3
+    </text>
+  </g>
+</DiagramSvg>

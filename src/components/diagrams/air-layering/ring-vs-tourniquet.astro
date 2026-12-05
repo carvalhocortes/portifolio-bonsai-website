@@ -1,0 +1,47 @@
+---
+/**
+ * Os dois jeitos de interromper a seiva no alporque: anel (casca e câmbio retirados) à esquerda e
+ * torniquete (arame apertado, que forma um calo) à direita, com o ponto de corte de cada um.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const callouts = [
+  { n: 1, x: 70, y: 220, to: [162, 220] },
+  { n: 2, x: 70, y: 150, to: [152, 182] },
+  { n: 5, x: 292, y: 236, to: [212, 236] },
+  { n: 3, x: 570, y: 266, to: [490, 262] },
+  { n: 4, x: 570, y: 196, to: [492, 222] },
+  { n: 5, x: 360, y: 300, to: [430, 262] },
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- anel -->
+  <path class="wood" d="M155 40V172L162 166L169 175L176 167L183 176L190 167L198 174L205 169V40" />
+  <path d="M161 172V246M199 172V246" />
+  <path class="wood" d="M155 246H205V380H155Z" />
+  <path d="M157 176C140 186 130 196 122 214M162 178C150 196 146 212 144 230M200 176C214 186 226 198 234 214M195 179C204 196 208 210 210 226" />
+  <ellipse class="guide" cx="180" cy="208" rx="74" ry="66" />
+  <path class="guide" d="M150 236H210" />
+  <!-- torniquete -->
+  <path
+    class="wood"
+    d="M435 40V196Q424 226 432 250L436 262V380H484V262L488 250Q496 226 485 196V40Z"
+  />
+  <path class="accent" d="M432 252h56M432 258h56M432 264h56" stroke-width="3" />
+  <path d="M430 222C414 230 404 240 396 256M432 236C420 248 414 260 412 274M490 222C506 230 516 240 524 256M488 236C500 248 506 260 508 272" />
+  <ellipse class="guide" cx="460" cy="230" rx="76" ry="64" />
+  {callouts.map((c) => (
+    <>
+      <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />
+      <g class="callout">
+        <circle cx={c.x} cy={c.y} r="16" />
+        <text x={c.x} y={c.y}>
+          {c.n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>

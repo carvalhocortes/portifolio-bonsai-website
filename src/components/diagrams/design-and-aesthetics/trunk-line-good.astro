@@ -1,0 +1,33 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 400 440" {...Astro.props}>
+  <path d="M40 400 H360" class="soil" stroke-width="3" />
+  <!-- base firme, curva marcada embaixo, trecho reto, curvas menores no alto -->
+  <path
+    d="M140 400 C160 390 170 370 166 340 C160 300 130 280 140 240 C146 216 176 206 188 180 C196 160 196 140 196 120 C196 100 210 84 222 70 L228 74 C218 90 206 104 206 124 C206 146 206 166 198 186 C186 212 160 222 156 244 C150 276 182 300 186 340 C190 372 200 392 230 400 Z"
+    class="wood"
+  />
+  <ellipse cx="224" cy="66" rx="50" ry="26" class="foliage" />
+  <g class="callout">
+    <circle cx="100" cy="380" r="16" />
+    <text x="100" y="380">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="100" cy="260" r="16" />
+    <text x="100" y="260">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="250" cy="150" r="16" />
+    <text x="250" y="150">
+      3
+    </text>
+  </g>
+</DiagramSvg>

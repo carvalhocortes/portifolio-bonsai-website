@@ -1,0 +1,53 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 400 420" {...Astro.props}>
+  <!-- copa de viveiro, apagada -->
+  <ellipse cx="200" cy="110" rx="130" ry="80" class="foliage muted" />
+  <!-- tronco cônico com movimento -->
+  <path
+    d="M150 330 C170 300 178 270 176 240 C174 200 196 170 206 130 C210 110 214 90 216 70 L224 72 C224 96 222 120 220 140 C214 180 210 210 214 240 C218 280 236 310 260 330 Z"
+    class="wood"
+    stroke-width="2.5"
+  />
+  <!-- galhos baixos e curtos -->
+  <path d="M180 236 L118 222" class="wood" stroke-width="6" />
+  <ellipse cx="108" cy="214" rx="36" ry="18" class="foliage" />
+  <path d="M206 196 L266 186" class="wood" stroke-width="5" />
+  <ellipse cx="276" cy="180" rx="32" ry="16" class="foliage" />
+  <!-- candidato a novo ápice -->
+  <path d="M208 156 L176 140" class="accent" stroke-width="4" />
+  <!-- raízes em leque, saindo para os lados -->
+  <path d="M150 330 C120 336 96 340 70 346" class="wood" stroke-width="5" />
+  <path d="M260 330 C290 336 316 340 340 346" class="wood" stroke-width="5" />
+  <path d="M190 334 C176 344 160 352 140 358" class="wood" stroke-width="4" />
+  <!-- vaso plástico de viveiro -->
+  <path d="M60 330 H340 L320 410 H80 Z" class="soil" />
+  <g class="callout">
+    <circle cx="40" cy="350" r="16" />
+    <text x="40" y="350">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="270" cy="270" r="16" />
+    <text x="270" y="270">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="90" cy="180" r="16" />
+    <text x="90" y="180">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="150" cy="130" r="16" />
+    <text x="150" y="130">
+      4
+    </text>
+  </g>
+</DiagramSvg>

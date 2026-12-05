@@ -1,15 +1,22 @@
-import { parse } from 'yaml';
 import raw from '../data/glossary.yaml?raw';
+import { loadData, text, z } from './data';
 import { locales, type Locale } from '../i18n';
 import type { GlossaryKey } from '../i18n/types';
 
 /** Fatos de cada termo; o texto (termo e definição) fica em src/i18n/locales/<idioma>/glossary.ts. */
-interface GlossaryFacts {
-  japanese?: string;
-  related?: GlossaryKey[];
-}
+const glossarySchema = z
+  .record(
+    z.string(),
+    z.strictObject({
+      japanese: text.optional(),
+      related: z.array(text).optional(),
+    }),
+  )
+  .default({});
 
-const facts: Partial<Record<GlossaryKey, GlossaryFacts>> = parse(raw) ?? {};
+const facts = loadData('glossary.yaml', raw, glossarySchema) as Partial<
+  Record<GlossaryKey, { japanese?: string; related?: GlossaryKey[] }>
+>;
 
 /** Chaves de todos os termos (as do português, que é o original). */
 export const glossaryKeys = Object.keys(locales.pt.glossary) as GlossaryKey[];

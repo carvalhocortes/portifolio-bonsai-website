@@ -1,0 +1,57 @@
+---
+/**
+ * Floresta vista de frente: a mesma disposição da planta baixa. Árvore maior a um terço, troncos
+ * mais finos e baixos para o fundo e para os lados, silhueta de triângulo desigual, nenhum tronco
+ * escondido atrás de outro.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+/** x na base, altura do topo, largura do tronco na base. Mesma ordem de forest-plan. */
+const trees = [
+  { x: 222, top: 74, w: 22 },
+  { x: 266, top: 118, w: 15 },
+  { x: 150, top: 196, w: 9 },
+  { x: 196, top: 160, w: 8 },
+  { x: 344, top: 156, w: 10 },
+  { x: 424, top: 176, w: 12 },
+  { x: 478, top: 226, w: 7 },
+];
+const ground = 330;
+const callouts = [
+  [1, 196, 48],
+  [2, 300, 104],
+  [3, 510, 214],
+  [4, 460, 268],
+  [5, 110, 302],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <path d="M36 330H604L588 364H52Z" class="soil" />
+  <path d="M40 330 222 58 604 330" class="guide" />
+  {trees.map((t) => (
+    <>
+      <path
+        d={`M${t.x - t.w / 2} ${ground}L${t.x - t.w / 6} ${t.top}L${t.x + t.w / 6} ${t.top}L${t.x + t.w / 2} ${ground}Z`}
+        class="wood"
+      />
+      <ellipse
+        cx={t.x + (t.x < 300 ? -8 : 8)}
+        cy={t.top + 18}
+        rx={10 + t.w * 1.6}
+        ry={9 + t.w * 0.5}
+        class="foliage"
+      />
+    </>
+  ))}
+  {callouts.map(([n, x, y]) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

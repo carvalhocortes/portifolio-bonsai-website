@@ -6,7 +6,9 @@ import ProjectStage from '../components/ProjectStage.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
 import ZoneBadges from '../components/ZoneBadges.astro';
+import SourceList from '../components/SourceList.astro';
 import { mdxComponents } from '../components/mdx';
+import { provideCitations, refsInMdx } from '../layouts/citations';
 import { getSpecies } from '../lib/content';
 import { projectYears, stageImages, type Project } from '../lib/projects';
 import { pageUrl, speciesUrl } from '../i18n/routes';
@@ -24,6 +26,7 @@ const d = project.data;
 const species = (await getSpecies(locale)).find((s) => s.species.data.key === d.species);
 if (!species) throw new Error(`Projeto "${d.key}": espécie "${d.species}" não existe.`);
 const years = projectYears(project);
+provideCitations(Astro.locals, refsInMdx(project.body));
 const hasImages = stageImages(d.stages.flatMap((s) => s.images)).length > 0;
 ---
 
@@ -50,6 +53,7 @@ const hasImages = stageImages(d.stages.flatMap((s) => s.images)).length > 0;
       <Content components={{ ...mdxComponents, Stage: ProjectStage }} />
     </div>
     {hasImages && <p class="illustration-note">{t('projects.illustrationNote')}</p>}
+    <SourceList locale={locale} />
     <p class="back">
       <a href={pageUrl(locale, 'projects')}>{t('projects.all')}</a>
     </p>

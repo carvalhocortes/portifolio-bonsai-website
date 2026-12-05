@@ -1,43 +1,51 @@
 import type { ImageMetadata } from 'astro';
-import { parse } from 'yaml';
 import raw from '../data/web-photos.yaml?raw';
-import type { StyleKey } from './styles';
-import type { SizeKey } from './sizes';
+import { styleKeys } from './styles';
+import { sizeKeys } from './sizes';
+import { httpsUrl, loadData, text, z } from './data';
 
 /** Foto de um exemplar de outra fonte (Commons, Flickr, sites), com crédito ao autor. */
-export interface WebPhoto {
-  id: string;
-  image: ImageMetadata;
-  author: string;
-  source: string;
-  url: string;
+export const webPhotoSchema = z.strictObject({
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'deve ser kebab-case'),
+  author: text,
+  source: text,
+  url: httpsUrl,
   /** Licença livre (ex.: "CC BY-SA 4.0"); ausente quando a foto entra por autorização do dono. */
-  license?: string;
-  licenseUrl?: string;
-  permission?: 'granted' | 'pending';
+  license: text.optional(),
+  licenseUrl: httpsUrl.optional(),
+  permission: z.enum(['granted', 'pending']).optional(),
+  /** Onde pedir ou registrar a autorização (página de contato do dono ou outra via; não aparece no site). */
+  contact: text.optional(),
   // inspiracao: campos opcionais, preenchidos só quando dá para afirmar.
   /** Estilo clássico (key de styles.yaml). */
-  style?: StyleKey;
+  style: z.enum(styleKeys).optional(),
   /** Classe de tamanho (key de sizes.yaml). */
-  size?: SizeKey;
+  size: z.enum(sizeKeys).optional(),
   /** Coleção ou exposição onde a árvore estava. */
-  collection?: string;
+  collection: text.optional(),
   /** Ano da foto. */
-  year?: number;
+  year: z.number().int().min(1900).max(2100).optional(),
   /** Agrupa fotos da mesma árvore em anos diferentes. */
-  progression?: string;
+  progression: text.optional(),
   /**
    * `detail`: a espécie fora do vaso (flor, folha, broto, árvore adulta). Fica num bloco próprio da
    * galeria e não aparece como exemplar na ficha. Sem o campo, a foto é de um bonsai.
    */
-  kind?: 'detail';
-}
+  kind: z.literal('detail').optional(),
+  /** Descrição da foto por idioma (texto alternativo); sem ela, a ficha usa o nome da espécie. */
+  alt: z.strictObject({ pt: text.optional(), en: text.optional(), es: text.optional() }).optional(),
+});
+
+/** Fotos por `key` de espécie. */
+export const webPhotosSchema = z.record(z.string(), z.array(webPhotoSchema)).default({});
+
+export type WebPhoto = z.infer<typeof webPhotoSchema> & { image: ImageMetadata };
 
 /** Foto de bonsai (exemplar), em oposição às de detalhe da espécie. */
 export const isSpecimen = (p: Pick<WebPhoto, 'kind'>) => p.kind !== 'detail';
 
 type Entry = Omit<WebPhoto, 'image'>;
-const entries: Record<string, Entry[]> = parse(raw) ?? {};
+const entries: Record<string, Entry[]> = loadData('web-photos.yaml', raw, webPhotosSchema);
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/web-photos/*.jpg', {
   eager: true,
 });

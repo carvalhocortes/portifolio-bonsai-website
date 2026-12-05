@@ -1,5 +1,10 @@
 ---
-/** Comentários via Giscus (GitHub Discussions). Só aparece quando configurado em src/config.ts. */
+/**
+ * Comentários via Giscus (GitHub Discussions). Só aparece quando configurado em src/config.ts.
+ * O client.js do Giscus não tem versão fixa (muda no servidor deles), por isso não leva `integrity`:
+ * um hash travado quebraria os comentários a cada atualização. A CSP precisa liberar giscus.app em
+ * script-src e frame-src.
+ */
 import { siteConfig } from '../config';
 import { useTranslations, type Locale } from '../i18n';
 

@@ -1,0 +1,51 @@
+---
+/**
+ * Dominância invertida: à esquerda, uma árvore comum com o vigor no alto (setas grossas em cima);
+ * à direita, a satsuki com o vigor na base, brotos saindo do pé e do tronco baixo.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const callouts = [
+  [1, 160, 36],
+  [2, 480, 36],
+  [3, 400, 318],
+  [4, 600, 96],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 380" {...Astro.props}>
+  <!-- árvore comum -->
+  <path d="M110 330H210L202 352H118Z" stroke-width="2.5" />
+  <path d="M152 330 156 110 164 110 168 330Z" class="wood" />
+  <path d="M160 200 110 170M160 240 214 214M160 150 200 128" stroke-width="3" />
+  <ellipse cx="160" cy="100" rx="56" ry="34" class="foliage" />
+  <path d="M160 70V22M148 34l12-14 12 14" class="accent" stroke-width="6" />
+  <path d="M100 190 84 176M220 228 238 214" class="accent" stroke-width="2" />
+  <!-- satsuki -->
+  <path d="M430 330H530L522 352H438Z" stroke-width="2.5" />
+  <path d="M472 330 476 140 484 140 488 330Z" class="wood" />
+  <path d="M480 180 436 160M480 230 528 210" stroke-width="2.5" />
+  <ellipse cx="480" cy="130" rx="44" ry="24" class="foliage" />
+  <path d="M480 112V92M472 100l8-10 8 10" class="accent" stroke-width="2" />
+  <path
+    d="M466 326q-30-30-44-80M494 326q30-34 40-86M474 300q-16-24-20-58M486 290q18-24 22-54"
+    class="bad"
+    stroke-width="3"
+  />
+  <path
+    d="M422 244V200M412 212l10-14 10 14M534 238V194M524 206l10-14 10 14"
+    class="accent"
+    stroke-width="5"
+  />
+  <path d="M584 110 V300" class="guide" />
+  {callouts.map(([n, x, y]) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

@@ -102,8 +102,7 @@ const calendar: LocaleDefinition['calendar'] = {
     'In Northeast Brazil, where the rains usually run from May to August, use this period for pruning and repotting.',
   'coastal-winter-2':
     'Where it rains hard at this time of year, do not fertilize during storms, because the fertilizer washes out of the pot.',
-  'coastal-winter-3':
-    'With slower growth, wire and do structural pruning; the wire takes longer to scar the bark.',
+  'coastal-winter-3': 'With slower growth, wire: the wire takes longer to scar the bark.',
   'coastal-winter-4':
     'Fertilize moderately, without stopping, if the tree keeps putting out new growth.',
   'coastal-winter-5': 'On the Southeast coast, where winter is drier, do not neglect watering.',
@@ -143,7 +142,8 @@ const calendar: LocaleDefinition['calendar'] = {
     'To help maples go dormant, cut back on water without letting the root ball dry out.',
   'highland-winter-4':
     'Keep fertilizing moderately if the tree is still growing; if it has stopped, stop too.',
-  'highland-winter-5': 'Take advantage of slow growth to wire and do structural pruning.',
+  'highland-winter-5':
+    'Take advantage of slow growth to wire; the wire takes longer to scar the bark.',
   'highland-winter-6':
     'Mist the foliage in the cool hours and look for spider mites under the leaves, because dry air favors them.',
   'subtropical-spring-1':
@@ -161,7 +161,8 @@ const calendar: LocaleDefinition['calendar'] = {
   'subtropical-summer-3':
     'Water early in the morning or late in the afternoon, and give maples and azaleas afternoon shade.',
   'subtropical-summer-4': 'Take semi-hardwood cuttings in mid-January.',
-  'subtropical-summer-5': 'Take advantage of the loose bark to work on jin and shari, not to wire.',
+  'subtropical-summer-5':
+    'Take advantage of the loose bark for small touches to jin and shari, not to wire. Heavy deadwood work waits for winter, when the sap is slower.',
   'subtropical-summer-6':
     'Inspect the shoots every week; caterpillars, aphids and spider mites appear with the heat.',
   'subtropical-autumn-1':
@@ -180,8 +181,99 @@ const calendar: LocaleDefinition['calendar'] = {
     'On the coldest days, water only in the morning and only if the soil is drying out.',
   'subtropical-winter-4':
     'Stop fertilizing, or at least cut out nitrogen, while the tree is dormant.',
-  'subtropical-winter-5': 'Wire and prune thick branches, especially on conifers.',
+  'subtropical-winter-5':
+    'Wire now, while the tree is resting; on deciduous trees, bend carefully on frosty days, when the wood is more brittle.',
   'subtropical-winter-6': 'At the end of winter, repot junipers and Japanese black pines.',
+  'subtropical-spring-7':
+    'Japanese black pine: in November, break back part of the strong candles (metsumi) and let the weak ones grow. Do not do it on a freshly repotted tree or on a branch you want to thicken.',
+  'subtropical-spring-8':
+    'Air-layer from October to December, once the new leaves are fully open. Sever when roots show in the bag and the new leaves have hardened.',
+  'subtropical-spring-9': 'Graft evergreens in late spring, in November, as the heat approaches.',
+  'subtropical-summer-7':
+    "Strong, well-fed Japanese black pine: do the mekiri, cutting off the whole year's shoot. Large trees in December, small ones up to February; never in the year of repotting.",
+  'subtropical-summer-8':
+    "Satsuki: right after flowering, remove spent flowers with their stalks, then prune, wire and repot. Pruning later removes next year's buds.",
+  'subtropical-autumn-6':
+    'Japanese black pine: about a month after mekiri, keep two shoots at each point (mekaki) and thin the needles, more in the strong areas, starting from the bottom.',
+  'subtropical-winter-7':
+    'Japanese black pine: remove old needles, wire and prune thick branches, always leaving a stub.',
+  'subtropical-winter-8':
+    'In late winter, in August, graft deciduous trees as the buds begin to swell.',
+  'highland-spring-7':
+    'Japanese black pine: in November, break back part of the strong candles (metsumi) and let the weak ones grow. Do not do it on a freshly repotted tree or on a branch you want to thicken.',
+  'highland-spring-8':
+    'Air-layer from October to December, once the new leaves are fully open. Sever when roots show in the bag and the new leaves have hardened.',
+  'highland-spring-9': 'Graft evergreens in late spring, in November, as the heat approaches.',
+  'highland-summer-7':
+    "Strong, well-fed Japanese black pine: do the mekiri, cutting off the whole year's shoot. Large trees in December, small ones up to February; never in the year of repotting.",
+  'highland-summer-8':
+    "Satsuki: right after flowering, remove spent flowers with their stalks, then prune, wire and repot. Pruning later removes next year's buds.",
+  'highland-autumn-6':
+    'Japanese black pine: about a month after mekiri, keep two shoots at each point (mekaki) and thin the needles, more in the strong areas, starting from the bottom.',
+  'highland-winter-7':
+    'In late winter, in August, graft deciduous trees as the buds begin to swell.',
+  'coastal-spring-6':
+    'Graft when the plant resumes strong growth, at the start of the rains, and avoid the hottest, driest period.',
+  'equatorial-summer-6':
+    'Graft when the plant resumes strong growth, at the start of the rains, and avoid the hottest, driest period.',
+  'semiarid-summer-6':
+    'Graft when the plant resumes strong growth, at the start of the rains, and avoid the hottest, driest period.',
+  'highland-winter-8':
+    "In August, with the buds swelling, do the structural pruning of deciduous and broadleaf trees. Also remove the conifer branches you don't need, while the tree is still dormant, leaving a small stub.",
+  'subtropical-winter-9':
+    "In August, with the buds swelling, do the structural pruning of deciduous and broadleaf trees. Also remove the conifer branches you don't need, while the tree is still dormant, leaving a small stub.",
+  'highland-spring-10':
+    'In September and October, with the tree already budding, make any drastic cut on conifers and other evergreens, always leaving foliage on every branch.',
+  'subtropical-spring-10':
+    'In September and October, with the tree already budding, make any drastic cut on conifers and other evergreens, always leaving foliage on every branch.',
+  'coastal-spring-7':
+    'Do the structural pruning at the start of the strongest growth period, while the tree is budding well.',
+  'highland-winter-9':
+    'Juniper: in August and early September, as the buds swell, do the structural wiring and the repotting, and clean the branches while you wire.',
+  'subtropical-winter-10':
+    'Juniper: in August and early September, as the buds swell, do the structural wiring and the repotting, and clean the branches while you wire. Spring comes later here: go by the buds.',
+  'highland-spring-11':
+    'Juniper: from October to March, pinch whatever grows past the outline of the canopy.',
+  'subtropical-spring-11':
+    'Juniper: from October to March, pinch whatever grows past the outline of the canopy.',
+  'highland-summer-9':
+    'Juniper: at the end of summer, do the second cleaning of the year, removing shoots that grow downward and those that grow straight up.',
+  'subtropical-summer-9':
+    'Juniper: at the end of summer, do the second cleaning of the year, removing shoots that grow downward and those that grow straight up.',
+  'coastal-winter-6':
+    'Juniper: repot in the mildest season, between May and July, and do the paper test often, because dry weather favours mites.',
+  'highland-spring-12':
+    'Flowering trees: do the main pruning right after flowering, and not after midsummer; those that flower on old wood are not pruned in winter.',
+  'subtropical-spring-12':
+    'Flowering trees: do the main pruning right after flowering, and not after midsummer; those that flower on old wood are not pruned in winter.',
+  'highland-summer-10':
+    'Fruiting trees: once the fruit has set, thin it: at most one fruit per branch, on the strongest branches.',
+  'subtropical-summer-10':
+    'Fruiting trees: once the fruit has set, thin it: at most one fruit per branch, on the strongest branches.',
+  'equatorial-spring-5':
+    'Tropical flowering trees can bloom in more than one flush a year: prune after each main flowering and keep the fertiliser low in nitrogen.',
+  'coastal-spring-8':
+    'Tropical flowering trees can bloom in more than one flush a year: prune after each main flowering and keep the fertiliser low in nitrogen.',
+  'semiarid-summer-7':
+    'Flowering trees: prune after each main flowering and, during flowering and fruiting, never let them go short of water.',
+  'highland-winter-10':
+    'Collecting (yamadori): from August to October, as soon as the buds swell, avoiding the frost weeks. Never in summer.',
+  'subtropical-winter-11':
+    'Collecting (yamadori): from August to October, as soon as the buds swell, avoiding the frost weeks. Never in summer.',
+  'equatorial-summer-7':
+    'Collecting (yamadori): at the start of the rainy season, when the plant resumes growth; never in the hottest, driest period.',
+  'semiarid-summer-8':
+    'Collecting (yamadori): only at the start of the rains, with everything prepared beforehand, because the window is short; never in the dry heat.',
+  'coastal-spring-9':
+    'Collecting (yamadori): at the start of the rainy season in your region, when the plant resumes growth; never in the hottest, driest period.',
+  'highland-spring-13':
+    'Trunk chop: the first cut on a thick trunk is made in spring, before budding, at an angle and just above a pair of buds.',
+  'subtropical-spring-13':
+    'Trunk chop: the first cut on a thick trunk is made in spring, before budding, at an angle and just above a pair of buds.',
+  'highland-summer-11':
+    'At the end of summer, in February, cut back the leader that grew freely to thicken the trunk, leaving a shoot to carry on the taper.',
+  'subtropical-summer-11':
+    'At the end of summer, in February, cut back the leader that grew freely to thicken the trunk, leaving a shoot to carry on the taper.',
 };
 
 export default calendar;

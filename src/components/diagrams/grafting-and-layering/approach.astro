@@ -1,0 +1,52 @@
+---
+/**
+ * Enxerto por aproximação: à esquerda, o galho de uma muda em vaso deitado num sulco do tronco,
+ * crescendo para cima como o tronco, amarrado com fita; à direita, o mesmo ponto em corte, com o
+ * câmbio do galho encostado no câmbio do tronco.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const callouts = [
+  { n: 1, x: 150, y: 120, to: [252, 158] },
+  { n: 2, x: 340, y: 250, to: [262, 236] },
+  { n: 3, x: 560, y: 80, to: [430, 140] },
+  { n: 4, x: 120, y: 260, to: [214, 236] },
+  { n: 5, x: 120, y: 190, to: [198, 192] },
+  { n: 6, x: 340, y: 330, to: [298, 276] },
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- vista de lado: tronco com sulco -->
+  <path class="wood" d="M200 30V380H260V244L250 234V162L260 152V30Z" />
+  <!-- galho da muda: sobe da muda em vaso, corre no sulco e sai como galho novo -->
+  <path d="M370 312C370 270 300 262 256 240V160C256 130 284 100 330 74" stroke-width="7" />
+  <ellipse class="foliage" cx="352" cy="64" rx="30" ry="12" transform="rotate(-25 352 64)" />
+  <path d="M340 312H400L392 372H348Z" stroke-width="3" />
+  <path class="soil" d="M342 318H398L392 372H348Z" stroke="none" />
+  <!-- fita -->
+  <path class="accent" d="M196 176L266 170M196 196L266 190M196 216L266 210" stroke-width="3" />
+  <!-- mesmo sentido de crescimento -->
+  <path class="accent" d="M226 290V250M218 260l8 -10l8 10M286 300L270 262M268 276l2 -14l10 10" />
+  <!-- corte de separação -->
+  <path class="guide" d="M284 268L314 252" />
+  <!-- em corte -->
+  <path class="wood" d="M421.1 122.5A65 65 0 1 1 421.1 177.5L428 166V134Z" />
+  <path class="accent" d="M428.3 125.9A57 57 0 1 1 428.3 174.1" />
+  <circle class="wood" cx="409" cy="150" r="19" />
+  <circle class="accent" cx="409" cy="150" r="15" />
+  <path class="accent" d="M428 136V164" stroke-width="5" />
+  {callouts.map((c) => (
+    <>
+      <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />
+      <g class="callout">
+        <circle cx={c.x} cy={c.y} r="16" />
+        <text x={c.x} y={c.y}>
+          {c.n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>

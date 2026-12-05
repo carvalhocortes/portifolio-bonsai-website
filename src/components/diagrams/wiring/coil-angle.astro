@@ -1,0 +1,54 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+import { coils, limb, line, type Pt } from './geometry';
+type Props = DiagramDrawingProps;
+
+// Galho reto com espiras regulares a cerca de 45° do eixo, encostadas na casca sem apertar.
+const branch: Pt[] = [
+  [30, 140],
+  [380, 140],
+];
+const pitch = 76;
+const from = 0.06;
+const wire = coils(branch, { w0: 44, w1: 24, pitch, from, to: 0.95, gap: 1 });
+// Começo da 3ª meia-volta da frente (embaixo do galho): ali entram o ângulo e a medida do passo.
+const x0 = 30 + 350 * from + pitch * 2;
+// A espira cruza o eixo no meio da meia-volta; o arco vai do eixo até a espira.
+const cx = x0 + pitch / 4;
+const width = 44 - (20 * (cx - 30)) / 350 + 2;
+const angle = Math.atan2(width, pitch / 2);
+const r = 30;
+const arcEnd: Pt = [cx + r * Math.cos(angle), 140 - r * Math.sin(angle)];
+const callouts: { n: number; at: Pt; to: Pt }[] = [
+  { n: 1, at: [372, 84], to: [372, 136] },
+  { n: 2, at: [cx - 30, 66], to: [cx - 6, 128] },
+  { n: 3, at: [x0 - pitch - 30, 186], to: [x0 - pitch, 186] },
+];
+---
+
+<DiagramSvg viewBox="0 0 400 220" {...Astro.props}>
+  <path d={limb(branch, 44, 24)} class="wood" />
+  <path d="M16 140H392" class="guide" />
+  <path d={wire.back} stroke-width="3" stroke-dasharray="4 5" class="muted" />
+  <path d={wire.front} stroke-width="4" class="accent" />
+  <path
+    d={`M${cx + r} 140A${r} ${r} 0 0 0 ${arcEnd[0]} ${arcEnd[1]}`}
+    stroke-width="2.5"
+    class="accent"
+  />
+  <path
+    d={`M${x0 - pitch} 178v16M${x0 - pitch} 186H${x0}M${x0} 178v16`}
+    stroke-width="1.6"
+    class="accent"
+  />
+  {callouts.map(({ n, at, to }) => (
+    <g class="callout">
+      <path d={line(at, to)} stroke-width="1.2" class="muted" />
+      <circle cx={at[0]} cy={at[1]} r="16" />
+      <text x={at[0]} y={at[1]}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

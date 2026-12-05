@@ -1,0 +1,43 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+import { bezier, limb, line, type Pt } from './geometry';
+type Props = DiagramDrawingProps;
+
+// Forma de um galho aramado, vista de frente: primeira dobra junto ao tronco, galho descendo de
+// leve e ponta um pouco erguida. No quadro menor, o mesmo galho visto de cima: almofada em
+// triângulo, com largura de cerca de metade do comprimento.
+const branch: Pt[] = [
+  ...bezier([58, 88], [84, 88], [102, 118], 10),
+  ...bezier([102, 118], [160, 168], [248, 170], 14).slice(1),
+  ...bezier([248, 170], [292, 170], [324, 146], 10).slice(1),
+];
+const callouts: { n: number; at: Pt; to: Pt }[] = [
+  { n: 1, at: [130, 64], to: [94, 104] },
+  { n: 2, at: [150, 222], to: [170, 160] },
+  { n: 3, at: [370, 118], to: [326, 146] },
+  { n: 4, at: [226, 262], to: [258, 246] },
+];
+---
+
+<DiagramSvg viewBox="0 0 400 300" {...Astro.props}>
+  <path d={limb(bezier([38, 296], [30, 150], [44, 6]), 46, 34)} class="wood" />
+  <path
+    d="M150 150C170 112 238 104 290 116C330 124 344 140 330 150C300 166 200 168 150 150Z"
+    class="foliage"
+  />
+  <path d={limb(branch, 22, 6)} class="wood" />
+  <path d="M248 196H392V292H248Z" class="muted" stroke-dasharray="3 5" />
+  <circle cx="264" cy="244" r="9" class="wood" />
+  <path d="M272 216L382 244L272 272Z" class="foliage" />
+  <path d="M272 244H378M300 244l18-14M300 244l18 14M334 244l14-8M334 244l14 8" stroke-width="2" />
+  {callouts.map(({ n, at, to }) => (
+    <g class="callout">
+      <path d={line(at, to)} stroke-width="1.2" class="muted" />
+      <circle cx={at[0]} cy={at[1]} r="16" />
+      <text x={at[0]} y={at[1]}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

@@ -1,0 +1,71 @@
+---
+/**
+ * Onde nasce a flor, em quatro quadros: na ponta do ramo novo do ano; nas axilas do ramo do ano
+ * anterior; em raminhos curtos (esporões) sobre madeira mais velha; no tronco e nos galhos grossos.
+ * A madeira do ano anterior é desenhada mais grossa que o broto novo.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const flower = (x: number, y: number) =>
+  [0, 72, 144, 216, 288].map((a) => {
+    const r = (a * Math.PI) / 180;
+    return { cx: x + Math.cos(r) * 6, cy: y + Math.sin(r) * 6 };
+  });
+const flowers = [
+  // 1: ponta do ramo novo
+  [92, 70],
+  [150, 96],
+  // 2: axilas do ramo do ano anterior
+  [248, 196],
+  [270, 160],
+  [292, 124],
+  // 3: esporões
+  [432, 180],
+  [470, 130],
+  [508, 186],
+  // 4: no tronco
+  [646, 250],
+  [670, 210],
+  [652, 170],
+  [676, 300],
+];
+const callouts = [
+  [1, 100, 30],
+  [2, 280, 30],
+  [3, 460, 30],
+  [4, 650, 30],
+];
+---
+
+<DiagramSvg viewBox="0 0 740 360" {...Astro.props}>
+  <path d="M190 60V330M370 60V330M550 60V330" class="muted" stroke-dasharray="4 8" />
+  <!-- 1: madeira velha + broto novo com flor na ponta -->
+  <path d="M60 320 110 220" stroke-width="7" />
+  <path d="M110 220 92 78M110 220 150 102" stroke-width="2.5" class="accent" />
+  <!-- 2: ramo do ano anterior com flores nas axilas, broto novo na ponta -->
+  <path d="M240 320 300 110" stroke-width="5" />
+  <path d="M300 110 316 60" stroke-width="2" class="accent" />
+  <!-- 3: galho velho com esporões curtos -->
+  <path d="M420 320 520 90" stroke-width="8" />
+  <path d="M446 262 432 192M470 208 470 142M494 156 508 178" stroke-width="3" />
+  <!-- 4: tronco grosso com flores coladas -->
+  <path d="M640 330 646 70H690L694 330Z" class="wood" />
+  {flowers.map(([x, y]) => (
+    <g>
+      {flower(x, y).map((p) => (
+        <circle cx={p.cx} cy={p.cy} r="4.5" class="foliage" />
+      ))}
+      <circle cx={x} cy={y} r="2" />
+    </g>
+  ))}
+  {callouts.map(([n, x, y]) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

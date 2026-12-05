@@ -12,6 +12,7 @@ import { locales, useTranslations, type Locale } from '../i18n';
 interface Props {
   locale: Locale;
   photo: WebPhoto;
+  /** Alt de reserva (nome da espécie), usado quando a foto não tem `alt` próprio no idioma. */
   alt: string;
   /** Mostra o ano em destaque (nas progressões). */
   showYear?: boolean;
@@ -21,13 +22,16 @@ const t = useTranslations(locale);
 const style = p.style ? locales[locale].styles[p.style].name : undefined;
 const size = p.size ? locales[locale].sizes[p.size].name : undefined;
 const where = [p.collection, showYear ? undefined : p.year].filter(Boolean).join(', ');
+// A descrição própria da foto (web-photos.yaml) já diz o estilo; sem ela, nome da espécie + estilo.
+const own = p.alt?.[locale];
+const altText = own ?? (style ? `${alt}, ${style}` : alt);
 ---
 
 <figure class="photo">
   {showYear && p.year && <p class="year">{p.year}</p>}
   <Image
     src={p.image}
-    alt={style ? `${alt}, ${style}` : alt}
+    alt={altText}
     widths={[360, 720, 1200]}
     sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw"
     data-zoom

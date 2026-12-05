@@ -1,5 +1,5 @@
-import { parse } from 'yaml';
 import raw from '../data/styles.yaml?raw';
+import { loadData, sourceRefSchema, text, z } from './data';
 import { locales, type Locale } from '../i18n';
 
 /** Estilos clássicos na ordem em que aparecem na página de estilos. */
@@ -21,19 +21,24 @@ export const styleKeys = [
 ] as const;
 export type StyleKey = (typeof styleKeys)[number];
 
-/** Uma referência a uma obra de src/data/sources.yaml, com página opcional. */
-export interface SourceRef {
-  source: string;
-  page?: string | number;
-}
+export type { SourceRef } from './data';
 
 /** Fatos de cada estilo; nome e descrição ficam em src/i18n/locales/<idioma>/styles.ts. */
-export interface StyleEntry {
-  japanese: string;
-  refs?: SourceRef[];
-}
+const styleEntrySchema = z.strictObject({
+  japanese: text,
+  refs: z.array(sourceRefSchema).optional(),
+});
+export type StyleEntry = z.infer<typeof styleEntrySchema>;
 
-export const styles: Record<StyleKey, StyleEntry> = parse(raw);
+/** Um estilo por chave de `styleKeys`, nem mais nem menos. */
+const stylesSchema = z.strictObject(
+  Object.fromEntries(styleKeys.map((k) => [k, styleEntrySchema])) as Record<
+    StyleKey,
+    typeof styleEntrySchema
+  >,
+);
+
+export const styles: Record<StyleKey, StyleEntry> = loadData('styles.yaml', raw, stylesSchema);
 
 export function stylesFor(locale: Locale) {
   return styleKeys.map((key) => ({

@@ -6,6 +6,7 @@ import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
 import places from './places';
+import diagrams from './diagrams';
 
 /** Espanhol. Precisa ter exatamente as mesmas chaves e rotas do português. */
 const es: LocaleDefinition = {
@@ -62,6 +63,8 @@ const es: LocaleDefinition = {
     'level.intermediate.text': 'Del vivero al prebonsái, ramificación, estilos, bosques y macetas.',
     'level.advanced.text': 'Madera muerta, recolección responsable, pinos, diseño y exposición.',
     'path.title': 'Ruta de aprendizaje',
+    'path.description':
+      'Ruta de bonsái en orden, de principiante a avanzado: riego, poda, alambrado, trasplante y diseño, con indicaciones para el clima de Brasil.',
     'path.intro':
       'Las lecciones están en orden: cada una parte de lo que enseñó la anterior. Se añaden nuevas poco a poco.',
     'path.comingSoon': 'Próximamente',
@@ -71,6 +74,8 @@ const es: LocaleDefinition = {
     'notice.text':
       'Estos consejos están pensados para el clima de Brasil y las estaciones del hemisferio sur. Si vives en el hemisferio norte, desplaza cada estación seis meses (la primavera brasileña va de septiembre a noviembre). Clima, altitud y microclima lo cambian todo: adapta a tu región y observa tu árbol.',
     'references.title': 'Referencias',
+    'references.description':
+      'Bibliografía de Nebari: libros, revistas y artículos de bonsái consultados, con una nota sobre cada obra y los créditos de las fotos.',
     'references.intro':
       'Obras consultadas para escribir el sitio. Los textos son nuestros: cuando una idea viene de una obra, se cita donde aparece. Ninguna obra se ofrece para descargar.',
     'references.availableAt': 'Disponible en:',
@@ -84,6 +89,15 @@ const es: LocaleDefinition = {
     'figure.close': 'Cerrar',
     'figure.previous': 'Imagen anterior',
     'figure.next': 'Imagen siguiente',
+    'figure.pending': 'Ilustración en preparación',
+    'figure.photos': 'Fotos',
+    'figure.photo': 'Foto',
+    'figure.publicDomain': 'dominio público',
+    'compare.correct': 'Correcto',
+    'compare.wrong': 'Incorrecto',
+    'compare.prefer': 'Prefiere',
+    'compare.avoid': 'Evita',
+    'authors.summary': 'Lo que dicen los autores',
     'zone.appliesTo': 'Vale para',
     'zone.equatorial': 'Ecuatorial húmeda',
     'zone.semiarid': 'Tropical semiárida',
@@ -129,6 +143,8 @@ const es: LocaleDefinition = {
     'nav.glossary': 'Glosario',
     'notice.findZone': '¿Cuál es mi zona climática?',
     'species.title': 'Especies',
+    'species.description':
+      'Fichas de cultivo de especies para bonsái en Brasil, nativas y exóticas: luz, riego, poda y en qué zonas climáticas va bien cada una.',
     'species.intro':
       'Fichas de cultivo de las especies más usadas en Brasil, nativas y exóticas. Cada ficha indica en qué zonas climáticas va bien la especie.',
     'species.filterZone': 'Mi zona',
@@ -169,6 +185,8 @@ const es: LocaleDefinition = {
     'species.plateCaptionConifer':
       'De izquierda a derecha: rama con el follaje, cono masculino (de polen) y cono femenino, o el fruto en las especies que no lo forman.',
     'glossary.title': 'Glosario',
+    'glossary.description':
+      'Glosario de bonsái: términos japoneses y botánicos como nebari, jin, shari y akadama, explicados en español.',
     'glossary.intro':
       'Términos japoneses y botánicos usados en el sitio, con su equivalente en cada idioma.',
     'glossary.japanese': 'Japonés',
@@ -177,10 +195,14 @@ const es: LocaleDefinition = {
     'nav.calendar': 'Calendario',
     'nav.zones': 'Zonas climáticas',
     'styles.title': 'Estilos clásicos',
+    'styles.description':
+      'Los estilos clásicos de bonsái, del chokkan a la cascada (kengai), con diagrama, nombre japonés y lo que define cada forma.',
     'styles.intro':
       'Los estilos son nombres para formas que los árboles adoptan en la naturaleza. Son un vocabulario y un punto de partida, no reglas: el diseño nace del árbol que tienes en las manos.',
     'styles.diagramNote': 'Diagramas esquemáticos dibujados para el sitio.',
     'sizes.title': 'Tamaños de bonsái',
+    'sizes.description':
+      'Clases de tamaño de bonsái, del keshitsubu al hachi-uye: altura aproximada, cómo se lleva el árbol y qué significa cada nombre japonés.',
     'sizes.intro':
       'Los nombres japoneses de tamaño dicen, sobre todo, cómo se lleva el árbol: en la punta del dedo, en la palma, con una mano, en brazos o entre dos personas. Las medidas cambian de un autor a otro; léelas como franjas, no como reglas.',
     'sizes.measure':
@@ -190,9 +212,12 @@ const es: LocaleDefinition = {
     'sizes.height': 'Altura',
     'sizes.handling': 'Cómo se lleva',
     'calendar.title': 'Calendario por zona',
+    'calendar.description':
+      'Calendario de bonsái para el hemisferio sur: qué hacer en cada estación según la zona climática de Brasil, de la poda y el alambrado al trasplante y el abono.',
     'calendar.intro':
       'Qué hacer en cada estación, en el hemisferio sur, para cada zona climática. Es una guía general: la especie y el ritmo de tu árbol importan más que el calendario.',
     'calendar.chooseZone': 'Mostrar la zona',
+    'calendar.lesson': 'Cómo hacerlo',
     'season.spring': 'Primavera',
     'season.summer': 'Verano',
     'season.autumn': 'Otoño',
@@ -253,6 +278,8 @@ const es: LocaleDefinition = {
     'social.readMore': 'Léelo completo en el sitio',
     'social.basedOn': 'Basado en',
     'search.title': 'Buscar',
+    'search.description':
+      'Busca lecciones, fichas de especies, estilos y términos del glosario en todo Nebari.',
     'search.intro': 'Busca una técnica, especie o término en todo el sitio.',
     'nav.search': 'Buscar',
     'ask.title': 'Envíanos tu duda',
@@ -269,6 +296,8 @@ const es: LocaleDefinition = {
     'nav.start': 'Empieza aquí',
     'nav.faq': 'Preguntas frecuentes',
     'start.title': 'Empieza aquí',
+    'start.description':
+      '¿Empiezas con el bonsái? Dos preguntas rápidas indican las especies adecuadas para tu clima en Brasil y por dónde empezar la ruta.',
     'start.intro':
       'Dos preguntas rápidas para indicarte las especies adecuadas para tu clima y por dónde empezar la ruta.',
     'start.q1': '1. ¿Cuál es tu zona climática?',
@@ -284,12 +313,21 @@ const es: LocaleDefinition = {
     'home.ctaStart': 'Empieza aquí',
     'nav.menu': 'Menú principal',
     'nav.more': 'Más',
+    'nav.groupLearn': 'Aprender',
+    'nav.groupTools': 'Herramientas',
+    'nav.groupSite': 'El sitio',
+    'nav.projects': 'Diarios de proyecto',
+    'nav.arts': 'Artes afines',
+    'nav.identify': 'Identificar el árbol',
+    'nav.places': 'Bonsái en Brasil',
     'lesson.toc': 'En esta lección',
     'lesson.prev': 'Anterior',
     'lesson.next': 'Siguiente',
     'lesson.levelLessons': 'Lecciones del nivel',
     'lesson.allLevels': 'Todos los niveles',
     'page.toc': 'En esta página',
+    'arts.others': 'Otras artes afines',
+    'arts.back': 'Todas las artes afines',
     'home.featuredSpecies': 'Especies para empezar',
     'home.allSpecies': 'Ver todas las especies',
     'home.startTitle': '¿No sabes por dónde empezar?',
@@ -299,6 +337,8 @@ const es: LocaleDefinition = {
     'path.startLevel': 'Empezar el nivel',
     // locais
     'places.title': 'Bonsái en Brasil',
+    'places.description':
+      'Asociaciones, clubes, viveros, tiendas y escuelas de bonsái en Brasil, por estado, comprobados en sus sitios y perfiles oficiales. Sin ranking ni nada pagado.',
     'places.intro':
       'Asociaciones, clubes, viveros, tiendas y escuelas de bonsái en Brasil, por estado. La lista está en orden alfabético, sin ranking y sin nada pagado: cada lugar se comprobó en su sitio o perfil oficial en la fecha indicada.',
     'places.filterState': 'Estado',
@@ -336,6 +376,8 @@ const es: LocaleDefinition = {
       'Flores, hojas, brotes y árboles adultos ayudan a reconocer la especie y a entender lo que imita el bonsái.',
     // identificador
     'identify.title': '¿Qué árbol es este?',
+    'identify.description':
+      '¿Tienes un bonsái sin nombre? Describe sus hojas y ramas y mira qué especies coinciden, con lo que distingue a cada una.',
     'identify.intro':
       '¿Te regalaron un bonsái sin nombre? Responde lo que ves en las hojas y las ramas. Aparecen las especies del sitio que coinciden, con lo que distingue a cada una.',
     'identify.step1': '1. ¿Cómo es el follaje?',
@@ -404,6 +446,8 @@ const es: LocaleDefinition = {
       'El identificador solo conoce las especies que tienen ficha en el sitio. Si dudas, compara con las fotos de la ficha y pregunta a quien te vendió el árbol.',
     // projetos
     'projects.title': 'Diarios de proyecto',
+    'projects.description':
+      'Diarios de proyecto de bonsái: un árbol acompañado desde la materia prima hasta su forma inicial, etapa por etapa y estación por estación, con la técnica de cada paso.',
     'projects.intro':
       'Un árbol acompañado desde la materia prima hasta su forma inicial, etapa por etapa, con lo que se hizo, cuándo y por qué. Cada etapa lleva a la lección de la técnica usada.',
     'projects.exampleTitle': 'Proyecto modelo',
@@ -421,9 +465,35 @@ const es: LocaleDefinition = {
     'projects.forSpecies': 'Proyectos modelo con esta especie',
     'projects.all': 'Ver todos los diarios de proyecto',
     'projects.illustrationNote':
-      'Ilustraciones generadas para el sitio, que imaginan el mismo árbol en cada etapa.',
+      'Ilustraciones de Nebari, que imaginan el mismo árbol en cada etapa.',
     'projects.pathCta':
       '¿Quieres ver las técnicas aplicadas a un solo árbol, de principio a fin? Mira los diarios de proyecto.',
+    // design
+    'cite.source': 'Fuente',
+    'sources.title': 'Fuentes de esta página',
+    'sources.back': 'Volver al texto',
+    'sources.all': 'Ver todas las obras en Referencias',
+    'path.levels': 'Niveles de la ruta',
+    'path.continue': 'Seguir donde lo dejé',
+    'path.level': 'Nivel',
+    'path.about': 'unos',
+    'path.before': 'Antes, lee',
+    'path.read': 'Leída',
+    'path.progress': '{n} de {total} leídas',
+    'lesson.read': 'Lección leída',
+    'lesson.of': 'de',
+    'nav.menuButton': 'Menú',
+    'footer.by': 'Escrito y mantenido por',
+    'footer.site': 'El sitio',
+    'footer.contact': 'Contacto',
+    'footer.issues': 'Sugerencias y correcciones',
+    'footer.repository': 'Código fuente',
+    'footer.textsLicense': 'Textos bajo la licencia',
+    'footer.codeLicense': 'Código bajo la licencia',
+    'footer.reserved':
+      'Marca, ilustraciones, fotos y fragmentos de obras citadas: todos los derechos reservados a sus autores.',
+    'species.countOne': '1 especie',
+    'species.countMany': '{n} especies',
   },
   glossary,
   styles,
@@ -432,6 +502,7 @@ const es: LocaleDefinition = {
   sources,
   identify,
   places,
+  diagrams,
 };
 
 export default es;

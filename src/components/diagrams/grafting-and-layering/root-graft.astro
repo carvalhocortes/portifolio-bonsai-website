@@ -1,0 +1,45 @@
+---
+/**
+ * Enxerto de raiz para o nebari: uma muda plantada ao lado do lado sem raiz atravessa um furo raso e
+ * inclinado na base do tronco; depois que pega, a copa da muda sai e o trecho entre o tronco e o
+ * chão vira raiz aparente.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const callouts = [
+  { n: 1, x: 80, y: 360, to: [140, 340] },
+  { n: 2, x: 180, y: 200, to: [262, 262] },
+  { n: 3, x: 470, y: 120, to: [420, 172] },
+  { n: 4, x: 160, y: 250, to: [204, 278] },
+  { n: 5, x: 470, y: 250, to: [360, 290] },
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- substrato -->
+  <path class="soil" d="M40 300H600V390H40Z" stroke="none" />
+  <path class="muted" d="M40 300H600" />
+  <!-- tronco e raízes do lado bom -->
+  <path class="wood" d="M262 30V270Q258 292 240 300H372Q346 292 340 270V30Z" />
+  <path d="M352 296C400 300 460 310 540 326M346 300C380 316 420 334 470 360" stroke-width="5" />
+  <!-- muda: raízes no substrato, caule entra no furo, sai e segue para a copa -->
+  <path d="M150 300C150 320 140 334 122 346M150 300C156 322 170 336 186 344M150 302V352" />
+  <path d="M150 300C170 290 214 280 262 264" stroke-width="4" />
+  <path class="guide" d="M262 264L340 236" />
+  <path d="M340 236C372 222 396 196 416 168" stroke-width="4" />
+  <ellipse class="foliage" cx="424" cy="156" rx="28" ry="11" transform="rotate(-50 424 156)" />
+  <path class="guide" d="M346 222L362 246" />
+  {callouts.map((c) => (
+    <>
+      <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />
+      <g class="callout">
+        <circle cx={c.x} cy={c.y} r="16" />
+        <text x={c.x} y={c.y}>
+          {c.n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>

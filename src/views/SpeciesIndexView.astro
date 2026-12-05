@@ -78,6 +78,15 @@ const standIn: Record<Foliage, string> = {
     </label>
   </form>
 
+  <p
+    class="count"
+    data-species-count
+    data-one={t('species.countOne')}
+    data-many={t('species.countMany')}
+    aria-live="polite"
+  >
+    {t('species.countMany').replace('{n}', String(list.length))}
+  </p>
   <ul class="cards" data-species-list>
     {list.map(({ species, slug }) => {
       const d = species.data;
@@ -121,7 +130,23 @@ const standIn: Record<Foliage, string> = {
   const form = document.querySelector<HTMLFormElement>('[data-species-filters]');
   const items = document.querySelectorAll<HTMLLIElement>('[data-species-list] li');
   const empty = document.querySelector<HTMLElement>('[data-species-empty]');
+  const count = document.querySelector<HTMLElement>('[data-species-count]');
   const KEY = 'nebari:zone';
+  // localStorage pode estar bloqueado (aba anônima, cookies desligados): a lista funciona sem ele.
+  const recall = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+  const remember = (zone: string) => {
+    try {
+      localStorage.setItem(KEY, zone);
+    } catch {
+      /* sem armazenamento, só não lembra a zona */
+    }
+  };
 
   function apply() {
     if (!form) return;
@@ -129,7 +154,7 @@ const standIn: Record<Foliage, string> = {
     const nativeOnly = (form.elements.namedItem('native') as HTMLInputElement).checked;
     const foliage =
       form.querySelector<HTMLInputElement>('input[name="foliage"]:checked')?.value ?? '';
-    localStorage.setItem(KEY, zone);
+    remember(zone);
     let visible = 0;
     items.forEach((li) => {
       const show =
@@ -140,11 +165,17 @@ const standIn: Record<Foliage, string> = {
       if (show) visible++;
     });
     if (empty) empty.hidden = visible > 0;
+    if (count)
+      count.textContent = (visible === 1 ? count.dataset.one : count.dataset.many)!.replace(
+        '{n}',
+        String(visible),
+      );
   }
 
   if (form) {
-    const saved = localStorage.getItem(KEY);
-    if (saved) (form.elements.namedItem('zone') as HTMLSelectElement).value = saved;
+    const saved = recall();
+    const select = form.elements.namedItem('zone') as HTMLSelectElement;
+    if (saved && select.querySelector(`option[value="${CSS.escape(saved)}"]`)) select.value = saved;
     form.addEventListener('change', apply);
     apply();
   }
@@ -222,7 +253,7 @@ const standIn: Record<Foliage, string> = {
     display: inline-block;
     margin-top: 0.75rem;
     padding: 0.25rem 0.8rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
     font-size: 0.85rem;
     cursor: pointer;
@@ -245,7 +276,7 @@ const standIn: Record<Foliage, string> = {
     font: inherit;
     padding: 0.3rem 0.5rem;
     border-radius: 6px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--border-strong);
     background: var(--bg);
     color: var(--text);
   }
@@ -286,6 +317,13 @@ const standIn: Record<Foliage, string> = {
     object-fit: cover;
     border-radius: var(--radius-control);
     margin-bottom: 0.7rem;
+    /* Enquanto a imagem carrega, o quadrado já aparece com a cor do fundo dos retratos */
+    background: var(--surface-muted);
+  }
+  .count {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
   }
   .placeholder {
     display: grid;

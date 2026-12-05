@@ -2,9 +2,13 @@
 import type { MarkdownHeading } from 'astro';
 import { render } from 'astro:content';
 import Toc from '../components/Toc.astro';
+import ArtsNav from '../components/ArtsNav.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
+import SourceList from '../components/SourceList.astro';
 import { mdxComponents } from '../components/mdx';
+import { provideCitations, refsInMdx } from '../layouts/citations';
 import type { ContentPage } from '../lib/content';
+import { pageUrl } from '../i18n/routes';
 import { useTranslations, type Locale } from '../i18n';
 
 interface Props {
@@ -14,6 +18,7 @@ interface Props {
 }
 const { locale, page, isFallback } = Astro.props;
 const t = useTranslations(locale);
+provideCitations(Astro.locals, refsInMdx(page.body));
 const { Content, headings: mdHeadings } = await render(page);
 /**
  * Títulos escritos como <h2 id="…"> no MDX (id fixo, igual nas três línguas, para links de outras páginas)
@@ -27,10 +32,24 @@ const headings = [...(page.body ?? '').matchAll(/^(?:<h2 id="([^"]+)">(.+?)<\/h2
   )
   .filter((h): h is MarkdownHeading => h !== undefined);
 const hasToc = headings.filter((h) => h.depth === 2).length > 1;
+/** Seção "Artes relacionadas": a página-índice e as três artes ganham navegação própria. */
+const artKeys = ['arts', 'suiseki', 'kusamono', 'kokedama'];
+const key = page.data.key;
+const isArt = artKeys.includes(key);
+const isArtChild = isArt && key !== 'arts';
+const hasAside = hasToc || isArt;
 ---
 
 <div class="container">
   <header class="page-header">
+    {isArtChild && (
+      <ol class="crumbs">
+        <li>
+          <a href={pageUrl(locale, 'arts')}>{t('nav.arts')}</a>
+        </li>
+        <li aria-current="page">{page.data.title}</li>
+      </ol>
+    )}
     <h1>{page.data.title}</h1>
     <p>{page.data.description}</p>
     {isFallback && <TranslationNotice locale={locale} />}
@@ -38,11 +57,14 @@ const hasToc = headings.filter((h) => h.depth === 2).length > 1;
   <div class="reading">
     <article class="prose" data-pagefind-body>
       <Content components={mdxComponents} />
+      {isArtChild && <ArtsNav locale={locale} current={key} variant="footer" />}
+      <SourceList locale={locale} />
     </article>
-    {hasToc && (
+    {hasAside && (
       <aside>
         <div class="sticky-aside">
-          <Toc headings={headings} label={t('page.toc')} />
+          {hasToc && <Toc headings={headings} label={t('page.toc')} />}
+          {isArt && <ArtsNav locale={locale} current={key} variant="aside" />}
         </div>
       </aside>
     )}

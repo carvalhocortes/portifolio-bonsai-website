@@ -1,0 +1,45 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 660 420" {...Astro.props}>
+  <path d="M20 380 H640" class="soil" stroke-width="3" />
+  <!-- 1: galho baixo solto, engrossa a base -->
+  <path d="M84 380 C90 300 96 220 104 150 L114 150 C118 220 124 300 136 380 Z" class="wood" />
+  <ellipse cx="110" cy="140" rx="40" ry="22" class="foliage" />
+  <path d="M96 340 C70 300 40 250 30 170" class="accent" stroke-width="7" />
+  <ellipse cx="34" cy="150" rx="26" ry="38" class="foliage" />
+  <!-- 2: árvore já desenhada; só um galho do ápice cresce livre -->
+  <path d="M290 380 C296 310 302 240 310 170 L322 170 C326 240 332 310 342 380 Z" class="wood" />
+  <ellipse cx="270" cy="270" rx="44" ry="16" class="foliage" />
+  <ellipse cx="364" cy="230" rx="40" ry="15" class="foliage" />
+  <ellipse cx="316" cy="170" rx="36" ry="18" class="foliage" />
+  <path d="M316 160 C320 110 330 70 344 30" class="accent" stroke-width="5" />
+  <ellipse cx="348" cy="34" rx="22" ry="30" class="foliage" />
+  <!-- 3: galho logo acima de uma cicatriz, para fechá-la -->
+  <path d="M500 380 C506 310 510 240 516 150 L530 150 C534 240 540 310 552 380 Z" class="wood" />
+  <ellipse cx="523" cy="300" rx="9" ry="18" class="bad" />
+  <path d="M528 268 C560 240 590 200 610 150" class="accent" stroke-width="5" />
+  <ellipse cx="614" cy="138" rx="22" ry="32" class="foliage" />
+  <ellipse cx="522" cy="140" rx="42" ry="22" class="foliage" />
+  <g class="callout">
+    <circle cx="60" cy="320" r="16" />
+    <text x="60" y="320">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="380" cy="60" r="16" />
+    <text x="380" y="60">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="480" cy="300" r="16" />
+    <text x="480" y="300">
+      3
+    </text>
+  </g>
+</DiagramSvg>

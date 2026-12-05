@@ -1,0 +1,86 @@
+---
+/**
+ * Árvore de frente com os seis tipos de galho que quase sempre saem, numerados (a legenda vem
+ * de locales). Galhos que ficam em traço cheio; galhos a tirar em `.bad` (tracejado terracota).
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 640 440" {...Astro.props}>
+  <!-- copa: almofadas de folhagem dos galhos que ficam -->
+  <ellipse cx="330" cy="92" rx="62" ry="32" class="foliage" />
+  <ellipse cx="218" cy="140" rx="62" ry="22" class="foliage" />
+  <ellipse cx="468" cy="180" rx="72" ry="24" class="foliage" />
+  <ellipse cx="170" cy="240" rx="78" ry="24" class="foliage" />
+
+  <!-- galhos que ficam -->
+  <path d="M308 172 C280 160 250 152 214 146" stroke-width="5" />
+  <path d="M318 206 C370 200 420 194 470 186" stroke-width="6" />
+  <path d="M301 262 C260 258 220 252 168 246" stroke-width="7" />
+
+  <!-- tronco com uma curva para a esquerda na altura do primeiro galho -->
+  <path
+    d="M296 384 C300 330 284 290 296 236 C306 196 326 164 324 110 L334 110 C338 166 320 200 314 238 C304 290 322 334 346 384 Z"
+    class="wood"
+  />
+
+  <!-- vaso -->
+  <path d="M178 384 H462" />
+  <path d="M184 384 L198 420 H442 L456 384" />
+  <path d="M190 384 C250 376 390 376 450 384" class="soil" />
+
+  <!-- 1 galho que cruza a frente do tronco -->
+  <path d="M300 306 C330 300 356 292 386 284" class="bad" stroke-width="4" />
+  <!-- 2 broto que sobe reto e broto que desce reto do galho horizontal -->
+  <path d="M212 250 C210 230 208 212 206 196" class="bad" stroke-width="3" />
+  <path d="M240 254 C239 268 238 280 236 292" class="bad" stroke-width="3" />
+  <!-- 3 galho paralelo, logo acima do galho da direita -->
+  <path d="M322 178 C370 172 410 168 448 164" class="bad" stroke-width="4" />
+  <!-- 4 vários galhos saindo do mesmo ponto -->
+  <path d="M334 338 L384 326" class="bad" stroke-width="3" />
+  <path d="M334 338 L388 346" class="bad" stroke-width="3" />
+  <path d="M334 338 L372 362" class="bad" stroke-width="3" />
+  <!-- 5 galho no lado de dentro da curva -->
+  <path d="M314 242 C334 242 352 244 372 248" class="bad" stroke-width="4" />
+  <!-- 6 broto ladrão na base -->
+  <path d="M302 378 C292 360 280 344 268 326" class="bad" stroke-width="3" />
+
+  <g class="callout">
+    <circle cx="408" cy="280" r="16" />
+    <text x="408" y="280">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="200" cy="178" r="16" />
+    <text x="200" y="178">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="470" cy="158" r="16" />
+    <text x="470" y="158">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="410" cy="346" r="16" />
+    <text x="410" y="346">
+      4
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="394" cy="240" r="16" />
+    <text x="394" y="240">
+      5
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="252" cy="336" r="16" />
+    <text x="252" y="336">
+      6
+    </text>
+  </g>
+</DiagramSvg>

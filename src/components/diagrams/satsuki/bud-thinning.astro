@@ -1,0 +1,59 @@
+---
+/**
+ * Desbaste de botões (mesuki): um galho visto de frente com várias pontas. Botões para cima, para
+ * baixo e no interior saem (traço tracejado); fica um botão por ponta, para fora e levemente para
+ * cima, alinhado com os vizinhos numa camada horizontal.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+/** pontas do galho que ficam, com o botão mantido */
+const tips = [
+  [180, 150],
+  [270, 140],
+  [370, 138],
+  [470, 142],
+  [560, 152],
+];
+const callouts = [
+  [1, 300, 60],
+  [2, 236, 250],
+  [3, 410, 230],
+  [4, 600, 120],
+  [5, 80, 140],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 300" {...Astro.props}>
+  <path d="M40 220 170 200 280 196 380 196 480 200 580 212" stroke-width="6" />
+  {tips.map(([x, y], i) => (
+    <>
+      <path d={`M${x} ${i % 2 ? 196 : 200} ${x + 6} ${y + 6}`} stroke-width="3" />
+      <ellipse
+        cx={x + 8}
+        cy={y}
+        rx="9"
+        ry="12"
+        class="wood"
+        transform={`rotate(20 ${x + 8} ${y})`}
+      />
+    </>
+  ))}
+  <path d="M120 140H600" class="guide" />
+  <!-- botões a tirar -->
+  <ellipse cx="300" cy="100" rx="8" ry="11" class="bad" />
+  <path d="M290 196 300 112" class="bad" />
+  <ellipse cx="236" cy="226" rx="8" ry="11" class="bad" />
+  <path d="M236 198V214" class="bad" />
+  <ellipse cx="410" cy="200" rx="8" ry="11" class="bad" />
+  <path d="M398 196 404 194" class="bad" />
+  {callouts.map(([n, x, y]) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

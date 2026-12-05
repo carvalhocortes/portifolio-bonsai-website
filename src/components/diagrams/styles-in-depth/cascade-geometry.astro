@@ -1,0 +1,72 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 660 460" {...Astro.props}>
+  <!-- SEMICASCATA: vaso médio; ponta abaixo da borda, acima da base do vaso -->
+  <path d="M60 220 H250 L238 300 H72 Z" class="soil" />
+  <path d="M20 220 H300" class="guide" />
+  <path d="M20 300 H300" class="guide muted" />
+  <path
+    d="M170 222 C170 190 150 170 120 180 C90 190 60 220 40 260"
+    class="wood"
+    stroke-width="12"
+  />
+  <ellipse cx="38" cy="268" rx="30" ry="14" class="foliage" />
+  <path d="M168 196 C176 170 190 150 200 140" class="wood" stroke-width="7" />
+  <ellipse cx="202" cy="132" rx="40" ry="20" class="foliage" />
+  <!-- CASCATA: vaso fundo; tronco desce abaixo da base do vaso -->
+  <path d="M440 100 H580 L570 260 H450 Z" class="soil" />
+  <path
+    d="M500 102 C500 80 470 66 440 80 C410 94 400 140 392 190 C384 240 404 290 384 340 C370 380 380 410 400 430"
+    class="wood"
+    stroke-width="14"
+  />
+  <ellipse cx="404" cy="438" rx="34" ry="16" class="foliage" />
+  <ellipse cx="370" cy="250" rx="34" ry="14" class="foliage" />
+  <ellipse cx="426" cy="320" rx="30" ry="13" class="foliage" />
+  <!-- ápice ereto curto acima do vaso -->
+  <path d="M498 82 C504 60 512 48 520 40" class="wood" stroke-width="7" />
+  <ellipse cx="522" cy="36" rx="40" ry="18" class="foliage" />
+  <!-- ângulo de descida de cerca de 45° -->
+  <path d="M440 80 L360 160" class="guide" />
+  <path d="M440 80 V170" class="guide muted" />
+  <g class="callout">
+    <circle cx="280" cy="200" r="16" />
+    <text x="280" y="200">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="70" cy="320" r="16" />
+    <text x="70" y="320">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="566" cy="40" r="16" />
+    <text x="566" y="40">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="352" cy="124" r="16" />
+    <text x="352" y="124">
+      4
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="450" cy="420" r="16" />
+    <text x="450" y="420">
+      5
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="610" cy="180" r="16" />
+    <text x="610" y="180">
+      6
+    </text>
+  </g>
+</DiagramSvg>

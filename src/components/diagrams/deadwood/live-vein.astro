@@ -1,0 +1,104 @@
+---
+/**
+ * Veio vivo: cada galho que fica tem uma faixa de casca viva que desce até as raízes, às vezes
+ * girando em volta do tronco. Madeira morta em contorno claro (.dead); veios vivos preenchidos
+ * (.wood). O trecho do veio que passa por trás do tronco é tracejado.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 480 440" {...Astro.props}>
+  <!-- vaso e substrato -->
+  <path d="M90 392H390L376 428H104Z" class="soil" />
+  <!-- raízes -->
+  <path
+    d="M176 392C160 396 140 398 120 396M304 392C320 396 340 398 362 396"
+    class="wood"
+    stroke-width="5"
+  />
+
+  <!-- tronco inteiro em madeira morta -->
+  <path
+    d="M176 392C182 320 196 240 214 160C222 120 228 90 232 60H256C258 100 262 140 270 190C282 260 296 330 304 392Z"
+    class="dead"
+  />
+  <path
+    d="M226 110C220 180 212 260 206 380M246 110C252 200 262 290 276 380M236 80V140"
+    class="grain"
+  />
+
+  <!-- veio do galho baixo: desce reto pela esquerda -->
+  <path d="M190 262C186 300 182 340 178 392H204C206 344 208 300 212 262Z" class="wood" />
+  <!-- veio do galho alto: desce pela direita -->
+  <path
+    d="M262 168C268 220 278 280 290 330L300 392H280C272 330 262 270 252 214C250 196 250 180 250 168Z"
+    class="wood"
+  />
+  <!-- veio do ápice: gira em volta do tronco (trecho de trás tracejado) -->
+  <path d="M234 62H252C250 92 246 116 240 136L226 136C230 112 234 88 234 62Z" class="wood" />
+  <path d="M226 136C218 160 216 180 220 200M240 136C246 156 252 176 256 196" class="guide" />
+  <path
+    d="M222 200C220 230 224 270 232 300L240 392H258C254 340 250 300 248 270C246 240 248 220 254 200Z"
+    class="wood"
+  />
+
+  <!-- casca viva na base: o shari termina antes do substrato -->
+  <path d="M178 370H302L304 392H176Z" class="wood" />
+
+  <!-- galhos e copas -->
+  <path d="M200 266C170 250 140 236 104 226" class="wood" stroke-width="10" />
+  <ellipse cx="92" cy="212" rx="54" ry="22" class="foliage" />
+  <path d="M258 172C292 156 330 146 372 138" class="wood" stroke-width="8" />
+  <ellipse cx="384" cy="126" rx="52" ry="20" class="foliage" />
+  <ellipse cx="244" cy="44" rx="56" ry="24" class="foliage" />
+
+  <!-- largura do veio = largura da base do galho -->
+  <path d="M162 276H216" class="guide" />
+
+  <g class="callout">
+    <circle cx="146" cy="330" r="16" />
+    <text x="146" y="330">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="232" cy="236" r="16" />
+    <text x="232" y="236">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="330" cy="300" r="16" />
+    <text x="330" y="300">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="146" cy="276" r="16" />
+    <text x="146" y="276">
+      4
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="420" cy="380" r="16" />
+    <text x="420" y="380">
+      5
+    </text>
+  </g>
+  <path d="M404 380H306" class="guide" />
+</DiagramSvg>
+
+<style>
+  .wood.wood.wood {
+    fill-opacity: 0.45;
+  }
+  .dead {
+    fill: var(--surface);
+  }
+  .grain {
+    stroke-width: 1;
+    opacity: 0.5;
+  }
+</style>

@@ -272,6 +272,241 @@ const glossary: LocaleDefinition['glossary'] = {
     definition:
       'Forest style. Several trees, usually of the same species and in odd numbers, planted together in a shallow pot to suggest a woodland.',
   },
+  cambium: {
+    term: 'Cambium',
+    definition:
+      "A thin layer of living cells just under the bark that makes wood on the inside and bark on the outside. It is how the trunk thickens, how cuts heal and how a graft takes, when the rootstock's cambium touches the scion's.",
+  },
+  'sacrifice-branch': {
+    term: 'Sacrifice branch',
+    definition:
+      'A branch left to grow freely for one or more seasons to thicken the trunk or the base of a branch, or to help close a scar. Once it has done its job, it is cut off.',
+  },
+  lifeline: {
+    term: 'Live vein',
+    definition:
+      'A strip of living bark that connects the roots to part of the canopy and keeps it alive. On trees with shari, it is what remains of the living trunk: it must not be cut or strangled by wire.',
+  },
+  npk: {
+    term: 'NPK',
+    definition:
+      'The three main fertilizer nutrients: nitrogen (N), which drives leaves and shoots; phosphorus (P), linked to roots, flowers and fruit; and potassium (K), which gives resilience. The numbers on the label, such as 10-10-10, are the percentage of each.',
+  },
+  rootstock: {
+    term: 'Rootstock',
+    definition:
+      'In grafting, the plant that receives the graft and provides the roots. It is usually a vigorous seedling of the same species or a close relative.',
+  },
+  scion: {
+    term: 'Scion',
+    definition:
+      'In grafting, the piece of shoot or the bud attached to the rootstock that will form the top of the plant, with the leaves, flowers and fruit of the chosen variety.',
+  },
+  mekiri: {
+    term: 'Mekiri',
+    definition:
+      'Cutting off the new shoots (candles) of Japanese black pine and other pines that can flush twice a year, done in early summer. The second flush has shorter needles and vigour evens out across the canopy.',
+  },
+  metsumi: {
+    term: 'Metsumi',
+    definition:
+      'Pinching new shoots with the fingers, especially pine candles in spring, to reduce vigour and the length of the new shoots.',
+  },
+  mekaki: {
+    term: 'Mekaki',
+    definition:
+      'Removing surplus buds or shoots and keeping only the ones you want, usually two at each point. It prevents swollen knuckles and lets light into the canopy; on black pine, it follows mekiri.',
+  },
+  raffia: {
+    term: 'Raffia',
+    definition:
+      'A palm-fibre or synthetic tape, used wet to wrap branches and trunks before a hard bend. It protects the bark and helps keep the wood from splitting.',
+  },
+  internode: {
+    term: 'Internode',
+    definition:
+      'The stretch of shoot between two nodes, the points where leaves and buds emerge. Short internodes give fine, compact ramification; poor light and too much nitrogen lengthen them.',
+  },
+  'lime-sulfur': {
+    term: 'Lime sulphur',
+    definition:
+      'A mix of lime and sulphur used in fruit growing and, in bonsai, to whiten and preserve jin and shari. It is caustic: wear gloves and do not let it run onto living bark.',
+  },
+  'apical-dominance': {
+    term: 'Apical dominance',
+    definition:
+      "A plant's tendency to send more vigour to the tips and the top, which grow more than the lower and inner shoots. Harder pruning and pinching at the top balance it out.",
+  },
+  tanuki: {
+    term: 'Tanuki',
+    definition:
+      'A bonsai built by fitting a living plant, usually a juniper, into a groove cut in a deadwood trunk until the plant looks part of it. It is accepted as a composition but should not be passed off as a single tree.',
+  },
+  mycorrhiza: {
+    term: 'Mycorrhiza',
+    definition:
+      'A partnership between roots and beneficial fungi: the fungus brings water and nutrients to the root and receives sugars in return. In pines it shows as a white mould among the roots, which should not be washed off at repotting.',
+  },
+  spur: {
+    term: 'Spur',
+    definition:
+      "A very short shoot with tiny internodes that carries the flowers and fruit of species such as apple, apricot and quince. Pruning without recognising it removes next year's bloom.",
+  },
+  petiole: {
+    term: 'Petiole',
+    definition:
+      'The little stalk that attaches the leaf to the shoot. In defoliation the leaf is often cut and the petiole left behind; it dries and falls by itself without harming the bud.',
+  },
+  'perched-water-table': {
+    term: 'Perched water table',
+    definition:
+      'A layer of water that stays in the bottom of the pot, where the soil can no longer drain. It is higher in fine soil and takes up a larger share of a shallow pot; a layer of gravel at the bottom does not remove it, it only pushes it upward.',
+  },
+  'wire-anchoring': {
+    term: 'Wire anchoring',
+    definition:
+      'The firm point the wire starts from before it climbs a branch or trunk: the soil, for the trunk, or the neighbouring branch, when one length of wire does two branches. Unanchored wire turns around the wood and does not hold the bend.',
+  },
+  'concave-cutter': {
+    term: 'Concave cutter',
+    definition:
+      'Cutting pliers with curved blades that remove a branch flush with the trunk, leaving a small hollow instead of a stub. The bark rolls over the hollow and the scar almost disappears.',
+  },
+  'annealed-copper': {
+    term: 'Annealed copper',
+    definition:
+      'Copper wire heated to make it soft and easy to coil. Once bent it hardens again, so it holds conifer branches with a thinner gauge than aluminium.',
+  },
+  'branch-collar': {
+    term: 'Branch collar',
+    definition:
+      'The slight swelling at the base of a branch, where it joins the trunk. It holds the tissue that closes the wound; a cut just outside the collar, without tearing it away, heals best.',
+  },
+  bud: {
+    term: 'Bud',
+    definition:
+      'The point on a shoot, usually in a leaf axil, from which a new shoot or a flower grows. Cutting just above a bud decides which way the branch will grow.',
+  },
+  stub: {
+    term: 'Stub',
+    definition:
+      'A short piece of a thick branch left on purpose when it is removed, so the wood dries without splitting the trunk or killing the bark around it. It comes off flush a year later, with the concave cutter.',
+  },
+  'root-ball': {
+    term: 'Root ball',
+    definition:
+      'The block of roots and soil that comes out in one piece when the tree is taken out of the pot. At repotting it is opened from below and from the sides before the roots are pruned.',
+  },
+  'drainage-mesh': {
+    term: 'Drainage mesh',
+    definition:
+      'A piece of plastic mesh fixed over the drainage hole. It lets water out and stops the soil from washing away or pests from getting in from below.',
+  },
+  'particle-size': {
+    term: 'Particle size',
+    definition:
+      'The size of the grains in the soil. For bonsai, grains of about 2 to 6 mm, sieved to remove the dust, let water drain and air in.',
+  },
+  stratification: {
+    term: 'Stratification',
+    definition:
+      'A spell of moist cold that many temperate-climate seeds need before they germinate. It is imitated in the fridge, with the seed in damp sand or paper, for a few weeks.',
+  },
+  taproot: {
+    term: 'Taproot',
+    definition:
+      'The main root that grows straight and deep. In bonsai it is cut early, so the tree forms side roots and fits a shallow pot.',
+  },
+  tourniquet: {
+    term: 'Tourniquet',
+    definition:
+      'A wire tightened around the branch in place of the bark ring, in air layering. It slowly chokes the sap flow and makes the branch root above it; useful for species that close the ring quickly.',
+  },
+  'thread-grafting': {
+    term: 'Thread grafting',
+    definition:
+      'A graft in which a long shoot of the tree itself is passed through a hole drilled in the trunk or a branch. Once the shoot thickens and fuses with the edges of the hole, the back part is cut and it becomes a new branch where there was none.',
+  },
+  turnbuckle: {
+    term: 'Turnbuckle',
+    definition:
+      'A threaded fitting that slowly shortens a wire or a bolt fixed to the trunk, to bend a trunk or branch too thick for ordinary wire. It is tightened a little each week.',
+  },
+  'yohaku-no-bi': {
+    term: 'Yohaku no bi',
+    definition:
+      'The beauty of empty space: the gaps between branches and around the tree count as much as the foliage. A canopy with no gaps looks like a shrub.',
+  },
+  jita: {
+    term: 'Jita',
+    definition:
+      'A low wooden board, natural or lacquered, used as a base when displaying bonsai, instead of a stand.',
+  },
+  komono: {
+    term: 'Komono',
+    definition:
+      'A very small bonsai, between mame and shohin, about 15 cm tall. On shohin display stands the small accent piece is also called this.',
+  },
+  'shin-gyo-so': {
+    term: 'Shin, gyo, so',
+    definition:
+      'The three degrees of formality in Japanese aesthetics: formal (shin), semi-formal (gyo) and informal (so). In display, they guide the choice of stand, pot and arrangement.',
+  },
+  tokokazari: {
+    term: 'Tokokazari',
+    definition:
+      'Display arranged in the tokonoma, the alcove of a Japanese room: usually a tree, an accent plant and a hanging scroll.',
+  },
+  sekikazari: {
+    term: 'Sekikazari',
+    definition:
+      'Display arranged outside the tokonoma, in a space set up for it, as at club exhibitions, following the same rules of composition.',
+  },
+  penjing: {
+    term: 'Penjing',
+    definition:
+      'The Chinese art bonsai came from. It grows trees in pots and builds miniature landscapes, often with rocks and figurines, with a freer aesthetic than the Japanese one.',
+  },
+  'grow-box': {
+    term: 'Grow box',
+    definition:
+      'A wooden box or wide, deep container where a freshly collected tree or one in training grows freely for a few years before it goes into a bonsai pot.',
+  },
+  satsuki: {
+    term: 'Satsuki',
+    definition:
+      'A group of Japanese azaleas (Rhododendron indicum and hybrids) that bloom after the others, in late spring. They are among the most popular flowering bonsai.',
+  },
+  higari: {
+    term: 'Higari',
+    definition:
+      'In satsuki, the set of tasks right after flowering: removing spent flowers, pruning shoots and wiring, all within a few weeks.',
+  },
+  mesuki: {
+    term: 'Mesuki',
+    definition:
+      "In satsuki, thinning next year's flower buds in winter: one bud is left per tip so the bloom is even and the tree is not exhausted.",
+  },
+  'basal-dominance': {
+    term: 'Basal dominance',
+    definition:
+      'The tendency of some species, such as azalea, to send more vigour to the lower branches and the inner canopy than to the top, the opposite of apical dominance.',
+  },
+  shimpaku: {
+    term: 'Shimpaku',
+    definition:
+      'A selection of Chinese juniper (Juniperus chinensis) with fine, scale-like, bright green foliage and cinnamon-coloured bark. It is the Japanese favourite juniper for bonsai.',
+  },
+  'juvenile-foliage': {
+    term: 'Juvenile foliage',
+    definition:
+      'In scale-leaf junipers, the sharp needle foliage the young plant has and that returns after hard pruning or stress. It fades with time if the tree is well cared for.',
+  },
+  'capillary-watering': {
+    term: 'Capillary watering',
+    definition:
+      'Watering in which the soil draws water from below, through a wick or through the base of the pot standing in a tray, instead of watering from above. It is for short absences, not for routine.',
+  },
 };
 
 export default glossary;

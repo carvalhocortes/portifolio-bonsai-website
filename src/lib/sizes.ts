@@ -1,8 +1,7 @@
 import type { ImageMetadata } from 'astro';
-import { parse } from 'yaml';
 import raw from '../data/sizes.yaml?raw';
 import { locales, type Locale } from '../i18n';
-import type { SourceRef } from './styles';
+import { loadData, sourceRefSchema, text, z } from './data';
 
 /** Classes de tamanho, da menor para a maior, na ordem da página de tamanhos. */
 export const sizeKeys = [
@@ -17,14 +16,26 @@ export const sizeKeys = [
 export type SizeKey = (typeof sizeKeys)[number];
 
 /** Fatos de cada classe; os textos ficam em src/i18n/locales/<idioma>/sizes.ts. */
-export interface SizeEntry {
-  japanese: string;
+const sizeEntrySchema = z.strictObject({
+  japanese: text,
   /** Nome do arquivo em src/assets/generated/, sem extensão. */
-  image?: string;
-  refs?: SourceRef[];
-}
+  image: z
+    .string()
+    .regex(/^IMG-\d{3}$/, 'deve ser um id de ilustração (IMG-000)')
+    .optional(),
+  refs: z.array(sourceRefSchema).optional(),
+});
+export type SizeEntry = z.infer<typeof sizeEntrySchema>;
 
-export const sizes: Record<SizeKey, SizeEntry> = parse(raw);
+/** Uma classe por chave de `sizeKeys`, nem mais nem menos. */
+const sizesSchema = z.strictObject(
+  Object.fromEntries(sizeKeys.map((k) => [k, sizeEntrySchema])) as Record<
+    SizeKey,
+    typeof sizeEntrySchema
+  >,
+);
+
+export const sizes: Record<SizeKey, SizeEntry> = loadData('sizes.yaml', raw, sizesSchema);
 
 /** Ilustrações geradas. Uma classe só mostra imagem quando o arquivo já existe. */
 const files = import.meta.glob<{ default: ImageMetadata }>(

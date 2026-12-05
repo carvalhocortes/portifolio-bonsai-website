@@ -1,0 +1,52 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 400 420" {...Astro.props}>
+  <!-- copa só no alto -->
+  <ellipse cx="200" cy="80" rx="120" ry="56" class="foliage" />
+  <!-- tronco cilíndrico, sem conicidade -->
+  <path d="M190 330 V90 H210 V330 Z" class="wood" stroke-width="2.5" />
+  <!-- ponto de enxerto alto, com calo -->
+  <ellipse cx="200" cy="200" rx="18" ry="8" class="bad" />
+  <!-- galhos longos só no alto -->
+  <path d="M196 110 L96 92" class="wood" stroke-width="4" />
+  <path d="M204 118 L300 98" class="wood" stroke-width="4" />
+  <!-- raiz que dá volta no tronco -->
+  <path
+    d="M190 326 C150 334 150 350 200 352 C250 354 250 336 214 330"
+    class="bad"
+    stroke-width="4"
+  />
+  <!-- vaso plástico de viveiro -->
+  <path d="M60 330 H340 L320 410 H80 Z" class="soil" />
+  <!-- marcas ✗ -->
+  <path d="M284 210 l16 16 m0 -16 l-16 16" class="bad" stroke-width="3" />
+  <path d="M284 260 l16 16 m0 -16 l-16 16" class="bad" stroke-width="3" />
+  <g class="callout">
+    <circle cx="110" cy="360" r="16" />
+    <text x="110" y="360">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="250" cy="268" r="16" />
+    <text x="250" y="268">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="250" cy="200" r="16" />
+    <text x="250" y="200">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="70" cy="80" r="16" />
+    <text x="70" y="80">
+      4
+    </text>
+  </g>
+</DiagramSvg>

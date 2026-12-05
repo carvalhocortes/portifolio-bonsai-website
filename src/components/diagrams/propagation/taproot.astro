@@ -1,0 +1,47 @@
+---
+/**
+ * Muda de semente antes e depois da primeira poda de raiz: a pivotante é cortada logo abaixo das
+ * raízes laterais e as que ficam se espalham em raio num vaso raso.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const callouts = [
+  { n: 1, x: 240, y: 330, to: [177, 320] },
+  { n: 2, x: 250, y: 222, to: [196, 222] },
+  { n: 3, x: 92, y: 182, to: [140, 182] },
+  { n: 4, x: 590, y: 250, to: [552, 286] },
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- antes: muda com pivotante longa -->
+  <path class="muted" d="M70 150H280" />
+  <path d="M170 150V70" stroke-width="4" />
+  <ellipse class="foliage" cx="148" cy="66" rx="24" ry="9" transform="rotate(15 148 66)" />
+  <ellipse class="foliage" cx="192" cy="66" rx="24" ry="9" transform="rotate(-15 192 66)" />
+  <path d="M170 150C172 220 166 290 176 372" stroke-width="4" />
+  <path d="M170 166C150 172 134 180 118 196M171 178C192 186 208 196 222 212M170 194C156 204 146 214 140 230" />
+  <path class="guide" d="M126 222H214" />
+  <!-- seta -->
+  <path class="accent" d="M300 200H350M338 190l12 10l-12 10" stroke-width="2.5" />
+  <!-- depois: vaso raso, raízes em raio -->
+  <path d="M378 250L392 318H552L566 250" stroke-width="3" />
+  <path class="soil" d="M380 262H564L552 318H392Z" stroke="none" />
+  <path d="M470 262V150" stroke-width="4" />
+  <ellipse class="foliage" cx="446" cy="146" rx="26" ry="10" transform="rotate(15 446 146)" />
+  <ellipse class="foliage" cx="494" cy="146" rx="26" ry="10" transform="rotate(-15 494 146)" />
+  <path d="M470 268C446 272 424 276 404 290M470 268C494 272 518 276 540 290M470 270C456 282 440 296 428 308M470 270C484 282 500 296 512 308M470 272V300" />
+  {callouts.map((c) => (
+    <>
+      <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />
+      <g class="callout">
+        <circle cx={c.x} cy={c.y} r="16" />
+        <text x={c.x} y={c.y}>
+          {c.n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>

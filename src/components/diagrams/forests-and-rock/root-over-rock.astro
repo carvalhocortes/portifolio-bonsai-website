@@ -1,0 +1,52 @@
+---
+/**
+ * Raiz sobre rocha em três estágios: raízes sobre a pedra, enfaixadas e enterradas em areia num
+ * vaso fundo; um ano ou mais depois, raízes engrossadas; no vaso de bonsai, raízes à vista
+ * abraçando a pedra e entrando no substrato.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const stages = [0, 240, 480];
+const callouts = [
+  [1, 120, 30],
+  [2, 360, 30],
+  [3, 600, 30],
+];
+---
+
+<DiagramSvg viewBox="0 0 720 380" {...Astro.props}>
+  {stages.map((dx, i) => (
+    <g transform={`translate(${dx} 0)`}>
+      {i < 2 ? (
+        <>
+          <path d="M40 120H200L188 340H52Z" stroke-width="2.5" />
+          <path d="M46 150H194L188 334H52Z" class="soil" />
+        </>
+      ) : (
+        <>
+          <path d="M24 300H216L206 336H34Z" stroke-width="2.5" />
+          <path d="M30 304H210" class="soil" />
+        </>
+      )}
+      <path d="M84 300 92 210 120 186 150 208 156 300Z" stroke-width="2.5" />
+      <path
+        d="M120 186q-24 14-30 50q-4 30-6 64M120 186q26 16 30 52q4 30 6 62M120 186q-4 40-10 114"
+        stroke-width={i === 0 ? 1.5 : 4}
+      />
+      {i === 0 && <path d="M86 226h70M84 256h74M84 284h76" class="guide" stroke-width="5" />}
+      <path d="M116 186 118 96 124 96 126 186Z" class="wood" />
+      <ellipse cx="112" cy="90" rx={i === 0 ? 30 : 40} ry={i === 0 ? 14 : 18} class="foliage" />
+    </g>
+  ))}
+  {callouts.map(([n, x, y]) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+  <path d="M212 230h20M222 222l10 8-10 8M452 230h20M462 222l10 8-10 8" class="accent" />
+</DiagramSvg>

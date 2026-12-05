@@ -1,0 +1,64 @@
+---
+/**
+ * Ano da satsuki no hemisfério sul, de setembro a agosto: faixas com o que fazer em cada época.
+ * Os meses vêm de `labels` (m1 = setembro … m12 = agosto); cada faixa tem um número da legenda.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+const { labels } = Astro.props;
+
+const x0 = 60;
+const w = 52;
+const months = Array.from({ length: 12 }, (_, i) => labels[`m${i + 1}`] ?? '');
+/** [número da legenda, mês inicial (0 = set), duração em meses, classe] */
+const bands: [number, number, number, string][] = [
+  [1, 0, 1.5, 'foliage'],
+  [2, 2, 1.6, 'satsuki-bloom-band'],
+  [3, 3.3, 1, 'wood'],
+  [4, 4.3, 1.7, 'satsuki-pause-band'],
+  [5, 6, 2, 'foliage'],
+  [6, 8, 4, 'soil'],
+];
+---
+
+<DiagramSvg viewBox="0 0 720 330" {...Astro.props}>
+  {months.map((m, i) => (
+    <>
+      <rect x={x0 + i * w} y="20" width={w} height="34" class="soil" />
+      <text x={x0 + i * w + w / 2} y="43" class="label" text-anchor="middle">
+        {m}
+      </text>
+    </>
+  ))}
+  {bands.map(([n, start, len, cls], row) => (
+    <>
+      <rect
+        x={x0 + start * w}
+        y={72 + row * 40}
+        width={len * w}
+        height="26"
+        rx="13"
+        class={cls}
+        stroke-width="2"
+      />
+      <g class="callout">
+        <circle cx={x0 + start * w - 18} cy={85 + row * 40} r="15" />
+        <text x={x0 + start * w - 18} y={85 + row * 40}>
+          {n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>
+
+<style>
+  :global(.satsuki-bloom-band) {
+    fill: var(--primary);
+    fill-opacity: 0.55;
+    stroke: var(--primary);
+  }
+  :global(.satsuki-pause-band) {
+    stroke-dasharray: 6 5;
+  }
+</style>

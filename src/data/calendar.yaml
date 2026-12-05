@@ -2,6 +2,7 @@
 # Cada tarefa tem um id e, opcionalmente, source (chave de sources.yaml) e page. O texto fica em
 # src/i18n/locales/<idioma>/calendar.ts, na chave igual ao id (ADR 0014). O id não muda se a tarefa mudar de lugar.
 # Toda zona precisa das quatro estações (os testes conferem).
+# `lesson` (opcional) é a key da lição que ensina a tarefa (PLANO.md, seção 7).
 # Estações: spring = set–nov, summer = dez–fev, autumn = mar–mai, winter = jun–ago.
 # Tarefas sem source são orientações gerais e prudentes, coerentes com a página /zonas/; nenhuma obra do acervo
 # trata dessas zonas em detalhe.
@@ -9,16 +10,21 @@
 equatorial:
   spring:
     - id: equatorial-spring-1
+      lesson: formative-pruning
       source: casadois
       page: 41
     - id: equatorial-spring-2
     - id: equatorial-spring-3
     - id: equatorial-spring-4
+      lesson: pests-and-diseases
+    - id: equatorial-spring-5
+      lesson: flowering-and-fruiting
   summer:
     - id: equatorial-summer-1
       source: casadois
       page: 41
     - id: equatorial-summer-2
+      lesson: fertilizing
       source: morales2013
       page: 68
     - id: equatorial-summer-3
@@ -26,13 +32,20 @@ equatorial:
       page: 55
     - id: equatorial-summer-4
     - id: equatorial-summer-5
+    - id: equatorial-summer-6
+      lesson: grafting-and-layering
+    - id: equatorial-summer-7
+      lesson: responsible-collecting
   autumn:
     - id: equatorial-autumn-1
       source: casadois
       page: 41
     - id: equatorial-autumn-2
+      lesson: propagation
     - id: equatorial-autumn-3
+      lesson: wiring
     - id: equatorial-autumn-4
+      lesson: fertilizing
     - id: equatorial-autumn-5
   winter:
     - id: equatorial-winter-1
@@ -40,8 +53,10 @@ equatorial:
       source: casadois
       page: 41
     - id: equatorial-winter-3
+      lesson: fertilizing
     - id: equatorial-winter-4
     - id: equatorial-winter-5
+      lesson: pests-and-diseases
 
 semiarid:
   spring:
@@ -55,23 +70,37 @@ semiarid:
       source: casadois
       page: 41
     - id: semiarid-spring-5
+      lesson: fertilizing
     - id: semiarid-spring-6
+      lesson: pests-and-diseases
   summer:
     - id: semiarid-summer-1
+      lesson: formative-pruning
       source: casadois
       page: 41
     - id: semiarid-summer-2
+      lesson: fertilizing
       source: noronha2010
       page: 118
     - id: semiarid-summer-3
+      lesson: propagation
     - id: semiarid-summer-4
     - id: semiarid-summer-5
+      lesson: pests-and-diseases
+    - id: semiarid-summer-6
+      lesson: grafting-and-layering
+    - id: semiarid-summer-7
+      lesson: flowering-and-fruiting
+    - id: semiarid-summer-8
+      lesson: responsible-collecting
   autumn:
     - id: semiarid-autumn-1
       source: casadois
       page: 41
     - id: semiarid-autumn-2
+      lesson: wiring
     - id: semiarid-autumn-3
+      lesson: fertilizing
       source: morales2013
       page: 68
     - id: semiarid-autumn-4
@@ -81,8 +110,10 @@ semiarid:
       source: casadois
       page: 41
     - id: semiarid-winter-3
+      lesson: fertilizing
     - id: semiarid-winter-4
     - id: semiarid-winter-5
+      lesson: pests-and-diseases
 
 coastal:
   spring:
@@ -90,13 +121,24 @@ coastal:
       source: noronha2010
       page: 88
     - id: coastal-spring-2
+      lesson: fertilizing
       source: noronha2010
       page: 118
     - id: coastal-spring-3
+      lesson: propagation
       source: noronha2010
       page: 55
     - id: coastal-spring-4
     - id: coastal-spring-5
+      lesson: pests-and-diseases
+    - id: coastal-spring-6
+      lesson: grafting-and-layering
+    - id: coastal-spring-7
+      lesson: formative-pruning
+    - id: coastal-spring-8
+      lesson: flowering-and-fruiting
+    - id: coastal-spring-9
+      lesson: responsible-collecting
   summer:
     - id: coastal-summer-1
       source: noronha2010
@@ -108,18 +150,22 @@ coastal:
       source: casadois
       page: 40
     - id: coastal-summer-4
+      lesson: ramification-and-defoliation
       source: noronha2010
       page: 78
     - id: coastal-summer-5
     - id: coastal-summer-6
   autumn:
     - id: coastal-autumn-1
+      lesson: wiring
       source: casadois
       page: 41
     - id: coastal-autumn-2
+      lesson: fertilizing
       source: noronha2010
       page: 119
     - id: coastal-autumn-3
+      lesson: propagation
       source: noronha2010
       page: 55
     - id: coastal-autumn-4
@@ -128,15 +174,20 @@ coastal:
       source: casadois
       page: 41
     - id: coastal-winter-2
+      lesson: fertilizing
       source: morales2013
       page: 68
     - id: coastal-winter-3
+      lesson: wiring
       source: casadois
       page: 41
     - id: coastal-winter-4
+      lesson: fertilizing
       source: casadois
       page: 41
     - id: coastal-winter-5
+    - id: coastal-winter-6
+      lesson: junipers
 
 highland:
   spring:
@@ -150,43 +201,87 @@ highland:
       source: noronha2010
       page: 112
     - id: highland-spring-4
+      lesson: fertilizing
       source: ratto-curso
       page: 17
     - id: highland-spring-5
+      lesson: propagation
       source: noronha2010
       page: 55
     - id: highland-spring-6
+      lesson: wiring
       source: casadois
       page: 40
+    - id: highland-spring-7
+      source: mavridis-pinheiros
+      lesson: black-pine-in-brazil
+    - id: highland-spring-8
+      source: naka-tecnicas2
+      page: 126
+      lesson: air-layering
+    - id: highland-spring-9
+      source: kawasumi
+      page: 51
+      lesson: grafting-and-layering
+    - id: highland-spring-10
+      lesson: formative-pruning
+    - id: highland-spring-11
+      lesson: junipers
+    - id: highland-spring-12
+      lesson: flowering-and-fruiting
+    - id: highland-spring-13
+      lesson: trunk-and-nebari
   summer:
     - id: highland-summer-1
       source: noronha2010
       page: '87-88'
     - id: highland-summer-2
+      lesson: ramification-and-defoliation
       source: noronha2010
       page: 78
     - id: highland-summer-3
+      lesson: propagation
       source: noronha2010
       page: 55
     - id: highland-summer-4
     - id: highland-summer-5
     - id: highland-summer-6
+    - id: highland-summer-7
+      source: leal2012
+      page: 94
+      lesson: black-pine-in-brazil
+    - id: highland-summer-8
+      source: ribeiro-satsuki2014
+      lesson: satsuki
+    - id: highland-summer-9
+      lesson: junipers
+    - id: highland-summer-10
+      lesson: flowering-and-fruiting
+    - id: highland-summer-11
+      lesson: trunk-and-nebari
   autumn:
     - id: highland-autumn-1
       source: noronha2010
       page: 88
     - id: highland-autumn-2
+      lesson: fertilizing
       source: noronha2010
       page: 119
     - id: highland-autumn-3
+      lesson: wiring
       source: casadois
       page: 41
     - id: highland-autumn-4
+      lesson: propagation
       source: noronha2010
       page: 55
     - id: highland-autumn-5
       source: noronha2010
       page: 115
+    - id: highland-autumn-6
+      source: leal2012
+      page: '95-96'
+      lesson: black-pine-in-brazil
   winter:
     - id: highland-winter-1
       source: noronha2010
@@ -198,50 +293,105 @@ highland:
       source: noronha2010
       page: 117
     - id: highland-winter-4
+      lesson: fertilizing
       source: casadois
       page: 41
     - id: highland-winter-5
+      lesson: wiring
       source: casadois
       page: 41
     - id: highland-winter-6
+      lesson: pests-and-diseases
+    - id: highland-winter-7
+      source: leal2012
+      page: 101
+      lesson: grafting-and-layering
+    - id: highland-winter-8
+      lesson: formative-pruning
+    - id: highland-winter-9
+      lesson: junipers
+    - id: highland-winter-10
+      lesson: responsible-collecting
 
 subtropical:
   spring:
     - id: subtropical-spring-1
       source: nowacki
     - id: subtropical-spring-2
+      lesson: fertilizing
       source: nowacki
     - id: subtropical-spring-3
       source: nowacki
     - id: subtropical-spring-4
+      lesson: propagation
       source: nowacki
     - id: subtropical-spring-5
       source: casadois
       page: 40
     - id: subtropical-spring-6
+      lesson: wiring
       source: casadois
       page: 40
+    - id: subtropical-spring-7
+      source: mavridis-pinheiros
+      lesson: black-pine-in-brazil
+    - id: subtropical-spring-8
+      source: naka-tecnicas2
+      page: 126
+      lesson: air-layering
+    - id: subtropical-spring-9
+      source: kawasumi
+      page: 51
+      lesson: grafting-and-layering
+    - id: subtropical-spring-10
+      lesson: formative-pruning
+    - id: subtropical-spring-11
+      lesson: junipers
+    - id: subtropical-spring-12
+      lesson: flowering-and-fruiting
+    - id: subtropical-spring-13
+      lesson: trunk-and-nebari
   summer:
     - id: subtropical-summer-1
+      lesson: ramification-and-defoliation
       source: nowacki
     - id: subtropical-summer-2
+      lesson: fertilizing
       source: nowacki
     - id: subtropical-summer-3
       source: casadois
       page: 40
     - id: subtropical-summer-4
+      lesson: propagation
       source: noronha2010
       page: 55
     - id: subtropical-summer-5
       source: nowacki
     - id: subtropical-summer-6
+      lesson: pests-and-diseases
+    - id: subtropical-summer-7
+      source: leal2012
+      page: 94
+      lesson: black-pine-in-brazil
+    - id: subtropical-summer-8
+      source: ribeiro-satsuki2014
+      lesson: satsuki
+    - id: subtropical-summer-9
+      lesson: junipers
+    - id: subtropical-summer-10
+      lesson: flowering-and-fruiting
+    - id: subtropical-summer-11
+      lesson: trunk-and-nebari
   autumn:
     - id: subtropical-autumn-1
+      lesson: fertilizing
       source: noronha2010
       page: 119
     - id: subtropical-autumn-2
+      lesson: wiring
       source: nowacki
     - id: subtropical-autumn-3
+      lesson: propagation
       source: noronha2010
       page: 55
     - id: subtropical-autumn-4
@@ -249,6 +399,10 @@ subtropical:
     - id: subtropical-autumn-5
       source: casadois
       page: 41
+    - id: subtropical-autumn-6
+      source: leal2012
+      page: '95-96'
+      lesson: black-pine-in-brazil
   winter:
     - id: subtropical-winter-1
       source: noronha2010
@@ -260,10 +414,26 @@ subtropical:
       source: noronha2010
       page: 111
     - id: subtropical-winter-4
+      lesson: fertilizing
       source: noronha2010
       page: 119
     - id: subtropical-winter-5
+      lesson: wiring
       source: nowacki
     - id: subtropical-winter-6
       source: casadois
       page: 41
+    - id: subtropical-winter-7
+      source: leal2012
+      page: 92
+      lesson: black-pine-in-brazil
+    - id: subtropical-winter-8
+      source: kawasumi
+      page: 51
+      lesson: grafting-and-layering
+    - id: subtropical-winter-9
+      lesson: formative-pruning
+    - id: subtropical-winter-10
+      lesson: junipers
+    - id: subtropical-winter-11
+      lesson: responsible-collecting

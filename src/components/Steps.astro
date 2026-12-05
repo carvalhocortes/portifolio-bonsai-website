@@ -1,0 +1,115 @@
+---
+/**
+ * Sequência numerada de passos (o "passo a passo" de uma lição). Cada passo é um <Step>.
+ *
+ *   <Steps>
+ *     <Step img={img204} alt="…" title="Ancore o arame">Enfie a ponta 4 a 5 cm no substrato…</Step>
+ *     <Step pending="IMG-205" ratio="4:3" alt="…" title="Enrole a 45°">Texto do passo.</Step>
+ *     <Step title="Confira">Passo só com texto, sem imagem prevista.</Step>
+ *   </Steps>
+ *
+ * Props:
+ * - `layout` "grid" (padrão): quadros em grade no desktop (2 colunas na coluna de texto) e
+ *            empilhados no celular; use quando os passos têm imagem. "list": um passo por linha, com
+ *            a imagem ao lado do texto no desktop; bom para sequências longas ou só de texto.
+ * - `start`  número do primeiro passo (padrão 1), para continuar uma sequência interrompida.
+ *
+ * O número vem do HTML (lista ordenada), nunca da imagem: os quadros são gerados sem texto.
+ */
+interface Props {
+  layout?: 'grid' | 'list';
+  start?: number;
+}
+
+const { layout = 'grid', start = 1 } = Astro.props;
+if (start < 1 || start > 20) throw new Error(`<Steps start={${start}}>: use um número de 1 a 20.`);
+---
+
+<ol
+  class:list={['steps', layout]}
+  role="list"
+  start={start}
+  data-start={start !== 1 ? start : undefined}
+>
+  <slot />
+</ol>
+
+<style>
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    margin: 2rem 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem 1.25rem;
+    text-align: left;
+    text-indent: 0;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+  .list {
+    grid-template-columns: 1fr;
+  }
+  /*
+   * Sequência que continua de outra (`start`): o contador começa no número certo por regra de CSS, e não por
+   * style="counter-reset: …", que a CSP bloqueia. Cobre start de 2 a 20.
+   */
+  .steps[data-start='2'] {
+    counter-reset: step 1;
+  }
+  .steps[data-start='3'] {
+    counter-reset: step 2;
+  }
+  .steps[data-start='4'] {
+    counter-reset: step 3;
+  }
+  .steps[data-start='5'] {
+    counter-reset: step 4;
+  }
+  .steps[data-start='6'] {
+    counter-reset: step 5;
+  }
+  .steps[data-start='7'] {
+    counter-reset: step 6;
+  }
+  .steps[data-start='8'] {
+    counter-reset: step 7;
+  }
+  .steps[data-start='9'] {
+    counter-reset: step 8;
+  }
+  .steps[data-start='10'] {
+    counter-reset: step 9;
+  }
+  .steps[data-start='11'] {
+    counter-reset: step 10;
+  }
+  .steps[data-start='12'] {
+    counter-reset: step 11;
+  }
+  .steps[data-start='13'] {
+    counter-reset: step 12;
+  }
+  .steps[data-start='14'] {
+    counter-reset: step 13;
+  }
+  .steps[data-start='15'] {
+    counter-reset: step 14;
+  }
+  .steps[data-start='16'] {
+    counter-reset: step 15;
+  }
+  .steps[data-start='17'] {
+    counter-reset: step 16;
+  }
+  .steps[data-start='18'] {
+    counter-reset: step 17;
+  }
+  .steps[data-start='19'] {
+    counter-reset: step 18;
+  }
+  .steps[data-start='20'] {
+    counter-reset: step 19;
+  }
+</style>

@@ -105,7 +105,7 @@ const calendar: LocaleDefinition['calendar'] = {
   'coastal-winter-2':
     'Donde llueve fuerte en esta época, no abone durante los temporales, porque el abono se lava de la maceta.',
   'coastal-winter-3':
-    'Con el crecimiento más lento, alambre y haga podas de estructura; el alambre tarda más en marcar.',
+    'Con el crecimiento más lento, alambre: el alambre tarda más en marcar la corteza.',
   'coastal-winter-4': 'Abone de forma moderada, sin suspender, si el árbol sigue brotando.',
   'coastal-winter-5':
     'En el litoral del Sudeste, donde el invierno es más seco, no descuide el riego.',
@@ -146,7 +146,8 @@ const calendar: LocaleDefinition['calendar'] = {
     'Para que los arces entren en reposo, reduzca el agua sin dejar que el cepellón se seque.',
   'highland-winter-4':
     'Siga abonando de forma moderada si el árbol continúa brotando; si se detuvo, deténgase también.',
-  'highland-winter-5': 'Aproveche el crecimiento lento para alambrar y hacer podas de estructura.',
+  'highland-winter-5':
+    'Aproveche el crecimiento lento para alambrar; el alambre tarda más en marcar la corteza.',
   'highland-winter-6':
     'Moje la copa en las horas frescas y busque ácaros en el envés de las hojas, porque el aire seco los favorece.',
   'subtropical-spring-1':
@@ -169,7 +170,7 @@ const calendar: LocaleDefinition['calendar'] = {
     'Riegue temprano por la mañana o al final de la tarde, y dé sombra por la tarde a arces y azaleas.',
   'subtropical-summer-4': 'Haga esquejes semileñosos a mediados de enero.',
   'subtropical-summer-5':
-    'Aproveche que la corteza se suelta para trabajar jin y shari, no para alambrar.',
+    'Aproveche que la corteza se suelta para pequeños retoques de jin y shari, no para alambrar. El trabajo fuerte de madera muerta queda para el invierno, con la savia más lenta.',
   'subtropical-summer-6':
     'Revise los brotes cada semana; las orugas, los pulgones y los ácaros aparecen con el calor.',
   'subtropical-autumn-1':
@@ -189,8 +190,101 @@ const calendar: LocaleDefinition['calendar'] = {
     'En los días más fríos, riegue solo por la mañana y solo si el sustrato se está secando.',
   'subtropical-winter-4':
     'Suspenda el abonado, o al menos el nitrógeno, mientras el árbol esté parado.',
-  'subtropical-winter-5': 'Alambre y pode ramas gruesas, sobre todo en las coníferas.',
+  'subtropical-winter-5':
+    'Alambre ahora, con el árbol en reposo; en las caducas, doble con cuidado los días de helada, cuando la madera está más quebradiza.',
   'subtropical-winter-6': 'Al final del invierno, trasplante enebros y pinos negros japoneses.',
+  'subtropical-spring-7':
+    'Pino negro: en noviembre, quiebra parte de las velas fuertes (metsumi) y deja crecer las débiles. No lo hagas en un árbol recién trasplantado ni en la rama que quieres engrosar.',
+  'subtropical-spring-8':
+    'Haz acodos aéreos de octubre a diciembre, con las hojas nuevas ya abiertas. Sepáralos cuando las raíces asomen en la bolsa y las hojas nuevas se hayan endurecido.',
+  'subtropical-spring-9':
+    'Injerta las perennes a fines de la primavera, en noviembre, cuando se acerca el calor.',
+  'subtropical-summer-7':
+    'Pino negro fuerte y bien abonado: haz el mekiri, cortando todo el brote del año. Árbol grande en diciembre, pequeño hasta febrero; nunca el año del trasplante.',
+  'subtropical-summer-8':
+    'Satsuki: justo después de la floración, quita las flores marchitas con el pedúnculo, poda, alambra y trasplanta. Podar más tarde quita los botones del año siguiente.',
+  'subtropical-autumn-6':
+    'Pino negro: alrededor de un mes después del mekiri, deja dos brotes por punto (mekaki) y aclara las acículas, más en las zonas fuertes, empezando por abajo.',
+  'subtropical-winter-7':
+    'Pino negro: quita las acículas viejas, alambra y poda las ramas gruesas, dejando siempre un tocón.',
+  'subtropical-winter-8':
+    'A fines del invierno, en agosto, injerta las caducas, con las yemas empezando a hincharse.',
+  'highland-spring-7':
+    'Pino negro: en noviembre, quiebra parte de las velas fuertes (metsumi) y deja crecer las débiles. No lo hagas en un árbol recién trasplantado ni en la rama que quieres engrosar.',
+  'highland-spring-8':
+    'Haz acodos aéreos de octubre a diciembre, con las hojas nuevas ya abiertas. Sepáralos cuando las raíces asomen en la bolsa y las hojas nuevas se hayan endurecido.',
+  'highland-spring-9':
+    'Injerta las perennes a fines de la primavera, en noviembre, cuando se acerca el calor.',
+  'highland-summer-7':
+    'Pino negro fuerte y bien abonado: haz el mekiri, cortando todo el brote del año. Árbol grande en diciembre, pequeño hasta febrero; nunca el año del trasplante.',
+  'highland-summer-8':
+    'Satsuki: justo después de la floración, quita las flores marchitas con el pedúnculo, poda, alambra y trasplanta. Podar más tarde quita los botones del año siguiente.',
+  'highland-autumn-6':
+    'Pino negro: alrededor de un mes después del mekiri, deja dos brotes por punto (mekaki) y aclara las acículas, más en las zonas fuertes, empezando por abajo.',
+  'highland-winter-7':
+    'A fines del invierno, en agosto, injerta las caducas, con las yemas empezando a hincharse.',
+  'coastal-spring-6':
+    'Injerta cuando la planta retome el crecimiento fuerte, al comienzo de las lluvias, y evita el período más caluroso y seco.',
+  'equatorial-summer-6':
+    'Injerta cuando la planta retome el crecimiento fuerte, al comienzo de las lluvias, y evita el período más caluroso y seco.',
+  'semiarid-summer-6':
+    'Injerta cuando la planta retome el crecimiento fuerte, al comienzo de las lluvias, y evita el período más caluroso y seco.',
+  'highland-winter-8':
+    'En agosto, con las yemas hinchándose, haga la poda estructural de caducas y frondosas. Quite también las ramas de conífera que no sirven, con el árbol aún en reposo, dejando un tocón pequeño.',
+  'subtropical-winter-9':
+    'En agosto, con las yemas hinchándose, haga la poda estructural de caducas y frondosas. Quite también las ramas de conífera que no sirven, con el árbol aún en reposo, dejando un tocón pequeño.',
+  'highland-spring-10':
+    'En septiembre y octubre, con el árbol ya brotando, haga el corte drástico de las coníferas y las demás perennes, si hace falta, dejando siempre follaje en cada rama.',
+  'subtropical-spring-10':
+    'En septiembre y octubre, con el árbol ya brotando, haga el corte drástico de las coníferas y las demás perennes, si hace falta, dejando siempre follaje en cada rama.',
+  'coastal-spring-7':
+    'Haga la poda estructural al comienzo del periodo de crecimiento más fuerte, con el árbol brotando bien.',
+  'highland-winter-9':
+    'Enebro: en agosto y comienzos de septiembre, con las yemas hinchándose, haga el alambrado de estructura y el trasplante, y limpie las ramas junto con el alambrado.',
+  'subtropical-winter-10':
+    'Enebro: en agosto y comienzos de septiembre, con las yemas hinchándose, haga el alambrado de estructura y el trasplante, y limpie las ramas junto con el alambrado. Aquí la primavera llega más tarde: guíese por las yemas.',
+  'highland-spring-11':
+    'Enebro: de octubre a marzo, pinze lo que sobresalga del contorno de la copa.',
+  'subtropical-spring-11':
+    'Enebro: de octubre a marzo, pinze lo que sobresalga del contorno de la copa.',
+  'highland-summer-9':
+    'Enebro: al final del verano, haga la segunda limpieza del año y quite los brotes que crecen hacia abajo y los que suben rectos.',
+  'subtropical-summer-9':
+    'Enebro: al final del verano, haga la segunda limpieza del año y quite los brotes que crecen hacia abajo y los que suben rectos.',
+  'coastal-winter-6':
+    'Enebro: trasplante en la época más suave, entre mayo y julio, y haga a menudo la prueba del papel, porque el tiempo seco favorece al ácaro.',
+  'highland-spring-12':
+    'Floríferas: haga la poda principal justo después de la floración, y no después de mediados del verano; las que florecen en rama vieja no se podan en invierno.',
+  'subtropical-spring-12':
+    'Floríferas: haga la poda principal justo después de la floración, y no después de mediados del verano; las que florecen en rama vieja no se podan en invierno.',
+  'highland-summer-10':
+    'Frutales: cuando los frutos cuajen, aclare: como máximo un fruto por rama, en las ramas más fuertes.',
+  'subtropical-summer-10':
+    'Frutales: cuando los frutos cuajen, aclare: como máximo un fruto por rama, en las ramas más fuertes.',
+  'equatorial-spring-5':
+    'Las floríferas tropicales pueden florecer en más de una tanda al año: pode después de cada floración principal y mantenga el abono pobre en nitrógeno.',
+  'coastal-spring-8':
+    'Las floríferas tropicales pueden florecer en más de una tanda al año: pode después de cada floración principal y mantenga el abono pobre en nitrógeno.',
+  'semiarid-summer-7':
+    'Floríferas: pode después de cada floración principal y, en la floración y la fructificación, no deje que falte agua.',
+  'highland-winter-10':
+    'Recolección (yamadori): de agosto a octubre, en cuanto las yemas se hinchen, evitando las semanas de helada. Nunca en verano.',
+  'subtropical-winter-11':
+    'Recolección (yamadori): de agosto a octubre, en cuanto las yemas se hinchen, evitando las semanas de helada. Nunca en verano.',
+  'equatorial-summer-7':
+    'Recolección (yamadori): al comienzo de la estación lluviosa, cuando la planta retoma el crecimiento; nunca en el periodo más caluroso y seco.',
+  'semiarid-summer-8':
+    'Recolección (yamadori): solo al comienzo de las lluvias, con todo preparado antes, porque la ventana es corta; nunca con el calor seco.',
+  'coastal-spring-9':
+    'Recolección (yamadori): al comienzo de la estación lluviosa de su región, cuando la planta retoma el crecimiento; nunca en el periodo más caluroso y seco.',
+  'highland-spring-13':
+    'Corte de tronco: el primer corte de un tronco grueso se hace en primavera, antes de la brotación, inclinado y justo encima de un par de brotes.',
+  'subtropical-spring-13':
+    'Corte de tronco: el primer corte de un tronco grueso se hace en primavera, antes de la brotación, inclinado y justo encima de un par de brotes.',
+  'highland-summer-11':
+    'Al final del verano, en febrero, corte la guía que creció libre para engordar el tronco, dejando un brote para continuar la conicidad.',
+  'subtropical-summer-11':
+    'Al final del verano, en febrero, corte la guía que creció libre para engordar el tronco, dejando un brote para continuar la conicidad.',
 };
 
 export default calendar;

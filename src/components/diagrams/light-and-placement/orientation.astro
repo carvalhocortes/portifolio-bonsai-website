@@ -1,0 +1,74 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+const { labels } = Astro.props;
+
+/** Sol desenhado como círculo com raios curtos. */
+const sun = (cx: number, cy: number, r: number) =>
+  [0, 45, 90, 135, 180, 225, 270, 315]
+    .map((a) => {
+      const rad = (a * Math.PI) / 180;
+      const x1 = cx + Math.cos(rad) * (r + 4);
+      const y1 = cy + Math.sin(rad) * (r + 4);
+      const x2 = cx + Math.cos(rad) * (r + 10);
+      const y2 = cy + Math.sin(rad) * (r + 10);
+      return `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    })
+    .join('');
+---
+
+<DiagramSvg viewBox="0 0 480 450" {...Astro.props}>
+  <!-- caminho do sol no hemisfério sul: nasce a leste, passa pelo norte, põe-se a oeste -->
+  <path d="M430 230A190 180 0 0 0 50 230" class="guide"></path>
+  <path d="M62 214l-12 16 18 2" class="accent"></path>
+  <circle cx="240" cy="50" r="13" class="accent"></circle>
+  <path d={sun(240, 50, 13)} class="accent"></path>
+  <circle cx="420" cy="196" r="9" class="muted"></circle>
+  <circle cx="60" cy="196" r="9" class="muted"></circle>
+  <g class="callout" transform="translate(372 96)">
+    <circle r="16"></circle>
+    <text>5</text>
+  </g>
+
+  <!-- prédio visto de cima, com uma varanda em cada face -->
+  <rect x="170" y="160" width="140" height="140" class="wood"></rect>
+  <rect x="215" y="138" width="50" height="22"></rect>
+  <rect x="215" y="300" width="50" height="22"></rect>
+  <rect x="310" y="205" width="22" height="50"></rect>
+  <rect x="148" y="205" width="22" height="50"></rect>
+  <g class="callout" transform="translate(240 116)">
+    <circle r="16"></circle>
+    <text>1</text>
+  </g>
+  <g class="callout" transform="translate(356 230)">
+    <circle r="16"></circle>
+    <text>2</text>
+  </g>
+  <g class="callout" transform="translate(124 230)">
+    <circle r="16"></circle>
+    <text>3</text>
+  </g>
+  <g class="callout" transform="translate(240 344)">
+    <circle r="16"></circle>
+    <text>4</text>
+  </g>
+
+  <!-- rosa dos ventos -->
+  <g transform="translate(410 380)">
+    <path d="M0 -34V34M-34 0H34"></path>
+    <path d="M-6 -24L0 -36L6 -24" class="accent"></path>
+    <text x="0" y="-44" class="label" text-anchor="middle">
+      {labels.north}
+    </text>
+    <text x="0" y="60" class="label" text-anchor="middle">
+      {labels.south}
+    </text>
+    <text x="46" y="6" class="label" text-anchor="middle">
+      {labels.east}
+    </text>
+    <text x="-46" y="6" class="label" text-anchor="middle">
+      {labels.west}
+    </text>
+  </g>
+</DiagramSvg>

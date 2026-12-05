@@ -78,6 +78,19 @@ describe('referências nos dados', () => {
     ];
     for (const key of keys) expect(sources, `obra "${key}"`).toHaveProperty(key as string);
   });
+
+  it('tarefas do calendário só ligam para lições que existem', () => {
+    const calendar = readYaml('calendar.yaml') as Record<string, Record<string, unknown[]>>;
+    const lessonKeys = new Set(readCollection('lessons').map((f) => String(f.frontmatter.key)));
+    const linked = Object.values(calendar).flatMap((bySeason) =>
+      Object.values(bySeason).flatMap((tasks) =>
+        ((tasks ?? []) as { id: string; lesson?: string }[]).filter((t) => t.lesson),
+      ),
+    );
+    expect(linked.length).toBeGreaterThan(0);
+    for (const task of linked)
+      expect(lessonKeys.has(task.lesson!), `${task.id}: ${task.lesson}`).toBe(true);
+  });
 });
 
 describe('fotos das obras nas fichas', () => {
@@ -110,6 +123,33 @@ describe('fotos de exemplares de outras fontes', () => {
       expect(existsSync(join(process.cwd(), 'src/assets/web-photos', `${p.id}.jpg`)), p.id).toBe(
         true,
       );
+    },
+  );
+});
+
+describe('textos alternativos', () => {
+  const photos = readYaml('web-photos.yaml') as unknown as Record<
+    string,
+    { id: string; alt?: Record<string, string> }[]
+  >;
+  it.each(Object.values(photos).flatMap((list) => list.map((p) => [p.id, p] as const)))(
+    '%s tem alt em pt, en e es',
+    (_, p) => {
+      for (const locale of ['pt', 'en', 'es'])
+        expect(p.alt?.[locale]?.trim(), `${p.id}: alt.${locale}`).toBeTruthy();
+    },
+  );
+
+  it.each(readCollection('projects').map((f) => [f.file, f] as const))(
+    '%s: um alt por imagem em cada etapa',
+    (_, f) => {
+      const stages = (f.frontmatter.stages ?? []) as {
+        title: string;
+        images?: unknown[];
+        alts?: unknown[];
+      }[];
+      for (const stage of stages)
+        expect((stage.alts ?? []).length, stage.title).toBe((stage.images ?? []).length);
     },
   );
 });

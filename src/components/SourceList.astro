@@ -1,0 +1,138 @@
+---
+/**
+ * Lista de fontes do fim da página: uma entrada por obra, numerada como as chamadas <Ref> do texto, com a
+ * referência ABNT completa e um link de volta para cada página citada. Ver ADR 0017.
+ * A view monta as citações com provideCitations antes de renderizar o corpo.
+ */
+import { abntParts } from '../lib/sources';
+import { pageUrl } from '../i18n/routes';
+import { useTranslations, type Locale } from '../i18n';
+import { citeAnchor, pageCitations, pageLabel, workAnchor } from '../layouts/citations';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const works = pageCitations(Astro.locals)?.works ?? [];
+const referencesUrl = pageUrl(locale, 'references');
+/** Páginas em ordem numérica (a obra sem página primeiro); números de revista ("n. 45, p. 37") também. */
+const sortPages = (pages: string[]) =>
+  [...pages].sort((a, b) => a.localeCompare(b, 'pt', { numeric: true }));
+const pageName = (p: string) => pageLabel(p, t('references.page'));
+---
+
+{works.length > 0 && (
+  <section class="source-list" aria-labelledby="source-list-title">
+    <h2 id="source-list-title">{t('sources.title')}</h2>
+    <ol>
+      {works.map((w) => {
+        const { author, title, imprint, url } = abntParts(w.key, locale);
+        return (
+          <li id={workAnchor(w.n)}>
+            <span class="n" aria-hidden="true">
+              {w.n}
+            </span>
+            <p>
+              {author.replace(/\.$/, '')}. <strong>{title}</strong>. {imprint}
+              {url && (
+                <>
+                  {' '}
+                  {t('references.availableAt')} <a href={url}>{url}</a>.
+                </>
+              )}
+              <span class="back">
+                {sortPages(w.pages).map((p) => (
+                  <a
+                    href={`#${citeAnchor(w.n, p)}`}
+                    aria-label={p ? `${t('sources.back')}: ${pageName(p)}` : t('sources.back')}
+                  >
+                    <span aria-hidden="true">↑</span>
+                    {p ? ` ${pageName(p)}` : ''}
+                  </a>
+                ))}
+              </span>
+            </p>
+          </li>
+        );
+      })}
+    </ol>
+    <p class="all">
+      <a href={referencesUrl}>{t('sources.all')}</a>
+    </p>
+  </section>
+)}
+
+<style>
+  .source-list {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+    /* Ocupa a coluna toda, como o texto; referência não se justifica nem se hifeniza (nomes e títulos de obra). */
+    text-align: left;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 0 0 1rem;
+    color: var(--text);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    border-radius: var(--radius-control);
+    padding: 0.2rem 0.35rem;
+    margin: 0 -0.35rem;
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  li:target {
+    background: var(--primary-soft);
+  }
+  .n {
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  li:target .n {
+    color: var(--primary-strong);
+    font-weight: 600;
+  }
+  li,
+  p {
+    text-align: left;
+    hyphens: manual;
+  }
+  p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .back {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.6rem;
+    margin-left: 0.5rem;
+  }
+  .back a {
+    color: var(--link);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .back a:hover {
+    text-decoration: underline;
+  }
+  .all {
+    margin: 1rem 0 0;
+  }
+</style>

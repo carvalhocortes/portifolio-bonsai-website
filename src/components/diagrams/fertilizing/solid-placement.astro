@@ -1,0 +1,47 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 640 340" {...Astro.props}>
+  <!-- vista de cima -->
+  <rect x="40" y="60" width="250" height="180" rx="14" />
+  <rect x="52" y="72" width="226" height="156" rx="8" class="soil" stroke="none" />
+  <circle cx="165" cy="150" r="22" class="wood" />
+  <circle cx="165" cy="150" r="58" class="guide" />
+  <g class="wood">
+    <circle cx="78" cy="96" r="9" />
+    <circle cx="252" cy="96" r="9" />
+    <circle cx="78" cy="204" r="9" />
+    <circle cx="252" cy="204" r="9" />
+  </g>
+  <g class="callout" transform="translate(165 150)">
+    <circle r="16" />
+    <text>1</text>
+  </g>
+  <g class="callout" transform="translate(252 60)">
+    <circle r="16" />
+    <text>2</text>
+  </g>
+  <g class="callout" transform="translate(208 214)">
+    <circle r="16" />
+    <text>3</text>
+  </g>
+  <!-- em corte -->
+  <path d="M360 160h240l-16 90H376z" />
+  <path d="M366 168h228l-14 76H380z" class="soil" stroke="none" />
+  <path d="M480 168c0-40-4-70 4-110" class="wood" stroke-width="10" />
+  <ellipse cx="480" cy="52" rx="64" ry="26" class="foliage" />
+  <path d="M556 168c0-12 6-18 14-18s14 6 14 18z" class="wood" />
+  <path d="M570 104v32m-6-6 6 6 6-6" class="accent" />
+  <path d="M570 176v40m-6-6 6 6 6-6" class="guide" />
+  <g class="callout" transform="translate(528 140)">
+    <circle r="16" />
+    <text>4</text>
+  </g>
+  <g class="callout" transform="translate(622 200)">
+    <circle r="16" />
+    <text>5</text>
+  </g>
+</DiagramSvg>

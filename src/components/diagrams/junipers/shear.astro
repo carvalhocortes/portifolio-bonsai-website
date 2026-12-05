@@ -1,0 +1,64 @@
+---
+/**
+ * Cortar o junípero de escama com tesoura no contorno: a lâmina atravessa todos os gomos e cada
+ * ponta cortada fica marrom. Quadro "errado" de um <Compare>; a linha do corte vai em tracejado
+ * terracota e as pontas cortadas, em quadradinhos escuros.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+/** Raminho de folhagem de escama: uma corrente de gomos ao longo de um eixo. */
+function sprig(x: number, y: number, dx: number, dy: number, n: number) {
+  return Array.from({ length: n }, (_, i) => ({
+    cx: x + (dx * (i + 0.5)) / n,
+    cy: y + (dy * (i + 0.5)) / n,
+  }));
+}
+/** A tesoura passa na reta x + y = 300: o que está além dela foi cortado. */
+const kept = (g: { cx: number; cy: number }) => g.cx + g.cy < 300;
+const sprigs = [
+  sprig(70, 180, 30, -70, 5),
+  sprig(110, 160, 50, -70, 6),
+  sprig(150, 140, 60, -50, 6),
+  sprig(150, 140, 70, 10, 5),
+  sprig(110, 160, 60, 30, 5),
+].map((s) => s.filter(kept));
+const cutEnds = sprigs.map((s) => s.at(-1)).filter((g) => g !== undefined);
+---
+
+<DiagramSvg viewBox="0 0 300 240" {...Astro.props}>
+  <path d="M20 220C60 196 110 168 160 138" class="wood" stroke-width="6" />
+  <path
+    d="M70 180L96 120M110 160L140 118M150 140L172 128M150 140L180 132M110 160L150 180"
+    class="twig"
+  />
+  {sprigs.flat().map((g) => (
+    <ellipse cx={g.cx} cy={g.cy} rx="7" ry="5" class="foliage" />
+  ))}
+  <!-- linha da tesoura -->
+  <path d="M80 220L240 60" class="bad" />
+  <!-- pontas cortadas, que escurecem -->
+  {cutEnds.map((g) => (
+    <rect x={g.cx - 4} y={g.cy - 4} width="8" height="8" class="cut" />
+  ))}
+  <!-- tesoura -->
+  <path d="M240 60L284 34M240 60L288 56" />
+  <circle cx="276" cy="22" r="9" />
+  <circle cx="286" cy="70" r="9" />
+</DiagramSvg>
+
+<style>
+  .twig {
+    stroke-width: 2.5;
+  }
+  .cut {
+    fill: #8a5a3a;
+    stroke: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    .cut {
+      fill: #c48a62;
+    }
+  }
+</style>

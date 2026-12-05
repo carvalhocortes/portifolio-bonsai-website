@@ -272,6 +272,241 @@ const glossary: LocaleDefinition['glossary'] = {
     definition:
       'Estilo bosque. Varios árboles, por lo general de la misma especie y en número impar, plantados juntos en una maceta baja para sugerir un bosque.',
   },
+  cambium: {
+    term: 'Cámbium',
+    definition:
+      'Capa fina de células vivas justo debajo de la corteza, que forma madera hacia dentro y corteza hacia fuera. Por ella engrosa el tronco, cicatrizan los cortes y prende el injerto, cuando el cámbium del patrón toca el del injerto.',
+  },
+  'sacrifice-branch': {
+    term: 'Rama de sacrificio',
+    definition:
+      'Rama que se deja crecer libre durante una o más estaciones para engrosar el tronco o la base de una rama, o para ayudar a cerrar una cicatriz. Cuando cumple su papel, se corta.',
+  },
+  lifeline: {
+    term: 'Vena viva',
+    definition:
+      'Franja de corteza viva que une las raíces con una parte de la copa y la mantiene viva. En los árboles con shari, es lo que queda del tronco vivo: no se puede cortar ni estrangular con el alambre.',
+  },
+  npk: {
+    term: 'NPK',
+    definition:
+      'Sigla de los tres nutrientes principales del abono: nitrógeno (N), que impulsa hojas y brotes; fósforo (P), ligado a raíces, flores y frutos; y potasio (K), que da resistencia. Los números de la etiqueta, como 10-10-10, son el porcentaje de cada uno.',
+  },
+  rootstock: {
+    term: 'Patrón (portainjerto)',
+    definition:
+      'En el injerto, la planta que recibe el injerto y aporta las raíces. Suele ser un plantón vigoroso de la misma especie o de una pariente cercana.',
+  },
+  scion: {
+    term: 'Injerto (púa)',
+    definition:
+      'En el injerto, el trozo de rama o la yema que se une al patrón y formará la parte de arriba de la planta, con las hojas, flores y frutos de la variedad elegida.',
+  },
+  mekiri: {
+    term: 'Mekiri',
+    definition:
+      'Corte de los brotes nuevos (velas) del pino negro y de otros pinos que brotan dos veces al año, hecho a comienzos del verano. La segunda brotación sale con acículas más cortas y el vigor se reparte mejor en la copa.',
+  },
+  metsumi: {
+    term: 'Metsumi',
+    definition:
+      'Pinzado de los brotes nuevos con los dedos, sobre todo de las velas de los pinos en primavera, para reducir el vigor y el largo de las ramas nuevas.',
+  },
+  mekaki: {
+    term: 'Mekaki',
+    definition:
+      'Eliminación de las yemas o brotes sobrantes, dejando solo los que interesan, en general dos por punto. Evita nudos engrosados y deja entrar la luz en la copa; en el pino negro, viene después del mekiri.',
+  },
+  raffia: {
+    term: 'Rafia',
+    definition:
+      'Cinta de fibra de palmera, o sintética, que se usa mojada para envolver ramas y troncos antes de una curva fuerte. Protege la corteza y ayuda a que la madera no se raje.',
+  },
+  internode: {
+    term: 'Entrenudo',
+    definition:
+      'Tramo de la rama entre dos nudos, los puntos de donde salen hojas y yemas. Los entrenudos cortos dan una ramificación fina y compacta; la poca luz y el exceso de nitrógeno los alargan.',
+  },
+  'lime-sulfur': {
+    term: 'Caldo sulfocálcico',
+    definition:
+      'Mezcla de cal y azufre usada en fruticultura y, en el bonsái, para blanquear y conservar jin y shari. Es cáustica: usa guantes y no dejes que escurra hacia la corteza viva.',
+  },
+  'apical-dominance': {
+    term: 'Dominancia apical',
+    definition:
+      'Tendencia de la planta a enviar más vigor a las puntas y a la parte alta, que crecen más que las ramas bajas e interiores. Una poda y un pinzado más fuertes arriba equilibran esa fuerza.',
+  },
+  tanuki: {
+    term: 'Tanuki',
+    definition:
+      'Bonsái montado al encajar una planta viva, en general un enebro, en una ranura abierta en un tronco de madera muerta, hasta que la planta parece parte de él. Se acepta como composición, pero no debe presentarse como un árbol único.',
+  },
+  mycorrhiza: {
+    term: 'Micorriza',
+    definition:
+      'Asociación entre las raíces y hongos beneficiosos: el hongo lleva agua y nutrientes a la raíz y recibe azúcares a cambio. En los pinos aparece como un moho blanco entre las raíces, que no se debe lavar en el trasplante.',
+  },
+  spur: {
+    term: 'Dardo',
+    definition:
+      'Rama muy corta, de entrenudos cortísimos, donde nacen las flores y los frutos de especies como el manzano, el albaricoquero y el membrillero. Podar sin reconocerla quita la floración del año siguiente.',
+  },
+  petiole: {
+    term: 'Pecíolo',
+    definition:
+      'El rabillo que une la hoja a la rama. En la defoliación muchas veces se corta la hoja y se deja el pecíolo, que se seca y cae solo sin dañar la yema.',
+  },
+  'perched-water-table': {
+    term: 'Capa freática colgada',
+    definition:
+      'Capa de agua que queda quieta en el fondo de la maceta, donde el sustrato ya no puede drenar. Es más alta en sustrato fino y ocupa una parte mayor de la maceta baja; una capa de grava en el fondo no la elimina, solo la empuja hacia arriba.',
+  },
+  'wire-anchoring': {
+    term: 'Anclaje del alambre',
+    definition:
+      'El punto firme desde el que sale el alambre antes de subir por la rama o el tronco: el sustrato, en el caso del tronco, o la rama vecina, cuando un mismo alambre sujeta dos ramas. El alambre sin anclaje gira alrededor de la madera y no sostiene la curva.',
+  },
+  'concave-cutter': {
+    term: 'Alicate cóncavo',
+    definition:
+      'Alicate de corte con hojas curvas que quita la rama a ras del tronco y deja una pequeña cavidad en lugar de un tocón. El borde de la corteza cierra sobre la cavidad y la cicatriz casi desaparece.',
+  },
+  'annealed-copper': {
+    term: 'Cobre recocido',
+    definition:
+      'Alambre de cobre calentado para que quede blando y fácil de enrollar. Al doblarse se endurece, por eso sujeta ramas de conífera con un calibre más fino que el aluminio.',
+  },
+  'branch-collar': {
+    term: 'Collar de la rama',
+    definition:
+      'El leve engrosamiento en la base de una rama, donde se une al tronco. Allí están los tejidos que cierran la herida; el corte junto al collar, sin arrancarlo, cicatriza mejor.',
+  },
+  bud: {
+    term: 'Yema',
+    definition:
+      'El punto de la rama, por lo general en la axila de una hoja, del que sale un brote nuevo o una flor. Cortar justo encima de una yema decide hacia dónde crecerá la rama.',
+  },
+  stub: {
+    term: 'Tocón de seguridad',
+    definition:
+      'Trozo de una rama gruesa que se deja a propósito al quitarla, para que la madera se seque sin rajar el tronco ni matar la corteza de alrededor. Se quita a ras un año después, con el alicate cóncavo.',
+  },
+  'root-ball': {
+    term: 'Cepellón',
+    definition:
+      'El bloque de raíces y sustrato que sale entero al sacar el árbol de la maceta. En el trasplante se abre por debajo y por los lados antes de podar las raíces.',
+  },
+  'drainage-mesh': {
+    term: 'Malla de drenaje',
+    definition:
+      'Trozo de malla plástica sujeto sobre el agujero de la maceta. Deja salir el agua e impide que el sustrato se escape o que entren bichos por debajo.',
+  },
+  'particle-size': {
+    term: 'Granulometría',
+    definition:
+      'El tamaño de los granos del sustrato. Para bonsái, granos de unos 2 a 6 mm, tamizados para quitar el polvo, dejan escurrir el agua y entrar el aire.',
+  },
+  stratification: {
+    term: 'Estratificación',
+    definition:
+      'Periodo de frío húmedo que muchas semillas de clima templado necesitan antes de germinar. Se imita en la nevera, con la semilla en arena o papel húmedo, durante algunas semanas.',
+  },
+  taproot: {
+    term: 'Raíz pivotante',
+    definition:
+      'La raíz principal que baja recta y profunda. En bonsái se corta pronto, para que el árbol forme raíces laterales y quepa en una maceta baja.',
+  },
+  tourniquet: {
+    term: 'Torniquete',
+    definition:
+      'Alambre apretado alrededor de la rama, en lugar del anillo de corteza, en el acodo aéreo. Estrangula la savia poco a poco y hace que la rama enraíce por encima; sirve para especies que cierran el anillo deprisa.',
+  },
+  'thread-grafting': {
+    term: 'Injerto por perforación',
+    definition:
+      'Injerto en el que un brote largo del propio árbol pasa por un agujero hecho en el tronco o en una rama. Cuando el brote engrosa y se suelda a los bordes del agujero, se corta la parte de atrás y queda una rama nueva donde no había.',
+  },
+  turnbuckle: {
+    term: 'Tensor',
+    definition:
+      'Pieza con rosca que acorta poco a poco un alambre o un tornillo sujeto al tronco, para doblar un tronco o una rama demasiado gruesos para el alambre común. Se aprieta un poco cada semana.',
+  },
+  'yohaku-no-bi': {
+    term: 'Yohaku no bi',
+    definition:
+      'La belleza del espacio vacío: los huecos entre las ramas y alrededor del árbol cuentan tanto como el follaje. Una copa sin huecos parece un arbusto.',
+  },
+  jita: {
+    term: 'Jita',
+    definition:
+      'Tabla baja de madera, natural o lacada, usada como base en la exposición de bonsái, en lugar de la mesa.',
+  },
+  komono: {
+    term: 'Komono',
+    definition:
+      'Bonsái muy pequeño, entre el mame y el shohin, de unos 15 cm. En las estanterías de shohin también se llama así a la pieza pequeña de acompañamiento.',
+  },
+  'shin-gyo-so': {
+    term: 'Shin, gyo, so',
+    definition:
+      'Los tres grados de formalidad de la estética japonesa: formal (shin), semiformal (gyo) e informal (so). En la exposición, orientan la elección de la mesa, la maceta y la composición.',
+  },
+  tokokazari: {
+    term: 'Tokokazari',
+    definition:
+      'Exposición hecha en el tokonoma, el nicho de la sala japonesa: en general un árbol, una planta de acompañamiento y un rollo pintado.',
+  },
+  sekikazari: {
+    term: 'Sekikazari',
+    definition:
+      'Exposición hecha fuera del tokonoma, en un espacio montado para ello, como en las exposiciones de club, con las mismas reglas de composición.',
+  },
+  penjing: {
+    term: 'Penjing',
+    definition:
+      'El arte chino del que viene el bonsái. Cultiva árboles en maceta y monta paisajes en miniatura, a menudo con piedras y figuras, con una estética más libre que la japonesa.',
+  },
+  'grow-box': {
+    term: 'Caja de cultivo',
+    definition:
+      'Caja de madera o maceta ancha y profunda donde el árbol recién recolectado o en formación crece libre unos años antes de pasar a una maceta de bonsái.',
+  },
+  satsuki: {
+    term: 'Satsuki',
+    definition:
+      'Grupo de azaleas japonesas (Rhododendron indicum e híbridas) que florecen después de las demás, a finales de la primavera. Están entre las especies más cultivadas como bonsái de flor.',
+  },
+  higari: {
+    term: 'Higari',
+    definition:
+      'En la satsuki, el conjunto de cuidados justo después de la floración: quitar las flores marchitas, podar los brotes y alambrar, todo en pocas semanas.',
+  },
+  mesuki: {
+    term: 'Mesuki',
+    definition:
+      'En la satsuki, el aclareo de los botones de flor del año siguiente, en invierno: se deja un botón por punta para que la floración sea pareja y el árbol no se agote.',
+  },
+  'basal-dominance': {
+    term: 'Dominancia basal',
+    definition:
+      'Tendencia de algunas especies, como la azalea, a mandar más fuerza a las ramas bajas y al interior de la copa que a la punta, lo contrario de la dominancia apical.',
+  },
+  shimpaku: {
+    term: 'Shimpaku',
+    definition:
+      'Selección de enebro chino (Juniperus chinensis) de follaje menudo, en escama, verde intenso, y corteza color canela. Es el enebro preferido de los japoneses para bonsái.',
+  },
+  'juvenile-foliage': {
+    term: 'Follaje juvenil',
+    definition:
+      'En los enebros de escama, el follaje de agujas puntiagudas que tiene la planta joven y que vuelve a aparecer tras una poda fuerte o estrés. Desaparece con el tiempo si el árbol está bien cuidado.',
+  },
+  'capillary-watering': {
+    term: 'Riego por capilaridad',
+    definition:
+      'Riego en el que el sustrato toma el agua desde abajo, por una mecha o por la base de la maceta apoyada en una bandeja, sin regar por arriba. Sirve para ausencias cortas, no como rutina.',
+  },
 };
 
 export default glossary;

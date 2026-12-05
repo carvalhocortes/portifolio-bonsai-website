@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { siteConfig } from '../config';
@@ -12,9 +13,11 @@ interface Props {
   description?: string;
   /** URL desta página em cada idioma (para hreflang e o seletor de idioma). */
   alternates?: Partial<Record<Locale, string>>;
+  /** Tira a página dos buscadores (404, busca). Quem passa é a página em src/pages. */
+  noindex?: boolean;
 }
 
-const { locale, title, description, alternates = {} } = Astro.props;
+const { locale, title, description, alternates = {}, noindex = false } = Astro.props;
 const t = useTranslations(locale);
 const siteName = t('site.name');
 const fullTitle = title ? `${title} · ${siteName}` : `${siteName} · ${t('site.tagline')}`;
@@ -27,6 +30,38 @@ const absolute = (path: string) => new URL(path, siteConfig.url).href;
 const pathKey = Astro.url.pathname.replace(/^\/|\/$/g, '');
 const ogKey = !pathKey || pathKey.startsWith('404') ? 'index' : pathKey;
 const ogImage = absolute(`/og/${ogKey}.png`);
+
+/*
+ * Política de segurança de conteúdo (CSP). O Astro (security.csp no astro.config.mjs) calcula os hashes dos
+ * scripts e estilos que ele mesmo gera e escreve a <meta http-equiv="content-security-policy">; aqui entram as
+ * outras diretivas e as origens externas, só quando a chave correspondente de src/config.ts está preenchida.
+ * Ver ADR 0018.
+ */
+const goatcounter = siteConfig.goatcounterCode
+  ? `https://${siteConfig.goatcounterCode}.goatcounter.com`
+  : '';
+const giscus = siteConfig.giscus.repoId && siteConfig.giscus.categoryId;
+const web3forms = siteConfig.web3formsKey ? 'https://api.web3forms.com' : '';
+const csp = Astro.csp;
+if (csp) {
+  const list = (...items: string[]) => items.filter(Boolean).join(' ');
+  csp.insertDirective("default-src 'self'");
+  // Blocos do mapa de zonas (ZoneFinder, ADR 0016).
+  csp.insertDirective(
+    `img-src ${list("'self'", 'data:', 'https://tile.openstreetmap.org', goatcounter)}`,
+  );
+  csp.insertDirective("font-src 'self'");
+  csp.insertDirective(`connect-src ${list("'self'", goatcounter, web3forms)}`);
+  csp.insertDirective(`frame-src ${giscus ? 'https://giscus.app' : "'none'"}`);
+  csp.insertDirective("object-src 'none'");
+  csp.insertDirective("base-uri 'self'");
+  csp.insertDirective(`form-action ${list("'self'", web3forms)}`);
+  // Pagefind (busca) roda em WebAssembly.
+  for (const resource of ["'self'", "'wasm-unsafe-eval'"]) csp.insertScriptResource(resource);
+  if (goatcounter) csp.insertScriptResource('https://gc.zgo.at');
+  if (giscus) csp.insertScriptResource('https://giscus.app');
+  csp.insertStyleResource("'self'");
+}
 ---
 
 <!doctype html>
@@ -37,8 +72,11 @@ const ogImage = absolute(`/og/${ogKey}.png`);
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <meta name="author" content={siteConfig.author} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="author" href={siteConfig.authorUrl} />
-    <link rel="canonical" href={canonical} />
+    {/* Página fora dos buscadores (404, busca) não tem endereço canônico. */}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
@@ -54,20 +92,22 @@ const ogImage = absolute(`/og/${ogKey}.png`);
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title ?? siteName} />
     <meta property="og:description" content={metaDescription} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={htmlLang[locale].replace('-', '_')} />
-    <meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141A12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101511" media="(prefers-color-scheme: dark)" />
     {siteConfig.goatcounterCode && (
       <script
         is:inline
         async
         data-goatcounter={`https://${siteConfig.goatcounterCode}.goatcounter.com/count`}
-        src="//gc.zgo.at/count.js"
+        src="https://gc.zgo.at/count.v5.js"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+        crossorigin="anonymous"
       />
     )}
   </head>
@@ -79,6 +119,7 @@ const ogImage = absolute(`/og/${ogKey}.png`);
     <main id="content">
       <slot />
     </main>
+    <Footer locale={locale} alternates={languageLinks} />
     <Lightbox locale={locale} />
   </body>
 </html>

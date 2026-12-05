@@ -19,22 +19,22 @@ Base: leitura do acervo pessoal em `OneDrive/07 - Referências/Bonsai` (239 arqu
    - A Lei 9.610/98 (art. 46, III) permite citar trechos "na medida justificada para o fim", com autor e origem. Por isso: poucas imagens por página, sempre ilustrando um ponto do texto, com legenda de crédito (autor, obra, editora, ano, página).
    - Atribuição não equivale a licença, então a base visual do site deve ser **própria**: suas fotos e ilustrações geradas.
    - Imagem de livro entra como complemento pontual, não como galeria.
-5. **Divergências à vista.** Onde as fontes discordam (rega, adubo no inverno, época de transplante), o site mostra as posições e diz de que elas dependem: clima, espécie e substrato.
+5. **Recomendação primeiro, divergência à vista.** Cada seção técnica abre com a recomendação para o Brasil (por zona quando muda). Onde as fontes discordam (rega, adubo no inverno, época de transplante), a lição escolhe, diz de que a escolha depende (clima, espécie, substrato) e mostra as posições dos autores num bloco recolhível, "O que dizem os autores", depois da recomendação (formato em `docs/guia-de-escrita.md`, desde 2026-12-04).
 
 ## 2. Tecnologia e publicação
 
-| Item        | Escolha                                                                                                                                                                                                                                          |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Gerador     | **Astro** (estático), com Content Collections em MDX e schema tipado                                                                                                                                                                             |
-| i18n        | Roteamento nativo do Astro: `/` = pt-BR, `/en/`, `/es/`. Seletor de idioma em todas as páginas; `hreflang` e `sitemap` multilíngue                                                                                                               |
-| Busca       | **Pagefind** (índice estático por idioma)                                                                                                                                                                                                        |
-| Imagens     | `astro:assets` (WebP/AVIF, tamanhos responsivos)                                                                                                                                                                                                 |
-| Hospedagem  | **GitHub Pages**, deploy por GitHub Actions a cada push na `main` (mesmo workflow do `portifolio-personal-website`: `upload-pages-artifact` + `deploy-pages`)                                                                                    |
-| Domínio     | `public/CNAME` = `bonsai.carvalhocortes.com.br`. **No Registro.br** (zona de `carvalhocortes.com.br`): `CNAME bonsai → carvalhocortes.github.io.` Depois, em Settings → Pages do repo, conferir o domínio e ativar _Enforce HTTPS_               |
-| Repositório | `carvalhocortes/portifolio-bonsai-website` (público). Só código, textos e imagens otimizadas. `_acervo/` e PDFs ficam fora (`.gitignore`)                                                                                                        |
-| Qualidade   | Copiado do portfólio: CI com lint, Prettier, Vitest e build; Dependabot semanal. Testes específicos: todo idioma tem tudo que os outros têm (o deploy falha se faltar), toda `<Figure>` tem crédito, toda `<Ref>` aponta para uma obra existente |
-| Analytics   | **GoatCounter**: gratuito, sem cookies e sem banner de consentimento (LGPD). Mede páginas, idiomas e origem (inclusive o Instagram, via `?utm_source=instagram`)                                                                                 |
-| Comentários | **Giscus** (GitHub Discussions do repo): grátis, sem servidor e moderável. Limitação: quem comenta precisa de conta no GitHub. Para o leitor sem conta, o formulário "Mande sua dúvida", com o mesmo Web3Forms + hCaptcha do portfólio           |
+| Item        | Escolha                                                                                                                                                                                                                                               |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gerador     | **Astro** (estático), com Content Collections em MDX e schema tipado                                                                                                                                                                                  |
+| i18n        | Roteamento nativo do Astro: `/` = pt-BR, `/en/`, `/es/`. Seletor de idioma em todas as páginas; `hreflang` e `sitemap` multilíngue                                                                                                                    |
+| Busca       | **Pagefind** (índice estático por idioma)                                                                                                                                                                                                             |
+| Imagens     | `astro:assets` (WebP/AVIF, tamanhos responsivos)                                                                                                                                                                                                      |
+| Hospedagem  | **GitHub Pages**, deploy por GitHub Actions a cada push na `main` (mesmo workflow do `portifolio-personal-website`: `upload-pages-artifact` + `deploy-pages`)                                                                                         |
+| Domínio     | `public/CNAME` = `bonsai.carvalhocortes.com.br`. **No Registro.br** (zona de `carvalhocortes.com.br`): `CNAME bonsai → carvalhocortes.github.io.` Depois, em Settings → Pages do repo, conferir o domínio e ativar _Enforce HTTPS_                    |
+| Repositório | `carvalhocortes/portifolio-bonsai-website` (público). Só código, textos e imagens otimizadas. `_acervo/` e PDFs ficam fora (`.gitignore`)                                                                                                             |
+| Qualidade   | Copiado do portfólio: CI com lint, Prettier, Vitest e build; Dependabot semanal. Testes específicos: todo idioma tem tudo que os outros têm (o deploy falha se faltar), todo recorte de obra tem crédito, toda `<Ref>` aponta para uma obra existente |
+| Analytics   | **GoatCounter**: gratuito, sem cookies e sem banner de consentimento (LGPD). Mede páginas, idiomas e origem (inclusive o Instagram, via `?utm_source=instagram`)                                                                                      |
+| Comentários | **Giscus** (GitHub Discussions do repo): grátis, sem servidor e moderável. Limitação: quem comenta precisa de conta no GitHub. Para o leitor sem conta, o formulário "Mande sua dúvida", com o mesmo Web3Forms + hCaptcha do portfólio                |
 
 ## 3. Arquitetura de informação
 
@@ -79,7 +79,8 @@ Cada dica de calendário, rega e substrato é marcada com as zonas em que vale. 
 - **Componentes MDX:**
   - `<Ref source="noronha2010" page="88" />` gera a chamada autor-data (NORONHA, 2010, p. 88) com link para Referências;
   - `<Quote source="kawasumi" page="72" translation="…">texto curto</Quote>` mostra o original e a tradução;
-  - `<Figure src alt credit source page>`: imagens de obras exigem crédito (os testes conferem); as ilustrações próprias do site não levam crédito;
+  - `<Figure src alt caption credit source page>`: imagens de obras exigem crédito (os testes conferem); as ilustrações próprias do site não levam crédito nem menção a como foram feitas;
+  - `<Steps>`/`<Step>`, `<Compare>`, `<Authors>` e `<Diagram>`: passo a passo ilustrado, certo × errado, "O que dizem os autores" e diagramas SVG (desde 2026-12-04; uso em `docs/guia-de-escrita.md`);
   - `<RegionalNotice />` e `<ZoneNote zones={['subtropical']}>…</ZoneNote>`.
 
 ## 5. Tradução
@@ -128,6 +129,57 @@ O conteúdo nasce pensado para virar post:
 - As ilustrações não levam texto: os rótulos entram por cima, pelo site ou pelo gerador de carrossel, no idioma certo.
 
 ## 7. Currículo (trilha)
+
+### Ordem da trilha a partir de 2026-12-04
+
+Definida no [plano de melhorias](docs/plano-melhorias.md) (Onda 0, item 4). É a referência para `level` e `order` no
+frontmatter; cada frente aplica a ordem nas suas lições. Em negrito, as lições novas, com `key` (em inglês, ADR 0006) e
+slugs já definidos: crie os arquivos com exatamente esses nomes nos três idiomas. **Nenhum slug existente muda.**
+
+| Nível         | Ordem | Lição                            | `key`                          | Slug pt                         | Slug en                        | Slug es                        |
+| ------------- | ----- | -------------------------------- | ------------------------------ | ------------------------------- | ------------------------------ | ------------------------------ |
+| Iniciante     | 1     | O que é bonsai                   | `what-is-bonsai`               | `o-que-e-bonsai`                | `what-is-bonsai`               | `que-es-el-bonsai`             |
+| Iniciante     | 2     | Ganhei um bonsai                 | `first-weeks`                  | `ganhei-um-bonsai`              | `i-got-a-bonsai`               | `me-regalaron-un-bonsai`       |
+| Iniciante     | 3     | Escolhendo a primeira espécie    | `choosing-species`             | `escolhendo-a-primeira-especie` | `choosing-your-first-species`  | `eligiendo-la-primera-especie` |
+| Iniciante     | 4     | Comprando um bonsai              | `buying-a-bonsai`              | `comprando-um-bonsai`           | `buying-a-bonsai`              | `comprando-un-bonsai`          |
+| Iniciante     | 5     | Ferramentas e materiais          | `tools`                        | `ferramentas-e-materiais`       | `tools-and-materials`          | `herramientas-y-materiales`    |
+| Iniciante     | 6     | Luz e local                      | `light-and-placement`          | `luz-e-local`                   | `light-and-placement`          | `luz-y-ubicacion`              |
+| Iniciante     | 7     | Rega                             | `watering`                     | `rega`                          | `watering`                     | `riego`                        |
+| Iniciante     | 8     | Substrato                        | `soil`                         | `substrato`                     | `soil`                         | `sustrato`                     |
+| Iniciante     | 9     | Adubação                         | `fertilizing`                  | `adubacao`                      | `fertilizing`                  | `abonado`                      |
+| Iniciante     | 10    | Poda de manutenção               | `maintenance-pruning`          | `poda-de-manutencao`            | `maintenance-pruning`          | `poda-de-mantenimiento`        |
+| Iniciante     | 11    | Transplante                      | `repotting`                    | `transplante`                   | `repotting`                    | `trasplante`                   |
+| Iniciante     | 12    | Aramação                         | `wiring`                       | `aramacao`                      | `wiring`                       | `alambrado`                    |
+| Iniciante     | 13    | Pragas e doenças                 | `pests-and-diseases`           | `pragas-e-doencas`              | `pests-and-diseases`           | `plagas-y-enfermedades`        |
+| Iniciante     | 14    | Propagação: semente e estaca     | `propagation`                  | `propagacao`                    | `propagation`                  | `propagacion`                  |
+| Intermediário | 1     | Frente e desenho                 | `front-and-design`             | `frente-e-desenho`              | `front-and-design`             | `frente-y-diseno`              |
+| Intermediário | 2     | Do viveiro ao pré-bonsai         | `nursery-to-prebonsai`         | `do-viveiro-ao-pre-bonsai`      | `from-nursery-stock`           | `del-vivero-al-prebonsai`      |
+| Intermediário | 3     | Tronco e nebari                  | `trunk-and-nebari`             | `tronco-e-nebari`               | `trunk-and-nebari`             | `tronco-y-nebari`              |
+| Intermediário | 4     | Ramificação e desfolha           | `ramification-and-defoliation` | `ramificacao-e-desfolha`        | `ramification-and-defoliation` | `ramificacion-y-defoliacion`   |
+| Intermediário | 5     | **Poda de formação**             | `formative-pruning`            | `poda-de-formacao`              | `formative-pruning`            | `poda-de-formacion`            |
+| Intermediário | 6     | **Alporquia**                    | `air-layering`                 | `alporquia`                     | `air-layering`                 | `acodo-aereo`                  |
+| Intermediário | 7     | **Estilos em detalhe**           | `styles-in-depth`              | `estilos-em-detalhe`            | `styles-in-depth`              | `estilos-en-detalle`           |
+| Intermediário | 8     | Florestas e rochas               | `forests-and-rock`             | `florestas-e-rochas`            | `forests-and-rock-plantings`   | `bosques-y-rocas`              |
+| Intermediário | 9     | **Floríferas e frutíferas**      | `flowering-and-fruiting`       | `floriferas-e-frutiferas`       | `flowering-and-fruiting-trees` | `floriferos-y-frutales`        |
+| Intermediário | 10    | Vasos                            | `pots`                         | `vasos`                         | `pots`                         | `macetas`                      |
+| Intermediário | 11    | Método Hidaka                    | `hidaka-method`                | `metodo-hidaka`                 | `hidaka-method`                | `metodo-hidaka`                |
+| Avançado      | 1     | Design e estética                | `design-and-aesthetics`        | `design-e-estetica`             | `design-and-aesthetics`        | `diseno-y-estetica`            |
+| Avançado      | 2     | Reestilização                    | `restyling`                    | `reestilizacao`                 | `restyling`                    | `reestilizacion`               |
+| Avançado      | 3     | Enxertia (sobe do intermediário) | `grafting-and-layering`        | `enxertia-e-alporquia`          | `grafting-and-layering`        | `injerto-y-acodo`              |
+| Avançado      | 4     | Madeira morta                    | `deadwood`                     | `madeira-morta`                 | `deadwood`                     | `madera-muerta`                |
+| Avançado      | 5     | Pinheiro-negro no Brasil         | `black-pine-in-brazil`         | `pinheiro-negro-no-brasil`      | `black-pine-in-brazil`         | `pino-negro-en-brasil`         |
+| Avançado      | 6     | **Juníperos**                    | `junipers`                     | `juniperos`                     | `junipers`                     | `enebros`                      |
+| Avançado      | 7     | **Satsuki**                      | `satsuki`                      | `satsuki`                       | `satsuki`                      | `satsuki`                      |
+| Avançado      | 8     | Coleta responsável               | `responsible-collecting`       | `coleta-responsavel`            | `responsible-collecting`       | `recoleccion-responsable`      |
+| Avançado      | 9     | Shohin e mame                    | `shohin-and-mame`              | `shohin-e-mame`                 | `shohin-and-mame`              | `shohin-y-mame`                |
+| Avançado      | 10    | Exposição                        | `display`                      | `exposicao`                     | `display`                      | `exposicion`                   |
+
+**Enxertia:** a lição perde a alporquia (que vira lição própria) e sobe para o avançado, mas **mantém a `key`
+`grafting-and-layering` e os slugs `enxertia-e-alporquia`, `grafting-and-layering` e `injerto-y-acodo`**. O site é
+estático no GitHub Pages, sem redirecionamento de servidor, e as URLs já circulam (Instagram, buscadores); trocar o
+slug quebraria esses links. Muda só o `title` (algo como "Enxertia"), e a lição liga para a nova `alporquia`.
+
+As listas abaixo são o currículo original da Fase 1 a 3, mantidas como registro das fontes de partida.
 
 Fontes principais por lição, com páginas do PDF; o mapeamento completo está em `_acervo/`.
 

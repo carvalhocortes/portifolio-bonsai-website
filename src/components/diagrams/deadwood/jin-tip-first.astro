@@ -1,0 +1,31 @@
+---
+/**
+ * Jin afinado do jeito certo: grosso na base, afinando aos poucos até uma ponta irregular, de
+ * fibras rasgadas, como um galho quebrado. Quadro "certo" de um <Compare>.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 300 240" {...Astro.props}>
+  <path d="M30 236C36 170 40 100 44 4H92C92 100 96 170 104 236Z" class="wood" />
+  <path
+    d="M94 146C142 132 188 108 228 82L246 60L242 76L262 54L252 80L272 68L246 100C206 136 156 180 98 210Z"
+    class="dead"
+  />
+  <path d="M104 166C150 148 196 120 236 90M108 194C160 170 206 136 246 96" class="grain" />
+</DiagramSvg>
+
+<style>
+  .wood.wood.wood {
+    fill-opacity: 0.45;
+  }
+  .dead {
+    fill: var(--surface);
+  }
+  .grain {
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+</style>

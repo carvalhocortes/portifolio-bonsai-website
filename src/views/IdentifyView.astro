@@ -173,7 +173,13 @@ const groups = foliages.map((f) => ({
   <section class="step results" aria-labelledby="identify-results">
     <h2 class="step-title" id="identify-results">
       {t('identify.step3')}
-      <span class="count" data-count aria-live="polite"></span>
+      <span
+        class="count"
+        data-count
+        data-one={t('identify.matchesOne')}
+        data-many={t('identify.matchesMany')}
+        aria-live="polite"
+      ></span>
     </h2>
     <noscript>
       <p class="hint">{t('identify.noscript')}</p>
@@ -272,22 +278,27 @@ const groups = foliages.map((f) => ({
   </section>
 </div>
 
-<script define:vars={{ one: t('identify.matchesOne'), many: t('identify.matchesMany') }}>
-  const form = document.querySelector('[data-identify]');
-  const items = document.querySelectorAll('.results .cards > li');
-  const groups = document.querySelectorAll('[data-group]');
-  const count = document.querySelector('[data-count]');
-  const empty = document.querySelector('[data-empty]');
+<script>
+  // Textos vêm em data-* (um script com define:vars sairia inline, diferente por idioma, fora da CSP).
+  const form = document.querySelector<HTMLFormElement>('[data-identify]');
+  const items = document.querySelectorAll<HTMLElement>('.results .cards > li');
+  const groups = document.querySelectorAll<HTMLElement>('[data-group]');
+  const count = document.querySelector<HTMLElement>('[data-count]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
   const fields = ['type', 'arrangement', 'size', 'margin'];
 
   function apply() {
     if (!form) return;
-    const value = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value ?? '';
+    const value = (name: string) =>
+      form.querySelector<HTMLInputElement>(`input[name="${CSS.escape(name)}"]:checked`)?.value ??
+      '';
     const foliage = value('foliage');
     const wanted = Object.fromEntries(fields.map((f) => [f, value(f)]));
-    const marks = [...form.querySelectorAll('input[name="marks"]:checked')].map((i) => i.value);
+    const marks = [...form.querySelectorAll<HTMLInputElement>('input[name="marks"]:checked')].map(
+      (i) => i.value,
+    );
     if (foliage === 'succulent' && !marks.includes('succulent')) marks.push('succulent');
-    const list = (li, f) => (li.dataset[f] ?? '').split(' ').filter(Boolean);
+    const list = (li: HTMLElement, f: string) => (li.dataset[f] ?? '').split(' ').filter(Boolean);
     let visible = 0;
     items.forEach((li) => {
       const show =
@@ -300,7 +311,8 @@ const groups = foliages.map((f) => ({
     groups.forEach((g) => {
       g.hidden = !g.querySelector('.cards > li:not([hidden])');
     });
-    if (count) count.textContent = `· ${visible} ${visible === 1 ? one : many}`;
+    if (count)
+      count.textContent = `· ${visible} ${visible === 1 ? count.dataset.one : count.dataset.many}`;
     if (empty) empty.hidden = visible > 0;
   }
 
@@ -406,7 +418,7 @@ const groups = foliages.map((f) => ({
     display: inline-block;
     margin: 0.75rem 0.4rem 0 0;
     padding: 0.25rem 0.8rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
     font-size: 0.88rem;
     cursor: pointer;
@@ -453,7 +465,7 @@ const groups = foliages.map((f) => ({
     font: inherit;
     font-size: 0.9rem;
     padding: 0.4rem 1rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
     background: var(--surface);
     color: var(--text);

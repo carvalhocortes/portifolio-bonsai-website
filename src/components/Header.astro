@@ -22,15 +22,40 @@ const menu: { page: Page; label: string }[] = [
   { page: 'calendar', label: t('nav.calendar') },
   { page: 'glossary', label: t('nav.glossary') },
 ];
-/** Páginas de apoio: no computador ficam no menu "Mais"; no celular entram na faixa rolável. */
-const more: { page: Page; label: string }[] = [
-  { page: 'problems', label: t('nav.problems') },
-  { page: 'display', label: t('nav.display') },
-  { page: 'zones', label: t('nav.zones') },
-  { page: 'faq', label: t('nav.faq') },
-  { page: 'references', label: t('nav.references') },
-  { page: 'about', label: t('nav.about') },
+/**
+ * Páginas de apoio, em grupos: no computador ficam no menu "Mais" (um grupo por coluna); no celular entram no
+ * menu que abre. Toda página fixa do site precisa aparecer no menu principal ou aqui (as artes relacionadas
+ * levam às páginas de suiseki, kusamono e kokedama).
+ */
+const groups: { label: string; items: { page: Page; label: string }[] }[] = [
+  {
+    label: t('nav.groupLearn'),
+    items: [
+      { page: 'start', label: t('nav.start') },
+      { page: 'projects', label: t('nav.projects') },
+      { page: 'problems', label: t('nav.problems') },
+      { page: 'display', label: t('nav.display') },
+      { page: 'arts', label: t('nav.arts') },
+    ],
+  },
+  {
+    label: t('nav.groupTools'),
+    items: [
+      { page: 'identify', label: t('nav.identify') },
+      { page: 'zones', label: t('nav.zones') },
+      { page: 'places', label: t('nav.places') },
+    ],
+  },
+  {
+    label: t('nav.groupSite'),
+    items: [
+      { page: 'faq', label: t('nav.faq') },
+      { page: 'references', label: t('nav.references') },
+      { page: 'about', label: t('nav.about') },
+    ],
+  },
 ];
+const more = groups.flatMap((g) => g.items);
 const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
 ---
 
@@ -53,16 +78,6 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
             </li>
           );
         })}
-        {more.map(({ page, label }) => {
-          const href = pageUrl(locale, page);
-          return (
-            <li class="more-inline">
-              <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
-                {label}
-              </a>
-            </li>
-          );
-        })}
         <li class="more">
           <details data-more-menu>
             <summary class:list={{ active: moreActive }}>
@@ -78,18 +93,25 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
                 ></path>
               </svg>
             </summary>
-            <ul class="dropdown">
-              {more.map(({ page, label }) => {
-                const href = pageUrl(locale, page);
-                return (
-                  <li>
-                    <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
-                      {label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+            <div class="dropdown">
+              {groups.map((group) => (
+                <div class="group">
+                  <p class="group-title">{group.label}</p>
+                  <ul>
+                    {group.items.map(({ page, label }) => {
+                      const href = pageUrl(locale, page);
+                      return (
+                        <li>
+                          <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+                            {label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </details>
         </li>
       </ul>
@@ -130,23 +152,95 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
         ))}
       </ul>
     </div>
+
+    <details class="mobile-menu" data-mobile-menu>
+      <summary>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path
+            class="open-icon"
+            d="M4 7h16M4 12h16M4 17h16"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          ></path>
+          <path
+            class="close-icon"
+            d="M6 6l12 12M18 6L6 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+        <span>{t('nav.menuButton')}</span>
+      </summary>
+      <nav class="panel" aria-label={t('nav.menu')}>
+        <ul class="panel-main">
+          {menu.map(({ page, label }) => {
+            const href = pageUrl(locale, page);
+            return (
+              <li>
+                <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+                  {label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        {groups.map((group) => (
+          <div class="panel-more">
+            <p class="group-title">{group.label}</p>
+            <ul>
+              {group.items.map(({ page, label }) => {
+                const href = pageUrl(locale, page);
+                return (
+                  <li>
+                    <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+                      {label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+        <ul class="panel-languages" aria-label={t('nav.language')}>
+          {localeCodes.map((l) => (
+            <li>
+              <a
+                href={alternates[l]}
+                hreflang={htmlLang[l]}
+                lang={htmlLang[l]}
+                aria-current={l === locale ? 'true' : undefined}
+              >
+                {localeName[l]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
 <script>
-  // Fecha o menu "Mais" ao clicar fora ou apertar Esc.
-  const menu = document.querySelector<HTMLDetailsElement>('[data-more-menu]');
-  if (menu) {
-    document.addEventListener('click', (e) => {
+  // Fecha os menus que abrem ("Mais" e o menu do celular) ao clicar fora ou apertar Esc.
+  // Sem JS eles continuam abrindo e fechando pelo próprio <details>.
+  const menus = document.querySelectorAll<HTMLDetailsElement>(
+    '[data-more-menu], [data-mobile-menu]',
+  );
+  document.addEventListener('click', (e) => {
+    menus.forEach((menu) => {
       if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menu.open) {
-        menu.open = false;
-        menu.querySelector('summary')?.focus();
-      }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    menus.forEach((menu) => {
+      if (!menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
     });
-  }
+  });
 </script>
 
 <style>
@@ -159,6 +253,7 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
     border-bottom: 1px solid var(--line);
   }
   .bar {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 2rem;
@@ -209,9 +304,6 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
   .more {
     position: relative;
   }
-  .more-inline {
-    display: none;
-  }
   summary {
     display: flex;
     align-items: center;
@@ -237,17 +329,30 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
   .dropdown {
     position: absolute;
     top: calc(100% + 0.4rem);
-    left: 0;
-    flex-direction: column;
-    min-width: 14rem;
-    padding: 0.35rem;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 0.6rem;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--text) 25%, transparent);
   }
+  .dropdown ul {
+    flex-direction: column;
+  }
   .dropdown a {
     white-space: nowrap;
+  }
+  .group-title {
+    margin: 0 0 0.3rem;
+    padding: 0 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
   }
   .tools {
     display: flex;
@@ -283,30 +388,86 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
     color: var(--text);
     background: var(--surface-muted);
   }
-  /* Celular e tablet: o menu vira uma faixa rolável abaixo da marca */
+  .mobile-menu {
+    display: none;
+  }
+  /*
+   * Celular e tablet: o menu do topo dá lugar a um botão "Menu" que abre um painel com todas as páginas e os
+   * idiomas (<details>: funciona sem JS e pelo teclado). Antes era uma faixa rolável que escondia metade dos itens.
+   */
   @media (max-width: 56rem) {
-    .bar {
-      flex-wrap: wrap;
-      height: auto;
-      padding-top: 0.6rem;
-      gap: 0.4rem 1rem;
-    }
-    .main-nav {
-      order: 3;
-      width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
-      margin: 0 calc(-1 * var(--gutter));
-      padding: 0 var(--gutter) 0.5rem;
-    }
-    .main-nav ul {
-      width: max-content;
-    }
-    .more {
+    .main-nav,
+    .languages {
       display: none;
     }
-    .more-inline {
-      display: list-item;
+    .bar {
+      gap: 1rem;
+    }
+    .tools {
+      gap: 0.25rem;
+    }
+    .mobile-menu {
+      display: block;
+    }
+    .mobile-menu summary {
+      gap: 0.4rem;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 500;
+    }
+    .close-icon,
+    .mobile-menu[open] .open-icon {
+      display: none;
+    }
+    .mobile-menu[open] .close-icon {
+      display: inline;
+    }
+    .panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      max-height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
+      padding: 0.75rem var(--gutter) 1.25rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 16px 32px -16px color-mix(in srgb, var(--text) 30%, transparent);
+    }
+    .panel ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.25rem 0.75rem;
+    }
+    .panel-more,
+    .panel-languages {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--line);
+    }
+    .panel .panel-languages {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .panel a {
+      display: block;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-control);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .panel-more a,
+    .panel-languages a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .panel a:hover {
+      background: var(--surface-muted);
+    }
+    .panel a[aria-current] {
+      color: var(--primary-strong);
+      background: var(--primary-soft);
+      font-weight: 600;
     }
   }
 </style>

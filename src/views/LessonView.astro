@@ -7,10 +7,13 @@ import PrevNext from '../components/PrevNext.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import Toc from '../components/Toc.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
+import SourceList from '../components/SourceList.astro';
 import { mdxComponents } from '../components/mdx';
+import { provideCitations, refsInMdx } from '../layouts/citations';
+import { articleLd } from '../layouts/jsonLd';
 import { readingMinutes, type Lesson } from '../lib/content';
 import { pageUrl } from '../i18n/routes';
-import { useTranslations, type Locale, type MessageKey } from '../i18n';
+import { htmlLang, useTranslations, type Locale, type MessageKey } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -23,8 +26,22 @@ const { Content, headings } = await render(lesson);
 const { level, order, title, description, key } = lesson.data;
 const minutes = readingMinutes(lesson.body);
 const levelName = t(`level.${level}` as MessageKey);
+provideCitations(Astro.locals, refsInMdx(lesson.body));
+const structured = articleLd({
+  title,
+  description,
+  url: Astro.url.pathname,
+  lang: htmlLang[locale],
+  updated: lesson.data.updated,
+  crumbs: [
+    { name: t('nav.path'), url: pageUrl(locale, 'path') },
+    { name: levelName, url: `${pageUrl(locale, 'path')}#${level}` },
+    { name: title, url: Astro.url.pathname },
+  ],
+});
 ---
 
+<script type="application/ld+json" set:html={structured} />
 <div class="container reading lesson">
   <article data-pagefind-body>
     <header class="lesson-header">
@@ -45,11 +62,21 @@ const levelName = t(`level.${level}` as MessageKey);
         {minutes} {t('path.minutes')}
       </p>
       {isFallback && <TranslationNotice locale={locale} />}
+      <div class="nav-narrow">
+        <LessonNav locale={locale} level={level} currentKey={key} />
+      </div>
     </header>
     <RegionalNotice />
     <div class="body prose">
       <Content components={mdxComponents} />
     </div>
+    <div class="read-mark" data-read-mark={key} hidden>
+      <button type="button" aria-pressed="false">
+        <span class="box" aria-hidden="true"></span>
+        {t('lesson.read')}
+      </button>
+    </div>
+    <SourceList locale={locale} />
     <PrevNext locale={locale} currentKey={key} />
     <Comments locale={locale} term={`lesson:${key}`} />
     <AskForm locale={locale} subject={title} />
@@ -65,7 +92,98 @@ const levelName = t(`level.${level}` as MessageKey);
   </aside>
 </div>
 
+<script>
+  // Lição lida: marcada ao chegar ao fim do texto ou pelo botão; o índice da trilha mostra a marca.
+  // Guardada só neste navegador (localStorage). Sem JS ou sem acesso ao armazenamento, o botão não aparece.
+  const box = document.querySelector<HTMLElement>('[data-read-mark]');
+  const STORE = 'nebari:read';
+  const load = (): string[] => {
+    try {
+      const list = JSON.parse(localStorage.getItem(STORE) ?? '[]');
+      return Array.isArray(list) ? list : [];
+    } catch {
+      return [];
+    }
+  };
+  const save = (list: string[]) => {
+    try {
+      localStorage.setItem(STORE, JSON.stringify(list));
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  if (box && save(load())) {
+    const key = box.dataset.readMark!;
+    const button = box.querySelector('button')!;
+    const show = () => button.setAttribute('aria-pressed', String(load().includes(key)));
+    const set = (done: boolean) => {
+      const list = load().filter((k) => k !== key);
+      save(done ? [...list, key] : list);
+      show();
+    };
+    button.addEventListener('click', () => set(button.getAttribute('aria-pressed') !== 'true'));
+    box.hidden = false;
+    show();
+    // Chegou ao fim do texto: conta como lida (uma vez por visita, para o botão poder desmarcar).
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          if (!load().includes(key)) set(true);
+          io.disconnect();
+        }
+      });
+      io.observe(box);
+    }
+  }
+</script>
+
 <style>
+  .read-mark {
+    margin: 2.5rem 0 0;
+  }
+  .read-mark button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .read-mark button:hover {
+    border-color: var(--primary);
+  }
+  .read-mark [aria-pressed='true'] {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary-strong);
+    font-weight: 600;
+  }
+  .box {
+    display: grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid var(--primary);
+    border-radius: 4px;
+  }
+  [aria-pressed='true'] .box {
+    background: var(--primary);
+  }
+  [aria-pressed='true'] .box::after {
+    content: '';
+    width: 0.3rem;
+    height: 0.55rem;
+    margin-top: -0.1rem;
+    border: solid var(--bg);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
   .lesson {
     padding-top: clamp(1.5rem, 4vw, 3rem);
   }
@@ -80,16 +198,17 @@ const levelName = t(`level.${level}` as MessageKey);
   .toc-wrap:not(:empty) {
     margin-bottom: 2rem;
   }
-  /* Abaixo de 1024px: o índice some e a lista de lições vira um bloco recolhível acima do texto */
+  .nav-narrow {
+    margin-top: 1.25rem;
+  }
+  /* Abaixo de 1024px: o título vem primeiro; a lista de lições, recolhida, logo abaixo dele; a barra lateral some */
   @media (max-width: 63.99rem) {
     .side {
-      order: -1;
+      display: none;
     }
-    .side .sticky-aside {
-      position: static;
-      max-height: none;
-    }
-    .toc-wrap {
+  }
+  @media (min-width: 64rem) {
+    .nav-narrow {
       display: none;
     }
   }

@@ -1,0 +1,68 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 660 400" {...Astro.props}>
+  <!-- À ESQUERDA: galho em corte, com ráfia, arame e ráfia -->
+  <circle cx="140" cy="200" r="54" class="wood" />
+  <circle cx="140" cy="200" r="66" class="accent" stroke-width="5" />
+  <circle cx="140" cy="200" r="74" class="guide" />
+  <circle cx="140" cy="200" r="82" class="accent" stroke-width="5" />
+  <circle cx="140" cy="126" r="5" class="wood" />
+  <circle cx="214" cy="200" r="5" class="wood" />
+  <circle cx="66" cy="200" r="5" class="wood" />
+  <circle cx="140" cy="274" r="5" class="wood" />
+  <!-- À DIREITA: tronco com tensor puxando um galho grosso para baixo -->
+  <path
+    d="M420 380 C432 372 436 350 438 320 C440 250 444 160 450 60 L466 60 C470 160 472 250 474 320 C476 350 482 372 494 380 Z"
+    class="wood"
+  />
+  <path d="M462 140 C510 120 560 120 610 140" class="wood" stroke-width="12" />
+  <path d="M462 140 C520 160 570 180 610 210" class="guide" />
+  <!-- tensor: do galho até um ponto baixo do tronco, com proteção -->
+  <path d="M590 140 L560 230 L470 330" class="accent" stroke-width="2.5" />
+  <rect
+    x="546"
+    y="222"
+    width="28"
+    height="16"
+    rx="4"
+    class="wood"
+    transform="rotate(-40 560 230)"
+  />
+  <path d="M584 132 h14 v14 h-14 Z" class="soil" />
+  <path d="M470 322 h-12 v16 h12 Z" class="soil" />
+  <path d="M400 380 H520" class="soil" stroke-width="3" />
+  <g class="callout">
+    <circle cx="93" cy="153" r="16" />
+    <text x="93" y="153">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="140" cy="200" r="16" />
+    <text x="140" y="200">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="198" cy="258" r="16" />
+    <text x="198" y="258">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="600" cy="250" r="16" />
+    <text x="600" y="250">
+      4
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="628" cy="110" r="16" />
+    <text x="628" y="110">
+      5
+    </text>
+  </g>
+</DiagramSvg>

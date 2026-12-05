@@ -2,8 +2,9 @@
 /**
  * Uma etapa de um diário de projeto, usada no MDX do projeto:
  *   <Stage n={1} of={frontmatter}>Texto da etapa…</Stage>
- * O título, a época, as ilustrações e as lições vêm de `stages[n-1]` no frontmatter; o texto
- * (com <Ref>) vem do corpo. Ilustração ainda não gerada simplesmente não aparece.
+ * O título, a época, as ilustrações (com o alt de cada uma em `alts`) e as lições vêm de
+ * `stages[n-1]` no frontmatter; o texto (com <Ref>) vem do corpo. Ilustração ainda não gerada
+ * simplesmente não aparece.
  */
 import { Image } from 'astro:assets';
 import { localeFromUrl } from '../config';
@@ -30,7 +31,14 @@ const links = (stage.lessons ?? []).map((key) => {
   if (!found) throw new Error(`Etapa ${n}: lição "${key}" não existe.`);
   return { href: lessonUrl(locale, found.slug), title: found.lesson.data.title };
 });
-const pictures = stageImages(stage.images ?? []);
+const ids = stage.images ?? [];
+const alts = stage.alts ?? [];
+if (alts.length > 0 && alts.length !== ids.length)
+  throw new Error(`Etapa ${n}: "alts" precisa ter um texto para cada imagem de "images".`);
+// Cada ilustração tem o seu alt (mesma ordem de `images`); sem ele, o título da etapa.
+const altOf = (id: string) =>
+  alts[ids.indexOf(id)] ?? `${t('projects.stage')} ${n}: ${stage.title}`;
+const pictures = stageImages(ids);
 const season = t(`season.${stage.season}` as MessageKey);
 const months = t(`season.${stage.season}.months` as MessageKey);
 ---
@@ -49,7 +57,7 @@ const months = t(`season.${stage.season}.months` as MessageKey);
       {pictures.map(({ id, image }) => (
         <Image
           src={image}
-          alt={`${t('projects.stage')} ${n}: ${stage.title}`}
+          alt={altOf(id)}
           widths={[480, 800, 1200]}
           sizes={
             pictures.length > 1

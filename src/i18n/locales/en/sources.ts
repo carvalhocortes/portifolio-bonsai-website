@@ -23,6 +23,15 @@ const sources: LocaleDefinition['sources'] = {
   'concha-suiseki':
     'Supplementary handout to the Bonsái, arte viviente series. Used only for suiseki.',
   'plantas-acompanhamento': 'Text with no identified author, in European Portuguese.',
+  kobayashi2012: 'English translation of the 2007 Japanese edition.',
+  'clark-tanuki-pt':
+    'Portuguese translation by Bergson de Mendonça Vasconcelos of the 2000 article (CLARK, 2000).',
+  'bertoldo-estaquia':
+    'Account of rooting freshly germinated Japanese black pine seedlings as cuttings, counting the plants that took with and without the treatment.',
+  edinger1973:
+    'Consulted in the section on azalea soil, in a Portuguese translation made by a bonsai grower (Nelson).',
+  'morro-velho-substrato-padrao':
+    'Table of soil mixes by type of tree (general, pines and conifers, junipers, fruit trees, azalea).',
 };
 
 export default sources;

@@ -5,6 +5,7 @@ import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
 import places from './places';
+import diagrams from './diagrams';
 
 /**
  * Português (original). As chaves deste arquivo (e dos arquivos ao lado) definem o que todo
@@ -64,6 +65,8 @@ const pt = {
     'level.intermediate.text': 'Do viveiro ao pré-bonsai, ramificação, estilos, florestas e vasos.',
     'level.advanced.text': 'Madeira morta, coleta responsável, pinheiros, design e exposição.',
     'path.title': 'Trilha de aprendizado',
+    'path.description':
+      'Trilha de bonsai em ordem, do iniciante ao avançado: rega, poda, aramação, transplante e design, com orientações para o clima do Brasil.',
     'path.intro':
       'As lições estão em ordem: cada uma parte do que a anterior ensinou. Novas lições entram aos poucos.',
     'path.comingSoon': 'Em breve',
@@ -73,6 +76,8 @@ const pt = {
     'notice.text':
       'Estas orientações foram pensadas para o clima brasileiro e para as estações do hemisfério sul. Clima, altitude e microclima mudam tudo: adapte à sua região e observe a sua planta.',
     'references.title': 'Referências',
+    'references.description':
+      'Bibliografia do Nebari: livros, revistas e artigos de bonsai consultados, com a observação de cada obra e os créditos das fotos.',
     'references.intro':
       'Obras consultadas para escrever o site. Os textos são nossos: quando uma ideia vem de uma obra, ela é citada no ponto em que aparece. Nenhuma obra é disponibilizada para download.',
     'references.availableAt': 'Disponível em:',
@@ -86,6 +91,15 @@ const pt = {
     'figure.close': 'Fechar',
     'figure.previous': 'Imagem anterior',
     'figure.next': 'Próxima imagem',
+    'figure.pending': 'Ilustração em preparo',
+    'figure.photos': 'Fotos',
+    'figure.photo': 'Foto',
+    'figure.publicDomain': 'domínio público',
+    'compare.correct': 'Certo',
+    'compare.wrong': 'Errado',
+    'compare.prefer': 'Prefira',
+    'compare.avoid': 'Evite',
+    'authors.summary': 'O que dizem os autores',
     'zone.appliesTo': 'Vale para',
     'zone.equatorial': 'Equatorial úmida',
     'zone.semiarid': 'Tropical semiárida',
@@ -130,6 +144,8 @@ const pt = {
     'nav.glossary': 'Glossário',
     'notice.findZone': 'Qual é a minha zona climática?',
     'species.title': 'Espécies',
+    'species.description':
+      'Fichas de cultivo de espécies para bonsai no Brasil, nativas e exóticas: luz, rega, poda e em que zonas climáticas cada uma vai bem.',
     'species.intro':
       'Fichas de cultivo das espécies mais usadas no Brasil, nativas e exóticas. Cada ficha diz em que zonas climáticas a espécie vai bem.',
     'species.filterZone': 'Minha zona',
@@ -170,6 +186,8 @@ const pt = {
     'species.plateCaptionConifer':
       'Da esquerda para a direita: ramo com a folhagem, cone masculino (de pólen) e cone feminino, ou o fruto nas espécies que não formam pinha.',
     'glossary.title': 'Glossário',
+    'glossary.description':
+      'Glossário de bonsai: termos japoneses e botânicos, como nebari, jin, shari e akadama, explicados em português.',
     'glossary.intro':
       'Termos japoneses e botânicos usados no site, com o equivalente em cada idioma.',
     'glossary.japanese': 'Japonês',
@@ -178,10 +196,14 @@ const pt = {
     'nav.calendar': 'Calendário',
     'nav.zones': 'Zonas climáticas',
     'styles.title': 'Estilos clássicos',
+    'styles.description':
+      'Os estilos clássicos de bonsai, do chokkan à cascata (kengai), com diagrama, nome japonês e o que define cada forma.',
     'styles.intro':
       'Os estilos são nomes para formas que as árvores assumem na natureza. Servem de vocabulário e de ponto de partida, não de regra: o desenho nasce da árvore que você tem nas mãos.',
     'styles.diagramNote': 'Diagramas esquemáticos desenhados para o site.',
     'sizes.title': 'Tamanhos de bonsai',
+    'sizes.description':
+      'Classes de tamanho de bonsai, do keshitsubu ao hachi-uye: altura aproximada, como a árvore é carregada e o que quer dizer cada nome japonês.',
     'sizes.intro':
       'Os nomes japoneses de tamanho dizem, antes de tudo, como a árvore é carregada: na ponta do dedo, na palma, com uma mão, nos braços ou por duas pessoas. As medidas mudam de autor para autor; leia-as como faixas, não como regra.',
     'sizes.measure':
@@ -191,9 +213,12 @@ const pt = {
     'sizes.height': 'Altura',
     'sizes.handling': 'Como se carrega',
     'calendar.title': 'Calendário por zona',
+    'calendar.description':
+      'Calendário de bonsai para o hemisfério sul: o que fazer em cada estação, por zona climática do Brasil, da poda e aramação ao transplante e adubo.',
     'calendar.intro':
       'O que fazer em cada estação, no hemisfério sul, para cada zona climática. É um guia geral: a espécie e o ritmo da sua árvore mandam mais que o calendário.',
     'calendar.chooseZone': 'Mostrar a zona',
+    'calendar.lesson': 'Como fazer',
     'season.spring': 'Primavera',
     'season.summer': 'Verão',
     'season.autumn': 'Outono',
@@ -252,6 +277,8 @@ const pt = {
     'social.readMore': 'Leia completo no site',
     'social.basedOn': 'Baseado em',
     'search.title': 'Buscar',
+    'search.description':
+      'Busque lições, fichas de espécies, estilos e termos do glossário em todo o Nebari.',
     'search.intro': 'Procure por técnica, espécie ou termo em todo o site.',
     'nav.search': 'Buscar',
     'ask.title': 'Mande sua dúvida',
@@ -268,6 +295,8 @@ const pt = {
     'nav.start': 'Comece aqui',
     'nav.faq': 'Perguntas frequentes',
     'start.title': 'Comece aqui',
+    'start.description':
+      'Começando no bonsai? Duas perguntas rápidas indicam as espécies certas para o seu clima no Brasil e por onde começar a trilha.',
     'start.intro':
       'Duas perguntas rápidas para indicar as espécies certas para o seu clima e por onde começar a trilha.',
     'start.q1': '1. Qual é a sua zona climática?',
@@ -283,12 +312,21 @@ const pt = {
     'home.ctaStart': 'Comece aqui',
     'nav.menu': 'Menu principal',
     'nav.more': 'Mais',
+    'nav.groupLearn': 'Aprender',
+    'nav.groupTools': 'Ferramentas',
+    'nav.groupSite': 'O site',
+    'nav.projects': 'Diários de projeto',
+    'nav.arts': 'Artes relacionadas',
+    'nav.identify': 'Identificar a árvore',
+    'nav.places': 'Bonsai perto de você',
     'lesson.toc': 'Nesta lição',
     'lesson.prev': 'Anterior',
     'lesson.next': 'Próxima',
     'lesson.levelLessons': 'Lições do nível',
     'lesson.allLevels': 'Todos os níveis',
     'page.toc': 'Nesta página',
+    'arts.others': 'Outras artes relacionadas',
+    'arts.back': 'Todas as artes relacionadas',
     'home.featuredSpecies': 'Espécies para começar',
     'home.allSpecies': 'Ver todas as espécies',
     'home.startTitle': 'Não sabe por onde começar?',
@@ -298,6 +336,8 @@ const pt = {
     'path.startLevel': 'Começar pelo nível',
     // locais
     'places.title': 'Bonsai perto de você',
+    'places.description':
+      'Associações, clubes, viveiros, lojas e escolas de bonsai no Brasil, por estado, conferidos nos sites e perfis oficiais. Sem ranking e sem nada pago.',
     'places.intro':
       'Associações, clubes, viveiros, lojas e escolas de bonsai no Brasil, por estado. A lista está em ordem alfabética, sem ranking e sem nada pago: cada lugar foi conferido no site ou perfil oficial na data indicada.',
     'places.filterState': 'Estado',
@@ -335,6 +375,8 @@ const pt = {
       'Flores, folhas, brotos e árvores adultas ajudam a reconhecer a espécie e a entender o que o bonsai imita.',
     // identificador
     'identify.title': 'Que árvore é esta?',
+    'identify.description':
+      'Ganhou um bonsai sem nome? Descreva as folhas e os galhos e veja as espécies que combinam, com o que diferencia cada uma.',
     'identify.intro':
       'Ganhou um bonsai sem nome? Responda o que você vê nas folhas e nos galhos. Aparecem as espécies do site que combinam, com o que diferencia cada uma.',
     'identify.step1': '1. Como é a folhagem?',
@@ -403,6 +445,8 @@ const pt = {
       'O identificador só conhece as espécies que têm ficha no site. Na dúvida, compare com as fotos da ficha e pergunte a quem vendeu a árvore.',
     // projetos
     'projects.title': 'Diários de projeto',
+    'projects.description':
+      'Diários de projeto de bonsai: uma árvore acompanhada da matéria-prima à forma inicial, etapa por etapa e estação por estação, com a técnica de cada passo.',
     'projects.intro':
       'Uma árvore acompanhada da matéria-prima até a forma inicial, etapa por etapa, com o que foi feito, quando e por quê. Cada etapa leva à lição da técnica usada.',
     'projects.exampleTitle': 'Projeto-modelo',
@@ -419,10 +463,35 @@ const pt = {
     'projects.stageLessons': 'Para aprender a técnica',
     'projects.forSpecies': 'Projetos-modelo com esta espécie',
     'projects.all': 'Ver todos os diários de projeto',
-    'projects.illustrationNote':
-      'Ilustrações geradas para o site, imaginando a mesma árvore em cada etapa.',
+    'projects.illustrationNote': 'Ilustrações do Nebari, imaginando a mesma árvore em cada etapa.',
     'projects.pathCta':
       'Quer ver as técnicas aplicadas numa árvore só, do começo ao fim? Veja os diários de projeto.',
+    // design
+    'cite.source': 'Fonte',
+    'sources.title': 'Fontes desta página',
+    'sources.back': 'Voltar ao texto',
+    'sources.all': 'Ver todas as obras em Referências',
+    'path.levels': 'Níveis da trilha',
+    'path.continue': 'Continuar de onde parei',
+    'path.level': 'Nível',
+    'path.about': 'cerca de',
+    'path.before': 'Antes, leia',
+    'path.read': 'Lida',
+    'path.progress': '{n} de {total} lidas',
+    'lesson.read': 'Lição lida',
+    'lesson.of': 'de',
+    'nav.menuButton': 'Menu',
+    'footer.by': 'Escrito e mantido por',
+    'footer.site': 'O site',
+    'footer.contact': 'Contato',
+    'footer.issues': 'Sugestões e correções',
+    'footer.repository': 'Código-fonte',
+    'footer.textsLicense': 'Textos sob a licença',
+    'footer.codeLicense': 'Código sob a licença',
+    'footer.reserved':
+      'Marca, ilustrações, fotos e trechos de obras citadas: todos os direitos reservados aos seus autores.',
+    'species.countOne': '1 espécie',
+    'species.countMany': '{n} espécies',
   },
   glossary,
   styles,
@@ -431,6 +500,7 @@ const pt = {
   sources,
   identify,
   places,
+  diagrams,
 };
 
 export default pt;

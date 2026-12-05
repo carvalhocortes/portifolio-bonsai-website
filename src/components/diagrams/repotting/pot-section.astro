@@ -1,0 +1,64 @@
+---
+/**
+ * Vaso raso em corte, pronto para receber a árvore: tela sobre o furo presa por grampo em U,
+ * arame de amarração saindo pelos furos pequenos, montinho sob o tronco e o mesmo substrato do
+ * fundo à superfície (sem camada de pedrisco). Números na legenda (locales/.../repotting.ts).
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+
+type Props = DiagramDrawingProps;
+const callouts: [number, number][] = [
+  [258, 262],
+  [394, 338],
+  [176, 338],
+  [320, 236],
+  [500, 252],
+  [606, 192],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 370" {...Astro.props}>
+  <!-- substrato, com o montinho sob o tronco -->
+  <path
+    class="soil"
+    d="M90 204 Q 220 200 300 190 Q 360 186 420 194 Q 500 200 550 204 L544 282 H96 Z"
+  />
+  <!-- paredes e fundo do vaso, em corte (o furo de drenagem fica no meio) -->
+  <path
+    d="M70 190 L82 296 H300 V282 H96 L86 190 Z M570 190 L558 296 H340 V282 H544 L554 190 Z"
+    fill="currentColor"
+    fill-opacity="0.32"
+  />
+  <path d="M104 296 V310 H132 V296 M508 296 V310 H536 V296" />
+  <!-- tela e grampo em U, dobrado por baixo -->
+  <path d="M284 279 H356" stroke-width="4" />
+  <path
+    d="M292 276 V282 M302 276 V282 M312 276 V282 M328 276 V282 M338 276 V282 M348 276 V282"
+    stroke-width="1.2"
+  />
+  <path
+    class="accent"
+    d="M306 279 V300 Q306 306 296 306 H280 M334 279 V300 Q334 306 344 306 H360"
+  />
+  <!-- arame de amarração: passa por baixo do vaso, sobe pelos furos e prende o torrão -->
+  <path
+    class="accent"
+    d="M210 300 H430 M210 300 V280 C 214 240 240 206 292 200 Q 310 196 328 200 C 380 206 426 240 430 280 V300"
+  />
+  <!-- tronco fora do centro e raízes laterais -->
+  <path class="wood" d="M282 192 C 288 150 292 100 296 40 L 310 40 C 312 100 316 150 322 192 Z" />
+  <path
+    class="wood"
+    d="M286 194 Q 240 202 196 214 M318 194 Q 370 202 424 214 M292 198 Q 260 214 222 228 M314 198 Q 346 214 392 226"
+    stroke-width="3"
+  />
+  <!-- borda do vaso como referência de altura -->
+  <path class="guide" d="M40 190 H600" />
+  {callouts.map(([x, y], i) => (
+    <g class="callout" transform={`translate(${x} ${y})`}>
+      <circle r="16" />
+      <text>{i + 1}</text>
+    </g>
+  ))}
+</DiagramSvg>

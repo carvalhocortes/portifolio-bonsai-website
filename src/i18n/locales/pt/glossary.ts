@@ -271,6 +271,241 @@ const glossary = {
     definition:
       'Estilo floresta. Várias árvores, em geral da mesma espécie e em número ímpar, plantadas juntas num vaso raso para sugerir um bosque.',
   },
+  cambium: {
+    term: 'Câmbio',
+    definition:
+      'Camada fina de células vivas logo abaixo da casca, que forma madeira para dentro e casca para fora. É por ela que o tronco engrossa, que os cortes cicatrizam e que o enxerto pega, quando o câmbio do cavalo encosta no do cavaleiro.',
+  },
+  'sacrifice-branch': {
+    term: 'Galho de sacrifício',
+    definition:
+      'Galho deixado crescer livre por uma ou mais estações para engrossar o tronco ou a base de um galho, ou para ajudar a fechar uma cicatriz. Quando cumpre o papel, é cortado.',
+  },
+  lifeline: {
+    term: 'Veio vivo',
+    definition:
+      'Faixa de casca viva que liga as raízes a uma parte da copa e a mantém viva. Nas árvores com shari, é o que sobra do tronco vivo: não pode ser cortado nem estrangulado pelo arame.',
+  },
+  npk: {
+    term: 'NPK',
+    definition:
+      'Sigla dos três nutrientes principais do adubo: nitrogênio (N), que puxa folhas e brotos; fósforo (P), ligado a raízes, flores e frutos; e potássio (K), que dá resistência. Os números do rótulo, como 10-10-10, são as porcentagens de cada um.',
+  },
+  rootstock: {
+    term: 'Cavalo (porta-enxerto)',
+    definition:
+      'Na enxertia, a planta que recebe o enxerto e fornece as raízes. Costuma ser uma muda vigorosa da mesma espécie ou de uma parente próxima.',
+  },
+  scion: {
+    term: 'Cavaleiro (enxerto)',
+    definition:
+      'Na enxertia, o pedaço de ramo ou a gema que se prende ao cavalo e vai formar a parte de cima da planta, com as folhas, flores e frutos da variedade escolhida.',
+  },
+  mekiri: {
+    term: 'Mekiri',
+    definition:
+      'Corte dos brotos novos (velas) do pinheiro-negro e de outros pinheiros que brotam duas vezes por ano, feito no começo do verão. A segunda brotação sai com agulhas mais curtas e o vigor fica mais igual na copa.',
+  },
+  metsumi: {
+    term: 'Metsumi',
+    definition:
+      'Pinçamento dos brotos novos com os dedos, sobretudo das velas dos pinheiros na primavera, para reduzir o vigor e o comprimento dos novos ramos.',
+  },
+  mekaki: {
+    term: 'Mekaki',
+    definition:
+      'Retirada das gemas ou brotos em excesso, deixando só os que interessam, em geral dois por ponto. Evita nós engrossados e deixa a luz entrar na copa; no pinheiro-negro, vem depois do mekiri.',
+  },
+  raffia: {
+    term: 'Ráfia',
+    definition:
+      'Fita de fibra de palmeira, ou sintética, usada molhada para enrolar galhos e troncos antes de uma dobra forte. Protege a casca e ajuda a madeira a não rachar.',
+  },
+  internode: {
+    term: 'Entrenó',
+    definition:
+      'Trecho do ramo entre dois nós, os pontos de onde saem folhas e gemas. Entrenós curtos dão ramificação fina e compacta; pouca luz e excesso de nitrogênio os alongam.',
+  },
+  'lime-sulfur': {
+    term: 'Calda sulfocálcica',
+    definition:
+      'Mistura de cal e enxofre usada na fruticultura e, no bonsai, para clarear e conservar jin e shari. É cáustica: use luvas e não deixe escorrer para a casca viva.',
+  },
+  'apical-dominance': {
+    term: 'Dominância apical',
+    definition:
+      'Tendência da planta a mandar mais vigor para as pontas e para o alto, que crescem mais que os ramos de baixo e de dentro. Poda e pinçamento mais fortes no topo equilibram essa força.',
+  },
+  tanuki: {
+    term: 'Tanuki',
+    definition:
+      'Bonsai montado ao encaixar uma planta viva, em geral um junípero, num sulco aberto num tronco de madeira morta, até a planta parecer parte dele. É aceito como composição, mas não deve ser apresentado como árvore única.',
+  },
+  mycorrhiza: {
+    term: 'Micorriza',
+    definition:
+      'Associação entre as raízes e fungos benéficos: o fungo leva água e nutrientes à raiz e recebe açúcares em troca. Nos pinheiros, aparece como um mofo branco entre as raízes, que não deve ser lavado no transplante.',
+  },
+  spur: {
+    term: 'Esporão',
+    definition:
+      'Ramo muito curto, de entrenós curtíssimos, onde nascem as flores e os frutos de espécies como macieira, ameixeira e marmeleiro. Podar sem reconhecê-lo tira a florada do ano seguinte.',
+  },
+  petiole: {
+    term: 'Pecíolo',
+    definition:
+      'O cabinho que prende a folha ao ramo. Na desfolha, muitas vezes se corta a folha e deixa o pecíolo, que seca e cai sozinho sem ferir a gema.',
+  },
+  'perched-water-table': {
+    term: 'Lençol suspenso',
+    definition:
+      'Camada de água que fica parada no fundo do vaso, onde o substrato não consegue mais drenar. É mais alta em substrato fino e ocupa uma parte maior do vaso raso; uma camada de pedrisco no fundo não a elimina, só a empurra para cima.',
+  },
+  'wire-anchoring': {
+    term: 'Ancoragem do arame',
+    definition:
+      'O ponto firme de onde o arame parte antes de subir pelo galho ou pelo tronco: o substrato, no caso do tronco, ou o galho vizinho, quando um mesmo fio arama dois galhos. Arame sem ancoragem gira em volta da madeira e não segura a dobra.',
+  },
+  'concave-cutter': {
+    term: 'Alicate côncavo',
+    definition:
+      'Alicate de corte com lâminas curvas, que tira o galho rente ao tronco deixando uma pequena cavidade em vez de um toco. A borda da casca fecha sobre a cavidade e a cicatriz quase some.',
+  },
+  'annealed-copper': {
+    term: 'Cobre recozido',
+    definition:
+      'Arame de cobre aquecido para ficar macio e fácil de enrolar. Depois de dobrado ele endurece, por isso segura galhos de conífera com fio mais fino que o de alumínio.',
+  },
+  'branch-collar': {
+    term: 'Colar do galho',
+    definition:
+      'O leve espessamento na base de um galho, onde ele se junta ao tronco. Ali estão os tecidos que fecham a ferida; o corte rente ao colar, sem arrancá-lo, cicatriza melhor.',
+  },
+  bud: {
+    term: 'Gema',
+    definition:
+      'O ponto do ramo, em geral na axila de uma folha, de onde sai um broto novo ou uma flor. Cortar logo acima de uma gema decide para que lado o ramo vai crescer.',
+  },
+  stub: {
+    term: 'Ombro',
+    definition:
+      'Toco deixado de propósito ao tirar um galho grosso, para que a madeira seque sem rachar o tronco nem matar a casca em volta. Sai um ano depois, rente, com o alicate côncavo.',
+  },
+  'root-ball': {
+    term: 'Torrão',
+    definition:
+      'O bloco de raízes e substrato que sai inteiro quando se tira a árvore do vaso. No transplante, ele é aberto por baixo e pelos lados antes da poda das raízes.',
+  },
+  'drainage-mesh': {
+    term: 'Tela de drenagem',
+    definition:
+      'Pedaço de tela plástica presa sobre o furo do vaso. Deixa a água sair e impede que o substrato escorra ou que bichos entrem por baixo.',
+  },
+  'particle-size': {
+    term: 'Granulometria',
+    definition:
+      'O tamanho dos grãos do substrato. Para bonsai, grãos de cerca de 2 a 6 mm, peneirados para tirar o pó, deixam a água escorrer e o ar entrar.',
+  },
+  stratification: {
+    term: 'Estratificação',
+    definition:
+      'Período de frio úmido que muitas sementes de clima temperado precisam antes de germinar. Imita-se na geladeira, com a semente em areia ou papel úmido, por algumas semanas.',
+  },
+  taproot: {
+    term: 'Raiz pivotante',
+    definition:
+      'A raiz principal que desce reta e funda. No bonsai ela é cortada cedo, para a árvore formar raízes laterais e caber num vaso raso.',
+  },
+  tourniquet: {
+    term: 'Torniquete',
+    definition:
+      'Arame apertado em volta do galho, no lugar do anel de casca, na alporquia. Estrangula a seiva aos poucos e faz o galho enraizar acima dele; serve para espécies que fecham o anel depressa.',
+  },
+  'thread-grafting': {
+    term: 'Enxerto por perfuração',
+    definition:
+      'Enxerto em que um broto longo da própria árvore passa por um furo feito no tronco ou no galho. Quando o broto engrossa e se solda nas bordas do furo, corta-se a parte de trás e ele vira um galho novo onde não havia.',
+  },
+  turnbuckle: {
+    term: 'Tensor',
+    definition:
+      'Peça com rosca que encurta aos poucos um arame ou um parafuso preso ao tronco, para dobrar um tronco ou galho grosso demais para o arame comum. Aperta-se um pouco a cada semana.',
+  },
+  'yohaku-no-bi': {
+    term: 'Yohaku no bi',
+    definition:
+      'A beleza do espaço vazio: os vazios entre os galhos e em volta da árvore contam tanto quanto a folhagem. Copa sem vazios parece um arbusto.',
+  },
+  jita: {
+    term: 'Jita',
+    definition:
+      'Tábua baixa de madeira, natural ou laqueada, usada como base na exposição de bonsai, no lugar da mesa.',
+  },
+  komono: {
+    term: 'Komono',
+    definition:
+      'Bonsai muito pequeno, entre o mame e o shohin, de cerca de 15 cm. Nas estantes de shohin, também se chama assim a peça pequena de acompanhamento.',
+  },
+  'shin-gyo-so': {
+    term: 'Shin, gyo, so',
+    definition:
+      'Os três graus de formalidade da estética japonesa: formal (shin), semiformal (gyo) e informal (so). Na exposição, orientam a escolha da mesa, do vaso e da composição.',
+  },
+  tokokazari: {
+    term: 'Tokokazari',
+    definition:
+      'Exposição feita no tokonoma, o nicho da sala japonesa: em geral uma árvore, uma planta de acompanhamento e um rolo pintado.',
+  },
+  sekikazari: {
+    term: 'Sekikazari',
+    definition:
+      'Exposição feita fora do tokonoma, num espaço montado para isso, como nas exposições de clube, com as mesmas regras de composição.',
+  },
+  penjing: {
+    term: 'Penjing',
+    definition:
+      'A arte chinesa de onde veio o bonsai. Cultiva árvores em vasos e monta paisagens em miniatura, muitas vezes com pedras e figuras, com estética mais livre que a japonesa.',
+  },
+  'grow-box': {
+    term: 'Caixa de cultivo',
+    definition:
+      'Caixa de madeira ou vaso largo e fundo onde a árvore recém-coletada ou em formação cresce solta por alguns anos, antes de ir para um vaso de bonsai.',
+  },
+  satsuki: {
+    term: 'Satsuki',
+    definition:
+      'Grupo de azaleias japonesas (Rhododendron indicum e híbridas) que florescem depois das outras, no fim da primavera. São das espécies mais cultivadas como bonsai florífero.',
+  },
+  higari: {
+    term: 'Higari',
+    definition:
+      'Na satsuki, o conjunto de cuidados logo depois da florada: tirar as flores murchas, podar os brotos e aramar, tudo em poucas semanas.',
+  },
+  mesuki: {
+    term: 'Mesuki',
+    definition:
+      'Na satsuki, o desbaste dos botões de flor do ano seguinte, no inverno: deixa-se um botão por ponta para a florada sair uniforme e a árvore não se esgotar.',
+  },
+  'basal-dominance': {
+    term: 'Dominância basal',
+    definition:
+      'Tendência de algumas espécies, como a azaleia, de mandar mais força para os galhos de baixo e para dentro da copa do que para o topo, o contrário da dominância apical.',
+  },
+  shimpaku: {
+    term: 'Shimpaku',
+    definition:
+      'Seleção de junípero-chinês (Juniperus chinensis) de folhagem miúda, em escama, verde intensa, e casca cor de canela. É o junípero preferido dos japoneses para bonsai.',
+  },
+  'juvenile-foliage': {
+    term: 'Folhagem juvenil',
+    definition:
+      'Nos juníperos de escama, a folhagem de agulhas pontudas que a planta jovem tem e que volta a aparecer depois de poda forte ou estresse. Some com o tempo se a árvore for bem cuidada.',
+  },
+  'capillary-watering': {
+    term: 'Rega por capilaridade',
+    definition:
+      'Rega em que o substrato puxa água de baixo, por um pavio ou pela base do vaso apoiada numa bandeja, sem regar por cima. Serve para ausências curtas, não como rotina.',
+  },
 };
 
 export default glossary;

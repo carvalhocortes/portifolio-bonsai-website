@@ -1,0 +1,81 @@
+---
+/**
+ * Desfolha total × parcial e o ponto do corte. 1: o mesmo galho sem nenhuma folha, só com os
+ * pecíolos; 2: sem as folhas grandes, com as pequenas no lugar; 3: detalhe do corte no meio do
+ * pecíolo, longe da gema da axila.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+type Pt = [number, number];
+/** Nós do galho de exemplo, com o lado (−1 em cima, 1 embaixo) de cada folha. */
+const nodes: [Pt, number][] = [
+  [[62, 202], -1],
+  [[96, 192], 1],
+  [[132, 177], -1],
+  [[166, 161], 1],
+  [[120, 164], 1],
+  [[136, 138], -1],
+];
+const shift = (p: Pt, dx: number): Pt => [p[0] + dx, p[1]];
+const stub = ([x, y]: Pt, side: number) => `M${x} ${y} l${8} ${12 * side}`;
+/** No quadro 2, os nós de índice par perderam a folha grande; os outros ficam com folha pequena. */
+const smallLeaf = ([x, y]: Pt, side: number) =>
+  `translate(${x + 10} ${y + 14 * side}) rotate(${side * 50})`;
+---
+
+<DiagramSvg viewBox="0 0 640 300" {...Astro.props}>
+  <!-- 1: desfolha total -->
+  <path d="M30 210 C80 196 130 176 190 150 M112 172 C120 156 130 140 150 120" stroke-width="4" />
+  {nodes.map(([p, side]) => (
+    <path d={stub(p, side)} stroke-width="2.5" />
+  ))}
+
+  <!-- 2: desfolha parcial -->
+  <path d="M230 210 C280 196 330 176 390 150 M312 172 C320 156 330 140 350 120" stroke-width="4" />
+  {nodes.map(([p, side], i) =>
+    i % 2 === 0 ? (
+      <path d={stub(shift(p, 200), side)} stroke-width="2.5" />
+    ) : (
+      <>
+        <path d={stub(shift(p, 200), side)} stroke-width="2" />
+        <ellipse rx="12" ry="6" transform={smallLeaf(shift(p, 200), side)} class="foliage" />
+      </>
+    ),
+  )}
+
+  <!-- 3: detalhe do corte no pecíolo -->
+  <path d="M506 282 L520 40" stroke-width="8" />
+  <path d="M514 154 C520 148 526 140 526 130 C519 134 514 142 514 150 Z" class="foliage" />
+  <path d="M514 164 L552 148" stroke-width="3" />
+  <path d="M552 148 L590 132" stroke-width="3" class="muted" />
+  <ellipse
+    cx="610"
+    cy="122"
+    rx="24"
+    ry="11"
+    transform="rotate(-22 610 122)"
+    class="foliage muted"
+  />
+  <path d="M542 128 L562 168" class="guide" />
+
+  <g class="callout">
+    <circle cx="40" cy="60" r="16" />
+    <text x="40" y="60">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="240" cy="60" r="16" />
+    <text x="240" y="60">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="460" cy="60" r="16" />
+    <text x="460" y="60">
+      3
+    </text>
+  </g>
+</DiagramSvg>

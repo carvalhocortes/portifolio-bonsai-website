@@ -1,0 +1,33 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+import { bezier, limb, line, type Pt } from './geometry';
+type Props = DiagramDrawingProps;
+
+// Galho em arco-íris: sai do tronco subindo numa curva redonda e só depois cai. Fica artificial e
+// o galho perde a dobra firme junto ao tronco.
+const branch = bezier([58, 150], [190, 0], [330, 196], 28);
+const callouts: { n: number; at: Pt; to: Pt }[] = [
+  { n: 1, at: [196, 28], to: [190, 70] },
+  { n: 2, at: [56, 64], to: [80, 118] },
+];
+---
+
+<DiagramSvg viewBox="0 0 400 300" {...Astro.props}>
+  <path d={limb(bezier([38, 296], [30, 150], [44, 6]), 46, 34)} class="wood" />
+  <path
+    d="M262 168C274 140 330 136 362 160C382 176 370 200 344 204C306 210 266 196 262 168Z"
+    class="foliage"
+  />
+  <path d={limb(branch, 22, 6)} class="wood" />
+  <path d="M72 116C150 36 250 50 316 150" stroke-width="2.5" class="bad" />
+  {callouts.map(({ n, at, to }) => (
+    <g class="callout">
+      <path d={line(at, to)} stroke-width="1.2" class="muted" />
+      <circle cx={at[0]} cy={at[1]} r="16" />
+      <text x={at[0]} y={at[1]}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

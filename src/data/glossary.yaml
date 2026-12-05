@@ -205,3 +205,157 @@ nearai:
 keto:
   japanese: Keto (ケト)
   related: [ishitsuki, kokedama]
+
+cambium:
+  related: [grafting, air-layering, lifeline]
+
+sacrifice-branch:
+  japanese: Gisei-eda (犠牲枝)
+  related: [taper, apical-dominance]
+
+lifeline:
+  related: [shari, jin, cambium]
+
+rootstock:
+  related: [scion, grafting, cambium]
+
+scion:
+  related: [rootstock, grafting, cambium]
+
+mekiri:
+  japanese: Mekiri (芽切り)
+  related: [metsumi, mekaki]
+
+metsumi:
+  japanese: Metsumi (芽摘み)
+  related: [pinching, mekiri]
+
+mekaki:
+  japanese: Mekaki (芽かき)
+  related: [mekiri, pinching]
+
+raffia:
+  related: [wiring]
+
+internode:
+  related: [pinching, defoliation]
+
+lime-sulfur:
+  related: [jin, shari]
+
+apical-dominance:
+  related: [apex, pinching, sacrifice-branch]
+
+tanuki:
+  japanese: Tanuki (狸)
+  related: [jin, shari]
+
+mycorrhiza:
+  related: [repotting, root-pruning]
+
+spur:
+  related: [internode]
+
+petiole:
+  related: [defoliation]
+
+perched-water-table:
+  related: [repotting]
+
+wire-anchoring:
+  related: [wiring]
+
+concave-cutter:
+  related: [branch-collar, stub]
+
+annealed-copper:
+  related: [wiring]
+
+branch-collar:
+  related: [concave-cutter, stub]
+
+bud:
+  related: [pinching, apical-dominance]
+
+stub:
+  related: [branch-collar, concave-cutter]
+
+root-ball:
+  related: [repotting, root-pruning]
+
+drainage-mesh:
+  related: [repotting]
+
+particle-size:
+  related: [akadama, perched-water-table]
+
+stratification:
+  related: [misho]
+
+taproot:
+  related: [root-pruning, nebari]
+
+tourniquet:
+  related: [air-layering]
+
+thread-grafting:
+  related: [grafting, scion]
+
+turnbuckle:
+  related: [guy-wire, raffia]
+
+yohaku-no-bi:
+  japanese: Yohaku no bi (余白の美)
+  related: [apex]
+
+jita:
+  japanese: Jita (地板)
+  related: [daiza, tokonoma]
+
+komono:
+  japanese: Komono (小物)
+  related: [shohin, mame]
+
+shin-gyo-so:
+  japanese: Shin, gyō, sō (真・行・草)
+  related: [tokonoma, tokokazari]
+
+tokokazari:
+  japanese: Tokokazari (床飾り)
+  related: [tokonoma, sekikazari]
+
+sekikazari:
+  japanese: Sekikazari (席飾り)
+  related: [tokokazari]
+
+penjing:
+  japanese: Penjing (盆景)
+  related: [suiseki, ishitsuki]
+
+grow-box:
+  related: [yamadori, pre-bonsai]
+
+satsuki:
+  japanese: Satsuki (皐月)
+  related: [higari, mesuki]
+
+higari:
+  japanese: Higari
+  related: [satsuki, mesuki]
+
+mesuki:
+  japanese: Mesuki (芽透き)
+  related: [satsuki, higari]
+
+basal-dominance:
+  related: [apical-dominance]
+
+shimpaku:
+  japanese: Shimpaku (真柏)
+  related: [jin, shari]
+
+juvenile-foliage:
+  related: [shimpaku]
+
+capillary-watering:
+  related: [perched-water-table]

@@ -1,0 +1,59 @@
+---
+/**
+ * Troca de folhagem em junípero por aproximação de duplo corte: um junípero de folhagem fina, no
+ * próprio vaso preso ao tronco, cede um galho que entra num corte fundo do tronco; em corte, o
+ * cavaleiro com dois cortes opostos encosta o câmbio em três pontos. Dois meses depois, um corte
+ * até a metade do galho, abaixo da união; mais tarde, a separação.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const callouts = [
+  { n: 1, x: 360, y: 370, to: [330, 330] },
+  { n: 2, x: 60, y: 160, to: [148, 176] },
+  { n: 3, x: 330, y: 120, to: [214, 176] },
+  { n: 4, x: 610, y: 110, to: [480, 226] },
+  { n: 5, x: 250, y: 250, to: [262, 236] },
+  { n: 6, x: 140, y: 330, to: [304, 290] },
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- tronco do cavalo com corte fundo -->
+  <path class="wood" d="M150 20V390H230V220L204 168L230 150V20Z" />
+  <path class="accent" d="M230 150L204 168L230 220" stroke-width="2.5" />
+  <!-- vaso do doador preso ao tronco -->
+  <path d="M290 300H370L362 358H298Z" stroke-width="3" />
+  <path class="soil" d="M292 306H368L362 358H298Z" stroke="none" />
+  <path class="accent" d="M230 320L290 312M230 344L298 340" />
+  <!-- galho do doador até a união e ponta com folhagem -->
+  <path d="M330 300C330 260 260 240 214 190" stroke-width="5" />
+  <path d="M214 190C200 150 190 110 196 70" stroke-width="3" />
+  <ellipse class="foliage" cx="190" cy="60" rx="30" ry="14" />
+  <ellipse class="foliage" cx="226" cy="84" rx="22" ry="10" />
+  <path class="accent" d="M140 172H240M140 192H240" stroke-width="3" />
+  <!-- corte até a metade -->
+  <path class="guide" d="M252 232L270 240" />
+  <!-- separação -->
+  <path class="guide" d="M296 276L316 296" />
+  <!-- em corte: tronco com fenda, cavaleiro em cunha, três contatos -->
+  <circle class="wood" cx="500" cy="230" r="90" />
+  <circle class="accent" cx="500" cy="230" r="82" />
+  <path d="M410 230L480 214L480 246Z" />
+  <path class="wood" d="M432 214L476 218L476 242L432 246Z" />
+  <circle class="accent" cx="424" cy="216" r="5" />
+  <circle class="accent" cx="424" cy="244" r="5" />
+  <circle class="accent" cx="474" cy="230" r="5" />
+  {callouts.map((c) => (
+    <>
+      <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />
+      <g class="callout">
+        <circle cx={c.x} cy={c.y} r="16" />
+        <text x={c.x} y={c.y}>
+          {c.n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>

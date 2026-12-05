@@ -11,7 +11,7 @@ const tallPot = 'M33 24h30M35 24v32h26V24';
 const tray = 'M12 86h76M15 86l2 5h66l2-5';
 
 /** Almofada de folhagem: elipse com contorno e preenchimento leve. */
-export const pad = (cx: number, cy: number, rx: number, ry: number) => ({ cx, cy, rx, ry });
+const pad = (cx: number, cy: number, rx: number, ry: number) => ({ cx, cy, rx, ry });
 
 export type Shape = {
   pot: string;

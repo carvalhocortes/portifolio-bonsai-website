@@ -1,0 +1,42 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+import { coils, limb, type Pt } from './geometry';
+type Props = DiagramDrawingProps;
+
+// Três galhos com arame errado, de cima para baixo: fios cruzados, espiras coladas e espiras
+// frouxas e abertas demais.
+const row = (y: number): Pt[] => [
+  [70, y],
+  [384, y],
+];
+const rows = [60, 152, 244];
+const crossedA = coils(row(rows[0]), { w0: 30, w1: 20, pitch: 64, from: 0.03, to: 0.97 });
+const crossedB = coils(row(rows[0]), { w0: 30, w1: 20, pitch: 64, from: 0.03, to: 0.97, side: -1 });
+const tight = coils(row(rows[1]), { w0: 30, w1: 20, pitch: 16, from: 0.03, to: 0.97 });
+const loose = coils(row(rows[2]), { w0: 30, w1: 20, pitch: 140, from: 0.03, to: 0.97, gap: 9 });
+---
+
+<DiagramSvg viewBox="0 0 400 300" {...Astro.props}>
+  {rows.map((y) => (
+    <path d={limb(row(y), 30, 20)} class="wood" />
+  ))}
+  <g stroke-width="2.5" stroke-dasharray="4 5" class="muted">
+    <path d={tight.back} />
+    <path d={loose.back} />
+  </g>
+  <g stroke-width="3.5" class="bad">
+    <path d={crossedA.front} />
+    <path d={crossedB.front} />
+    <path d={tight.front} />
+    <path d={loose.front} />
+  </g>
+  {rows.map((y, i) => (
+    <g class="callout">
+      <circle cx="30" cy={y} r="16" />
+      <text x="30" y={y}>
+        {i + 1}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

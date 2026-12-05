@@ -1,0 +1,28 @@
+---
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 400 400" {...Astro.props}>
+  <circle cx="200" cy="200" r="170" class="soil" />
+  <!-- raízes só de um lado, uma cruzando e outra dando volta -->
+  <path d="M200 200 L330 260" class="wood" stroke-width="14" />
+  <path d="M200 200 L340 170" class="wood" stroke-width="10" />
+  <path d="M210 230 C260 300 180 320 120 260" class="bad" stroke-width="8" />
+  <path d="M170 190 C150 130 230 110 260 160" class="bad" stroke-width="6" />
+  <circle cx="200" cy="200" r="36" class="wood" stroke-width="2.5" />
+  <path d="M60 60 l20 20 m0 -20 l-20 20" class="bad" stroke-width="3" />
+  <g class="callout">
+    <circle cx="360" cy="230" r="16" />
+    <text x="360" y="230">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="100" cy="280" r="16" />
+    <text x="100" y="280">
+      2
+    </text>
+  </g>
+</DiagramSvg>

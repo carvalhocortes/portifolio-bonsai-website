@@ -1,0 +1,44 @@
+---
+/**
+ * Enxerto de garfo (de topo, em fenda): de lado, o cavalo cortado reto, com uma fenda no topo e o
+ * cavaleiro afiado em cunha encaixado na borda; de cima, o câmbio dos dois encostado na borda.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const callouts = [
+  { n: 1, x: 270, y: 170, to: [222, 170] },
+  { n: 2, x: 270, y: 236, to: [172, 230] },
+  { n: 3, x: 60, y: 110, to: [124, 120] },
+  { n: 4, x: 60, y: 210, to: [122, 200] },
+  { n: 5, x: 380, y: 300, to: [404, 210] },
+];
+---
+
+<DiagramSvg viewBox="0 0 640 400" {...Astro.props}>
+  <!-- de lado -->
+  <path class="wood" d="M120 170H220V380H120Z" />
+  <path class="accent" d="M170 170V262" stroke-width="2.5" />
+  <path class="wood" d="M124 60V170L138 246L140 170V60Z" />
+  <ellipse class="foliage" cx="116" cy="56" rx="24" ry="9" transform="rotate(20 116 56)" />
+  <ellipse class="foliage" cx="150" cy="48" rx="24" ry="9" transform="rotate(-20 150 48)" />
+  <path class="accent" d="M116 186H224M116 204H224" stroke-width="3" />
+  <!-- de cima -->
+  <circle class="wood" cx="480" cy="200" r="90" />
+  <circle class="accent" cx="480" cy="200" r="82" />
+  <path class="accent" d="M390 200H570" stroke-width="2.5" />
+  <path class="wood" d="M398 192H424L428 200L424 208H398Z" />
+  <path class="accent" d="M398 189V211" stroke-width="5" />
+  {callouts.map((c) => (
+    <>
+      <path class="muted" d={`M${c.x} ${c.y}L${c.to[0]} ${c.to[1]}`} />
+      <g class="callout">
+        <circle cx={c.x} cy={c.y} r="16" />
+        <text x={c.x} y={c.y}>
+          {c.n}
+        </text>
+      </g>
+    </>
+  ))}
+</DiagramSvg>

@@ -1,0 +1,83 @@
+---
+/**
+ * Linha do tempo do primeiro mês com um bonsai novo: rega diária, sol aumentado aos poucos nas duas
+ * primeiras semanas, nada de transplante/adubo/poda forte e as duas checagens (dia 7 e dia 30).
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+
+const x0 = 110;
+const x1 = 600;
+const day = (d: number) => x0 + ((d - 1) / 29) * (x1 - x0);
+const rows = [60, 130, 200, 255];
+const ticks = [1, 7, 14, 30];
+---
+
+<DiagramSvg viewBox="0 0 640 330" {...Astro.props}>
+  {/* eixo dos dias */}
+  <path d={`M${x0} 290H${x1}`} />
+  {ticks.map((d) => (
+    <path d={`M${day(d)} 284v12`} />
+  ))}
+  {ticks.map((d) => (
+    <text x={day(d)} y="318" class="label" text-anchor="middle">
+      {d}
+    </text>
+  ))}
+
+  {/* 1. rega: conferir todo dia */}
+  <path d={`M${x0} ${rows[0]}H${x1}`} class="accent" stroke-width="3" />
+  {Array.from({ length: 30 }, (_, i) => (
+    <path
+      d={`M${day(i + 1)} ${rows[0] - 9}q-5 7 0 10q5 -3 0 -10z`}
+      class="foliage"
+      stroke-width="1.4"
+    />
+  ))}
+
+  {/* 2. sol: rampa até o dia 14, depois cheio */}
+  <path
+    d={`M${x0} ${rows[1] + 16}L${day(14)} ${rows[1] - 16}H${x1}V${rows[1] + 16}Z`}
+    class="foliage"
+  />
+  <circle cx={day(1) + 14} cy={rows[1] + 4} r="6" class="muted" />
+  <circle cx={day(22)} cy={rows[1]} r="11" />
+  {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+    const r = (a * Math.PI) / 180;
+    const cx = day(22);
+    const cy = rows[1];
+    return (
+      <path
+        d={`M${cx + Math.cos(r) * 15} ${cy + Math.sin(r) * 15}L${cx + Math.cos(r) * 21} ${cy + Math.sin(r) * 21}`}
+      />
+    );
+  })}
+
+  {/* 3. sem transplante, adubo ou poda forte */}
+  <path d={`M${x0} ${rows[2]}H${x1}`} class="bad" stroke-width="3" />
+  <path
+    d={`M${x1 + 4} ${rows[2] - 10}l20 20m0 -20l-20 20`}
+    class="bad solid"
+
+    stroke-width="3"
+  />
+
+  {/* 4. checagens no dia 7 e no dia 30 */}
+  {[7, 30].map((d) => (
+    <g>
+      <path d={`M${day(d)} ${rows[3] + 12}V284`} class="guide" />
+      <circle cx={day(d)} cy={rows[3]} r="12" class="accent" />
+      <path d={`M${day(d) - 6} ${rows[3]}l4 5l8 -10`} class="accent" stroke-width="2.6" />
+    </g>
+  ))}
+
+  {rows.map((y, i) => (
+    <g class="callout">
+      <circle cx="40" cy={y} r="16" />
+      <text x="40" y={y}>
+        {i + 1}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

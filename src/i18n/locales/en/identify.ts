@@ -137,6 +137,14 @@ const identify: LocaleDefinition['identify'] = {
       'Short, flat needles with two white lines underneath, in two rows, and tiny cones at the tips of the twigs.',
     zelkova:
       'Alternate, pointed leaves with even teeth all along the edge and straight, parallel veins.',
+    'golden-dewdrop':
+      'Opposite leaves, golden yellow on new shoots, sometimes toothed near the tip, branches that may carry spines, and clusters of small yellow fruits.',
+    eugenia:
+      'Tiny, opposite, glossy leaves with smooth edges that smell when crushed, and a dense canopy like a hedge.',
+    'strawberry-guava':
+      'Opposite, thick, smooth and very glossy leaves, pale bark that peels in plates, and small round yellow or red fruits.',
+    crabapple:
+      'Alternate, oval, toothed leaves, white or pink five-petalled flowers on short shoots, and tiny apples hanging in autumn.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -225,6 +233,18 @@ const identify: LocaleDefinition['identify'] = {
       'Tamarind has a once-divided leaf with the leaflets right on the main stalk; Brazilian raintree has a twice-divided leaf with even smaller leaflets.',
     'hemlock|yew':
       'Hemlock has short needles with two white lines underneath and small cones; yew has longer needles without white lines, and red fruits.',
+    'golden-dewdrop|privet':
+      'Golden dewdrop has golden-yellow new shoots, sometimes toothed leaves and spiny branches; privet has green leaves with always smooth edges and no spines.',
+    'guava|strawberry-guava':
+      'Guava has large, dull leaves with prominent veins; strawberry guava has smaller, thick, smooth, very glossy leaves and smaller fruits.',
+    'common-myrtle|eugenia':
+      'Common myrtle has narrow, pointed leaves with a strong resinous smell and dark blue fruits; eugenia has slightly broader leaves with a mild smell and small reddish fruits.',
+    'eugenia|surinam-cherry':
+      'Surinam cherry has larger, strongly scented leaves and ribbed fruits; eugenia has much smaller leaves and smooth little fruits.',
+    'crabapple|flowering-cherry':
+      'Flowering cherry has long-stalked flowers in clusters and bark with horizontal bands; crab apple has flowers with five styles in the centre and bears tiny apples.',
+    'crabapple|flowering-quince':
+      'Flowering quince has spines, ear-like stipules at the leaf base and flowers almost stuck to the bare branch; crab apple has no spines and flowers with the new leaves.',
   },
 };
 
