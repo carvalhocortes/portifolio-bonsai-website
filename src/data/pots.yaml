@@ -1,0 +1,654 @@
+# Guia de vasos (src/lib/pots.ts). Nomes e descrições ficam em src/i18n/locales/<idioma>/pots.ts (ADR 0014).
+# refs: obras de src/data/sources.yaml que embasam a entrada (página impressa opcional).
+# Nomes japoneses das partes e das formas: Naka (naka-tecnicas2, pp. 333-347).
+
+shapes:
+  rectangular:
+    japanese: Choho (長方) · kittachi
+    styles: [chokkan, hokidachi, sokan, kabudachi]
+    refs:
+      - source: naka-tecnicas2
+        page: '340-344'
+      - source: degroot2015
+        page: '135, 153'
+      - source: albek
+        page: 100
+  soft-rectangular:
+    japanese: Nade-kaku (撫角) · sumi-iri · sumi-kiri
+    styles: [moyogi, shakan, sokan, kabudachi]
+    refs:
+      - source: naka-tecnicas2
+        page: 340
+      - source: tomlinson1991
+        page: 55
+      - source: degroot2015
+        page: 154
+  oval:
+    japanese: Da-en (楕円) · koban
+    styles: [moyogi, shakan, hokidachi, yose-ue, sokan]
+    refs:
+      - source: naka-tecnicas1
+        page: 88
+      - source: tomlinson1991
+        page: 54
+      - source: albek
+        page: 100
+  round:
+    japanese: Maru (丸)
+    styles: [bunjin, moyogi, han-kengai, hokidachi]
+    refs:
+      - source: naka-tecnicas2
+        page: 344
+      - source: degroot2015
+        page: '135-136'
+      - source: liang
+        page: 261
+  drum:
+    japanese: Taiko-do (太鼓胴)
+    styles: [bunjin, moyogi]
+    refs:
+      - source: naka-tecnicas2
+        page: 337
+      - source: tomlinson1991
+        page: 54
+      - source: albek
+        page: 99
+  square:
+    japanese: Kaku (角)
+    styles: [han-kengai, kengai, moyogi]
+    refs:
+      - source: naka-tecnicas2
+        page: 345
+      - source: degroot2015
+        page: 135
+      - source: liang
+        page: 261
+  hexagonal:
+    japanese: Rokkaku (六角) · hakkaku (八角)
+    styles: [han-kengai, kengai, moyogi, bunjin]
+    refs:
+      - source: naka-tecnicas2
+        page: '345-346'
+      - source: tomlinson1991
+        page: 55
+      - source: naka-tecnicas1
+        page: '90-91'
+  lotus:
+    japanese: Rinka (輪花) · mokko (木瓜)
+    styles: [moyogi, han-kengai]
+    refs:
+      - source: naka-tecnicas2
+        page: '345-346'
+      - source: degroot2015
+        page: '135, 153'
+  cascade:
+    japanese: Geho (下方)
+    styles: [kengai, han-kengai]
+    refs:
+      - source: naka-tecnicas1
+        page: 89
+      - source: naka-tecnicas2
+        page: 346
+      - source: degroot2015
+        page: 150
+  crescent:
+    japanese: Mikazuki (三日月)
+    styles: [fukinagashi, shakan, bunjin]
+    refs:
+      - source: naka-tecnicas2
+        page: 347
+      - source: degroot2015
+        page: '136, 144'
+      - source: albek
+        page: 99
+  nanban:
+    japanese: Nanban (南蛮)
+    styles: [bunjin, fukinagashi, shakan]
+    refs:
+      - source: naka-tecnicas2
+        page: '309-310'
+      - source: degroot2015
+        page: 161
+      - source: liang
+        page: 261
+  tray:
+    japanese: Suiban (水盤) · ishi-zuki
+    styles: [yose-ue, ikadabuki, ishitsuki, fukinagashi]
+    refs:
+      - source: naka-tecnicas1
+        page: '89-90'
+      - source: naka-tecnicas2
+        page: '307-308'
+
+# Vaso indicado por espécie. group: conifer (coníferas), deciduous (caducas de folhagem),
+# flowering (flor ou fruto vistosos), evergreen (perenes de folha larga).
+# Regra geral, quando a entrada não tem refs: coníferas sem esmalte em tons de terra (yamamoto p. 69;
+# naka-tecnicas2 p. 364); caducas sem esmalte ou com esmalte discreto (naka-tecnicas1 p. 85); perenes de folha
+# larga em esmalte fosco (degroot2015 p. 139); flor e fruto em esmalte que contraste (degroot2015 pp. 139-145;
+# bonsai-today n. 5, p. 34). Cores de flor e fruto: as da ficha de cada espécie.
+species:
+  # coníferas
+  black-pine:
+    group: conifer
+    shapes: [rectangular, oval]
+    finish: unglazed
+    colors: [brown, gray, dark-brown]
+    refs:
+      - source: schoech-pines
+        page: 127
+      - source: degroot2015
+        page: 155
+  japanese-white-pine:
+    group: conifer
+    shapes: [rectangular, oval, round]
+    finish: unglazed
+    colors: [brown, gray, red-brown]
+    refs:
+      - source: yamamoto
+        page: 69
+  slash-pine:
+    group: conifer
+    shapes: [rectangular, oval]
+    finish: unglazed
+    colors: [brown, gray]
+    refs:
+      - source: schoech-pines
+        page: 127
+  juniper:
+    group: conifer
+    shapes: [oval, soft-rectangular, cascade]
+    finish: unglazed
+    colors: [red-brown, brown]
+    refs:
+      - source: degroot2015
+        page: 138
+      - source: tomlinson1991
+        page: 54
+  cedar:
+    group: conifer
+    shapes: [oval, rectangular]
+    finish: unglazed
+    colors: [brown, gray]
+    refs:
+      - source: degroot2015
+        page: 138
+  cypress:
+    group: conifer
+    shapes: [rectangular, oval]
+    finish: unglazed
+    colors: [red-brown, brown]
+  hinoki:
+    group: conifer
+    shapes: [rectangular, oval]
+    finish: unglazed
+    colors: [brown, red-brown]
+    refs:
+      - source: degroot2015
+        page: 140
+  cryptomeria:
+    group: conifer
+    shapes: [rectangular, tray]
+    finish: unglazed
+    colors: [brown, gray]
+    refs:
+      - source: yoshimura
+        page: 'pr. 49, 124'
+  larch:
+    group: conifer
+    shapes: [tray, rectangular, oval]
+    finish: unglazed
+    colors: [brown, gray]
+    refs:
+      - source: tomlinson1991
+        page: 224
+  dawn-redwood:
+    group: conifer
+    shapes: [tray, rectangular]
+    finish: unglazed
+    colors: [brown, gray]
+  bald-cypress:
+    group: conifer
+    shapes: [rectangular, oval, tray]
+    finish: unglazed
+    colors: [brown, gray]
+  spruce:
+    group: conifer
+    shapes: [rectangular, tray]
+    finish: unglazed
+    colors: [brown, gray]
+    refs:
+      - source: yoshimura
+        page: 'pr. 53, 109'
+  hemlock:
+    group: conifer
+    shapes: [oval, rectangular]
+    finish: unglazed
+    colors: [brown, gray]
+  yew:
+    group: conifer
+    shapes: [rectangular, oval]
+    finish: matte
+    colors: [red-brown, dark-brown]
+    refs:
+      - source: benz
+        page: 68
+  podocarpus:
+    group: conifer
+    shapes: [oval, rectangular]
+    finish: unglazed
+    colors: [brown, gray]
+
+  # caducas de folhagem
+  maple:
+    group: deciduous
+    shapes: [oval, round, soft-rectangular]
+    finish: glazed
+    colors: [cream, white, celadon, blue]
+    refs:
+      - source: adams2006
+        page: 27
+      - source: tomlinson1991
+        page: 31
+  birch:
+    group: deciduous
+    shapes: [oval, round]
+    finish: matte
+    colors: [celadon, blue, gray]
+    refs:
+      - source: esprit-bonsai
+        page: 'n. 53, p. 26'
+  hornbeam:
+    group: deciduous
+    shapes: [oval, soft-rectangular]
+    finish: either
+    colors: [brown, gray]
+    refs:
+      - source: degroot2015
+        page: 145
+      - source: tomlinson1991
+        page: 54
+  oak:
+    group: deciduous
+    shapes: [oval, rectangular]
+    finish: unglazed
+    colors: [brown, red-brown]
+  hackberry:
+    group: deciduous
+    shapes: [oval, soft-rectangular]
+    finish: unglazed
+    colors: [red-brown, brown]
+    refs:
+      - source: degroot2015
+        page: 141
+  weeping-willow:
+    group: deciduous
+    shapes: [round, oval, cascade]
+    finish: glazed
+    colors: [celadon, green, cream]
+    refs:
+      - source: naka-tecnicas2
+        page: 361
+      - source: tomlinson1991
+        page: 31
+  beech:
+    group: deciduous
+    shapes: [oval, tray]
+    finish: either
+    colors: [gray, brown, blue]
+    refs:
+      - source: tomlinson1991
+        page: 54
+  ginkgo:
+    group: deciduous
+    shapes: [round, oval]
+    finish: glazed
+    colors: [blue, dark-blue, green]
+    refs:
+      - source: yoshimura
+        page: 'pr. 130'
+  chinese-elm:
+    group: deciduous
+    shapes: [oval, tray, soft-rectangular]
+    finish: either
+    colors: [cream, brown, celadon]
+    refs:
+      - source: degroot2015
+        page: 141
+      - source: yoshimura
+        page: 'pr. 88-89'
+  zelkova:
+    group: deciduous
+    shapes: [oval, round]
+    finish: either
+    colors: [cream, celadon, blue, gray]
+    refs:
+      - source: mistral-digital2009
+        page: 'n. 1, p. 7'
+  leopard-tree:
+    group: deciduous
+    shapes: [oval, soft-rectangular]
+    finish: either
+    colors: [cream, gray, brown]
+  mulberry:
+    group: deciduous
+    shapes: [oval, round]
+    finish: glazed
+    colors: [cream, celadon]
+  brazilian-raintree:
+    group: deciduous
+    shapes: [oval, tray]
+    finish: either
+    colors: [brown, cream]
+
+  # flor ou fruto vistosos
+  japanese-apricot:
+    group: flowering
+    shapes: [oval, round, nanban]
+    finish: unglazed
+    colors: [dark-brown, purple]
+    refs:
+      - source: degroot2015
+        page: 143
+  flowering-cherry:
+    group: flowering
+    shapes: [oval, round]
+    finish: either
+    colors: [blue, brown]
+    refs:
+      - source: bonsai-today
+        page: 'n. 8, p. 32'
+  rio-grande-cherry:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [dark-blue, brown]
+  flamboyant:
+    group: flowering
+    shapes: [oval, tray]
+    finish: glazed
+    colors: [blue, dark-blue]
+  wisteria:
+    group: flowering
+    shapes: [round, cascade, hexagonal]
+    finish: glazed
+    colors: [cream, yellow, white]
+    refs:
+      - source: bonsai-today
+        page: 'n. 5, p. 33-34'
+  ipe:
+    group: flowering
+    shapes: [oval, round]
+    finish: either
+    colors: [dark-blue, purple, brown]
+    refs:
+      - source: degroot2015
+        page: 139
+  jacaranda:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [cream, yellow, white]
+  jasmine:
+    group: flowering
+    shapes: [round, cascade, oval]
+    finish: glazed
+    colors: [dark-blue, purple, brown]
+    refs:
+      - source: degroot2015
+        page: 139
+  crabapple:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [cream, dark-blue, green]
+    refs:
+      - source: esprit-bonsai
+        page: 'n. 58, p. 39'
+  flowering-quince:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [cream, green, blue]
+    refs:
+      - source: gustafson
+        page: 89
+  crape-myrtle:
+    group: flowering
+    shapes: [oval, round]
+    finish: either
+    colors: [dark-blue, brown]
+  pomegranate:
+    group: flowering
+    shapes: [round, oval]
+    finish: either
+    colors: [dark-blue, red-brown]
+    refs:
+      - source: naka-tecnicas2
+        page: 351
+      - source: yoshimura
+        page: 'pr. 119'
+  desert-rose:
+    group: flowering
+    shapes: [round, oval]
+    finish: glazed
+    colors: [dark-blue, cream, white]
+  azalea:
+    group: flowering
+    shapes: [round, oval]
+    finish: glazed
+    colors: [cream, blue, celadon]
+    refs:
+      - source: callaham-satsuki
+        page: 105
+      - source: degroot2015
+        page: 144
+  calliandra:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [blue, dark-blue, cream]
+  camellia:
+    group: flowering
+    shapes: [round, oval]
+    finish: glazed
+    colors: [cream, dark-blue]
+  gardenia:
+    group: flowering
+    shapes: [round, oval]
+    finish: either
+    colors: [dark-blue, brown]
+    refs:
+      - source: degroot2015
+        page: 143
+  hibiscus:
+    group: flowering
+    shapes: [round, oval]
+    finish: glazed
+    colors: [blue, dark-blue, cream]
+  bougainvillea:
+    group: flowering
+    shapes: [oval, soft-rectangular]
+    finish: either
+    colors: [brown, dark-blue]
+    refs:
+      - source: degroot2015
+        page: 143
+  citrus:
+    group: flowering
+    shapes: [round, oval]
+    finish: glazed
+    colors: [cream, dark-blue, green]
+  cotoneaster:
+    group: flowering
+    shapes: [oval, cascade]
+    finish: glazed
+    colors: [blue, yellow, cream]
+    refs:
+      - source: yoshimura
+        page: 'pr. 66'
+  pyracantha:
+    group: flowering
+    shapes: [oval, cascade]
+    finish: glazed
+    colors: [blue, dark-blue]
+    refs:
+      - source: degroot2015
+        page: '139, 144'
+  surinam-cherry:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [blue, dark-blue, cream]
+  acerola:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [blue, dark-blue]
+  brazilian-peppertree:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [blue, dark-blue]
+  holly:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [blue, dark-blue, cream]
+    refs:
+      - source: yoshimura
+        page: 'pr. 69'
+  strawberry-guava:
+    group: flowering
+    shapes: [oval, soft-rectangular]
+    finish: either
+    colors: [blue, brown]
+  eugenia:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [dark-blue, green]
+  guava:
+    group: flowering
+    shapes: [oval, soft-rectangular]
+    finish: either
+    colors: [brown, dark-blue]
+  jaboticaba:
+    group: flowering
+    shapes: [oval, soft-rectangular]
+    finish: either
+    colors: [cream, celadon, brown]
+  privet:
+    group: flowering
+    shapes: [oval, rectangular]
+    finish: either
+    colors: [brown, dark-blue]
+    refs:
+      - source: yoshimura
+        page: 'pr. 122'
+  common-myrtle:
+    group: flowering
+    shapes: [round, oval]
+    finish: glazed
+    colors: [dark-blue, brown]
+  orange-jasmine:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [dark-blue, green]
+  golden-dewdrop:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [dark-blue, green]
+  carmona:
+    group: flowering
+    shapes: [oval, soft-rectangular]
+    finish: glazed
+    colors: [dark-blue, brown, cream]
+    refs:
+      - source: mistral-carmona
+        page: 33
+  serissa:
+    group: flowering
+    shapes: [oval, rectangular]
+    finish: glazed
+    colors: [blue, green, brown]
+    refs:
+      - source: mistral-serissa
+        page: 34
+  rosemary:
+    group: flowering
+    shapes: [round, cascade, oval]
+    finish: glazed
+    colors: [cream, yellow, white]
+
+  # perenes de folha larga
+  boxwood:
+    group: evergreen
+    shapes: [oval, rectangular]
+    finish: matte
+    colors: [gray, brown]
+    refs:
+      - source: yoshimura
+        page: 'pr. 97'
+  black-olive:
+    group: evergreen
+    shapes: [oval, soft-rectangular, tray]
+    finish: matte
+    colors: [brown, gray]
+  schefflera:
+    group: evergreen
+    shapes: [oval, tray]
+    finish: matte
+    colors: [brown, celadon]
+  weeping-fig:
+    group: evergreen
+    shapes: [oval, tray]
+    finish: matte
+    colors: [brown, cream, blue]
+  ficus-microcarpa:
+    group: evergreen
+    shapes: [oval, soft-rectangular]
+    finish: matte
+    colors: [brown, blue, green]
+    refs:
+      - source: meislik
+        page: '48-49'
+  ficus-guaranitica:
+    group: evergreen
+    shapes: [oval, tray]
+    finish: matte
+    colors: [brown, gray]
+  jade-plant:
+    group: evergreen
+    shapes: [oval, round, drum]
+    finish: glazed
+    colors: [cream, blue, dark-brown]
+  portulacaria:
+    group: evergreen
+    shapes: [oval, round, crescent]
+    finish: glazed
+    colors: [cream, blue, brown]
+  olive:
+    group: evergreen
+    shapes: [oval, soft-rectangular]
+    finish: either
+    colors: [brown, gray, blue]
+    refs:
+      - source: esprit-bonsai
+        page: 'n. 56, p. 54-59'
+  sageretia:
+    group: evergreen
+    shapes: [oval, soft-rectangular]
+    finish: either
+    colors: [cream, blue, brown]
+  tamarind:
+    group: evergreen
+    shapes: [oval, tray]
+    finish: matte
+    colors: [brown, cream]
+  juazeiro:
+    group: evergreen
+    shapes: [oval, tray]
+    finish: matte
+    colors: [brown, gray]

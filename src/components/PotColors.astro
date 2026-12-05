@@ -1,0 +1,49 @@
+---
+/**
+ * Amostras das cores de vaso citadas no guia (sem import no MDX: <PotColors />). A cor é aproximada:
+ * serve para a pessoa visualizar o tom, não para comprar pela tela. Vai no `fill` do SVG porque a
+ * CSP não aceita atributo `style` (ADR 0018).
+ */
+import { localeFromUrl } from '../config';
+import { locales } from '../i18n';
+import { potColorHex, potColorKeys } from '../lib/pots';
+
+const locale = localeFromUrl(Astro.url);
+const names = locales[locale].pots.colors;
+---
+
+<ul class="pot-colors not-prose">
+  {potColorKeys.map((c) => (
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1" y="1" width="22" height="22" rx="5" fill={potColorHex[c]} />
+      </svg>
+      {names[c]}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .pot-colors {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  .pot-colors li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+  svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  rect {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+</style>

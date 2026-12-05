@@ -2,6 +2,7 @@ import type { LocaleDefinition } from '../../types';
 import glossary from './glossary';
 import styles from './styles';
 import sizes from './sizes';
+import pots from './pots';
 import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
@@ -26,6 +27,7 @@ const es: LocaleDefinition = {
     search: 'buscar',
     problems: 'problemas',
     display: 'como-exponer',
+    pots: 'guia-de-macetas',
     start: 'empieza-aqui',
     faq: 'preguntas-frecuentes',
     // artes
@@ -293,6 +295,16 @@ const es: LocaleDefinition = {
     'ask.error': 'No se pudo enviar ahora. Inténtalo de nuevo en unos minutos.',
     'nav.problems': 'Problemas comunes',
     'nav.display': 'Cómo exponer',
+    'nav.pots': 'Guía de macetas',
+    'pots.styles': 'Estilos',
+    'pots.drawingNote':
+      'Dibujos esquemáticos: a la izquierda la maceta de lado, a la derecha vista desde arriba.',
+    'pots.colSpecies': 'Especie',
+    'pots.colShape': 'Modelo',
+    'pots.colFinish': 'Acabado',
+    'pots.colColors': 'Colores',
+    'species.pot': 'Maceta',
+    'species.potMore': 'Ver la guía de macetas',
     'nav.start': 'Empieza aquí',
     'nav.faq': 'Preguntas frecuentes',
     'start.title': 'Empieza aquí',
@@ -498,6 +510,7 @@ const es: LocaleDefinition = {
   glossary,
   styles,
   sizes,
+  pots,
   calendar,
   sources,
   identify,

@@ -6,6 +6,9 @@ import Diagram from './Diagram.astro';
 import DisplayDiagram from './DisplayDiagram.astro';
 import Figure from './Figure.astro';
 import PhotoSet from './PhotoSet.astro';
+import PotCatalog from './PotCatalog.astro';
+import PotColors from './PotColors.astro';
+import PotSpeciesTable from './PotSpeciesTable.astro';
 import Quote from './Quote.astro';
 import Ref from './Ref.astro';
 import RegionalNotice from './RegionalNotice.astro';
@@ -22,6 +25,9 @@ export const mdxComponents = {
   DisplayDiagram,
   Figure,
   PhotoSet,
+  PotCatalog,
+  PotColors,
+  PotSpeciesTable,
   Quote,
   Ref,
   RegionalNotice,

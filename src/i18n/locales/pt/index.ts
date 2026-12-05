@@ -1,6 +1,7 @@
 import glossary from './glossary';
 import styles from './styles';
 import sizes from './sizes';
+import pots from './pots';
 import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
@@ -28,6 +29,7 @@ const pt = {
     search: 'buscar',
     problems: 'problemas',
     display: 'como-expor',
+    pots: 'guia-de-vasos',
     start: 'comece-aqui',
     faq: 'perguntas-frequentes',
     // artes
@@ -292,6 +294,16 @@ const pt = {
     'ask.error': 'Não foi possível enviar agora. Tente de novo em alguns minutos.',
     'nav.problems': 'Problemas comuns',
     'nav.display': 'Como expor',
+    'nav.pots': 'Guia de vasos',
+    'pots.styles': 'Estilos',
+    'pots.drawingNote':
+      'Desenhos esquemáticos: à esquerda o vaso de lado, à direita visto de cima.',
+    'pots.colSpecies': 'Espécie',
+    'pots.colShape': 'Modelo',
+    'pots.colFinish': 'Acabamento',
+    'pots.colColors': 'Cores',
+    'species.pot': 'Vaso',
+    'species.potMore': 'Ver no guia de vasos',
     'nav.start': 'Comece aqui',
     'nav.faq': 'Perguntas frequentes',
     'start.title': 'Comece aqui',
@@ -496,6 +508,7 @@ const pt = {
   glossary,
   styles,
   sizes,
+  pots,
   calendar,
   sources,
   identify,
