@@ -58,6 +58,26 @@
   instagram: bonsaidesigncampinas
   checked: 2026-12-02
 
+- id: bonsai-kai-sp
+  name: Bonsai Kai
+  kind: shop
+  state: SP
+  city: São Paulo
+  zone: highland
+  url: https://www.bonsaikai.com.br
+  instagram: bonsaikai_brasil
+  email: loja@bonsaikai.com.br
+  checked: 2026-12-06
+
+- id: bonsai-mizuno-sp
+  name: Bonsai Mizuno
+  kind: shop
+  state: SP
+  city: Santo André
+  zone: highland
+  instagram: bonsaimizuno
+  checked: 2026-12-06
+
 - id: bonsai-do-campo-pr
   name: Bonsai do Campo
   kind: nursery
@@ -126,6 +146,17 @@
   instagram: ishiyamabonsai
   checked: 2026-12-02
 
+- id: o-bonsai-pr
+  name: O Bonsai
+  kind: shop
+  state: PR
+  city: Curitiba
+  zone: subtropical
+  url: https://www.obonsai.com.br
+  instagram: obonsai
+  email: contato@obonsai.com.br
+  checked: 2026-12-06
+
 - id: oficina-de-bonsai-umapaz-sp
   name: Oficina de Bonsai Permanente (UMAPAZ, Prefeitura de São Paulo)
   kind: school
@@ -134,6 +165,16 @@
   zone: highland
   url: https://prefeitura.sp.gov.br/web/meio_ambiente/w/oficina-de-bonsai-permanente
   checked: 2026-12-02
+
+- id: roots-bonsai-sc
+  name: Roots Bonsai
+  kind: shop
+  state: SC
+  city: Chapecó
+  zone: subtropical
+  url: https://www.rootsbonsai.com.br
+  instagram: rootsbonsaichapeco
+  checked: 2026-12-06
 
 - id: santo-bonsai-pr
   name: Santo Bonsai
@@ -154,6 +195,15 @@
   instagram: siarabonsai
   checked: 2026-12-02
 
+- id: yamadory-sp
+  name: Yamadory
+  kind: shop
+  state: SP
+  city: São Paulo
+  zone: highland
+  instagram: bonsai.yamadory
+  checked: 2026-12-06
+
 - id: viva-bonsai-rs
   name: Viva Bonsai
   kind: school
@@ -162,3 +212,14 @@
   zone: subtropical
   instagram: vivabonsai_valdoir
   checked: 2026-12-02
+
+- id: yama-en-bonsai-sc
+  name: Yama-en Bonsai
+  kind: nursery
+  state: SC
+  city: Indaial
+  zone: subtropical
+  url: https://www.yamaen.com.br
+  instagram: yamaenbonsai
+  email: contato@yamaen.com.br
+  checked: 2026-12-06
