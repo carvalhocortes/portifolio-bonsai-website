@@ -168,6 +168,18 @@ const names = Object.fromEntries([
       worldCopyJump: true,
       scrollWheelZoom: false,
     });
+    // Num bloco fechado (como no "Comece aqui") o mapa nasce sem tamanho; ao aparecer, mede de novo
+    // e volta ao Brasil inteiro, em vez de ficar deslocado.
+    const home = map.getCenter();
+    let wasEmpty = map.getContainer().clientWidth === 0;
+    new ResizeObserver(() => {
+      const empty = map.getContainer().clientWidth === 0;
+      if (wasEmpty && !empty) {
+        map.invalidateSize({ pan: false });
+        if (!marker) map.setView(home, 4);
+      }
+      wasEmpty = empty;
+    }).observe(map.getContainer());
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -251,6 +263,8 @@ const names = Object.fromEntries([
 
     function save(zone: Zone) {
       localStorage.setItem(KEY, zone);
+      // Avisa a página (o "Comece aqui" marca a zona escolhida nos seus botões).
+      document.dispatchEvent(new CustomEvent('nebari:zone', { detail: zone }));
       result.hidden = true;
       north.hidden = true;
       showSaved(zone);
