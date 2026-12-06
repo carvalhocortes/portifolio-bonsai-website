@@ -307,19 +307,45 @@ const en: LocaleDefinition = {
     'nav.faq': 'FAQ',
     'start.title': 'Start here',
     'start.description':
-      'New to bonsai? Two quick questions suggest the right species for your climate in Brazil and where to start the learning path.',
+      'New to bonsai? Tell us where you are and where you live: the page gathers the right lessons, species for your climate in Brazil and what to do this season.',
     'start.intro':
-      'Two quick questions to suggest the right species for your climate and where to start the learning path.',
-    'start.q1': '1. What is your climate zone?',
-    'start.q1help': 'Not sure? See the zones page.',
-    'start.q2': '2. What is your experience?',
-    'start.exp.none': 'I have never grown a bonsai',
-    'start.exp.have': 'I got one and want to keep it alive',
-    'start.exp.practice': 'I already grow bonsai and want to shape my trees',
+      'Tell us where you are and where you live. The page gathers what to read first: the right lessons, species for your climate and what to do this season.',
     'start.resultSpecies': 'Species for you',
     'start.resultLessons': 'Start with these lessons',
     'start.noscript':
       'Turn on JavaScript to see the suggestions, or follow the path from the first lesson.',
+    'start.qPath': '1. Where are you starting from?',
+    'start.qZone': '2. Where do you live?',
+    'start.zoneMap': 'Not sure of your zone? Mark your city on the map',
+    'start.zoneNeeded': 'Choose your zone above to see this part.',
+    'start.path.none': "I don't have a bonsai yet",
+    'start.path.none.text':
+      'Learn what bonsai is, pick a species that does well in your climate and buy without falling into a trap.',
+    'start.path.have': 'I got or bought one',
+    'start.path.have.text':
+      'Find out what tree it is, get through the first weeks and know what to do with it now.',
+    'start.path.practice': 'I grow bonsai and want to shape them',
+    'start.path.practice.text':
+      'Pruning, wiring and repotting, plus the references on style, size and pot to design your trees.',
+    'start.identifyTitle': 'First, find out what tree it is',
+    'start.identifyText':
+      'Watering, light and pruning change from one species to another. Answer what you see in the leaves and branches.',
+    'start.seasonTitle': 'What to do this season',
+    'start.seasonMore': 'See the whole-year calendar',
+    'start.moreTitle': 'To look up when you need it',
+    'start.card.species': 'A profile of each species, with climate, care and photos.',
+    'start.card.zones': "Brazil's climate zones and the map to find yours.",
+    'start.card.problems': 'Yellow, falling or spotted leaves: what it may be and what to do.',
+    'start.card.calendar': 'The tasks of each season, zone by zone.',
+    'start.card.pots': 'Pot shapes, colours and sizes for each tree.',
+    'start.card.styles': 'The classic styles, with a drawing of each.',
+    'start.card.sizes': 'From mame to imperial: the name and measure of each size.',
+    'start.card.projects': 'Trees followed over the years, step by step.',
+    'start.card.display': 'How to present a tree: stand, accent plant and composition.',
+    'start.card.glossary': 'Japanese and technical terms explained in a few words.',
+    'start.card.faq': 'Short answers to the most common questions.',
+    'start.card.places': 'Clubs, associations and nurseries to learn with other people.',
+    'start.card.arts': 'Suiseki, kusamono and kokedama: arts that go along with bonsai.',
     'home.ctaStart': 'Start here',
     'nav.menu': 'Main menu',
     'nav.more': 'More',
@@ -342,7 +368,7 @@ const en: LocaleDefinition = {
     'home.allSpecies': 'See all species',
     'home.startTitle': 'Not sure where to start?',
     'home.startText':
-      'Answer two questions and get the right species for your climate and the first lessons.',
+      'Tell us where you are and where you live, and see the lessons, species and seasonal tasks for you.',
     'path.lessonsCount': 'lessons',
     'path.startLevel': 'Start this level',
     // locais
@@ -372,8 +398,6 @@ const en: LocaleDefinition = {
     'places.askIntro':
       'Do you know a club, association, nursery or specialist shop that is missing here, or did you spot a wrong detail? Send the name, the city and the official website or Instagram. Additions follow the policy on the About page.',
     'places.askSubject': 'addition or correction to Bonsai in Brazil',
-    'start.places':
-      'Want to learn with other people? See clubs, associations and nurseries in Brazil.',
     // inspiracao
     'inspiration.title': 'Inspiration',
     'inspiration.style': 'Style',
