@@ -490,8 +490,8 @@ kokedama:
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
 
-# Vasos e exposição: fotos do Instagram de Alexandre Perez (@alexandreperezbonsai), usadas com autorização do autor
-# (pedida pelo dono do site em 2026-12; `permission: granted` no lugar da licença).
+  # Vasos e exposição: fotos do Instagram de Alexandre Perez (@alexandreperezbonsai), usadas com autorização do autor
+  # (pedida pelo dono do site em 2026-12; `permission: granted` no lugar da licença).
   - id: kokedama-4
     alt:
       pt: 'Kokedama de cavalinha (Equisetum), com caules finos e altos saindo da bola de musgo, sobre um pedestal de pedra num jardim.'
