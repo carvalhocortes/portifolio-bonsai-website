@@ -1,0 +1,41 @@
+---
+/**
+ * Fale conosco: o formulário "Mande sua dúvida" (Web3Forms) com hCaptcha, mais os outros caminhos de contato.
+ * Sem `web3formsKey` em src/config.ts, a página mostra só os outros caminhos.
+ */
+import AskForm from '../components/AskForm.astro';
+import { siteConfig } from '../config';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<div class="container">
+  <header class="page-header">
+    <h1>{t('contact.title')}</h1>
+    <p>{siteConfig.web3formsKey ? t('contact.intro') : t('contact.unavailable')}</p>
+  </header>
+  <div class="prose">
+    <AskForm
+      locale={locale}
+      subject={t('contact.title')}
+      title=""
+      intro=""
+      message={t('contact.message')}
+      captcha
+    />
+    <h2>{t('contact.other')}</h2>
+    <ul>
+      <li>
+        <a href={`${siteConfig.repository}/issues`}>{t('footer.issues')}</a>
+      </li>
+      <li>
+        <a href={siteConfig.authorLinkedin}>LinkedIn</a>
+      </li>
+    </ul>
+  </div>
+</div>

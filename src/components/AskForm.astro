@@ -3,6 +3,9 @@
  * "Mande sua dúvida": formulário para quem não tem conta no GitHub, enviado pelo Web3Forms.
  * Só aparece (com o script de envio) quando `web3formsKey` está preenchido em src/config.ts;
  * sem a chave, a página não leva nem o formulário nem o script.
+ * Com `captcha`, leva o hCaptcha (chave pública compartilhada do plano grátis do Web3Forms; ligue "hCaptcha"
+ * em Block Spam no painel do Web3Forms) e só envia depois que o leitor resolve o desafio. A página precisa
+ * liberar as origens do hCaptcha na CSP (prop `captcha` do BaseLayout).
  */
 import { siteConfig } from '../config';
 import { useTranslations, type Locale } from '../i18n';
@@ -14,17 +17,28 @@ interface Props {
   /** Título e introdução próprios (ex.: pedido de inclusão no diretório); o padrão é "Mande sua dúvida". */
   title?: string;
   intro?: string;
+  /** Rótulo do campo de texto; o padrão é o da dúvida. */
+  message?: string;
+  /** Exige o hCaptcha antes de enviar (Fale conosco). */
+  captcha?: boolean;
 }
-const { locale, subject, title, intro } = Astro.props;
+const { locale, subject, title, intro, message, captcha = false } = Astro.props;
+/** Chave pública do hCaptcha que o Web3Forms dá aos planos grátis (docs.web3forms.com, hCaptcha). */
+const hcaptchaSiteKey = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
 const t = useTranslations(locale);
 ---
 
 {siteConfig.web3formsKey && (
   <>
     <section class="ask">
-      <h2>{title ?? t('ask.title')}</h2>
-      <p class="muted">{intro ?? t('ask.intro')}</p>
-      <form data-ask-form data-sent={t('ask.sent')} data-error={t('ask.error')}>
+      {title !== '' && <h2>{title ?? t('ask.title')}</h2>}
+      {intro !== '' && <p class="muted">{intro ?? t('ask.intro')}</p>}
+      <form
+        data-ask-form
+        data-sent={t('ask.sent')}
+        data-error={t('ask.error')}
+        data-captcha={captcha ? t('contact.captcha') : undefined}
+      >
         <input type="hidden" name="access_key" value={siteConfig.web3formsKey} />
         <input type="hidden" name="subject" value={`Nebari: ${subject}`} />
         <input type="hidden" name="page" value={Astro.url.pathname} />
@@ -38,18 +52,29 @@ const t = useTranslations(locale);
           <input name="email" type="email" required autocomplete="email" />
         </label>
         <label>
-          {t('ask.message')}
+          {message ?? t('ask.message')}
           <textarea name="message" rows="5" required />
         </label>
+        {captcha && <div class="h-captcha" data-sitekey={hcaptchaSiteKey} data-captcha="true" />}
         <button type="submit">{t('ask.send')}</button>
         <p class="status" role="status" aria-live="polite" />
       </form>
     </section>
+    {captcha && (
+      <script is:inline src={`https://js.hcaptcha.com/1/api.js?hl=${locale}`} async defer />
+    )}
     <script>
+      type HCaptcha = { reset: () => void };
+      const hcaptcha = () => (window as unknown as { hcaptcha?: HCaptcha }).hcaptcha;
       document.querySelectorAll<HTMLFormElement>('[data-ask-form]').forEach((form) => {
         const status = form.querySelector<HTMLElement>('.status')!;
         form.addEventListener('submit', async (event) => {
           event.preventDefault();
+          const token = form.querySelector<HTMLTextAreaElement>('[name="h-captcha-response"]');
+          if (form.dataset.captcha && !token?.value) {
+            status.textContent = form.dataset.captcha;
+            return;
+          }
           const button = form.querySelector('button')!;
           button.disabled = true;
           try {
@@ -66,6 +91,8 @@ const t = useTranslations(locale);
             status.textContent = form.dataset.error ?? '';
           } finally {
             button.disabled = false;
+            // Cada resposta do hCaptcha vale para um envio só.
+            if (form.dataset.captcha) hcaptcha()?.reset();
           }
         });
       });
