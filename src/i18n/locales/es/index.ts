@@ -310,19 +310,45 @@ const es: LocaleDefinition = {
     'nav.faq': 'Preguntas frecuentes',
     'start.title': 'Empieza aquí',
     'start.description':
-      '¿Empiezas con el bonsái? Dos preguntas rápidas indican las especies adecuadas para tu clima en Brasil y por dónde empezar la ruta.',
+      '¿Empiezas en el bonsái? Di en qué punto estás y dónde vives: la página reúne las lecciones adecuadas, especies para tu clima en Brasil y qué hacer en esta estación.',
     'start.intro':
-      'Dos preguntas rápidas para indicarte las especies adecuadas para tu clima y por dónde empezar la ruta.',
-    'start.q1': '1. ¿Cuál es tu zona climática?',
-    'start.q1help': '¿Dudas? Consulta la página de zonas.',
-    'start.q2': '2. ¿Cuál es tu experiencia?',
-    'start.exp.none': 'Nunca he cultivado un bonsái',
-    'start.exp.have': 'Me regalaron o compré uno y quiero mantenerlo vivo',
-    'start.exp.practice': 'Ya cultivo y quiero formar mis árboles',
+      'Di en qué punto estás y dónde vives. La página reúne lo que vale leer primero: las lecciones adecuadas, especies para tu clima y qué hacer en esta estación.',
     'start.resultSpecies': 'Especies para ti',
     'start.resultLessons': 'Empieza por estas lecciones',
     'start.noscript':
       'Activa JavaScript para ver las sugerencias, o sigue la ruta desde la primera lección.',
+    'start.qPath': '1. ¿En qué punto estás?',
+    'start.qZone': '2. ¿Dónde vives?',
+    'start.zoneMap': '¿No sabes tu zona? Marca tu ciudad en el mapa',
+    'start.zoneNeeded': 'Elige tu zona arriba para ver esta parte.',
+    'start.path.none': 'Todavía no tengo bonsái',
+    'start.path.none.text':
+      'Entiende qué es el bonsái, elige una especie que vaya bien en tu clima y compra sin caer en trampas.',
+    'start.path.have': 'Me regalaron o compré uno',
+    'start.path.have.text':
+      'Descubre qué árbol es, supera bien las primeras semanas y sabe qué hacer con él ahora.',
+    'start.path.practice': 'Ya cultivo y quiero formar',
+    'start.path.practice.text':
+      'Poda, alambrado y trasplante, y las referencias de estilo, tamaño y maceta para diseñar tus árboles.',
+    'start.identifyTitle': 'Primero, descubre qué árbol es',
+    'start.identifyText':
+      'El riego, la luz y la poda cambian de una especie a otra. Responde lo que ves en las hojas y las ramas.',
+    'start.seasonTitle': 'Qué hacer en esta estación',
+    'start.seasonMore': 'Ver el calendario de todo el año',
+    'start.moreTitle': 'Para consultar cuando lo necesites',
+    'start.card.species': 'Fichas de cada especie, con clima, cuidados y fotos.',
+    'start.card.zones': 'Las zonas climáticas de Brasil y el mapa para encontrar la tuya.',
+    'start.card.problems': 'Hojas amarillas, que se caen o con manchas: qué puede ser y qué hacer.',
+    'start.card.calendar': 'Las tareas de cada estación, zona por zona.',
+    'start.card.pots': 'Formas, colores y tamaños de maceta para cada árbol.',
+    'start.card.styles': 'Los estilos clásicos, con el dibujo de cada uno.',
+    'start.card.sizes': 'Del mame al imperial: el nombre y la medida de cada tamaño.',
+    'start.card.projects': 'Árboles acompañados a lo largo de los años, etapa por etapa.',
+    'start.card.display': 'Cómo presentar el árbol: mesa, planta de acento y composición.',
+    'start.card.glossary': 'Los términos japoneses y técnicos explicados en pocas palabras.',
+    'start.card.faq': 'Respuestas cortas a las dudas más comunes.',
+    'start.card.places': 'Clubes, asociaciones y viveros para aprender con otras personas.',
+    'start.card.arts': 'Suiseki, kusamono y kokedama: artes que van junto con el bonsái.',
     'home.ctaStart': 'Empieza aquí',
     'nav.menu': 'Menú principal',
     'nav.more': 'Más',
@@ -345,7 +371,7 @@ const es: LocaleDefinition = {
     'home.allSpecies': 'Ver todas las especies',
     'home.startTitle': '¿No sabes por dónde empezar?',
     'home.startText':
-      'Responde dos preguntas y recibe las especies adecuadas para tu clima y las primeras lecciones.',
+      'Di en qué punto estás y dónde vives, y ve las lecciones, las especies y las tareas de la estación para ti.',
     'path.lessonsCount': 'lecciones',
     'path.startLevel': 'Empezar el nivel',
     // locais
@@ -375,8 +401,6 @@ const es: LocaleDefinition = {
     'places.askIntro':
       '¿Conoces un club, asociación, vivero o tienda especializada que falta aquí, o viste un dato incorrecto? Envía el nombre, la ciudad y el sitio o Instagram oficial. La inclusión sigue la política de la página Acerca de.',
     'places.askSubject': 'inclusión o corrección en Bonsái en Brasil',
-    'start.places':
-      '¿Quieres aprender con otras personas? Mira clubes, asociaciones y viveros en Brasil.',
     // inspiracao
     'inspiration.title': 'Inspiración',
     'inspiration.style': 'Estilo',

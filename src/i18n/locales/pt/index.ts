@@ -309,19 +309,45 @@ const pt = {
     'nav.faq': 'Perguntas frequentes',
     'start.title': 'Comece aqui',
     'start.description':
-      'Começando no bonsai? Duas perguntas rápidas indicam as espécies certas para o seu clima no Brasil e por onde começar a trilha.',
+      'Começando no bonsai? Diga em que ponto você está e onde mora: a página junta as lições certas, espécies para o seu clima no Brasil e o que fazer nesta estação.',
     'start.intro':
-      'Duas perguntas rápidas para indicar as espécies certas para o seu clima e por onde começar a trilha.',
-    'start.q1': '1. Qual é a sua zona climática?',
-    'start.q1help': 'Na dúvida, veja a página das zonas.',
-    'start.q2': '2. Qual é a sua experiência?',
-    'start.exp.none': 'Nunca cultivei um bonsai',
-    'start.exp.have': 'Ganhei ou comprei um e quero mantê-lo vivo',
-    'start.exp.practice': 'Já cultivo e quero formar minhas árvores',
+      'Diga em que ponto você está e onde mora. A página junta o que vale ler primeiro: as lições certas, espécies para o seu clima e o que fazer nesta estação.',
     'start.resultSpecies': 'Espécies indicadas para você',
     'start.resultLessons': 'Comece por estas lições',
     'start.noscript':
       'Ative o JavaScript para ver as indicações, ou siga a trilha a partir da primeira lição.',
+    'start.qPath': '1. Em que ponto você está?',
+    'start.qZone': '2. Onde você mora?',
+    'start.zoneMap': 'Não sabe a sua zona? Marque a sua cidade no mapa',
+    'start.zoneNeeded': 'Escolha a sua zona acima para ver esta parte.',
+    'start.path.none': 'Ainda não tenho bonsai',
+    'start.path.none.text':
+      'Entenda o que é bonsai, escolha uma espécie que vai bem no seu clima e compre sem cair em armadilha.',
+    'start.path.have': 'Ganhei ou comprei um',
+    'start.path.have.text':
+      'Descubra que árvore é, passe bem pelas primeiras semanas e saiba o que fazer com ela agora.',
+    'start.path.practice': 'Já cultivo e quero formar',
+    'start.path.practice.text':
+      'Poda, aramação e transplante, e as referências de estilo, tamanho e vaso para desenhar as suas árvores.',
+    'start.identifyTitle': 'Primeiro, descubra que árvore é',
+    'start.identifyText':
+      'Rega, luz e poda mudam de uma espécie para outra. Responda o que você vê nas folhas e nos galhos.',
+    'start.seasonTitle': 'O que fazer nesta estação',
+    'start.seasonMore': 'Ver o calendário do ano todo',
+    'start.moreTitle': 'Para consultar quando precisar',
+    'start.card.species': 'Fichas de cada espécie, com clima, cuidados e fotos.',
+    'start.card.zones': 'As zonas climáticas do Brasil e o mapa para achar a sua.',
+    'start.card.problems': 'Folhas amarelas, caindo ou com manchas: o que pode ser e o que fazer.',
+    'start.card.calendar': 'As tarefas de cada estação, zona por zona.',
+    'start.card.pots': 'Formas, cores e tamanhos de vaso para cada árvore.',
+    'start.card.styles': 'Os estilos clássicos, com o desenho de cada um.',
+    'start.card.sizes': 'Do mame ao imperial: o nome e a medida de cada tamanho.',
+    'start.card.projects': 'Árvores acompanhadas ao longo dos anos, etapa por etapa.',
+    'start.card.display': 'Como apresentar a árvore: mesa, planta de acento e composição.',
+    'start.card.glossary': 'Os termos japoneses e técnicos explicados em poucas palavras.',
+    'start.card.faq': 'Respostas curtas para as dúvidas mais comuns.',
+    'start.card.places': 'Clubes, associações e viveiros para aprender com outras pessoas.',
+    'start.card.arts': 'Suiseki, kusamono e kokedama: artes que andam junto com o bonsai.',
     'home.ctaStart': 'Comece aqui',
     'nav.menu': 'Menu principal',
     'nav.more': 'Mais',
@@ -344,7 +370,7 @@ const pt = {
     'home.allSpecies': 'Ver todas as espécies',
     'home.startTitle': 'Não sabe por onde começar?',
     'home.startText':
-      'Responda duas perguntas e receba as espécies certas para o seu clima e as primeiras lições.',
+      'Diga em que ponto você está e onde mora e veja as lições, as espécies e as tarefas da estação para você.',
     'path.lessonsCount': 'lições',
     'path.startLevel': 'Começar pelo nível',
     // locais
@@ -374,8 +400,6 @@ const pt = {
     'places.askIntro':
       'Conhece um clube, associação, viveiro ou loja especializada que falta aqui, ou viu um dado errado? Mande o nome, a cidade e o site ou Instagram oficial. A inclusão segue a política da página Sobre.',
     'places.askSubject': 'inclusão ou correção em Perto de você',
-    'start.places':
-      'Quer aprender com outras pessoas? Veja clubes, associações e viveiros perto de você.',
     // inspiracao
     'inspiration.title': 'Inspiração',
     'inspiration.style': 'Estilo',

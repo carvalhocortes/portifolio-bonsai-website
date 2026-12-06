@@ -1,14 +1,23 @@
 ---
 /**
- * "Comece aqui": duas perguntas (zona e experiência) e, a partir delas, espécies indicadas
- * e as primeiras lições. Tudo roda no navegador com os dados embutidos na página;
- * a zona escolhida é a mesma guardada pela lista de espécies e pelo calendário.
+ * "Comece aqui": a pessoa diz em que ponto está (três portas) e onde mora (zona, pelos botões ou
+ * pelo mapa do ZoneFinder). A página então mostra o caminho daquela porta: identificador, lições,
+ * tarefas da estação na zona, espécies indicadas e as páginas de consulta que importam para ela.
+ * Tudo é gerado no build e só mostrado ou escondido no navegador; a zona escolhida é a mesma
+ * guardada (`nebari:zone`) pela lista de espécies, pelo calendário e pelo mapa de zonas.
  */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import img004 from '../assets/generated/IMG-004.jpg';
+import img010 from '../assets/generated/IMG-010.jpg';
+import img384 from '../assets/generated/IMG-384.jpg';
+import ZoneFinder from '../components/ZoneFinder.astro';
 import { zones } from '../lib/taxonomy';
+import { seasons, tasksFor } from '../lib/calendar';
 import { getLessons, getSpecies } from '../lib/content';
+import { speciesImage } from '../lib/speciesImages';
 import { lessonUrl, pageUrl, speciesUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
-import { safeJson } from '../layouts/jsonLd';
 
 interface Props {
   locale: Locale;
@@ -16,63 +25,130 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 
-/** Primeiras lições por experiência (chaves das lições). */
-const firstLessons = {
-  none: [
-    'what-is-bonsai',
-    'choosing-species',
-    'buying-a-bonsai',
-    'light-and-placement',
-    'watering',
-  ],
-  have: ['first-weeks', 'watering', 'light-and-placement', 'soil'],
-  practice: ['maintenance-pruning', 'wiring', 'repotting', 'nursery-to-prebonsai'],
-} as const;
-type Experience = keyof typeof firstLessons;
-const experiences = Object.keys(firstLessons) as Experience[];
+/** Páginas de consulta que viram cartões no fim do resultado. */
+const pages = [
+  'species',
+  'zones',
+  'problems',
+  'calendar',
+  'pots',
+  'styles',
+  'sizes',
+  'projects',
+  'display',
+  'glossary',
+  'faq',
+  'places',
+  'arts',
+] as const;
+type PageId = (typeof pages)[number];
 
-const lessons = Object.fromEntries(
+/**
+ * As três portas. `lessons` são keys das lições, em ordem; `more`, as páginas de consulta
+ * daquela porta (as de `common` aparecem para todas).
+ */
+const paths = {
+  none: {
+    image: img384,
+    lessons: [
+      'what-is-bonsai',
+      'choosing-species',
+      'buying-a-bonsai',
+      'tools',
+      'light-and-placement',
+      'watering',
+    ],
+    more: ['species', 'zones', 'problems'],
+  },
+  have: {
+    image: img010,
+    lessons: ['first-weeks', 'watering', 'light-and-placement', 'soil', 'fertilizing'],
+    more: ['problems', 'calendar', 'pots'],
+  },
+  practice: {
+    image: img004,
+    lessons: [
+      'maintenance-pruning',
+      'formative-pruning',
+      'wiring',
+      'repotting',
+      'nursery-to-prebonsai',
+      'front-and-design',
+    ],
+    more: ['styles', 'sizes', 'pots', 'projects', 'display', 'calendar'],
+  },
+} as const satisfies Record<
+  string,
+  { image: ImageMetadata; lessons: readonly string[]; more: readonly PageId[] }
+>;
+type Path = keyof typeof paths;
+const pathIds = Object.keys(paths) as Path[];
+const common: PageId[] = ['glossary', 'faq', 'places', 'arts'];
+
+const pageTitle: Record<PageId, MessageKey> = {
+  species: 'nav.species',
+  zones: 'nav.zones',
+  problems: 'nav.problems',
+  calendar: 'nav.calendar',
+  pots: 'nav.pots',
+  styles: 'nav.styles',
+  sizes: 'nav.sizes',
+  projects: 'nav.projects',
+  display: 'nav.display',
+  glossary: 'nav.glossary',
+  faq: 'nav.faq',
+  places: 'nav.places',
+  arts: 'nav.arts',
+};
+
+const lessons = new Map(
   (await getLessons(locale)).map(({ lesson, slug }) => [
     lesson.data.key,
     { title: lesson.data.title, url: lessonUrl(locale, slug) },
   ]),
 );
-const species = (await getSpecies(locale)).map(({ species: s, slug }) => ({
-  name: s.data.commonName,
-  scientific: s.data.scientificName,
-  url: speciesUrl(locale, slug),
-  good: s.data.zones.good,
-  careful: s.data.zones.careful,
-  difficulty: s.data.difficulty,
-  native: s.data.native,
-}));
-const data = {
-  species,
-  lessons: Object.fromEntries(
-    experiences.map((e) => [e, firstLessons[e].map((k) => lessons[k]).filter(Boolean)]),
-  ),
-  labels: {
-    native: t('species.native'),
-    easy: t('difficulty.easy'),
-    medium: t('difficulty.medium'),
-    hard: t('difficulty.hard'),
-  },
-};
+for (const p of pathIds)
+  for (const key of paths[p].lessons)
+    if (!lessons.has(key)) throw new Error(`Comece aqui: lição "${key}" não existe em ${locale}.`);
+
+// Nativas na frente: sem JS (ou antes da escolha) a ordem da lista já faz sentido.
+const species = (await getSpecies(locale)).sort(
+  (a, b) => Number(b.species.data.native) - Number(a.species.data.native),
+);
 ---
 
 <div class="container">
   <header class="page-header">
     <h1>{t('start.title')}</h1>
     <p>{t('start.intro')}</p>
-    {/* identificador */}
-    <p class="identify-link">
-      <a href={pageUrl(locale, 'identify')}>{t('identify.cta')}</a>
-    </p>
   </header>
 
   <form class="start" data-start>
     <fieldset>
-      <legend>{t('start.q1')}</legend>
+      <legend>{t('start.qPath')}</legend>
+      <div class="doors">
+        {pathIds.map((p) => (
+          <label class="door">
+            <input type="radio" name="path" value={p} />
+            <span class="door-card">
+              <Image
+                src={paths[p].image}
+                alt=""
+                widths={[320, 520]}
+                sizes="(min-width: 56rem) 30vw, 100vw"
+              />
+              <span class="door-text">
+                <strong>{t(`start.path.${p}` as MessageKey)}</strong>
+                <span>{t(`start.path.${p}.text` as MessageKey)}</span>
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{t('start.qZone')}</legend>
       <div class="options">
         {zones.map((z) => (
           <label class="option">
@@ -81,63 +157,160 @@ const data = {
           </label>
         ))}
       </div>
-      <p class="help">
-        <a href={pageUrl(locale, 'zones')}>{t('start.q1help')}</a>
-      </p>
-    </fieldset>
-
-    <fieldset>
-      <legend>{t('start.q2')}</legend>
-      <div class="options">
-        {experiences.map((e) => (
-          <label class="option">
-            <input type="radio" name="experience" value={e} />
-            <span>{t(`start.exp.${e}` as MessageKey)}</span>
-          </label>
-        ))}
-      </div>
+      <details class="zone-map" data-zone-map>
+        <summary>{t('start.zoneMap')}</summary>
+        <ZoneFinder />
+      </details>
     </fieldset>
   </form>
 
-  <section class="result" data-result hidden aria-live="polite">
-    <h2>{t('start.resultSpecies')}</h2>
-    <ul class="species" data-species></ul>
-    <h2>{t('start.resultLessons')}</h2>
-    <ol class="lessons" data-lessons></ol>
-  </section>
+  <div class="result" data-start-result hidden aria-live="polite">
+    <section class="block identify" data-block="identify" data-paths="have">
+      <div>
+        <h2>{t('start.identifyTitle')}</h2>
+        <p>{t('start.identifyText')}</p>
+      </div>
+      <a class="button" href={pageUrl(locale, 'identify')}>
+        {t('nav.identify')}
+      </a>
+    </section>
+
+    {pathIds.map((p) => (
+      <section class="block" data-block="lessons" data-paths={p}>
+        <h2>{t('start.resultLessons')}</h2>
+        <ol class="lessons">
+          {paths[p].lessons.map((key) => {
+            const lesson = lessons.get(key)!;
+            return (
+              <li>
+                <a href={lesson.url}>{lesson.title}</a>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+
+    <section class="block" data-block="season" data-paths="have practice">
+      <h2>{t('start.seasonTitle')}</h2>
+      <p class="zone-needed" data-zone-needed>
+        {t('start.zoneNeeded')}
+      </p>
+      {zones.map((zone) =>
+        seasons.map((season) => {
+          const tasks = tasksFor(zone, season, locale);
+          return (
+            <div class="season" data-zone={zone} data-season={season} hidden>
+              <p class="season-head">
+                {t(`season.${season}` as MessageKey)}{' '}
+                <span class="months">({t(`season.${season}.months` as MessageKey)})</span>
+                {' · '}
+                {t(`zone.${zone}` as MessageKey)}
+              </p>
+              <ul>
+                {tasks.map((task) => {
+                  const lesson = task.lesson ? lessons.get(task.lesson) : undefined;
+                  return (
+                    <li>
+                      {task.text}
+                      {lesson && (
+                        <>
+                          {' '}
+                          <a href={lesson.url}>{t('calendar.lesson')} →</a>
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        }),
+      )}
+      <p class="more-link">
+        <a href={pageUrl(locale, 'calendar')}>{t('start.seasonMore')} →</a>
+      </p>
+    </section>
+
+    <section class="block" data-block="species" data-paths="none practice">
+      <h2>{t('start.resultSpecies')}</h2>
+      <p class="zone-needed" data-zone-needed>
+        {t('start.zoneNeeded')}
+      </p>
+      <ul class="species" data-start-species>
+        {species.map(({ species: s, slug }) => {
+          const img = speciesImage(s.data.key);
+          const meta = [
+            t(`difficulty.${s.data.difficulty}` as MessageKey),
+            s.data.native ? t('species.native') : '',
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          return (
+            <li
+              hidden
+              data-good={s.data.zones.good.join(' ')}
+              data-careful={s.data.zones.careful.join(' ')}
+              data-difficulty={s.data.difficulty}
+              data-native={String(s.data.native)}
+            >
+              <a href={speciesUrl(locale, slug)}>
+                {img ? (
+                  <Image
+                    src={img}
+                    alt=""
+                    widths={[240, 400]}
+                    sizes="(min-width: 56rem) 15vw, 45vw"
+                  />
+                ) : (
+                  <span class="no-image" aria-hidden="true" />
+                )}
+                <strong>{s.data.commonName}</strong>
+                <em>{s.data.scientificName}</em>
+                <span class="meta">{meta}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="more-link">
+        <a href={pageUrl(locale, 'species')}>{t('home.allSpecies')} →</a>
+      </p>
+    </section>
+
+    <section class="block" data-block="more">
+      <h2>{t('start.moreTitle')}</h2>
+      <ul class="cards">
+        {pages.map((id) => (
+          <li
+            data-page={id}
+            data-paths={
+              common.includes(id)
+                ? pathIds.join(' ')
+                : pathIds.filter((p) => (paths[p].more as readonly PageId[]).includes(id)).join(' ')
+            }
+          >
+            <a href={pageUrl(locale, id)}>
+              <strong>{t(pageTitle[id])}</strong>
+              <span>{t(`start.card.${id}` as MessageKey)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
 
   <noscript>
     <p>{t('start.noscript')}</p>
   </noscript>
-
-  {/* locais */}
-  <p class="places-link">
-    <a href={pageUrl(locale, 'places')}>{t('start.places')}</a>
-  </p>
 </div>
 
-<script type="application/json" id="start-data" set:html={safeJson(data)} />
 <script>
-  type Sp = {
-    name: string;
-    scientific: string;
-    url: string;
-    good: string[];
-    careful: string[];
-    difficulty: 'easy' | 'medium' | 'hard';
-    native: boolean;
-  };
-  type Data = {
-    species: Sp[];
-    lessons: Record<string, { title: string; url: string }[]>;
-    labels: Record<string, string>;
-  };
-  const data: Data = JSON.parse(document.getElementById('start-data')!.textContent!);
   const form = document.querySelector<HTMLFormElement>('[data-start]')!;
-  const result = document.querySelector<HTMLElement>('[data-result]')!;
-  const speciesList = document.querySelector<HTMLElement>('[data-species]')!;
-  const lessonsList = document.querySelector<HTMLElement>('[data-lessons]')!;
+  const result = document.querySelector<HTMLElement>('[data-start-result]')!;
+  const speciesList = document.querySelector<HTMLElement>('[data-start-species]')!;
   const KEY = 'nebari:zone';
+  const LIMIT = 6;
   // localStorage pode estar bloqueado (aba anônima, cookies desligados): a página funciona sem ele.
   const recall = () => {
     try {
@@ -153,78 +326,176 @@ const data = {
       /* sem armazenamento, só não lembra a zona */
     }
   };
-  const ease = { easy: 0, medium: 1, hard: 2 };
+  const ease: Record<string, number> = { easy: 0, medium: 1, hard: 2 };
+  const radio = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
 
-  function el(tag: string, attrs: Record<string, string> = {}, text = '') {
-    const node = document.createElement(tag);
-    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
-    if (text) node.textContent = text;
-    return node;
+  /** Estação do hemisfério sul pelo mês de hoje (mesma divisão do calendário). */
+  function currentSeason() {
+    const m = new Date().getMonth();
+    if (m >= 8 && m <= 10) return 'spring';
+    if (m === 11 || m <= 1) return 'summer';
+    if (m <= 4) return 'autumn';
+    return 'winter';
+  }
+
+  function showSpecies(zone: string, path: string) {
+    const items = Array.from(speciesList.children) as HTMLElement[];
+    const zonesOf = (li: HTMLElement, attr: 'good' | 'careful') =>
+      (li.dataset[attr] ?? '').split(' ');
+    // Quem está começando vê só o que vai bem na zona e não é difícil; quem já cultiva vê também
+    // as espécies "com cuidados" e as difíceis.
+    const fits = items.filter((li) => {
+      const good = zonesOf(li, 'good').includes(zone);
+      if (path === 'practice') return good || zonesOf(li, 'careful').includes(zone);
+      return good && li.dataset.difficulty !== 'hard';
+    });
+    fits.sort(
+      (a, b) =>
+        Number(zonesOf(b, 'good').includes(zone)) - Number(zonesOf(a, 'good').includes(zone)) ||
+        ease[a.dataset.difficulty!] - ease[b.dataset.difficulty!] ||
+        Number(b.dataset.native === 'true') - Number(a.dataset.native === 'true'),
+    );
+    const shown = new Set(fits.slice(0, LIMIT));
+    items.forEach((li) => (li.hidden = !shown.has(li)));
+    speciesList.prepend(...fits.slice(0, LIMIT));
   }
 
   function render() {
-    const zone = (form.elements.namedItem('zone') as RadioNodeList).value;
-    const exp = (form.elements.namedItem('experience') as RadioNodeList).value;
+    const path = radio('path');
+    const zone = radio('zone');
     if (zone) remember(zone);
-    if (!zone || !exp) return;
-    // Iniciantes: só espécies que vão bem na zona; quem já pratica vê também as "com cuidados".
-    const fits = data.species.filter(
-      (s) => s.good.includes(zone) || (exp === 'practice' && s.careful.includes(zone)),
-    );
-    const ranked = fits
-      .filter((s) => exp === 'practice' || s.difficulty !== 'hard')
-      .sort(
-        (a, b) =>
-          Number(b.good.includes(zone)) - Number(a.good.includes(zone)) ||
-          ease[a.difficulty] - ease[b.difficulty] ||
-          Number(b.native) - Number(a.native),
-      )
-      .slice(0, 6);
-    speciesList.replaceChildren(
-      ...ranked.map((s) => {
-        const li = el('li');
-        const a = el('a', { href: s.url });
-        a.append(el('strong', {}, s.name), el('em', {}, s.scientific));
-        const meta = [data.labels[s.difficulty], s.native ? data.labels.native : '']
-          .filter(Boolean)
-          .join(' · ');
-        a.append(el('span', { class: 'meta' }, meta));
-        li.append(a);
-        return li;
-      }),
-    );
-    lessonsList.replaceChildren(
-      ...(data.lessons[exp] ?? []).map((l) => {
-        const li = el('li');
-        li.append(el('a', { href: l.url }, l.title));
-        return li;
-      }),
-    );
+    if (!path) return;
+    const season = currentSeason();
+    result.querySelectorAll<HTMLElement>('[data-paths]').forEach((el) => {
+      el.hidden = !el.dataset.paths!.split(' ').includes(path);
+    });
+    result.querySelectorAll<HTMLElement>('[data-zone-needed]').forEach((el) => {
+      el.hidden = Boolean(zone);
+    });
+    result.querySelectorAll<HTMLElement>('.season').forEach((el) => {
+      el.hidden = el.dataset.zone !== zone || el.dataset.season !== season;
+    });
+    if (zone) showSpecies(zone, path);
+    else Array.from(speciesList.children).forEach((li) => ((li as HTMLElement).hidden = true));
     result.hidden = false;
   }
 
-  const saved = recall();
-  if (saved) {
+  function selectZone(zone: string | null) {
+    if (!zone) return;
     const input = form.querySelector<HTMLInputElement>(
-      `input[name="zone"][value="${CSS.escape(saved)}"]`,
+      `input[name="zone"][value="${CSS.escape(zone)}"]`,
     );
     if (input) input.checked = true;
   }
-  form.addEventListener('change', render);
+
+  // Zona confirmada no mapa: marca o botão correspondente e atualiza o resultado.
+  document.addEventListener('nebari:zone', (event) => {
+    selectZone((event as CustomEvent<string>).detail);
+    render();
+  });
+
+  selectZone(recall());
+  form.addEventListener('change', (event) => {
+    // O seletor manual do mapa também é um campo do formulário; quem cuida dele é o próprio mapa.
+    if ((event.target as HTMLElement).closest('[data-zone-map]')) return;
+    render();
+  });
   render();
 </script>
 
 <style>
+  /* .button define display e passaria por cima do atributo hidden. */
+  [hidden] {
+    display: none !important;
+  }
   fieldset {
     border: 0;
     padding: 0;
-    margin: 0 0 1.75rem;
+    margin: 0 0 2rem;
   }
   legend {
     font-family: var(--font-heading);
-    font-size: 1.3rem;
-    margin-bottom: 0.6rem;
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
   }
+
+  .doors {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 48rem) {
+    .doors {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .door {
+    position: relative;
+    display: flex;
+  }
+  .door input {
+    position: absolute;
+    opacity: 0;
+  }
+  .door-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .door-card :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+  /* No celular as portas viram linhas (imagem pequena ao lado do texto), para a pergunta da zona
+     não ficar três telas abaixo. */
+  @media (max-width: 47.99rem) {
+    .door-card {
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .door-card :global(img) {
+      width: 6.5rem;
+      flex: none;
+      aspect-ratio: 1;
+    }
+  }
+  .door-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.9rem 1.1rem 1.1rem;
+  }
+  .door-text strong {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 1.2rem;
+  }
+  .door-text span {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .door-card:hover {
+    border-color: var(--accent);
+  }
+  .door input:checked + .door-card {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+  .door input:focus-visible + .door-card {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   .options {
     display: flex;
     flex-wrap: wrap;
@@ -253,49 +524,182 @@ const data = {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
-  .help {
-    font-size: 0.9rem;
-    margin: 0.5rem 0 0;
+  .zone-map {
+    margin-top: 0.9rem;
   }
-  .result h2 {
-    font-size: 1.35rem;
+  .zone-map summary {
+    cursor: pointer;
+    color: var(--primary);
+    font-size: 0.95rem;
   }
+
+  .result {
+    border-top: 1px solid var(--line);
+    padding-top: 0.5rem;
+  }
+  .block {
+    margin: 1.75rem 0 2.25rem;
+  }
+  .block h2 {
+    font-size: 1.4rem;
+    margin: 0 0 0.75rem;
+  }
+  .zone-needed {
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .more-link {
+    margin: 0.75rem 0 0;
+    font-size: 0.95rem;
+  }
+
+  .identify {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--primary-soft);
+  }
+  .identify p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .lessons {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: lesson;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 0.5rem;
+  }
+  .lessons li {
+    counter-increment: lesson;
+  }
+  .lessons a {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    height: 100%;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+  .lessons a::before {
+    content: counter(lesson);
+    color: var(--primary);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .lessons a:hover {
+    border-color: var(--primary);
+  }
+
+  .season-head {
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+  }
+  .months {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .season ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .season li {
+    margin-bottom: 0.45rem;
+  }
+
   .species {
     list-style: none;
+    margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
-  .species :global(a) {
+  @media (min-width: 48rem) {
+    .species {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .species {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  .species a {
     display: flex;
     flex-direction: column;
-    padding: 0.8rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .species :global(img),
+  .no-image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 0.5rem;
+    background: var(--primary-soft);
+    transition: transform 0.3s ease;
+  }
+  .species a:hover :global(img) {
+    transform: translateY(-3px);
+  }
+  .species strong {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .species em {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  .species .meta {
+    font-size: 0.8rem;
+    color: var(--primary);
+    margin-top: 0.2rem;
+  }
+
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0.75rem;
+  }
+  .cards a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 0.9rem 1rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     color: var(--text);
     text-decoration: none;
   }
-  .species :global(a:hover) {
+  .cards a:hover {
     border-color: var(--accent);
   }
-  .species :global(strong) {
+  .cards strong {
     font-family: var(--font-heading);
     font-weight: 500;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
-  .species :global(em) {
+  .cards span {
     color: var(--text-muted);
     font-size: 0.9rem;
-  }
-  .species :global(.meta) {
-    font-size: 0.8rem;
-    color: var(--primary);
-    margin-top: 0.25rem;
-  }
-  /* identificador */
-  .identify-link {
-    margin-top: 0.75rem;
-    font-size: 1rem;
+    line-height: 1.4;
   }
 </style>
