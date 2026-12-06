@@ -1807,6 +1807,16 @@ common-myrtle:
     license: 'domínio público'
     licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/'
     year: 2021
+  - id: common-myrtle-2
+    alt:
+      pt: 'Murta de 10 anos, de folhas miúdas e base com raízes grossas e expostas, em vaso oval bege sobre um suporte de madeira escura entalhada, em cima de um tatame.'
+      en: '10-year-old myrtle with tiny leaves and a base of thick, exposed roots, in a beige oval pot on a carved dark wood stand, set on a tatami mat.'
+      es: 'Mirto de 10 años, de hojas menudas y base con raíces gruesas y expuestas, en maceta oval beige sobre un soporte de madera oscura tallada, encima de un tatami.'
+    author: 'O Bonsai'
+    source: 'O Bonsai'
+    url: 'https://www.obonsai.com.br/bonsai/frutiferas/mirtus/bonsai-mirtus-10-anos'
+    permission: granted
+    contact: 'https://www.obonsai.com.br/contato'
 cotoneaster:
   - id: cotoneaster-1
     alt:
@@ -6004,6 +6014,26 @@ mulberry:
     license: 'CC BY-SA 2.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/'
     year: 2015
+  - id: mulberry-2
+    alt:
+      pt: 'Amoreira de 21 anos, de tronco grosso e inclinado, com a copa cheia de amoras vermelhas e escuras entre as folhas, em vaso retangular verde-água, diante de fundo preto.'
+      en: '21-year-old mulberry with a thick, slanting trunk and a crown full of red and dark berries among the leaves, in a pale aqua rectangular pot, against a black background.'
+      es: 'Morera de 21 años, de tronco grueso e inclinado, con la copa llena de moras rojas y oscuras entre las hojas, en maceta rectangular verde agua, ante fondo negro.'
+    author: 'Bonsai Kai'
+    source: 'Bonsai Kai'
+    url: 'https://www.bonsaikai.com.br/bonsai/amoreira-21-anos-52cm'
+    permission: granted
+    contact: 'https://www.bonsaikai.com.br/'
+  - id: mulberry-3
+    alt:
+      pt: 'Amoreira de 24 anos, de tronco curto, muito grosso e cheio de cavidades, com copa larga e baixa de folhas verde-claras, em vaso azul esmaltado de cantos recortados, diante de fundo preto.'
+      en: '24-year-old mulberry with a short, very thick trunk full of hollows and a broad, low crown of light green leaves, in a blue glazed pot with indented corners, against a black background.'
+      es: 'Morera de 24 años, de tronco corto, muy grueso y lleno de cavidades, con copa ancha y baja de hojas verde claro, en maceta azul esmaltada de esquinas recortadas, ante fondo negro.'
+    author: 'Bonsai Kai'
+    source: 'Bonsai Kai'
+    url: 'https://www.bonsaikai.com.br/bonsai/amoreira-11-anos-33cm'
+    permission: granted
+    contact: 'https://www.bonsaikai.com.br/'
 oak:
   - id: oak-1
     alt:
@@ -6746,6 +6776,17 @@ pyracantha:
     permission: granted
     contact: 'https://www.instagram.com/crespibonsai/'
     year: 2026
+rio-grande-cherry:
+  - id: rio-grande-cherry-1
+    alt:
+      pt: 'Cerejeira-do-rio-grande de 26 anos, de tronco reto e claro que se abre em vários galhos, copa arejada de folhas lanceoladas e alguns frutos escuros, em vaso oval azul, sobre fundo branco.'
+      en: '26-year-old Rio Grande cherry with a straight, pale trunk that splits into several branches, an airy crown of lance-shaped leaves and a few dark fruits, in a blue oval pot, on a white background.'
+      es: 'Cerezo de Río Grande de 26 años, de tronco recto y claro que se abre en varias ramas, copa aireada de hojas lanceoladas y algunos frutos oscuros, en maceta oval azul, sobre fondo blanco.'
+    author: 'O Bonsai'
+    source: 'O Bonsai'
+    url: 'https://www.obonsai.com.br/bonsai/frutiferas/cereja-do-rio-grande/bonsai-cereja-do-rio-grande-26-anos'
+    permission: granted
+    contact: 'https://www.obonsai.com.br/contato'
 rosemary:
   - id: rosemary-1
     alt:
@@ -6936,6 +6977,17 @@ serissa:
     permission: granted
     contact: 'https://www.instagram.com/bonsai.surf/'
     year: 2026
+slash-pine:
+  - id: slash-pine-1
+    alt:
+      pt: 'Pínus de 23 anos, de tronco escuro e escamoso que sobe em curvas, com tufos de agulhas longas e verde-claras em camadas, em vaso redondo marrom sem esmalte, sobre fundo branco.'
+      en: '23-year-old slash pine with a dark, scaly trunk rising in curves and pads of long, light green needles, in an unglazed round brown pot, on a white background.'
+      es: 'Pino de 23 años, de tronco oscuro y escamoso que sube en curvas, con penachos de agujas largas y verde claro en capas, en maceta redonda marrón sin esmalte, sobre fondo blanco.'
+    author: 'O Bonsai'
+    source: 'O Bonsai'
+    url: 'https://www.obonsai.com.br/bonsai/coniferas/pinus-elliottii/bonsai-pinus-elliottii-23-anos'
+    permission: granted
+    contact: 'https://www.obonsai.com.br/contato'
 spruce:
   - id: spruce-1
     alt:
@@ -7087,6 +7139,16 @@ surinam-cherry:
     url: 'https://www.bonsaiempire.com.br/especies/pitanga'
     permission: granted
     contact: 'https://www.bonsaiempire.com.br/contato'
+  - id: surinam-cherry-2
+    alt:
+      pt: 'Pitangueira de 26 anos, de tronco claro e copa larga e densa de galhos finos, com folhas novas avermelhadas misturadas às verdes, em vaso oval azul-escuro, sobre fundo branco.'
+      en: '26-year-old Surinam cherry with a pale trunk and a broad, dense crown of fine twigs, its reddish new leaves mixed with green ones, in a dark blue oval pot, on a white background.'
+      es: 'Pitanga de 26 años, de tronco claro y copa ancha y densa de ramas finas, con hojas nuevas rojizas mezcladas con las verdes, en maceta oval azul oscuro, sobre fondo blanco.'
+    author: 'O Bonsai'
+    source: 'O Bonsai'
+    url: 'https://www.obonsai.com.br/bonsai/frutiferas/pitanga/bonsai-pitanga-26-anos'
+    permission: granted
+    contact: 'https://www.obonsai.com.br/contato'
 tamarind:
   - id: tamarind-1
     alt:
