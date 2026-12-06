@@ -16,5 +16,6 @@ pelo site, em cada idioma.
 
 ## Pendentes
 
-Nenhuma no momento: IMG-383, IMG-384 e IMG-385 entraram no site em 2026-12-06. Prompts novos entram aqui no mesmo
-formato (bloco `#### IMG-…`, linhas **Arquivo** e **Onde entra**, prompt completo num bloco de código).
+Nenhuma no momento: IMG-386 (varanda de Luz e local, no lugar da IMG-012) entrou no site em 2026-12-06. Prompts novos
+entram aqui no mesmo formato (bloco `#### IMG-…`, linhas **Arquivo** e **Onde entra**, prompt completo num bloco de
+código).

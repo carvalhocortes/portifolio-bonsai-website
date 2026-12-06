@@ -12,6 +12,7 @@ import PotSpeciesTable from './PotSpeciesTable.astro';
 import Quote from './Quote.astro';
 import Ref from './Ref.astro';
 import RegionalNotice from './RegionalNotice.astro';
+import SpeciesDecision from './SpeciesDecision.astro';
 import Step from './Step.astro';
 import Steps from './Steps.astro';
 import ZoneFinder from './ZoneFinder.astro';
@@ -31,6 +32,7 @@ export const mdxComponents = {
   Quote,
   Ref,
   RegionalNotice,
+  SpeciesDecision,
   Step,
   Steps,
   ZoneFinder,

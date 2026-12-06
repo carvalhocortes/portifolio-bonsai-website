@@ -2,6 +2,7 @@
 /**
  * Anatomia de um bonsai (IMG-003) com rótulos no idioma da página.
  * A imagem não tem texto; os rótulos são desenhados por cima em SVG.
+ * Uso no MDX: <BonsaiAnatomy caption="O que observar." />
  */
 import { Image } from 'astro:assets';
 import anatomy from '../assets/generated/IMG-003.jpg';
@@ -9,6 +10,7 @@ import { localeFromUrl } from '../config';
 import { useTranslations, type MessageKey } from '../i18n';
 
 const t = useTranslations(localeFromUrl(Astro.url));
+const { caption } = Astro.props as { caption?: string };
 
 /** Ponto na imagem (1024×1024), posição do rótulo e lado do texto. */
 const labels: {
@@ -21,7 +23,7 @@ const labels: {
   { key: 'anatomy.branches', at: [300, 335], label: [40, 250], side: 'left' },
   { key: 'anatomy.trunk', at: [528, 560], label: [1000, 470], side: 'right' },
   { key: 'anatomy.nebari', at: [445, 718], label: [40, 640], side: 'left' },
-  { key: 'anatomy.soil', at: [430, 815], label: [40, 860], side: 'left' },
+  { key: 'anatomy.soil', at: [430, 815], label: [40, 800], side: 'left' },
   { key: 'anatomy.pot', at: [745, 800], label: [1000, 740], side: 'right' },
   { key: 'anatomy.drainage', at: [560, 885], label: [1000, 970], side: 'right' },
 ];
@@ -29,7 +31,7 @@ const labels: {
 
 <figure class="anatomy">
   <div class="frame">
-    <Image src={anatomy} alt={t('anatomy.alt')} width={900} />
+    <Image src={anatomy} alt={t('anatomy.alt')} width={720} />
     <svg viewBox="0 0 1024 1024" aria-hidden="true">
       {labels.map(({ key, at, label, side }) => (
         <g>
@@ -47,6 +49,7 @@ const labels: {
     </svg>
   </div>
   <figcaption>
+    {caption && <p class="caption">{caption}</p>}
     <ul class="legend">
       {labels.map(({ key }) => (
         <li>{t(key)}</li>
@@ -56,8 +59,10 @@ const labels: {
 </figure>
 
 <style>
+  /* Diagrama de referência: menor que a coluna, centralizado, para não competir com o texto. */
   .anatomy {
-    margin: 2rem 0;
+    max-width: 30rem;
+    margin: 2rem auto;
   }
   .frame {
     position: relative;
@@ -96,6 +101,10 @@ const labels: {
     font-size: 0.88rem;
     color: var(--text-muted);
     margin-top: 0.5rem;
+    text-indent: 0;
+  }
+  .caption {
+    margin: 0;
   }
   /* Em telas estreitas o texto sobre a imagem fica ilegível: vira legenda abaixo. */
   .legend {
@@ -111,8 +120,5 @@ const labels: {
       padding-left: 1.2rem;
       margin: 0 0 0.4rem;
     }
-  }
-  .credit {
-    font-style: italic;
   }
 </style>

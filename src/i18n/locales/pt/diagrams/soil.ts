@@ -3,13 +3,28 @@ import type { DiagramTexts } from '../../../types';
 export default {
   'perched-water': {
     title: 'A faixa encharcada no fundo do vaso',
-    desc: 'Três vasos com o mesmo substrato depois da rega: um fundo, um raso e um raso com camada de pedrisco. A faixa encharcada tem a mesma altura nos três; no fundo ocupa pouco, no raso ocupa boa parte e, com a camada, sobe para cima dela.',
-    legend: [
-      'Faixa encharcada depois da rega: a altura depende do substrato, não do vaso',
-      'Vaso fundo: a faixa ocupa pouco do volume',
-      'Vaso raso: a mesma faixa toma boa parte do espaço das raízes',
-      'Vaso raso com camada de pedrisco: a faixa sobe para cima da camada, como num vaso ainda mais raso',
-    ],
+    desc: 'Dois pares de vasos depois da rega. À esquerda, o mesmo grão fino num vaso fundo e num vaso raso: a faixa encharcada no fundo tem a mesma altura nos dois; no fundo sobra bastante substrato com ar, no raso quase nada. À direita, dois vasos rasos iguais, um com grão fino e outro com grão grosso: com o grão grosso a faixa fica bem mais baixa e sobra espaço com ar para as raízes.',
+    labels: {
+      sameGrain: 'Mesmo grão fino',
+      samePot: 'Mesmo vaso raso',
+      deep: 'vaso fundo',
+      shallow: 'vaso raso',
+      fine: 'grão fino',
+      coarse: 'grão grosso',
+      wet: 'encharcado',
+      air: 'com ar',
+    },
+  },
+  'gravel-layer': {
+    title: 'Camada de pedrisco no fundo do vaso raso',
+    desc: 'Dois vasos rasos iguais com o mesmo substrato. No primeiro, sem camada, a faixa encharcada fica no fundo e sobra substrato com ar em cima. No segundo, com uma camada de pedrisco no fundo, a faixa tem a mesma altura, mas fica por cima do pedrisco e o espaço com ar diminui.',
+    labels: {
+      without: 'sem camada',
+      with: 'com pedrisco no fundo',
+      gravel: 'pedrisco',
+      wet: 'encharcado',
+      air: 'com ar',
+    },
   },
   'grain-sizes': {
     title: 'Tamanho dos grãos do substrato',

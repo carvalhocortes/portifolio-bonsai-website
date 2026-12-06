@@ -1,0 +1,309 @@
+---
+/**
+ * Fluxo "como escolher a primeira espécie" da lição choosing-species, em HTML: as perguntas e as
+ * respostas ficam escritas dentro das caixas (nada de números com legenda à parte) e as espécies
+ * ligam para as fichas, com o retrato pequeno. Uso no MDX, sem import:
+ *   <SpeciesDecision>
+ *     <div slot="no">…</div>          resposta "não" à pergunta do sol
+ *     <div slot="hot">…</div>         uma por grupo de zona: hot, semiarid, highland, subtropical
+ *     <div slot="choose">…</div>      o último passo (escolher na lista e ler a ficha)
+ *   </SpeciesDecision>
+ * O texto de cada caixa vem da lição (com <Ref>, traduzido em cada MDX); os rótulos fixos
+ * (perguntas, nomes das regiões) ficam em src/i18n/locales/<idioma>/index.ts, chaves `decision.*`.
+ */
+import { Image } from 'astro:assets';
+import { localeFromUrl } from '../config';
+import { useTranslations, type MessageKey } from '../i18n';
+import { pageUrl, speciesUrl } from '../i18n/routes';
+import { getSpecies } from '../lib/content';
+import { speciesImage } from '../lib/speciesImages';
+import type { Zone } from '../lib/taxonomy';
+
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+
+/**
+ * Grupos de zona, como no bloco "Por zona" da lição e no passo "Ache a sua zona"; `species` são
+ * keys das fichas, nativas primeiro (passo "Prefira nativa e folha pequena"). Mudou a lição, mude aqui.
+ */
+const groups: { id: string; zones: Zone[]; species: string[] }[] = [
+  {
+    id: 'hot',
+    zones: ['equatorial', 'coastal'],
+    species: [
+      'bougainvillea',
+      'surinam-cherry',
+      'jaboticaba',
+      'ficus-microcarpa',
+      'carmona',
+      'serissa',
+    ],
+  },
+  { id: 'semiarid', zones: ['semiarid'], species: ['bougainvillea', 'ficus-microcarpa'] },
+  {
+    id: 'highland',
+    zones: ['highland'],
+    species: [
+      'bougainvillea',
+      'surinam-cherry',
+      'jaboticaba',
+      'ficus-microcarpa',
+      'carmona',
+      'chinese-elm',
+    ],
+  },
+  { id: 'subtropical', zones: ['subtropical'], species: ['chinese-elm', 'juniper'] },
+];
+
+const bySpecies = new Map(
+  (await getSpecies(locale)).map(({ species, slug }) => [
+    species.data.key,
+    { name: species.data.commonName, url: speciesUrl(locale, slug) },
+  ]),
+);
+for (const g of groups)
+  for (const key of g.species)
+    if (!bySpecies.has(key))
+      throw new Error(`SpeciesDecision: espécie "${key}" não existe em ${locale}.`);
+// Um slot por grupo de zona; o nome vem dos dados, então o texto é renderizado aqui.
+const notes = Object.fromEntries(
+  await Promise.all(
+    groups.map(async (g) => [g.id, Astro.slots.has(g.id) ? await Astro.slots.render(g.id) : '']),
+  ),
+);
+---
+
+<figure class="decision">
+  <div class="question">
+    <span class="step">1</span>
+    <p>{t('decision.q1')}</p>
+  </div>
+
+  <div class="branches">
+    <div class="branch no">
+      <span class="answer">{t('decision.no')}</span>
+      <div class="box">
+        <slot name="no" />
+      </div>
+    </div>
+
+    <div class="branch yes">
+      <span class="answer">{t('decision.yes')}</span>
+      <div class="question inner">
+        <span class="step">2</span>
+        <p>
+          {t('decision.q2')} <a href={pageUrl(locale, 'zones')}>{t('decision.q2help')}</a>
+        </p>
+      </div>
+      <ul class="zones">
+        {groups.map((g) => (
+          <li>
+            <h4>{t(`decision.region.${g.id}` as MessageKey)}</h4>
+            <p class="zone-names">{g.zones.map((z) => t(`zone.${z}` as MessageKey)).join(' · ')}</p>
+            <ul class="species">
+              {g.species.map((key) => {
+                const s = bySpecies.get(key)!;
+                const img = speciesImage(key);
+                return (
+                  <li>
+                    <a href={s.url}>
+                      {img ? (
+                        <Image src={img} alt="" widths={[64, 128]} sizes="2rem" />
+                      ) : (
+                        <span class="dot" aria-hidden="true" />
+                      )}
+                      {s.name}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <div class="note" set:html={notes[g.id]} />
+          </li>
+        ))}
+      </ul>
+      <span class="answer then" aria-hidden="true"></span>
+      <div class="question inner">
+        <span class="step">3</span>
+        <p>{t('decision.q3')}</p>
+      </div>
+      <div class="box choose">
+        <slot name="choose" />
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .decision {
+    container-type: inline-size;
+    margin: 2rem 0;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-align: left;
+  }
+  /* A lição justifica o texto e espaça os itens de lista; aqui, não. */
+  .decision li {
+    margin: 0;
+  }
+  .decision h4,
+  .decision p {
+    margin: 0;
+    text-align: left;
+    hyphens: manual;
+  }
+  .question {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-control);
+    background: var(--primary-soft);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .question a {
+    font-weight: 400;
+  }
+  .step {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--bg);
+    font-size: 0.95rem;
+  }
+  .branches {
+    display: grid;
+    gap: 1rem 1.5rem;
+    margin-top: 0.25rem;
+  }
+  .branch {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* A seta de cada resposta: um traço vertical saindo da pergunta, com o "Não"/"Sim" escrito. */
+  .answer {
+    position: relative;
+    margin: 0.2rem 0 0.5rem 1.6rem;
+    padding: 1.1rem 0 0 0.9rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-left: 2px solid currentColor;
+  }
+  .answer::after {
+    content: '';
+    position: absolute;
+    left: -6px;
+    bottom: -0.45rem;
+    border: 5px solid transparent;
+    border-top: 7px solid currentColor;
+  }
+  .no .answer {
+    color: var(--bad, #a4502c);
+  }
+  .yes .answer {
+    color: var(--primary);
+  }
+  .then {
+    margin-top: 0.75rem;
+    padding-top: 1.4rem;
+    color: var(--primary);
+  }
+  .zone-names {
+    margin: -0.45rem 0 0.6rem !important;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .box {
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-control);
+    line-height: 1.45;
+  }
+  .box :global(p),
+  .note :global(p) {
+    margin: 0;
+    text-align: left;
+  }
+  .box :global(p + p),
+  .note :global(p + p) {
+    margin-top: 0.5rem;
+  }
+  .choose {
+    margin-top: 0.6rem;
+    border-style: solid;
+    border-color: var(--line);
+  }
+  .inner {
+    width: 100%;
+  }
+  .zones {
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    width: 100%;
+    display: grid;
+    gap: 0.75rem;
+  }
+  @container (min-width: 30rem) {
+    .zones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .zones > li {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--bg);
+  }
+  .zones h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-family: var(--font-heading);
+    font-weight: 500;
+  }
+  .species {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .species a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.15rem 0.65rem 0.15rem 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .species a:hover {
+    border-color: var(--primary);
+  }
+  .species :global(img),
+  .dot {
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--primary-soft);
+  }
+  .note {
+    margin-top: 0.6rem !important;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+</style>

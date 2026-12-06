@@ -1,9 +1,10 @@
 ---
 key: choosing-species
 title: Eligiendo la primera especie
-description: Cómo elegir, en cinco pasos, una especie que se adapte al clima donde vives y al lugar que tienes, y cuáles evitar al principio.
+description: Cómo elegir, por el sol del lugar y la zona del clima, una especie que se adapte al clima donde vives y al lugar que tienes, y cuáles evitar al principio.
 level: beginner
 order: 3
+requires: [what-is-bonsai]
 sources: [lewis-survival, noronha2010, magalhaes2002, atelier-bonsai, casadois, warren2014, busch]
 translatedFrom: 2026-12-04
 updated: 2026-12-04
@@ -22,17 +23,13 @@ social:
       text: Es el que más se vende, pero exige sol pleno y no vive en interior.
     - title: El frío pide abrigo
       text: Ficus, carmona y buganvilla necesitan protección en las noches frías del sur de Brasil.
-  caption: ¿Qué árbol elegir para tu primer bonsái? Depende del lugar que tienes y de dónde vives. Mira la decisión en cinco pasos. Lección 3 de la ruta del principiante en Nebari.
+  caption: ¿Qué árbol elegir para tu primer bonsái? Depende del lugar que tienes y de dónde vives. Sigue el camino de la decisión. Lección 3 de la ruta del principiante en Nebari.
   hashtags: [bonsai, bonsaibrasil, nebaribonsai, bonsaiprincipiante, especiesnativas]
 ---
 
 import img384 from '../../../assets/generated/IMG-384.jpg';
 
 La elección de la primera especie suele empezar por una foto bonita. El camino seguro es el inverso: primero mira el lugar y el clima que puedes ofrecer, y después elige el árbol. Al final de esta lección tendrás una lista corta de especies que funcionan donde vives.
-
-## Antes de empezar
-
-Si todavía no sabes cuál es tu zona, descúbrela en la [página de zonas climáticas](/es/zonas/). La lección [Qué es el bonsái](/es/ruta/que-es-el-bonsai/) explica por qué el bonsái es un árbol de exterior, y [luz y ubicación](/es/ruta/luz-y-ubicacion/) muestra cómo medir el sol de tu espacio.
 
 ## Por qué empezar por el clima
 
@@ -50,59 +47,44 @@ Cuando alguien pregunta en una exposición por qué se le murió el bonsái, la 
 
 No basta con conseguir el plantón: tiene que aclimatarse. ¿De qué le sirve, pregunta Noronha, a un cultivador de Salvador encontrar un plantón de secuoya en Campos do Jordão? <Ref source="noronha2010" page="162" />
 
-<Diagram
-  id="choosing-species/decision"
-  caption="Fíjate en que la primera pregunta es el lugar, no la zona: sin sol directo al aire libre, casi ninguna especie va bien."
-/>
+## La decisión
 
-## La decisión en cinco pasos
+<SpeciesDecision>
+  <div slot="no">
 
-<Steps layout="list">
-  <Step title="Cuenta las horas de sol directo">
-    Observa durante un día el lugar donde va a estar el árbol, al aire libre. Con cuatro horas o más de sol directo, todas las
-    candidatas de esta lección sirven. Con menos, quédate con el ficus, que tolera estar a 50 cm de una ventana luminosa siempre que vuelva al sol de vez en
-    cuando <Ref source="magalhaes2002" />, y revisa el lugar en [luz y ubicación](/es/ruta/luz-y-ubicacion/).
-  </Step>
-  <Step title="Encuentra tu zona">
-    Litoral y Norte cálidos todo el año, Semiárido, sierras del Sudeste y del Centro-Oeste, o Sur de invierno frío: la
-    [página de zonas](/es/zonas/) muestra la tuya.
-  </Step>
-  <Step title="Toma la lista de tu zona">
-    En "Por zona", justo abajo, están las especies que van bien en cada clima y las que piden cuidado.
-  </Step>
-  <Step title="Prefiere nativas y hoja pequeña">
-    Los árboles brasileños ya están acostumbrados a nuestro clima y a nuestro suelo, y la hoja pequeña queda proporcionada en un
-    árbol bajo: en un árbol de 40 cm, hojas de 20 cm se ven enormes <Ref source="atelier-bonsai" />.
-  </Step>
-  <Step title="Lee la ficha antes de comprar">
-    Abre la ficha de la especie elegida (enlaces abajo) y revisa luz, riego y cuidados de invierno. Después sigue con
-    [Comprando un bonsái](/es/ruta/comprando-un-bonsai/).
-  </Step>
-</Steps>
+Quédate con el ficus: tolera estar a 50 cm de una ventana luminosa siempre que vuelva al sol de vez en cuando <Ref source="magalhaes2002" />. Y revisa el lugar en [luz y ubicación](/es/ruta/luz-y-ubicacion/): casi ninguna otra especie vive sin sol directo.
 
-## Por zona
+  </div>
+  <div slot="hot">
 
-<ZoneNote zones={['equatorial', 'coastal']}>
-  **Van bien:** ficus, carmona, serissa, buganvilla, pitanga y jaboticaba. **Evita:** el olmo chino, que no
-  encuentra aquí el frío que marca su reposo. El enebro va bien con sol pleno y buena ventilación, porque la humedad
-  alta favorece los hongos.
-</ZoneNote>
+**Evita** el olmo chino, que no encuentra aquí el frío que marca su reposo. El enebro va bien con sol pleno y buena ventilación, porque la humedad alta favorece los hongos.
 
-<ZoneNote zones={['semiarid']}>
-  **Van bien:** buganvilla y ficus, que aguantan el calor y el sol fuerte. **Con cuidado:** jaboticaba, pitanga y
-  caliandra prefieren menos calor y están mejor a media sombra <Ref source="casadois" page="29" />.
-</ZoneNote>
+  </div>
+  <div slot="semiarid">
 
-<ZoneNote zones={['highland']}>
-  **Van bien:** casi todas. Es la zona con más opciones: tropicales, nativas y templadas conviven. Solo ten cuidado con el
-  invierno seco, que pide más atención al riego.
-</ZoneNote>
+Buganvilla y ficus aguantan el calor y el sol fuerte. **Con cuidado:** jaboticaba, pitanga y caliandra prefieren menos calor y están mejor a media sombra <Ref source="casadois" page="29" />.
 
-<ZoneNote zones={['subtropical']}>
-  **Van bien:** olmo chino y enebro, a los que les gusta el frío. **Con abrigo:** ficus, carmona y buganvilla en las noches frías;
-  dentro de casa por poco tiempo y lejos de estufas, porque las subtropicales reaccionan mal a los ambientes secos y
-  sobrecalentados <Ref source="lewis-survival" page="15" />.
-</ZoneNote>
+  </div>
+  <div slot="highland">
+
+Casi todas van bien: con verano lluvioso, invierno suave y heladas raras, conviven tropicales, nativas y templadas, aunque las templadas pueden no entrar en dormancia completa. Cuidado con el invierno seco: el tiempo suave engaña, pero el aire seco deshidrata, y el riego pide más atención de junio a agosto ([mira la página de zonas](/es/zonas/#highland)).
+
+  </div>
+  <div slot="subtropical">
+
+**Con abrigo:** ficus, carmona y buganvilla en las noches frías; dentro de casa por poco tiempo y lejos de estufas, porque las subtropicales reaccionan mal a los ambientes secos y sobrecalentados <Ref source="lewis-survival" page="15" />.
+
+  </div>
+  <div slot="choose">
+
+Con cuatro horas o más de sol directo, todas las candidatas de esta lección sirven; tu zona dice cuáles van bien sin cuidados extra.
+
+**Prefiere nativas y hoja pequeña.** Los árboles brasileños ya están acostumbrados a nuestro clima y a nuestro suelo, y la hoja pequeña queda proporcionada en un árbol bajo: en un árbol de 40 cm, hojas de 20 cm se ven enormes <Ref source="atelier-bonsai" />.
+
+**Lee la ficha antes de comprar.** Revisa luz, riego y cuidados de invierno de la especie elegida (las fichas están en los nombres de arriba y en las candidatas de abajo). Después sigue con [Comprando un bonsái](/es/ruta/comprando-un-bonsai/).
+
+  </div>
+</SpeciesDecision>
 
 ## Las candidatas
 
@@ -111,7 +93,7 @@ Para principiantes, los bonsaístas brasileños recomiendan, entre las nativas, 
 - **[Ficus](/es/especies/ficus-microcarpa/).** Muy usado en climas tropicales, tolera la poda drástica y brota de madera vieja <Ref source="warren2014" page="207" />. Aguanta la luz indirecta más tiempo que la mayoría. Su punto débil es el frío: por debajo de 15 °C sufre.
 - **[Carmona](/es/especies/carmona/).** Adecuada para el clima cálido; se vuelve caprichosa en malas condiciones y pide protección por debajo de 13 °C <Ref source="warren2014" page="206" />.
 - **[Buganvilla](/es/especies/buganvilla/).** Nativa, vigorosa, acepta bien la poda y el alambrado de las ramas jóvenes; dificultad "ninguna", para sol pleno y clima cálido y húmedo <Ref source="casadois" page="67" />. Resguárdala en las noches de helada (mira el bloque de los autores).
-- **[Jaboticaba](/es/especies/jaboticaba/) y [pitanga](/es/especies/pitanga/).** Nativas, recomendadas para principiantes, con flores y frutos.
+- **[Jaboticaba](/es/especies/jaboticaba/) y [pitanga](/es/especies/pitanga/).** Nativas, ya adaptadas a nuestro clima, de sol pleno al aire libre, y las dos dan flores y frutos a la escala de un bonsái. La jaboticaba florece y fructifica directamente en el tronco y en las ramas gruesas, lo que le da aspecto de árbol adulto, pero crece despacio, deja de crecer por debajo de 12 °C y no soporta las heladas. La pitanga es más rápida y fácil: resiste bien la poda, las plagas y las enfermedades, y con frío fuerte puede perder las hojas y rebrotar con el calor. Para florecer y fructificar, pide abono rico en fósforo y potasio al menos una vez al mes <Ref source="casadois" page="57, 63" />.
 - **[Olmo chino](/es/especies/olmo-chino/).** Caducifolio resistente que se convierte en un bonsái notable en pocos años de trabajo cuidadoso <Ref source="warren2014" page="217" />.
 - **[Serissa](/es/especies/serissa/).** Hojas diminutas y flores blancas, pero exigente con el riego: el sustrato no puede secarse ni un poco <Ref source="lewis-survival" page="147" />. Como primer árbol, solo un ejemplar más viejo, de tronco ya grueso.
 

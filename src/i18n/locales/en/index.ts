@@ -144,6 +144,7 @@ const en: LocaleDefinition = {
     'nav.species': 'Species',
     'nav.glossary': 'Glossary',
     'notice.findZone': 'Which climate zone am I in?',
+    'notice.close': 'Close notice',
     'species.title': 'Species',
     'species.description':
       'Care sheets for bonsai species grown in Brazil, native and exotic: light, watering, pruning and the climate zones each one suits.',
@@ -475,6 +476,18 @@ const en: LocaleDefinition = {
     'identify.lookalikes': 'Not to be confused with',
     'identify.noscript':
       'Without JavaScript, the list below works as a printed key: species are grouped by foliage, with the traits of each.',
+    // decisão da primeira espécie
+    'decision.q1':
+      'For one day, watch the outdoor spot where the tree will stand. Does it get 4 or more hours of direct sun?',
+    'decision.no': 'No',
+    'decision.yes': 'Yes',
+    'decision.q2': 'What is your zone?',
+    'decision.q2help': 'Not sure? See the zones.',
+    'decision.region.hot': 'Coast and North, hot all year',
+    'decision.region.semiarid': 'Semi-arid Northeast',
+    'decision.region.highland': 'Southeast and Centre-West highlands',
+    'decision.region.subtropical': 'South, with a cold winter',
+    'decision.q3': "Choose from your zone's list",
     'identify.cta': 'Not sure what your tree is? Use the tree identifier.',
     'identify.caveat':
       'The identifier only knows the species that have a profile on this site. If in doubt, compare with the photos in the profile and ask whoever sold you the tree.',

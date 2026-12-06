@@ -12,7 +12,8 @@ import { collections, readCollection, root } from './helpers';
 const lessons = readCollection('lessons');
 
 /** Lições que não ensinam uma técnica manual e por isso não precisam de passo a passo. */
-const notTechnical = new Set(['what-is-bonsai']);
+// Lições de decisão, não de técnica: choosing-species tem o passo a passo no fluxo <SpeciesDecision>.
+const notTechnical = new Set(['what-is-bonsai', 'choosing-species']);
 
 describe('imagens pendentes', () => {
   it('acha o id em <Figure>, <Step> e nos quadros de <Compare>', () => {

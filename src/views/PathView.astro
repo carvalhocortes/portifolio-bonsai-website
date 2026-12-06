@@ -2,7 +2,7 @@
 /**
  * Índice da trilha: uma linha por nível, com as lições em sequência. Cada lição mostra o número no nível, a
  * miniatura (primeira imagem do texto), o que ela ensina (descrição), o tempo de leitura e as lições de que
- * depende (links da seção "Antes de começar"). As lições lidas ficam marcadas (localStorage, só com JS).
+ * depende (`requires` no frontmatter). As lições lidas ficam marcadas (localStorage, só com JS).
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -10,7 +10,7 @@ import { levels } from '../lib/taxonomy';
 import { getLessons } from '../lib/content';
 import { lessonUrl, pageUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
-import { firstImage, prerequisiteLinks } from './lessonSummary';
+import { firstImage } from './lessonSummary';
 
 interface Props {
   locale: Locale;
@@ -22,20 +22,19 @@ const images = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/**/*.{jpg,jpeg,png,webp,avif}',
   { eager: true },
 );
-const byUrl = new Map(lessons.map((l) => [lessonUrl(locale, l.slug), l]));
+const byKey = new Map(lessons.map((l) => [l.lesson.data.key, l]));
 const levelOf = (lv: string) => t(`level.${lv}` as MessageKey);
 const duration = (minutes: number) => {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
 };
-// A seção "Antes de começar" também aponta para lições seguintes ("a rega vem logo depois"): como
-// pré-requisito no índice, só contam as que vêm antes na trilha (`lessons` já está na ordem da trilha).
+// Só contam as lições que vêm antes na trilha (`lessons` já está na ordem da trilha).
 const position = new Map(lessons.map((l, i) => [l.lesson.data.key, i]));
 const items = lessons.map(({ lesson, slug, minutes }, i) => {
   const thumb = firstImage(lesson.body, images);
-  const before = prerequisiteLinks(lesson.body)
-    .map((href) => byUrl.get(href))
+  const before = lesson.data.requires
+    .map((key) => byKey.get(key))
     .filter((l) => l !== undefined && position.get(l.lesson.data.key)! < i)
     .map((l) => l!.lesson.data.title);
   return { lesson, slug, minutes, thumb, before };

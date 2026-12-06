@@ -167,16 +167,13 @@ que todo `<Diagram id>` existe.
 ---
 key: wiring
 title: 'Aramação básica: como dar forma aos galhos'
+requires: [watering, maintenance-pruning] # lições anteriores de que esta depende; aparecem no índice da trilha
 # … resto do frontmatter
 ---
 
 import img202 from '../../../assets/generated/IMG-202.jpg';
 
 Duas a quatro linhas: o que você vai conseguir fazer ao fim desta lição.
-
-## Antes de começar
-
-Você vai precisar saber [regar](/trilha/rega/) e [podar](/trilha/poda-de-manutencao/) a sua árvore.
 
 ## Material
 
