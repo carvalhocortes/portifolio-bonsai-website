@@ -477,6 +477,18 @@ const pt = {
     'identify.lookalikes': 'Não confunda com',
     'identify.noscript':
       'Sem JavaScript, a lista abaixo funciona como uma chave impressa: as espécies estão agrupadas pela folhagem, com os traços de cada uma.',
+    // decisão da primeira espécie
+    'decision.q1':
+      'Observe por um dia o lugar onde a árvore vai ficar, ao ar livre. Ele recebe 4 horas ou mais de sol direto?',
+    'decision.no': 'Não',
+    'decision.yes': 'Sim',
+    'decision.q2': 'Qual é a sua zona?',
+    'decision.q2help': 'Não sabe? Veja as zonas.',
+    'decision.region.hot': 'Litoral e Norte, quentes o ano todo',
+    'decision.region.semiarid': 'Semiárido',
+    'decision.region.highland': 'Serras do Sudeste e Centro-Oeste',
+    'decision.region.subtropical': 'Sul, de inverno frio',
+    'decision.q3': 'Escolha na lista da sua zona',
     'identify.cta': 'Não sabe que árvore é a sua? Use o identificador.',
     'identify.caveat':
       'O identificador só conhece as espécies que têm ficha no site. Na dúvida, compare com as fotos da ficha e pergunte a quem vendeu a árvore.',

@@ -1,7 +1,7 @@
 ---
 key: choosing-species
 title: Choosing your first species
-description: How to choose, in five steps, a species that suits the climate where you live and the spot you have, and which ones to avoid at first.
+description: How to choose, by the sun in your spot and your climate zone, a species that suits the climate where you live and the spot you have, and which ones to avoid at first.
 level: beginner
 order: 3
 requires: [what-is-bonsai]
@@ -23,7 +23,7 @@ social:
       text: It is the most sold, but it needs full sun and cannot live indoors.
     - title: Cold calls for shelter
       text: Ficus, Fukien tea and bougainvillea need protection on cold nights in southern Brazil.
-  caption: Which tree should you choose for your first bonsai? It depends on the spot you have and where you live. See the decision in five steps. Lesson 3 of the beginner path at Nebari.
+  caption: Which tree should you choose for your first bonsai? It depends on the spot you have and where you live. Follow the decision path. Lesson 3 of the beginner path at Nebari.
   hashtags: [bonsai, bonsaibrazil, nebaribonsai, bonsaibeginner, nativespecies]
 ---
 
@@ -47,59 +47,44 @@ When someone at an exhibition asks why their bonsai died, the most common answer
 
 Getting the seedling is not enough: it has to acclimatize. What good is it, Noronha asks, for a grower in Salvador to find a sequoia seedling in Campos do Jordão? <Ref source="noronha2010" page="162" />
 
-<Diagram
-  id="choosing-species/decision"
-  caption="Note that the first question is the spot, not the zone: without direct sun outdoors, almost no species does well."
-/>
+## The decision
 
-## The decision in five steps
+<SpeciesDecision>
+  <div slot="no">
 
-<Steps layout="list">
-  <Step title="Count the hours of direct sun">
-    For one day, watch the outdoor spot where the tree will stand. With four or more hours of direct sun, all the
-    candidates in this lesson will work. With less, stick with ficus, which tolerates standing 50 cm from a bright window as long as it goes back into the sun from time
-    to time <Ref source="magalhaes2002" />, and rethink the spot in [light and placement](/en/path/light-and-placement/).
-  </Step>
-  <Step title="Find your zone">
-    Coast and North warm all year, Semiarid, highlands of the Southeast and Center-West, or the South with cold winters: the
-    [zones page](/en/zones/) shows yours.
-  </Step>
-  <Step title="Take your zone's list">
-    Under "By zone", just below, are the species that do well in each climate and those that need care.
-  </Step>
-  <Step title="Prefer natives and small leaves">
-    Brazilian trees are already used to our climate and soil, and small leaves stay in proportion on a short
-    tree: on a 40 cm tree, 20 cm leaves look huge <Ref source="atelier-bonsai" />.
-  </Step>
-  <Step title="Read the profile before buying">
-    Open the profile of the species you chose (links below) and check light, watering and winter care. Then move on to
-    [Buying a bonsai](/en/path/buying-a-bonsai/).
-  </Step>
-</Steps>
+Stick with ficus: it tolerates standing 50 cm from a bright window as long as it goes back into the sun from time to time <Ref source="magalhaes2002" />. And rethink the spot in [light and placement](/en/path/light-and-placement/): almost no other species lives without direct sun.
 
-## By zone
+  </div>
+  <div slot="hot">
 
-<ZoneNote zones={['equatorial', 'coastal']}>
-  **Do well:** ficus, Fukien tea, serissa, bougainvillea, Surinam cherry and jaboticaba. **Avoid:** Chinese elm, which
-  does not find here the cold that marks its rest period. Juniper does well with full sun and good airflow, because high
-  humidity encourages fungi.
-</ZoneNote>
+**Avoid** Chinese elm, which does not find here the cold that marks its rest period. Juniper does well with full sun and good airflow, because high humidity encourages fungi.
 
-<ZoneNote zones={['semiarid']}>
-  **Do well:** bougainvillea and ficus, which handle heat and strong sun. **With care:** jaboticaba, Surinam cherry and
-  calliandra prefer less heat and do better in partial shade <Ref source="casadois" page="29" />.
-</ZoneNote>
+  </div>
+  <div slot="semiarid">
 
-<ZoneNote zones={['highland']}>
-  **Do well:** almost all of them. This is the zone with the most options: tropicals, natives and temperate species get
-  along. Just watch the dry winter, which calls for extra attention to watering.
-</ZoneNote>
+Bougainvillea and ficus handle heat and strong sun. **With care:** jaboticaba, Surinam cherry and calliandra prefer less heat and do better in partial shade <Ref source="casadois" page="29" />.
 
-<ZoneNote zones={['subtropical']}>
-  **Do well:** Chinese elm and juniper, which like the cold. **With shelter:** ficus, Fukien tea and bougainvillea on cold
-  nights; indoors only for short spells and away from heaters, because subtropicals react badly to dry, overheated
-  rooms <Ref source="lewis-survival" page="15" />.
-</ZoneNote>
+  </div>
+  <div slot="highland">
+
+Almost all of them do well: with rainy summers, mild winters and rare frost, tropicals, natives and temperate species get along, although temperate species may not go fully dormant. Watch the dry winter: the mild weather is deceptive, but the dry air dehydrates, and watering calls for extra attention from June to August ([see the zones page](/en/zones/#highland)).
+
+  </div>
+  <div slot="subtropical">
+
+**With shelter:** ficus, Fukien tea and bougainvillea on cold nights; indoors only for short spells and away from heaters, because subtropicals react badly to dry, overheated rooms <Ref source="lewis-survival" page="15" />.
+
+  </div>
+  <div slot="choose">
+
+With four or more hours of direct sun, every candidate in this lesson will work; your zone tells you which ones do well without extra care.
+
+**Prefer natives and small leaves.** Brazilian trees are already used to our climate and soil, and small leaves stay in proportion on a short tree: on a 40 cm tree, 20 cm leaves look huge <Ref source="atelier-bonsai" />.
+
+**Read the profile before buying.** Check light, watering and winter care for the species you chose (the profiles are linked in the names above and in the candidates below). Then move on to [Buying a bonsai](/en/path/buying-a-bonsai/).
+
+  </div>
+</SpeciesDecision>
 
 ## The candidates
 
@@ -108,7 +93,7 @@ For beginners, Brazilian bonsai growers recommend, among natives, jaboticaba, Su
 - **[Ficus](/en/species/ficus-microcarpa/).** Widely used in tropical climates, it tolerates hard pruning and buds from old wood <Ref source="warren2014" page="207" />. It copes with indirect light longer than most. Its weak point is cold: below 15 °C it suffers.
 - **[Fukien tea](/en/species/carmona/)** (*Carmona*). Well suited to warm climates; it becomes temperamental in poor conditions and needs protection below 13 °C <Ref source="warren2014" page="206" />.
 - **[Bougainvillea](/en/species/bougainvillea/).** Native, vigorous, and takes pruning and wiring of young branches well; difficulty "none", for full sun and a hot, humid climate <Ref source="casadois" page="67" />. Shelter it on frosty nights (see the authors' section).
-- **[Jaboticaba](/en/species/jaboticaba/) and [Surinam cherry](/en/species/surinam-cherry/).** Natives, recommended for beginners, with flowers and fruit.
+- **[Jaboticaba](/en/species/jaboticaba/) and [Surinam cherry](/en/species/surinam-cherry/).** Natives, already adapted to our climate, for full sun outdoors, and both bear flowers and fruit in bonsai scale. Jaboticaba flowers and fruits straight on the trunk and thick branches, which makes it look like a mature tree, but it grows slowly, stops growing below 12 °C and cannot stand frost. Surinam cherry is faster and easier: it handles pruning, pests and diseases well, and in hard cold it may drop all its leaves and bud again when the heat returns. To flower and fruit, it needs a fertilizer rich in phosphorus and potassium at least once a month <Ref source="casadois" page="57, 63" />.
 - **[Chinese elm](/en/species/chinese-elm/).** A tough deciduous tree that becomes a remarkable bonsai within a few years of careful work <Ref source="warren2014" page="217" />.
 - **[Serissa](/en/species/serissa/).** Tiny leaves and white flowers, but demanding about watering: the soil must not dry out, not even slightly <Ref source="lewis-survival" page="147" />. As a first tree, only an older specimen with an already thick trunk.
 

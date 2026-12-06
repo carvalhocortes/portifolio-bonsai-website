@@ -478,6 +478,18 @@ const es: LocaleDefinition = {
     'identify.lookalikes': 'No confundir con',
     'identify.noscript':
       'Sin JavaScript, la lista de abajo funciona como una clave impresa: las especies están agrupadas por follaje, con los rasgos de cada una.',
+    // decisão da primeira espécie
+    'decision.q1':
+      'Observa durante un día el lugar donde va a estar el árbol, al aire libre. ¿Recibe 4 horas o más de sol directo?',
+    'decision.no': 'No',
+    'decision.yes': 'Sí',
+    'decision.q2': '¿Cuál es tu zona?',
+    'decision.q2help': '¿No la sabes? Consulta las zonas.',
+    'decision.region.hot': 'Litoral y Norte, cálidos todo el año',
+    'decision.region.semiarid': 'Semiárido',
+    'decision.region.highland': 'Sierras del Sudeste y Centro-Oeste',
+    'decision.region.subtropical': 'Sur, de invierno frío',
+    'decision.q3': 'Elige en la lista de tu zona',
     'identify.cta': '¿No sabes qué árbol es el tuyo? Usa el identificador.',
     'identify.caveat':
       'El identificador solo conoce las especies que tienen ficha en el sitio. Si dudas, compara con las fotos de la ficha y pregunta a quien te vendió el árbol.',
