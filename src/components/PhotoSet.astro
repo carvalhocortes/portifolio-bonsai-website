@@ -9,7 +9,8 @@
  * - `caption` legenda visível, obrigatória: diz o que observar, no idioma da página.
  *
  * O texto alternativo de cada foto vem do YAML, no idioma da página. O crédito leva o autor (link para a página
- * do arquivo no Wikimedia Commons) e a licença (link para o texto da licença), como as licenças CC pedem. Fotos do
+ * do arquivo no Wikimedia Commons, ou para o post) e a licença (link para o texto da licença), como as licenças CC
+ * pedem; foto sem licença livre, usada com autorização do dono, leva "com autorização" no lugar da licença. Fotos do
  * mesmo autor e licença se agrupam, com o número de cada uma (a posição na grade).
  * Cada foto abre ampliada no Lightbox.
  */
@@ -27,8 +28,12 @@ const { set, caption } = Astro.props;
 const locale = localeFromUrl(Astro.url);
 const t = useTranslations(locale);
 const photos = photoSet(set);
-const licenseLabel = (license: string) =>
-  license === 'Public domain' ? t('figure.publicDomain') : license;
+const licenseLabel = (license: string | undefined) =>
+  license === undefined
+    ? t('figure.withPermission')
+    : license === 'Public domain'
+      ? t('figure.publicDomain')
+      : license;
 const sources = [...new Set(photos.map((p) => p.source))].join(', ');
 /**
  * Créditos agrupados por autor e licença, na ordem em que aparecem. Com uma foto só, o nome do autor leva à
@@ -38,7 +43,7 @@ const sources = [...new Set(photos.map((p) => p.source))].join(', ');
 const credits = [
   ...photos
     .reduce((acc, p, i) => {
-      const key = `${p.author}|${p.license}`;
+      const key = `${p.author}|${p.license ?? 'permission'}`;
       const group = acc.get(key) ?? {
         author: p.author,
         license: p.license,
@@ -47,7 +52,7 @@ const credits = [
       };
       group.items.push({ n: i + 1, url: p.url });
       return acc.set(key, group);
-    }, new Map<string, { author: string; license: string; licenseUrl?: string; items: { n: number; url: string }[] }>())
+    }, new Map<string, { author: string; license?: string; licenseUrl?: string; items: { n: number; url: string }[] }>())
     .values(),
 ];
 ---

@@ -345,6 +345,87 @@ kusamono:
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
 
+  - id: kusamono-6
+    alt:
+      pt: 'Kusamono de folhas vermelhas e verdes com capins altos, num vaso raso sobre um pedestal de pedra, num jardim japonês.'
+      en: 'A kusamono of red and green leaves with tall grasses, in a shallow pot on a stone pedestal, in a Japanese garden.'
+      es: 'Kusamono de hojas rojas y verdes con hierbas altas, en una maceta baja sobre un pedestal de piedra, en un jardín japonés.'
+    author: 'Happy Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/happybonsainursery/p/DfF_V5_EZ4s/'
+    permission: granted
+  - id: kusamono-7
+    alt:
+      pt: 'Hosta anã com folhas laranja de outono sobre almofada de musgo, num vaso raso segurado na mão.'
+      en: 'A dwarf hosta with orange autumn leaves over a cushion of moss, in a shallow pot held in the hand.'
+      es: 'Hosta enana con hojas naranjas de otoño sobre un cojín de musgo, en una maceta baja sostenida en la mano.'
+    author: 'Happy Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/happybonsainursery/p/DfIhzmvkRxx/'
+    permission: granted
+  - id: kusamono-8
+    alt:
+      pt: 'Ciclâmen de folhas marmorizadas plantado há seis anos sobre um pedaço de madeira morta, sem nunca ser replantado.'
+      en: 'A cyclamen with marbled leaves, planted six years ago on a piece of deadwood and never repotted since.'
+      es: 'Ciclamen de hojas jaspeadas plantado hace seis años sobre un trozo de madera muerta, sin trasplantarlo nunca.'
+    author: 'Happy Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/happybonsainursery/p/DfDWXFHkfkU/'
+    permission: granted
+  - id: kusamono-9
+    alt:
+      pt: 'Selaginela de folhagem acobreada num vasinho decorado com um polvo em relevo.'
+      en: 'A selaginella with coppery foliage in a small pot decorated with an octopus in relief.'
+      es: 'Selaginela de follaje cobrizo en una maceta pequeña decorada con un pulpo en relieve.'
+    author: 'Happy Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/happybonsainursery/p/DfDVhvCERFR/'
+    permission: granted
+  - id: kusamono-10
+    alt:
+      pt: 'Fúcsia-anã com flores cor-de-rosa e folhas de outono, num vaso raso sobre uma prateleira presa a uma cerca de madeira.'
+      en: 'A dwarf fuchsia with pink flowers and autumn leaves, in a shallow pot on a shelf fixed to a wooden fence.'
+      es: 'Fucsia enana con flores rosadas y hojas de otoño, en una maceta baja sobre un estante sujeto a una valla de madera.'
+    author: 'Happy Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/happybonsainursery/p/DfNgQv1EQPa/'
+    permission: granted
+  - id: kusamono-11
+    alt:
+      pt: 'Sedum reflexum avermelhado com folhas grandes de Brunnera macrophylla, num vaso cor de vinho que combina com o sedum.'
+      en: 'A reddish Sedum reflexum with the large leaves of Brunnera macrophylla, in a wine-coloured pot that matches the sedum.'
+      es: 'Sedum reflexum rojizo con las hojas grandes de Brunnera macrophylla, en una maceta color vino que combina con el sedum.'
+    author: 'Happy Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/happybonsainursery/p/De-HMN5Ee6u/'
+    permission: granted
+  - id: kusamono-12
+    alt:
+      pt: 'Capim-algodão (Eriophorum) em tufo alto saindo de uma bola de musgo, num vasinho segurado na mão.'
+      en: 'Cotton grass (Eriophorum) in a tall tuft rising from a ball of moss, in a small pot held in the hand.'
+      es: 'Hierba algodonera (Eriophorum) en una mata alta que sale de una bola de musgo, en una maceta pequeña sostenida en la mano.'
+    author: 'Happy Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/happybonsainursery/p/DfDWL5Bkbb2/'
+    permission: granted
+  - id: kusamono-13
+    alt:
+      pt: 'Kusamono de violeta em flor com capins, num vaso quadrado azul-acinzentado em relevo sobre uma placa de cerâmica branca pintada com um pássaro, diante de vasos de Nick Lenz empilhados.'
+      en: 'A kusamono of a flowering violet with grasses, in a blue-grey square relief pot on a white ceramic slab painted with a bird, in front of stacked Nick Lenz pots.'
+      es: 'Kusamono de violeta en flor con hierbas, en maceta cuadrada gris azulada en relieve sobre una placa de cerámica blanca pintada con un pájaro, ante macetas de Nick Lenz apiladas.'
+    author: 'Mohawk Hudson Bonsai Society'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/mohawk_hudson_bonsai_society/p/DXp0_GADXgU/'
+    permission: granted
+  - id: kusamono-14
+    alt:
+      pt: 'Kusamono de folhagens variadas num vasinho redondo, preso a uma tábua de madeira com casca pendurada numa cerca, visto de frente.'
+      en: 'A kusamono of mixed foliage in a small round pot, fixed to a bark-edged wooden slab hanging on a fence, seen from the front.'
+      es: 'Kusamono de follajes variados en una macetita redonda, sujeta a una tabla de madera con corteza colgada en una valla, vista de frente.'
+    author: 'Mohawk Hudson Bonsai Society'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/mohawk_hudson_bonsai_society/p/DaWcmzdNPin/'
+    permission: granted
 shitakusa:
   - id: shitakusa-1
     alt:
@@ -408,3 +489,325 @@ kokedama:
     url: 'https://commons.wikimedia.org/wiki/File:Kokedama_Olea_europaea.JPG'
     license: 'CC BY-SA 3.0'
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+
+  # Vasos e exposição: fotos do Instagram de Alexandre Perez (@alexandreperezbonsai), usadas com autorização do autor
+  # (pedida pelo dono do site em 2026-12; `permission: granted` no lugar da licença).
+  - id: kokedama-4
+    alt:
+      pt: 'Kokedama de cavalinha (Equisetum), com caules finos e altos saindo da bola de musgo, sobre um pedestal de pedra num jardim.'
+      en: 'A horsetail (Equisetum) kokedama, with tall, thin stems rising from the moss ball, on a stone pedestal in a garden.'
+      es: 'Kokedama de cola de caballo (Equisetum), con tallos finos y altos que salen de la bola de musgo, sobre un pedestal de piedra en un jardín.'
+    author: 'Happy Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/happybonsainursery/p/DfIgzp5EYDP/'
+    permission: granted
+vasos:
+  - id: vasos-1
+    alt:
+      pt: 'Vaso retangular raso de bordas arredondadas, com esmalte bege-esverdeado liso e pés baixos, sobre pano preto.'
+      en: 'Shallow rectangular pot with rounded edges, a smooth greenish-beige glaze and low feet, on a black cloth.'
+      es: 'Maceta rectangular baja de bordes redondeados, con esmalte beige verdoso liso y pies bajos, sobre un paño negro.'
+    author: 'Alexandre Perez'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/alexandreperezbonsai/p/DWH_e8REbrw/'
+    permission: granted
+  - id: vasos-2
+    alt:
+      pt: 'Vaso retangular raso sem esmalte, de paredes com textura rugosa que imita rocha, sobre fundo preto.'
+      en: 'Shallow unglazed rectangular pot with rough, rock-like textured walls, against a black background.'
+      es: 'Maceta rectangular baja sin esmalte, con paredes de textura rugosa que imita la roca, ante fondo negro.'
+    author: 'Alexandre Perez'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/alexandreperezbonsai/p/DMTQzpKRQcm/'
+    permission: granted
+  - id: vasos-3
+    alt:
+      pt: 'Vaso hexagonal grande e fundo, cinza e ainda sem acabamento, com painéis em relevo nas faces, sobre uma bancada de oficina.'
+      en: 'Large, deep hexagonal pot, grey and still unfinished, with raised panels on its faces, on a workshop bench.'
+      es: 'Maceta hexagonal grande y honda, gris y aún sin acabado, con paneles en relieve en las caras, sobre un banco de taller.'
+    author: 'Alexandre Perez'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/alexandreperezbonsai/p/DLFvHgwRL75/'
+    permission: granted
+  - id: vasos-4
+    alt:
+      pt: 'Vaso retangular com esmalte vermelho em manchas sobre fundo claro craquelado, pés baixos e borda reta, feito pela ceramista Claudia Wagner.'
+      en: 'A rectangular pot with patches of red glaze over a pale crackle ground, low feet and a straight rim, made by potter Claudia Wagner.'
+      es: 'Maceta rectangular con manchas de esmalte rojo sobre fondo claro craquelado, patas bajas y borde recto, hecha por la ceramista Claudia Wagner.'
+    author: 'Nick Petrides'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/nicks_bonsai/p/DVYcFqKDfs0/'
+    permission: granted
+exposicao:
+  - id: exposicao-1
+    alt:
+      pt: 'Salão de exposição amplo e coberto, com uma mesa comprida de fundo escuro ao longo da parede e bonsais espaçados sobre ela.'
+      en: 'A large covered exhibition hall, with a long table backed by a dark panel along the wall and bonsai spaced out on it.'
+      es: 'Salón de exposición amplio y cubierto, con una mesa larga de fondo oscuro a lo largo de la pared y bonsáis espaciados sobre ella.'
+    author: 'Alexandre Perez'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/alexandreperezbonsai/p/DfaIz6Jkf9E/'
+    permission: granted
+  - id: exposicao-2
+    alt:
+      pt: 'Composição de exposição: árvore ereta em vaso raso sobre mesa escura de dois níveis, pergaminho com cachoeira pendurado ao lado e uma peça de acompanhamento pequena sobre tábua baixa, diante de fundo escuro.'
+      en: 'A display composition: an upright tree in a shallow pot on a dark two-tier stand, a scroll with a waterfall hanging beside it and a small accent piece on a low board, against a dark backdrop.'
+      es: 'Composición de exposición: árbol erguido en maceta baja sobre mesa oscura de dos niveles, pergamino con una cascada colgado al lado y una pequeña pieza de acompañamiento sobre una tabla baja, ante fondo oscuro.'
+    author: 'Alexandre Perez'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/alexandreperezbonsai/p/DfumKn2ES3H/'
+    permission: granted
+  - id: exposicao-3
+    alt:
+      pt: 'Pergaminho pintado com uma cachoeira pendurado diante de fundo escuro, com duas mesas de madeira escura empilhadas à frente, ainda sem árvore.'
+      en: 'A painted scroll of a waterfall hanging against a dark backdrop, with two stacked dark wooden stands in front, still without a tree.'
+      es: 'Pergamino pintado con una cascada colgado ante fondo oscuro, con dos mesas de madera oscura apiladas delante, todavía sin árbol.'
+    author: 'Alexandre Perez'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/alexandreperezbonsai/p/DaVmJrYEVwu/'
+    permission: granted
+  - id: exposicao-4
+    alt:
+      pt: 'Junípero de tronco longo e inclinado com madeira morta clara, em vaso redondo sobre mesa baixa de madeira escura, com um pergaminho vertical de caligrafia pendurado atrás, à esquerda.'
+      en: 'A juniper with a long, leaning trunk and pale deadwood, in a round pot on a low dark wooden stand, with a vertical calligraphy scroll hanging behind it to the left.'
+      es: 'Enebro de tronco largo e inclinado con madera muerta clara, en maceta redonda sobre una mesa baja de madera oscura, con un pergamino vertical de caligrafía colgado detrás, a la izquierda.'
+    author: 'Matt Callaghan'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/bonsai.surf/p/DDmfR53zwIw/'
+    permission: granted
+  - id: exposicao-5
+    alt:
+      pt: 'Tokonoma de parede clara com um pergaminho de paisagem ao fundo, uma árvore pequena sobre um suporte de raiz à esquerda, uma peça de acento no meio e uma árvore maior sobre mesa baixa à direita, montado por Mark Arpag.'
+      en: 'A pale-walled tokonoma with a landscape scroll at the back, a small tree on a root stand to the left, an accent piece in the middle and a larger tree on a low stand to the right, set up by Mark Arpag.'
+      es: 'Tokonoma de pared clara con un pergamino de paisaje al fondo, un árbol pequeño sobre un soporte de raíz a la izquierda, una pieza de acento en medio y un árbol mayor sobre una mesa baja a la derecha, montado por Mark Arpag.'
+    author: 'Mohawk Hudson Bonsai Society'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/mohawk_hudson_bonsai_society/p/DI77WayN0Op/'
+    permission: granted
+  - id: exposicao-6
+    alt:
+      pt: 'Três árvores lado a lado diante de um pergaminho de paisagem: um marmeleiro sem folhas em vaso azul sobre mesa, um abeto em vaso raso no meio e uma piracanta carregada de frutos vermelhos sobre mesa baixa, numa reunião de clube.'
+      en: 'Three trees side by side in front of a landscape scroll: a leafless quince in a blue pot on a stand, a spruce in a shallow pot in the middle and a pyracantha loaded with red berries on a low stand, at a club meeting.'
+      es: 'Tres árboles uno junto al otro ante un pergamino de paisaje: un membrillero sin hojas en maceta azul sobre una mesa, una pícea en maceta baja en medio y un piracanto cargado de frutos rojos sobre una mesa baja, en una reunión de club.'
+    author: 'Mohawk Hudson Bonsai Society'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/mohawk_hudson_bonsai_society/p/DRfwjB3jYMR/'
+    permission: granted
+  - id: exposicao-7
+    alt:
+      pt: 'Árvore florida com flores laranja em vaso verde-claro sobre mesa baixa, num nicho de madeira iluminado, com uma pequena figura de bronze à direita, numa mostra de clube nos Estados Unidos.'
+      en: 'A flowering tree with orange blossoms in a pale green pot on a low stand, in a lit wooden alcove, with a small bronze figure to the right, at a club show in the United States.'
+      es: 'Árbol florecido con flores naranjas en maceta verde claro sobre una mesa baja, en un nicho de madera iluminado, con una pequeña figura de bronce a la derecha, en una muestra de club en Estados Unidos.'
+    author: 'Mohawk Hudson Bonsai Society'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/mohawk_hudson_bonsai_society/p/DeDjMy3jSVh/'
+    permission: granted
+mesas:
+  - id: mesas-1
+    alt:
+      pt: 'Mesa de exposição de madeira escura e envernizada, de tampo retangular e pés curvos com recortes, sobre uma bancada de oficina.'
+      en: 'A dark, varnished wooden display stand with a rectangular top and curved, cut-out legs, on a workshop bench.'
+      es: 'Mesa de exposición de madera oscura y barnizada, de tablero rectangular y patas curvas con calados, sobre un banco de taller.'
+    author: 'Alexandre Perez'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/alexandreperezbonsai/p/DZfdGSPEYGr/'
+    permission: granted
+  - id: mesas-2
+    alt:
+      pt: 'Lódão de copa larga em vaso oval azul sobre uma mesa baixa e escura, mais larga que o vaso, numa sala de exposição com uma plaquinha de identificação ao lado.'
+      en: 'A broad-crowned Chinese hackberry in a blue oval pot on a low, dark stand wider than the pot, in an exhibition room with a small label beside it.'
+      es: 'Almez chino de copa ancha en maceta oval azul sobre una mesa baja y oscura, más ancha que la maceta, en una sala de exposición con una plaquita de identificación al lado.'
+    author: 'Crespi Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/crespibonsai/p/DT3JPQ3ARRZ/'
+    permission: granted
+  - id: mesas-3
+    alt:
+      pt: 'Árvore de copa larga em vaso hexagonal de barro sobre uma mesinha redonda de madeira laranja envernizada, de pés curvos, apoiada num bloco de pedra escura.'
+      en: 'A broad-crowned tree in a clay hexagonal pot on a small round, varnished orange wooden stand with curved legs, resting on a dark stone block.'
+      es: 'Árbol de copa ancha en maceta hexagonal de barro sobre una mesita redonda de madera naranja barnizada, de patas curvas, apoyada en un bloque de piedra oscura.'
+    author: 'Bonsai Shivam'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/shivamrupya/p/DgQfX6hve3G/'
+    permission: granted
+  - id: mesas-4
+    alt:
+      pt: 'Estante de madeira escura com prateleiras em alturas diferentes, com árvores shohin expostas, uma delas num vaso vermelho, durante um festival de shohin.'
+      en: 'A dark wooden display shelf with shelves at different heights, holding shohin trees, one of them in a red pot, during a shohin festival.'
+      es: 'Estantería de madera oscura con baldas a distintas alturas, con árboles shohin expuestos, uno de ellos en una maceta roja, durante un festival de shohin.'
+    author: 'Crespi Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/crespibonsai/p/DV1UMNRFEEI/'
+    permission: granted
+  - id: mesas-5
+    alt:
+      pt: 'Composição premiada de shohin: uma estante de madeira com vários bonsais pequenos em prateleiras e, ao lado, uma árvore sobre suporte alto entalhado, diante de fundo claro.'
+      en: 'An award-winning shohin composition: a wooden shelf with several small bonsai on its shelves and, beside it, a tree on a tall carved stand, against a pale backdrop.'
+      es: 'Composición premiada de shohin: una estantería de madera con varios bonsáis pequeños en sus baldas y, al lado, un árbol sobre un soporte alto tallado, ante un fondo claro.'
+    author: 'Crespi Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/crespibonsai/p/DVrGvM9gDwC/'
+    permission: granted
+  - id: mesas-6
+    alt:
+      pt: 'Composição shohin no Kokufu-ten: uma estante escura de prateleiras desencontradas com várias árvores pequenas, uma árvore num suporte alto à esquerda e uma plantinha de acompanhamento no meio.'
+      en: 'A shohin composition at the Kokufu-ten: a dark shelf with staggered shelves holding several small trees, a tree on a tall stand to the left and a small companion plant in the middle.'
+      es: 'Composición shohin en el Kokufu-ten: una estantería oscura de baldas escalonadas con varios árboles pequeños, un árbol sobre un soporte alto a la izquierda y una plantita de acompañamiento en medio.'
+    author: 'Makiko Kobayashi'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/makikokoba/p/DcXL8XNEjXA/'
+    permission: granted
+  - id: mesas-7
+    alt:
+      pt: 'Composição shohin com uma estante escura de prateleiras em alturas diferentes, três árvores nela, uma árvore numa mesinha baixa à esquerda e uma plantinha de acompanhamento no chão, diante de parede bege.'
+      en: 'A shohin composition with a dark stand of shelves at different heights holding three trees, another tree on a low table to the left and a small accent plant on the floor, against a beige wall.'
+      es: 'Composición shohin con una estantería oscura de baldas a distintas alturas con tres árboles, otro árbol en una mesita baja a la izquierda y una plantita de acompañamiento en el suelo, ante una pared beige.'
+    author: 'Mario Komsta'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/mario_komsta_bonsai/p/DghOpjaDcJS/'
+    permission: granted
+  - id: mesas-8
+    alt:
+      pt: 'Estante de metal escuro com dois juníperos na prateleira de cima e uma mesa alta e fina com um terceiro junípero ao lado, diante de uma grande caligrafia na parede.'
+      en: 'A dark metal shelf stand with two junipers on the top shelf and a tall, slender table with a third juniper beside it, in front of a large calligraphy on the wall.'
+      es: 'Estantería de metal oscuro con dos enebros en la balda de arriba y una mesa alta y fina con un tercer enebro al lado, ante una gran caligrafía en la pared.'
+    author: 'Matt Callaghan'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/bonsai.surf/p/DDHd4p2z0RI/'
+    permission: granted
+  - id: mesas-9
+    alt:
+      pt: 'Estante de shohin de madeira escura com prateleiras em alturas diferentes e cinco árvores, ao lado de um pinheiro sobre tábua e de uma pequena peça de acento, numa exposição em Yarra Valley, na Austrália.'
+      en: 'A dark wooden shohin display stand with shelves at different heights and five trees, beside a pine on a board and a small accent piece, at an exhibition in the Yarra Valley, Australia.'
+      es: 'Estantería de shohin de madera oscura con baldas a distintas alturas y cinco árboles, junto a un pino sobre una tabla y una pequeña pieza de acento, en una exposición en Yarra Valley, Australia.'
+    author: 'Dean Shaw'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/bonsai_deano/p/DfE5UKulKd8/'
+    permission: granted
+  - id: mesas-10
+    alt:
+      pt: 'Estante de shohin de metal escuro com seis árvores pequenas em três níveis, e um junípero e uma planta de acompanhamento ao lado, numa exposição de um clube vietnamita na Austrália.'
+      en: 'A dark metal shohin display stand with six small trees on three levels, plus a juniper and an accent plant beside it, at a Vietnamese club exhibition in Australia.'
+      es: 'Estantería de shohin de metal oscuro con seis árboles pequeños en tres niveles, y un enebro y una planta de acompañamiento al lado, en una exposición de un club vietnamita en Australia.'
+    author: 'Dean Shaw'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/bonsai_deano/p/DIK9zRzRKCL/'
+    permission: granted
+  - id: mesas-11
+    alt:
+      pt: 'Móvel de madeira escura em estilo tokonoma, com prateleiras e nichos em alturas diferentes para cinco árvores shohin, um pergaminho estreito e uma planta de acompanhamento, sobre tecido azul.'
+      en: 'A dark wooden tokonoma-style cabinet with shelves and niches at different heights for five shohin trees, a narrow scroll and an accent plant, on a blue cloth.'
+      es: 'Mueble de madera oscura en estilo tokonoma, con baldas y nichos a distintas alturas para cinco árboles shohin, un pergamino estrecho y una planta de acompañamiento, sobre tela azul.'
+    author: 'Mohawk Hudson Bonsai Society'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/mohawk_hudson_bonsai_society/p/DIXm7zYxxYg/'
+    permission: granted
+acompanhamento:
+  - id: acompanhamento-1
+    alt:
+      pt: 'Junípero com grande madeira morta clara sobre mesa alta de madeira, numa exposição, com uma plantinha de acompanhamento bem mais baixa à esquerda.'
+      en: 'A juniper with large pale deadwood on a tall wooden stand at a show, with a much lower companion plant to its left.'
+      es: 'Enebro con gran madera muerta clara sobre una mesa alta de madera, en una exposición, con una plantita de acompañamiento mucho más baja a la izquierda.'
+    author: 'Crespi Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/crespibonsai/p/DPWpV55gX5d/'
+    permission: granted
+  - id: acompanhamento-2
+    alt:
+      pt: 'Árvore shohin num suporte alto e escuro entalhado, sobre uma placa de ardósia, com um tufo de capim num vasinho raso ao lado, diante de fundo branco.'
+      en: 'A shohin tree on a tall, dark carved stand, on a slate board, with a tuft of grass in a small shallow pot beside it, against a white backdrop.'
+      es: 'Árbol shohin sobre un soporte alto, oscuro y tallado, en una placa de pizarra, con una mata de hierba en una maceta pequeña y baja al lado, ante fondo blanco.'
+    author: 'Crespi Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/crespibonsai/p/DS768s2CUCO/'
+    permission: granted
+  - id: acompanhamento-3
+    alt:
+      pt: 'Ficus de vários troncos sobre mesa baixa de madeira, com um pergaminho pendurado atrás e uma planta de acompanhamento sobre uma fatia de madeira, numa esteira.'
+      en: 'A multi-trunk ficus on a low wooden stand, with a hanging scroll behind it and a companion plant on a wooden slab, on a mat.'
+      es: 'Ficus de varios troncos sobre una mesa baja de madera, con un pergamino colgado detrás y una planta de acompañamiento sobre una rodaja de madera, en una esterilla.'
+    author: 'Joseph McCoy'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/joeybonsai/p/DKGjmZOu6Zt/'
+    permission: granted
+  - id: acompanhamento-4
+    alt:
+      pt: 'Junípero Itoigawa sobre mesa de madeira escura, com um pergaminho estreito pendurado na parede e uma plantinha de acompanhamento sobre uma tábua no chão, à esquerda, no Bonsai Fest.'
+      en: 'An Itoigawa juniper on a dark wooden stand, with a narrow scroll hanging on the wall and a small companion plant on a board on the floor to the left, at the Bonsai Fest.'
+      es: 'Enebro Itoigawa sobre una mesa de madera oscura, con un pergamino estrecho colgado en la pared y una plantita de acompañamiento sobre una tabla en el suelo, a la izquierda, en el Bonsai Fest.'
+    author: 'Caroline Scott'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/cazbonsai/p/DWQoIqWiIqL/'
+    permission: granted
+  - id: acompanhamento-5
+    alt:
+      pt: 'Pinheiro-branco-japonês em semicascata sobre mesa alta e escura, com pergaminho na parede e uma zelkova miniatura numa tábua baixa como acompanhamento, ao lado de um troféu, na Bonsai Expo 2026.'
+      en: 'A semi-cascade Japanese white pine on a tall dark stand, with a scroll on the wall and a miniature zelkova on a low board as the accent, beside a trophy, at the Bonsai Expo 2026.'
+      es: 'Pino blanco japonés en semicascada sobre una mesa alta y oscura, con pergamino en la pared y una zelkova miniatura sobre una tabla baja como acompañamiento, junto a un trofeo, en la Bonsai Expo 2026.'
+    author: 'Caroline Scott'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/cazbonsai/p/DXGq2uejaNO/'
+    permission: granted
+  - id: acompanhamento-6
+    alt:
+      pt: 'Ácer japonês sem folhas em vaso oval claro sobre mesa escura, com um tufo de capim num vasinho bem mais baixo, à direita.'
+      en: 'A leafless Japanese maple in a pale oval pot on a dark stand, with a tuft of grass in a much lower small pot to the right.'
+      es: 'Arce japonés sin hojas en maceta oval clara sobre una mesa oscura, con una mata de hierba en una macetita mucho más baja, a la derecha.'
+    author: 'Nick Petrides'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/nicks_bonsai/p/DSNSr9zDYCw/'
+    permission: granted
+  - id: acompanhamento-7
+    alt:
+      pt: 'Tea-tree-lanoso (Leptospermum lanigerum) de tronco branco e retorcido em vaso creme sobre mesa alta de madeira clara, com um tufo de junco sobre uma placa de madeira bem mais baixo, à esquerda, na convenção nacional de Hobart, na Austrália.'
+      en: 'A woolly tea tree (Leptospermum lanigerum) with a white, twisted trunk in a cream pot on a tall light wooden stand, with a tuft of rushes on a much lower wooden slab to the left, at the national convention in Hobart, Australia.'
+      es: 'Árbol del té lanoso (Leptospermum lanigerum) de tronco blanco y retorcido en maceta crema sobre una mesa alta de madera clara, con una mata de juncos sobre una tabla de madera mucho más baja, a la izquierda, en la convención nacional de Hobart, Australia.'
+    author: 'Dean Shaw'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/bonsai_deano/p/DYB1ZOAlFuq/'
+    permission: granted
+  - id: acompanhamento-8
+    alt:
+      pt: 'Melaleuca de copa larga e densa em vaso retangular azul sobre mesa de madeira clara, com um tufo de capim baixo à direita, na convenção de Hobart.'
+      en: 'A melaleuca with a broad, dense crown in a blue rectangular pot on a light wooden stand, with a low tuft of grass to the right, at the Hobart convention.'
+      es: 'Melaleuca de copa ancha y densa en maceta rectangular azul sobre una mesa de madera clara, con una mata baja de hierba a la derecha, en la convención de Hobart.'
+    author: 'Dean Shaw'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/bonsai_deano/p/DYEVBHllFar/'
+    permission: granted
+  - id: acompanhamento-9
+    alt:
+      pt: 'Ácer tridente antigo com as últimas folhas vermelhas, em vaso retangular verde sobre mesa escura, com uma planta de folhas largas sobre uma bola de musgo, à direita, na convenção de Hobart.'
+      en: 'An old trident maple with its last red leaves, in a green rectangular pot on a dark stand, with a broad-leaved plant on a moss ball to the right, at the Hobart convention.'
+      es: 'Arce tridente antiguo con sus últimas hojas rojas, en maceta rectangular verde sobre una mesa oscura, con una planta de hojas anchas sobre una bola de musgo, a la derecha, en la convención de Hobart.'
+    author: 'Dean Shaw'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/bonsai_deano/p/DYKMEjBFHz-/'
+    permission: granted
+  - id: acompanhamento-10
+    alt:
+      pt: 'Hera-de-boston em cascata sobre um suporte de raiz escura, com uma figura de cerâmica atrás e um vasinho de capim ao lado, numa exposição em Yarra Valley, na Austrália.'
+      en: 'A cascading Boston ivy on a dark root stand, with a ceramic figure behind it and a small pot of grass beside it, at an exhibition in the Yarra Valley, Australia.'
+      es: 'Parra de Boston en cascada sobre un soporte de raíz oscura, con una figura de cerámica detrás y una macetita de hierba al lado, en una exposición en Yarra Valley, Australia.'
+    author: 'Dean Shaw'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/bonsai_deano/p/DfKIu8zlMuZ/'
+    permission: granted
+  - id: acompanhamento-11
+    alt:
+      pt: 'Árvore de copa arredondada em vaso verde sobre mesa baixa de madeira, com um pergaminho pendurado num painel escuro e uma planta pequena num vasinho no chão, à direita, numa mostra de clube nos Estados Unidos.'
+      en: 'A tree with a rounded crown in a green pot on a low wooden stand, with a scroll hanging on a dark panel and a small plant in a tiny pot on the floor to the right, at a club show in the United States.'
+      es: 'Árbol de copa redondeada en maceta verde sobre una mesa baja de madera, con un pergamino colgado en un panel oscuro y una planta pequeña en una macetita en el suelo, a la derecha, en una muestra de club en Estados Unidos.'
+    author: 'Mohawk Hudson Bonsai Society'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/mohawk_hudson_bonsai_society/p/DeGFPyjjU0R/'
+    permission: granted
+  - id: acompanhamento-12
+    alt:
+      pt: 'Junípero chinês em vaso redondo de terracota sobre ardósia, com uma samambaia num vasinho azul e uma lanterna de ferro ao lado, numa tábua de madeira rústica.'
+      en: 'A Chinese juniper in a round terracotta pot on slate, with a fern in a small blue pot and an iron lantern beside it, on a rustic wooden board.'
+      es: 'Enebro chino en maceta redonda de terracota sobre pizarra, con un helecho en una macetita azul y una linterna de hierro al lado, sobre una tabla de madera rústica.'
+    author: 'Kelo Bonsai'
+    source: 'Instagram'
+    url: 'https://www.instagram.com/kelobonsai/p/C8RTL8CNSbm/'
+    permission: granted
