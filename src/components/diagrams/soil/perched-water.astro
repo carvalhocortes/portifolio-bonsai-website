@@ -1,56 +1,101 @@
 ---
 /**
- * A faixa encharcada no fundo do vaso depois da rega (lençol suspenso): tem a mesma altura nos
- * três vasos, porque depende do substrato. No vaso fundo ocupa pouco; no raso, boa parte; com
- * camada de pedrisco no fundo, sobe para cima dela. Segue Barboza, Soil concepts, p. 11-14.
+ * A faixa encharcada no fundo do vaso depois da rega (lençol suspenso). À esquerda, o mesmo grão
+ * fino num vaso fundo e num raso: a faixa tem a mesma altura, mas no raso quase não sobra ar. À
+ * direita, o mesmo vaso raso com grão fino e com grão grosso: o grão grosso baixa a faixa. Os textos
+ * ficam dentro do desenho (labels), sem legenda numerada. Segue Barboza, Soil concepts, p. 5 e 11-12.
  */
 import DiagramSvg from '../../DiagramSvg.astro';
 import type { DiagramDrawingProps } from '../../../lib/diagrams';
 
 type Props = DiagramDrawingProps;
-const gravel = Array.from({ length: 13 }, (_, i) => 478 + i * 12);
-const callouts: [number, number][] = [
-  [30, 242],
-  [110, 306],
-  [330, 306],
-  [550, 306],
+const { labels } = Astro.props;
+const bottom = 262;
+
+/** Grãos desenhados dentro do substrato, numa grade. */
+const grains = (x0: number, x1: number, y0: number, r: number, gap: number) => {
+  const out: [number, number][] = [];
+  for (let y = bottom - r - 2, row = 0; y > y0 + r; y -= gap, row++)
+    for (let x = x0 + r + 3 + (row % 2) * (gap / 2); x < x1 - r - 2; x += gap) out.push([x, y]);
+  return out;
+};
+
+/** Um vaso: paredes, substrato com grãos, a faixa encharcada e os textos de dentro. */
+const pots = [
+  { x0: 40, x1: 150, top: 56, wet: 48, r: 2.4, gap: 8, name: labels.deep },
+  { x0: 186, x1: 306, top: 196, wet: 48, r: 2.4, gap: 8, name: labels.shallow },
+  { x0: 384, x1: 504, top: 196, wet: 48, r: 2.4, gap: 8, name: labels.fine },
+  { x0: 540, x1: 660, top: 196, wet: 18, r: 6.5, gap: 16, name: labels.coarse },
 ];
 ---
 
-<DiagramSvg viewBox="0 0 660 340" {...Astro.props}>
-  <!-- vaso fundo -->
-  <rect class="soil" x="62" y="84" width="96" height="180" stroke="none" />
-  <rect x="62" y="224" width="96" height="40" class="band" />
-  <path d="M56 74 V270 H164 V74" stroke-width="3" />
-  <!-- vaso raso -->
-  <rect class="soil" x="252" y="198" width="156" height="66" stroke="none" />
-  <rect x="252" y="224" width="156" height="40" class="band" />
-  <path d="M246 188 V270 H414 V188" stroke-width="3" />
-  <!-- vaso raso com camada de pedrisco -->
-  <rect class="soil" x="472" y="198" width="156" height="46" stroke="none" />
-  <rect x="472" y="204" width="156" height="40" class="band" />
-  {gravel.map((x) => (
-    <circle cx={x} cy="257" r="5.5" />
-  ))}
-  {gravel.slice(0, 12).map((x) => (
-    <circle cx={x + 6} cy="247" r="4.5" />
-  ))}
-  <path d="M466 188 V270 H634 V188" stroke-width="3" />
-  <!-- mesma altura de faixa nos três -->
-  <path class="guide" d="M44 224 V264 M232 224 V264 M454 204 V244" />
-  {callouts.map(([x, y], i) => (
-    <g class="callout" transform={`translate(${x} ${y})`}>
-      <circle r="16" />
-      <text>{i + 1}</text>
-    </g>
-  ))}
+<DiagramSvg viewBox="0 0 700 330" {...Astro.props}>
+  <text x="173" y="30" class="label heading" text-anchor="middle">
+    {labels.sameGrain}
+  </text>
+  <text x="522" y="30" class="label heading" text-anchor="middle">
+    {labels.samePot}
+  </text>
+  <path class="guide" d="M345 20 V300" />
+
+  {pots.map((p) => {
+    const soilTop = p.top + 10;
+    const wetTop = bottom - p.wet;
+    const mid = (p.x0 + p.x1) / 2;
+    return (
+      <g>
+        <rect
+          class="soil"
+          x={p.x0}
+          y={soilTop}
+          width={p.x1 - p.x0}
+          height={bottom - soilTop}
+          stroke="none"
+        />
+        {grains(p.x0, p.x1, soilTop, p.r, p.gap).map(([cx, cy]) => (
+          <circle cx={cx} cy={cy} r={p.r} class="grain" />
+        ))}
+        <rect x={p.x0} y={wetTop} width={p.x1 - p.x0} height={p.wet} class="band" />
+        <path d={`M${p.x0 - 6} ${p.top} V${bottom + 6} H${p.x1 + 6} V${p.top}`} stroke-width="3" />
+        {p.wet >= 30 && (
+          <text x={mid} y={wetTop + p.wet / 2 + 6} class="label inside" text-anchor="middle">
+            {labels.wet}
+          </text>
+        )}
+        {wetTop - soilTop >= 30 && (
+          <text x={mid} y={(soilTop + wetTop) / 2 + 6} class="label inside" text-anchor="middle">
+            {labels.air}
+          </text>
+        )}
+        <text x={mid} y="300" class="label" text-anchor="middle">
+          {p.name}
+        </text>
+      </g>
+    );
+  })}
 </DiagramSvg>
 
 <style>
-  /* Faixa de água parada; em classe, não em style="" (a CSP não libera estilo inline). */
+  /* Em classe, não em style="" (a CSP não libera estilo inline). */
   rect.band {
     fill: var(--primary);
-    fill-opacity: 0.4;
+    fill-opacity: 0.55;
     stroke: none;
+  }
+  circle.grain {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.8;
+    opacity: 0.45;
+  }
+  text.heading {
+    font-weight: 600;
+  }
+  /* Texto por cima dos grãos: um contorno da cor do fundo deixa a leitura limpa. */
+  text.inside {
+    paint-order: stroke;
+    stroke: var(--surface, #f6f2ea);
+    stroke-width: 5px;
+    stroke-linejoin: round;
   }
 </style>

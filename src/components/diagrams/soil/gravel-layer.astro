@@ -1,0 +1,93 @@
+---
+/**
+ * Camada de pedrisco no fundo do vaso raso: com o mesmo substrato, a faixa encharcada tem a mesma
+ * altura, mas com a camada ela sobe para cima do pedrisco e o espaço com ar diminui. Segue Barboza,
+ * Soil concepts, p. 13-14.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+
+type Props = DiagramDrawingProps;
+const { labels } = Astro.props;
+const bottom = 200;
+const wet = 34;
+const pots = [
+  { x0: 30, x1: 250, gravel: 0, name: labels.without },
+  { x0: 330, x1: 550, gravel: 22, name: labels.with },
+];
+const grains = (x0: number, x1: number, y0: number, y1: number, r: number, gap: number) => {
+  const out: [number, number][] = [];
+  for (let y = y1 - r - 2, row = 0; y > y0 + r; y -= gap, row++)
+    for (let x = x0 + r + 3 + (row % 2) * (gap / 2); x < x1 - r - 2; x += gap) out.push([x, y]);
+  return out;
+};
+---
+
+<DiagramSvg viewBox="0 0 660 250" {...Astro.props}>
+  {pots.map((p) => {
+    const top = 110;
+    const soilBottom = bottom - p.gravel;
+    const wetTop = soilBottom - wet;
+    const mid = (p.x0 + p.x1) / 2;
+    return (
+      <g>
+        <rect
+          class="soil"
+          x={p.x0}
+          y={top}
+          width={p.x1 - p.x0}
+          height={soilBottom - top}
+          stroke="none"
+        />
+        {grains(p.x0, p.x1, top, soilBottom, 3.5, 11).map(([cx, cy]) => (
+          <circle cx={cx} cy={cy} r="3.5" class="grain" />
+        ))}
+        {p.gravel > 0 &&
+          grains(p.x0, p.x1, soilBottom, bottom + 2, 8, 19).map(([cx, cy]) => (
+            <circle cx={cx} cy={cy} r="8" class="wood" />
+          ))}
+        <rect x={p.x0} y={wetTop} width={p.x1 - p.x0} height={wet} class="band" />
+        <path
+          d={`M${p.x0 - 6} ${top - 14} V${bottom + 6} H${p.x1 + 6} V${top - 14}`}
+          stroke-width="3"
+        />
+        <text x={mid} y={wetTop + wet / 2 + 6} class="label inside" text-anchor="middle">
+          {labels.wet}
+        </text>
+        {wetTop - top >= 30 && (
+          <text x={mid} y={(top + wetTop) / 2 + 6} class="label inside" text-anchor="middle">
+            {labels.air}
+          </text>
+        )}
+        {p.gravel > 0 && (
+          <text x={p.x1 + 14} y={bottom - 4} class="label">
+            {labels.gravel}
+          </text>
+        )}
+        <text x={mid} y="238" class="label" text-anchor="middle">
+          {p.name}
+        </text>
+      </g>
+    );
+  })}
+</DiagramSvg>
+
+<style>
+  rect.band {
+    fill: var(--primary);
+    fill-opacity: 0.55;
+    stroke: none;
+  }
+  circle.grain {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.8;
+    opacity: 0.45;
+  }
+  text.inside {
+    paint-order: stroke;
+    stroke: var(--surface, #f6f2ea);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+  }
+</style>

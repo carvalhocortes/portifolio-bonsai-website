@@ -3,13 +3,28 @@ import type { DiagramTexts } from '../../../types';
 export default {
   'perched-water': {
     title: 'La franja encharcada en el fondo de la maceta',
-    desc: 'Tres macetas con el mismo sustrato después del riego: una honda, una baja y una baja con capa de grava. La franja encharcada tiene la misma altura en las tres; en la honda ocupa poco, en la baja buena parte y, con la capa, sube por encima de ella.',
-    legend: [
-      'Franja encharcada después del riego: su altura depende del sustrato, no de la maceta',
-      'Maceta honda: la franja ocupa poco del volumen',
-      'Maceta baja: la misma franja ocupa buena parte del espacio de las raíces',
-      'Maceta baja con capa de grava: la franja sube por encima de la capa, como en una maceta aún más baja',
-    ],
+    desc: 'Dos pares de macetas después del riego. A la izquierda, el mismo grano fino en una maceta honda y en una baja: la franja encharcada del fondo tiene la misma altura en las dos; en la honda queda bastante sustrato con aire, en la baja casi nada. A la derecha, dos macetas bajas iguales, una con grano fino y otra con grano grueso: con el grano grueso la franja queda mucho más baja y sobra espacio con aire para las raíces.',
+    labels: {
+      sameGrain: 'Mismo grano fino',
+      samePot: 'Misma maceta baja',
+      deep: 'maceta honda',
+      shallow: 'maceta baja',
+      fine: 'grano fino',
+      coarse: 'grano grueso',
+      wet: 'encharcado',
+      air: 'con aire',
+    },
+  },
+  'gravel-layer': {
+    title: 'Capa de grava en el fondo de la maceta baja',
+    desc: 'Dos macetas bajas iguales con el mismo sustrato. En la primera, sin capa, la franja encharcada queda en el fondo y sobra sustrato con aire encima. En la segunda, con una capa de grava en el fondo, la franja tiene la misma altura, pero queda encima de la grava y el espacio con aire se reduce.',
+    labels: {
+      without: 'sin capa',
+      with: 'con grava en el fondo',
+      gravel: 'grava',
+      wet: 'encharcado',
+      air: 'con aire',
+    },
   },
   'grain-sizes': {
     title: 'Tamaño de grano del sustrato',
