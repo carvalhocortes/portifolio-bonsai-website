@@ -97,6 +97,7 @@ const pt = {
     'figure.photos': 'Fotos',
     'figure.photo': 'Foto',
     'figure.publicDomain': 'domínio público',
+    'figure.withPermission': 'com autorização',
     'compare.correct': 'Certo',
     'compare.wrong': 'Errado',
     'compare.prefer': 'Prefira',

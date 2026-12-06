@@ -95,6 +95,7 @@ const es: LocaleDefinition = {
     'figure.photos': 'Fotos',
     'figure.photo': 'Foto',
     'figure.publicDomain': 'dominio público',
+    'figure.withPermission': 'con autorización',
     'compare.correct': 'Correcto',
     'compare.wrong': 'Incorrecto',
     'compare.prefer': 'Prefiere',

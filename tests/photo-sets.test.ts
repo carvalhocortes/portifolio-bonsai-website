@@ -53,6 +53,14 @@ describe('grupos de fotos reais', () => {
 
   it('licença com link, exceto domínio público', () => {
     for (const p of Object.values(sets).flat())
-      if (p.license !== 'Public domain') expect(p.licenseUrl, p.id).toBeTruthy();
+      if (p.license && p.license !== 'Public domain') expect(p.licenseUrl, p.id).toBeTruthy();
+  });
+
+  it('sem licença livre, só com autorização do dono e sem link de licença', () => {
+    for (const p of Object.values(sets).flat())
+      if (!p.license) {
+        expect(p.permission, p.id).toBe('granted');
+        expect(p.licenseUrl, p.id).toBeUndefined();
+      }
   });
 });

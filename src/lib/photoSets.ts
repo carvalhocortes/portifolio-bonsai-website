@@ -3,21 +3,28 @@ import raw from '../data/photo-sets.yaml?raw';
 import { httpsUrl, loadData, text, z } from './data';
 
 /**
- * Grupos de fotos reais de terceiros (Wikimedia Commons), mostrados lado a lado pelo componente PhotoSet:
- * pragas e doenças (chave = o id que a figura tinha como imagem pendente, IMG-326…) e as artes relacionadas
- * (suiseki, kusamono, shitakusa, kokedama).
+ * Grupos de fotos reais de terceiros (Wikimedia Commons, e do Instagram com autorização do autor), mostrados lado
+ * a lado pelo componente PhotoSet: pragas e doenças (chave = o id que a figura tinha como imagem pendente,
+ * IMG-326…), as artes relacionadas (suiseki, kusamono, shitakusa, kokedama), vasos e exposição.
  */
-export const photoSchema = z.strictObject({
-  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'deve ser kebab-case'),
-  /** Descrição da foto por idioma (texto alternativo), obrigatória nos três. */
-  alt: z.strictObject({ pt: text, en: text, es: text }),
-  author: text,
-  source: text,
-  url: httpsUrl,
-  /** Licença livre ("CC BY 4.0", "CC0", "Public domain"). */
-  license: text,
-  licenseUrl: httpsUrl.optional(),
-});
+export const photoSchema = z
+  .strictObject({
+    id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'deve ser kebab-case'),
+    /** Descrição da foto por idioma (texto alternativo), obrigatória nos três. */
+    alt: z.strictObject({ pt: text, en: text, es: text }),
+    author: text,
+    source: text,
+    url: httpsUrl,
+    /** Licença livre ("CC BY 4.0", "CC0", "Public domain"). */
+    license: text.optional(),
+    licenseUrl: httpsUrl.optional(),
+    /** Sem licença livre: o dono autorizou o uso no site. */
+    permission: z.literal('granted').optional(),
+  })
+  .refine((p) => Boolean(p.license) !== Boolean(p.permission), {
+    message:
+      'cada foto precisa de `license` (licença livre) ou de `permission: granted`, não dos dois',
+  });
 
 export const photoSetsSchema = z
   .record(
