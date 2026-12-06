@@ -1919,3 +1919,31 @@ Onde entra: guia de vasos (pt, en, es), seção "Como reconhecer um bom vaso".
 ```
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. An empty rectangular bonsai pot in unglazed brown clay turned upside down on a plain wooden table, seen from above at an angle so its underside fills most of the picture: two large round drainage holes near the middle, four small round holes for tie-down wire near them, four short cloud-shaped feet at the corners, and a small square potter's seal pressed into the clay near one edge, shown only as an abstract square imprint with simple lines, never as readable writing. A loose square of plastic mesh and a short piece of aluminium wire lie beside the pot. Plain paper background with a soft shadow, no scenery. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
 ```
+
+## 6. Lições sem imagem
+
+As lições "O que é bonsai" e "Escolhendo a primeira espécie" não têm nenhuma imagem no texto, por isso aparecem na
+trilha com a miniatura vazia: a miniatura é a primeira imagem da lição. Uma ilustração em cada uma resolve isso nos três
+idiomas. Ids: `IMG-383` e `IMG-384`. Quando o arquivo existir em `src/assets/generated/`, eu coloco a imagem na seção
+indicada (pt, en, es).
+
+#### IMG-383 · O que é bonsai: a mesma árvore, grande e no vaso · 16:9
+
+Arquivo: `IMG-383.jpg` (em `src/assets/generated/`)
+Onde entra: "O que é bonsai" (pt), "What bonsai is" (en), "Qué es el bonsái" (es), seção "Uma árvore numa bandeja",
+logo depois do parágrafo que diz que bonsai não é uma espécie.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Two trees of the same species side by side on the plain paper background, both bougainvillea in full bloom with magenta bracts and small green leaves. On the left, a large mature bougainvillea growing in the ground as a garden tree, with a thick twisted multi-stemmed trunk and a broad, loose, sprawling crown covered in magenta, filling the left two thirds of the picture, with a little grass at its base. On the right, much smaller, the same species as a bonsai: a short thick twisted trunk with the same pale gray bark, a compact rounded crown with the same magenta bracts and green leaves, in a shallow oval bonsai pot in unglazed brown clay with small feet, standing on the ground line at the same level as the big tree. The bonsai is clearly a miniature of the big tree: same trunk character, same leaves, same flower color, only smaller. Nothing between them, no arrow, no frame. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 16:9 aspect ratio.
+```
+
+#### IMG-384 · Escolhendo a primeira espécie: tropical, subtropical e temperada · 16:9
+
+Arquivo: `IMG-384.jpg` (em `src/assets/generated/`)
+Onde entra: "Escolhendo a primeira espécie" (pt), "Choosing your first species" (en), "Eligiendo la primera especie"
+(es), seção "Por que começar pelo clima", logo depois da lista dos três grupos. A ordem da imagem segue a da lista:
+tropical, subtropical, temperada.
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Exactly three bonsai trees in a single row on the plain paper background, seen from the front at eye level, evenly spaced, about the same height. On the left, a tropical ficus bonsai (Ficus microcarpa) with a thick smooth gray trunk, a few thin aerial roots and a dense rounded crown of small glossy dark green leaves, in a shallow oval pot with a matte cream glaze. In the middle, a subtropical olive bonsai (Olea europaea) with a gnarled, hollowed, silvery gray trunk and an open crown of narrow gray-green leaves, in a rectangular pot in unglazed reddish brown clay. On the right, a temperate Japanese maple bonsai (Acer palmatum) in autumn, with a smooth gray-brown trunk, a wide flared base and fine branching covered in small five-lobed red and orange leaves, a few fallen leaves on the ground beside the pot, in a shallow oval pot with a soft blue-green glaze. Each tree is clearly a different species, easy to tell apart by its leaves and bark. Nothing between them, no arrows, no frames, no thermometers, no sun or snow symbols. Real bonsai or nursery pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 16:9 aspect ratio.
+```
