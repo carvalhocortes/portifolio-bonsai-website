@@ -65,7 +65,7 @@ const names = Object.fromEntries([
     <div data-result hidden>
       <p class="guess">
         {t('zoneFinder.result')} <strong data-zone-name />.{' '}
-        <a data-details href={`#${zones[0]}`}>
+        <a data-details href={`${pageUrl(locale, 'zones')}#${zones[0]}`}>
           {t('zoneFinder.details')}
         </a>
       </p>
@@ -302,7 +302,8 @@ const names = Object.fromEntries([
       message.hidden = true;
       result.hidden = false;
       zoneName.textContent = names[zone];
-      details.href = `#${zone}`;
+      // O link vai para a página das zonas, também quando o mapa está em outra página.
+      details.href = details.href.replace(/#.*$/, `#${zone}`);
       confirm.textContent = fill(confirm.dataset.template!, zone);
       confirm.onclick = () => save(zone);
       border.hidden = useAlt.hidden = !alt;
