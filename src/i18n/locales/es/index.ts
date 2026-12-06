@@ -145,6 +145,7 @@ const es: LocaleDefinition = {
     'nav.species': 'Especies',
     'nav.glossary': 'Glosario',
     'notice.findZone': '¿Cuál es mi zona climática?',
+    'notice.close': 'Cerrar aviso',
     'species.title': 'Especies',
     'species.description':
       'Fichas de cultivo de especies para bonsái en Brasil, nativas y exóticas: luz, riego, poda y en qué zonas climáticas va bien cada una.',

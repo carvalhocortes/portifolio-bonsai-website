@@ -144,6 +144,7 @@ const en: LocaleDefinition = {
     'nav.species': 'Species',
     'nav.glossary': 'Glossary',
     'notice.findZone': 'Which climate zone am I in?',
+    'notice.close': 'Close notice',
     'species.title': 'Species',
     'species.description':
       'Care sheets for bonsai species grown in Brazil, native and exotic: light, watering, pruning and the climate zones each one suits.',

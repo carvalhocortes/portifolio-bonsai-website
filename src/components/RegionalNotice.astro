@@ -1,4 +1,9 @@
 ---
+/**
+ * Aviso "Pensado para o Brasil". Aparece uma vez só: na primeira página com o aviso que a pessoa
+ * abre, e some dali em diante (marca em localStorage). Também não aparece para quem já escolheu
+ * a zona no mapa, porque essa pessoa já sabe das zonas. Sem JavaScript, não aparece.
+ */
 import { localeFromUrl } from '../config';
 import { useTranslations } from '../i18n';
 import { pageUrl } from '../i18n/routes';
@@ -7,21 +12,51 @@ const locale = localeFromUrl(Astro.url);
 const t = useTranslations(locale);
 ---
 
-<aside class="regional-notice" role="note">
+<aside class="regional-notice" role="note" data-regional-notice hidden>
   <p class="title">{t('notice.title')}</p>
   <p>{t('notice.text')}</p>
   <p class="link">
     <a href={pageUrl(locale, 'zones')}>{t('notice.findZone')} →</a>
   </p>
+  <button type="button" class="close" data-close aria-label={t('notice.close')}>
+    ×
+  </button>
 </aside>
+
+<script>
+  const SEEN = 'nebari:notice-seen';
+  const ZONE = 'nebari:zone';
+  // localStorage pode estar bloqueado (aba anônima): aí o aviso não aparece, para não repetir.
+  const read = (key: string) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return 'blocked';
+    }
+  };
+  const notice = document.querySelector<HTMLElement>('[data-regional-notice]');
+  if (notice && !read(SEEN) && !read(ZONE)) {
+    notice.hidden = false;
+    try {
+      localStorage.setItem(SEEN, '1');
+    } catch {
+      /* sem armazenamento */
+    }
+    notice.querySelector('[data-close]')?.addEventListener('click', () => (notice.hidden = true));
+  }
+</script>
 
 <style>
   .regional-notice {
+    position: relative;
     border-left: 4px solid var(--primary);
     background: var(--bg-muted);
-    padding: 0.9rem 1.2rem;
+    padding: 0.9rem 2.6rem 0.9rem 1.2rem;
     margin: 1.5rem 0 2rem;
     font-size: 0.95rem;
+  }
+  .regional-notice[hidden] {
+    display: none;
   }
   p {
     margin: 0;
@@ -33,5 +68,21 @@ const t = useTranslations(locale);
     font-weight: 600;
     color: var(--primary);
     margin-bottom: 0.25rem;
+  }
+  .close {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .close:hover {
+    color: var(--text);
   }
 </style>
