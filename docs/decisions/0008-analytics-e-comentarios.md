@@ -9,6 +9,10 @@ Data: 2026-12-02 · Status: Aceito (configuração pendente)
 - **Giscus** (GitHub Discussions do repositório) nas lições, com uma discussão por `key`, compartilhada entre os idiomas.
   Ativado ao preencher `giscus.repoId` e `giscus.categoryId`.
 - Formulário "Mande sua dúvida" (Web3Forms, com campo-armadilha contra robôs) para quem não tem GitHub, no fim das lições e fichas. Ativado ao preencher `web3formsKey`.
+- Página **Fale conosco** (2026-12-06), com link no rodapé: o mesmo formulário, protegido por **hCaptcha** (chave
+  pública compartilhada do plano grátis do Web3Forms; Turnstile e reCAPTCHA são do plano pago). Só essa página
+  carrega o hCaptcha e libera as origens dele na CSP; as lições continuam só com o campo-armadilha. No painel do
+  Web3Forms, escolher hCaptcha em Block Spam.
 
 ## Alternativas
 
