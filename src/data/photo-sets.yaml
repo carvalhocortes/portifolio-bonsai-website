@@ -538,6 +538,42 @@ vasos:
     source: 'Instagram'
     url: 'https://www.instagram.com/nicks_bonsai/p/DVYcFqKDfs0/'
     permission: granted
+  - id: vasos-5
+    alt:
+      pt: 'Vaso oval bem raso da Mizuno, de esmalte azul-escuro com bordas mais claras, sobre uma mesinha de madeira clara em cima de um tatame.'
+      en: 'A very shallow oval Mizuno pot with a dark blue glaze and paler rims, on a small light wood table set on a tatami mat.'
+      es: 'Maceta oval muy baja de Mizuno, de esmalte azul oscuro con bordes más claros, sobre una mesita de madera clara encima de un tatami.'
+    author: 'O Bonsai'
+    source: 'O Bonsai'
+    url: 'https://www.obonsai.com.br/vasos/formatos/oval/vaso-mizuno-oval-26x20-5x4cm'
+    permission: granted
+  - id: vasos-6
+    alt:
+      pt: 'Vaso octogonal de semicascata da Mizuno, de altura média, com esmalte azul-cobalto, borda virada para fora e pés baixos, sobre fundo branco.'
+      en: 'A medium-height octagonal semi-cascade Mizuno pot with a cobalt blue glaze, a flared rim and low feet, on a white background.'
+      es: 'Maceta octogonal de semicascada de Mizuno, de altura media, con esmalte azul cobalto, borde vuelto hacia fuera y pies bajos, sobre fondo blanco.'
+    author: 'O Bonsai'
+    source: 'O Bonsai'
+    url: 'https://www.obonsai.com.br/vasos/formatos/semi-cascata/vaso-mizuno-semi-cascata-25x25x14-5'
+    permission: granted
+  - id: vasos-7
+    alt:
+      pt: 'Vaso octogonal alto de cascata da Mizuno, mais alto que largo, com esmalte vermelho-escuro e a base sem esmalte, sobre fundo branco.'
+      en: 'A tall octagonal cascade Mizuno pot, taller than it is wide, with a dark red glaze and an unglazed foot, on a white background.'
+      es: 'Maceta octogonal alta de cascada de Mizuno, más alta que ancha, con esmalte rojo oscuro y la base sin esmalte, sobre fondo blanco.'
+    author: 'O Bonsai'
+    source: 'O Bonsai'
+    url: 'https://www.obonsai.com.br/vasos/formatos/cascata/vaso-mizuno-cascata-10-5x10-5x10cm-4177'
+    permission: granted
+  - id: vasos-8
+    alt:
+      pt: 'Vaso retangular raso da Mizuno, com esmalte vermelho vivo, borda virada para fora e pés claros sem esmalte, sobre fundo branco.'
+      en: 'A shallow rectangular Mizuno pot with a bright red glaze, a flared rim and pale unglazed feet, on a white background.'
+      es: 'Maceta rectangular baja de Mizuno, con esmalte rojo vivo, borde vuelto hacia fuera y pies claros sin esmalte, sobre fondo blanco.'
+    author: 'O Bonsai'
+    source: 'O Bonsai'
+    url: 'https://www.obonsai.com.br/vasos/produtores/mizuno/vaso-mizuno-retangular-16x20x7-cm-1643'
+    permission: granted
 exposicao:
   - id: exposicao-1
     alt:
