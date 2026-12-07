@@ -10,9 +10,12 @@ Data: 2026-12-02 · Status: Aceito (configuração pendente)
   Ativado ao preencher `giscus.repoId` e `giscus.categoryId`.
 - Formulário "Mande sua dúvida" (Web3Forms, com campo-armadilha contra robôs) para quem não tem GitHub, no fim das lições e fichas. Ativado ao preencher `web3formsKey`.
 - Página **Fale conosco** (2026-12-06), com link no rodapé: o mesmo formulário, protegido por **hCaptcha** (chave
-  pública compartilhada do plano grátis do Web3Forms; Turnstile e reCAPTCHA são do plano pago). Só essa página
-  carrega o hCaptcha e libera as origens dele na CSP; as lições continuam só com o campo-armadilha. No painel do
-  Web3Forms, escolher hCaptcha em Block Spam.
+  pública compartilhada do plano grátis do Web3Forms; Turnstile e reCAPTCHA são do plano pago). No painel do
+  Web3Forms, hCaptcha em Block Spam.
+- **hCaptcha em todos os formulários** (2026-12-06): o Block Spam vale para todos os envios da chave, então
+  lições, fichas, projetos e diretório também levam o desafio. Nessas páginas o script do hCaptcha só baixa
+  quando o leitor começa a preencher o formulário (quem só lê não carrega nada de terceiros); no Fale conosco,
+  baixa com a página. As origens do hCaptcha ficam liberadas na CSP sempre que há chave do Web3Forms.
 
 ## Alternativas
 
