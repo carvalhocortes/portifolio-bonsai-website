@@ -27,6 +27,7 @@ const pt = {
     sizes: 'tamanhos',
     calendar: 'calendario',
     search: 'buscar',
+    contact: 'fale-conosco',
     problems: 'problemas',
     display: 'como-expor',
     pots: 'guia-de-vasos',
@@ -294,6 +295,17 @@ const pt = {
     'ask.send': 'Enviar',
     'ask.sent': 'Recebido! Obrigado pela mensagem.',
     'ask.error': 'Não foi possível enviar agora. Tente de novo em alguns minutos.',
+    'contact.title': 'Fale conosco',
+    'contact.description':
+      'Mande uma mensagem para o Nebari: dúvidas, sugestões, correções ou pedidos de parceria.',
+    'contact.intro':
+      'Dúvida sobre a sua árvore, sugestão de assunto, erro num texto ou proposta de parceria: escreva aqui. A mensagem chega por e-mail e a resposta vai para o endereço que você informar.',
+    'contact.message': 'Sua mensagem',
+    'contact.captcha': 'Confirme que você não é um robô antes de enviar.',
+    'contact.other': 'Prefere outro caminho?',
+    'contact.unavailable':
+      'O formulário ainda não está no ar. Enquanto isso, use um dos caminhos abaixo.',
+    'nav.contact': 'Fale conosco',
     'nav.problems': 'Problemas comuns',
     'nav.display': 'Como expor',
     'nav.pots': 'Guia de vasos',

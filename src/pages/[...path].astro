@@ -18,6 +18,7 @@ import SizesView from '../views/SizesView.astro';
 import CalendarView from '../views/CalendarView.astro';
 import SearchView from '../views/SearchView.astro';
 import StartView from '../views/StartView.astro';
+import ContactView from '../views/ContactView.astro';
 // locais
 import PlacesView from '../views/PlacesView.astro';
 // identificador
@@ -173,6 +174,7 @@ const page = route.kind === 'page' ? route.page : undefined;
   description={description}
   alternates={alternates}
   noindex={page === 'search'}
+  captcha={page === 'contact'}
 >
   {route.kind === 'lesson' && (
     <LessonView locale={locale} lesson={route.lesson} isFallback={route.isFallback} />
@@ -190,6 +192,7 @@ const page = route.kind === 'page' ? route.page : undefined;
   {page === 'calendar' && <CalendarView locale={locale} />}
   {page === 'search' && <SearchView locale={locale} />}
   {page === 'start' && <StartView locale={locale} />}
+  {page === 'contact' && <ContactView locale={locale} />}
   {/* locais */}
   {page === 'places' && <PlacesView locale={locale} />}
   {/* identificador */}

@@ -59,6 +59,7 @@ export const pageMessages: Record<
   sizes: { title: 'sizes.title', description: 'sizes.description' },
   calendar: { title: 'calendar.title', description: 'calendar.description' },
   search: { title: 'search.title', description: 'search.description' },
+  contact: { title: 'contact.title', description: 'contact.description' },
   start: { title: 'start.title', description: 'start.description' },
   places: { title: 'places.title', description: 'places.description' },
   identify: { title: 'identify.title', description: 'identify.description' },

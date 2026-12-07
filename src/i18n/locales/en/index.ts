@@ -25,6 +25,7 @@ const en: LocaleDefinition = {
     sizes: 'sizes',
     calendar: 'calendar',
     search: 'search',
+    contact: 'contact',
     problems: 'problems',
     display: 'display',
     pots: 'pot-guide',
@@ -292,6 +293,17 @@ const en: LocaleDefinition = {
     'ask.send': 'Send',
     'ask.sent': 'Received! Thanks for your message.',
     'ask.error': 'Could not send right now. Please try again in a few minutes.',
+    'contact.title': 'Contact us',
+    'contact.description':
+      'Send a message to Nebari: questions, suggestions, corrections or partnership requests.',
+    'contact.intro':
+      'A question about your tree, a topic suggestion, a mistake in a text or a partnership proposal: write here. The message arrives by email and the reply goes to the address you give.',
+    'contact.message': 'Your message',
+    'contact.captcha': 'Please confirm you are not a robot before sending.',
+    'contact.other': 'Prefer another way?',
+    'contact.unavailable':
+      'The form is not live yet. In the meantime, use one of the options below.',
+    'nav.contact': 'Contact us',
     'nav.problems': 'Common problems',
     'nav.display': 'How to display',
     'nav.pots': 'Pot guide',

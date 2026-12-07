@@ -25,6 +25,7 @@ const es: LocaleDefinition = {
     sizes: 'tamanos',
     calendar: 'calendario',
     search: 'buscar',
+    contact: 'contacto',
     problems: 'problemas',
     display: 'como-exponer',
     pots: 'guia-de-macetas',
@@ -295,6 +296,17 @@ const es: LocaleDefinition = {
     'ask.send': 'Enviar',
     'ask.sent': '¡Recibido! Gracias por tu mensaje.',
     'ask.error': 'No se pudo enviar ahora. Inténtalo de nuevo en unos minutos.',
+    'contact.title': 'Contáctanos',
+    'contact.description':
+      'Envía un mensaje a Nebari: dudas, sugerencias, correcciones o propuestas de colaboración.',
+    'contact.intro':
+      'Una duda sobre tu árbol, una sugerencia de tema, un error en un texto o una propuesta de colaboración: escribe aquí. El mensaje llega por correo y la respuesta va a la dirección que indiques.',
+    'contact.message': 'Tu mensaje',
+    'contact.captcha': 'Confirma que no eres un robot antes de enviar.',
+    'contact.other': '¿Prefieres otro camino?',
+    'contact.unavailable':
+      'El formulario todavía no está activo. Mientras tanto, usa uno de los caminos de abajo.',
+    'nav.contact': 'Contáctanos',
     'nav.problems': 'Problemas comunes',
     'nav.display': 'Cómo exponer',
     'nav.pots': 'Guía de macetas',
