@@ -11,13 +11,13 @@ export const siteConfig = {
    * GoatCounter: crie a conta em https://www.goatcounter.com e coloque aqui o código
    * (ex.: "nebari" para nebari.goatcounter.com). Vazio = sem analytics.
    */
-  goatcounterCode: '',
+  goatcounterCode: 'nebari',
 
   /**
    * Web3Forms (formulário "Mande sua dúvida", para quem não tem GitHub): chave de acesso pública
    * gerada em https://web3forms.com com o e-mail que vai receber as mensagens. Vazio = sem formulário.
    */
-  web3formsKey: '',
+  web3formsKey: '666129b1-cee5-4180-9633-f23110dad1c1',
 
   /**
    * Giscus: depois de ativar Discussions no repositório, gere os ids em https://giscus.app.
@@ -25,9 +25,9 @@ export const siteConfig = {
    */
   giscus: {
     repo: 'carvalhocortes/portifolio-bonsai-website',
-    repoId: '',
+    repoId: 'R_kgDOWEl1fg',
     category: 'Comentários',
-    categoryId: '',
+    categoryId: 'DIC_kwDOWEl1fs4DM2FH',
   },
 };
 

@@ -73,6 +73,8 @@ if (csp) {
   if (goatcounter) csp.insertScriptResource('https://gc.zgo.at');
   if (giscus) csp.insertScriptResource('https://giscus.app');
   csp.insertStyleResource("'self'");
+  // O script do Giscus põe na página a folha de estilo do quadro de comentários.
+  if (giscus) csp.insertStyleResource('https://giscus.app');
   for (const origin of hcaptcha) {
     csp.insertScriptResource(origin);
     csp.insertStyleResource(origin);
