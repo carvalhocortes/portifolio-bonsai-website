@@ -301,7 +301,7 @@ const pt = {
     'contact.intro':
       'Dúvida sobre a sua árvore, sugestão de assunto, erro num texto ou proposta de parceria: escreva aqui. A mensagem chega por e-mail e a resposta vai para o endereço que você informar.',
     'contact.message': 'Sua mensagem',
-    'contact.captcha': 'Confirme que você não é um robô antes de enviar.',
+    'ask.captcha': 'Confirme que você não é um robô antes de enviar.',
     'contact.other': 'Prefere outro caminho?',
     'contact.unavailable':
       'O formulário ainda não está no ar. Enquanto isso, use um dos caminhos abaixo.',

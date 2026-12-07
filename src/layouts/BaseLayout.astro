@@ -15,18 +15,9 @@ interface Props {
   alternates?: Partial<Record<Locale, string>>;
   /** Tira a página dos buscadores (404, busca). Quem passa é a página em src/pages. */
   noindex?: boolean;
-  /** Página com hCaptcha (Fale conosco): libera as origens do hCaptcha na CSP só nela. */
-  captcha?: boolean;
 }
 
-const {
-  locale,
-  title,
-  description,
-  alternates = {},
-  noindex = false,
-  captcha = false,
-} = Astro.props;
+const { locale, title, description, alternates = {}, noindex = false } = Astro.props;
 const t = useTranslations(locale);
 const siteName = t('site.name');
 const fullTitle = title ? `${title} · ${siteName}` : `${siteName} · ${t('site.tagline')}`;
@@ -51,8 +42,8 @@ const goatcounter = siteConfig.goatcounterCode
   : '';
 const giscus = siteConfig.giscus.repoId && siteConfig.giscus.categoryId;
 const web3forms = siteConfig.web3formsKey ? 'https://api.web3forms.com' : '';
-// hCaptcha do formulário de contato: script, quadro, estilos e verificação vêm destes domínios.
-const hcaptcha = captcha && web3forms ? ['https://hcaptcha.com', 'https://*.hcaptcha.com'] : [];
+// hCaptcha dos formulários (AskForm): script, quadro, estilos e verificação vêm destes domínios.
+const hcaptcha = web3forms ? ['https://hcaptcha.com', 'https://*.hcaptcha.com'] : [];
 const csp = Astro.csp;
 if (csp) {
   const list = (...items: string[]) => items.filter(Boolean).join(' ');

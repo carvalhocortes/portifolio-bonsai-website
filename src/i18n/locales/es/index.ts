@@ -302,7 +302,7 @@ const es: LocaleDefinition = {
     'contact.intro':
       'Una duda sobre tu árbol, una sugerencia de tema, un error en un texto o una propuesta de colaboración: escribe aquí. El mensaje llega por correo y la respuesta va a la dirección que indiques.',
     'contact.message': 'Tu mensaje',
-    'contact.captcha': 'Confirma que no eres un robot antes de enviar.',
+    'ask.captcha': 'Confirma que no eres un robot antes de enviar.',
     'contact.other': '¿Prefieres otro camino?',
     'contact.unavailable':
       'El formulario todavía no está activo. Mientras tanto, usa uno de los caminos de abajo.',

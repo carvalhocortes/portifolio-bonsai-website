@@ -299,7 +299,7 @@ const en: LocaleDefinition = {
     'contact.intro':
       'A question about your tree, a topic suggestion, a mistake in a text or a partnership proposal: write here. The message arrives by email and the reply goes to the address you give.',
     'contact.message': 'Your message',
-    'contact.captcha': 'Please confirm you are not a robot before sending.',
+    'ask.captcha': 'Please confirm you are not a robot before sending.',
     'contact.other': 'Prefer another way?',
     'contact.unavailable':
       'The form is not live yet. In the meantime, use one of the options below.',
