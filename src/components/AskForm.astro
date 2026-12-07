@@ -3,9 +3,11 @@
  * "Mande sua dúvida": formulário para quem não tem conta no GitHub, enviado pelo Web3Forms.
  * Só aparece (com o script de envio) quando `web3formsKey` está preenchido em src/config.ts;
  * sem a chave, a página não leva nem o formulário nem o script.
- * Com `captcha`, leva o hCaptcha (chave pública compartilhada do plano grátis do Web3Forms; ligue "hCaptcha"
- * em Block Spam no painel do Web3Forms) e só envia depois que o leitor resolve o desafio. A página precisa
- * liberar as origens do hCaptcha na CSP (prop `captcha` do BaseLayout).
+ * Todo formulário leva o hCaptcha (chave pública compartilhada do plano grátis do Web3Forms; "hCaptcha" em
+ * Block Spam no painel do Web3Forms vale para todos os envios da chave) e só envia depois que o leitor resolve o
+ * desafio. O script do hCaptcha só baixa quando o leitor começa a preencher o formulário, para quem só lê não
+ * carregar nada de terceiros; no Fale conosco (`captchaNow`), baixa junto com a página. As origens do hCaptcha
+ * ficam liberadas na CSP sempre que há chave do Web3Forms (BaseLayout).
  */
 import { siteConfig } from '../config';
 import { useTranslations, type Locale } from '../i18n';
@@ -19,10 +21,10 @@ interface Props {
   intro?: string;
   /** Rótulo do campo de texto; o padrão é o da dúvida. */
   message?: string;
-  /** Exige o hCaptcha antes de enviar (Fale conosco). */
-  captcha?: boolean;
+  /** Carrega o hCaptcha com a página, sem esperar o leitor interagir (Fale conosco). */
+  captchaNow?: boolean;
 }
-const { locale, subject, title, intro, message, captcha = false } = Astro.props;
+const { locale, subject, title, intro, message, captchaNow = false } = Astro.props;
 /** Chave pública do hCaptcha que o Web3Forms dá aos planos grátis (docs.web3forms.com, hCaptcha). */
 const hcaptchaSiteKey = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
 const t = useTranslations(locale);
@@ -37,7 +39,9 @@ const t = useTranslations(locale);
         data-ask-form
         data-sent={t('ask.sent')}
         data-error={t('ask.error')}
-        data-captcha={captcha ? t('contact.captcha') : undefined}
+        data-captcha={t('ask.captcha')}
+        data-captcha-src={`https://js.hcaptcha.com/1/api.js?hl=${locale}`}
+        data-captcha-now={captchaNow ? '' : undefined}
       >
         <input type="hidden" name="access_key" value={siteConfig.web3formsKey} />
         <input type="hidden" name="subject" value={`Nebari: ${subject}`} />
@@ -55,24 +59,38 @@ const t = useTranslations(locale);
           {message ?? t('ask.message')}
           <textarea name="message" rows="5" required />
         </label>
-        {captcha && <div class="h-captcha" data-sitekey={hcaptchaSiteKey} data-captcha="true" />}
+        <div class="h-captcha" data-sitekey={hcaptchaSiteKey} data-captcha="true" />
         <button type="submit">{t('ask.send')}</button>
         <p class="status" role="status" aria-live="polite" />
       </form>
     </section>
-    {captcha && (
-      <script is:inline src={`https://js.hcaptcha.com/1/api.js?hl=${locale}`} async defer />
-    )}
     <script>
       type HCaptcha = { reset: () => void };
       const hcaptcha = () => (window as unknown as { hcaptcha?: HCaptcha }).hcaptcha;
+      /** Baixa o script do hCaptcha uma vez só; ao carregar, ele desenha o desafio em cada `.h-captcha`. */
+      let captchaRequested = false;
+      const loadCaptcha = (src?: string) => {
+        if (captchaRequested || !src) return;
+        captchaRequested = true;
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = true;
+        document.head.append(script);
+      };
       document.querySelectorAll<HTMLFormElement>('[data-ask-form]').forEach((form) => {
+        const load = () => loadCaptcha(form.dataset.captchaSrc);
+        if (form.dataset.captchaNow !== undefined) load();
+        else {
+          form.addEventListener('focusin', load, { once: true });
+          form.addEventListener('pointerdown', load, { once: true });
+        }
         const status = form.querySelector<HTMLElement>('.status')!;
         form.addEventListener('submit', async (event) => {
           event.preventDefault();
           const token = form.querySelector<HTMLTextAreaElement>('[name="h-captcha-response"]');
-          if (form.dataset.captcha && !token?.value) {
-            status.textContent = form.dataset.captcha;
+          if (!token?.value) {
+            load();
+            status.textContent = form.dataset.captcha ?? '';
             return;
           }
           const button = form.querySelector('button')!;
@@ -92,7 +110,7 @@ const t = useTranslations(locale);
           } finally {
             button.disabled = false;
             // Cada resposta do hCaptcha vale para um envio só.
-            if (form.dataset.captcha) hcaptcha()?.reset();
+            hcaptcha()?.reset();
           }
         });
       });

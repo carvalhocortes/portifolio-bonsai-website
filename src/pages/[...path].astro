@@ -174,7 +174,6 @@ const page = route.kind === 'page' ? route.page : undefined;
   description={description}
   alternates={alternates}
   noindex={page === 'search'}
-  captcha={page === 'contact'}
 >
   {route.kind === 'lesson' && (
     <LessonView locale={locale} lesson={route.lesson} isFallback={route.isFallback} />
