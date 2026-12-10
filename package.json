@@ -25,8 +25,8 @@
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/geist": "^5.3.0",
-    "@fontsource/geist-sans": "^5.3.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/geist-sans": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.4.14",
     "leaflet": "^1.9.4",
@@ -45,11 +45,11 @@
     "geotiff": "^3.0.5",
     "globals": "^17.15.0",
     "playwright-core": "^1.65.2",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   }
 }
