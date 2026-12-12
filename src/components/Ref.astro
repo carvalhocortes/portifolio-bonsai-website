@@ -58,10 +58,23 @@ const href = `${pageUrl(locale, 'references')}#${sourceAnchor(key)}`;
     white-space: nowrap;
     margin-left: 0.08em;
   }
+  /* Alvo de pelo menos 24×24 px (WCAG 2.5.8) sem mexer no texto: a área cresce no padding e a
+     margem negativa devolve o espaço. */
+  /* Citações em sequência ([1][2]): afastadas para as áreas de toque não se sobreporem. */
+  .cite + .cite {
+    margin-left: 0.35rem;
+  }
   .cite a {
+    display: inline-block;
+    padding: 0.4rem 0.3rem;
+    margin: -0.4rem -0.3rem;
+    line-height: 1;
+    /* Nas tabelas a letra é menor: o mínimo garante os 24 px. */
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    text-align: center;
     color: var(--text-muted);
     text-decoration: none;
-    padding: 0 0.08em;
     border-radius: 3px;
   }
   .cite a:hover {
