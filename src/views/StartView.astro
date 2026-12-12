@@ -443,8 +443,21 @@ const species = (await getSpecies(locale)).sort(
   }
   form.addEventListener('change', (event) => {
     // O seletor manual do mapa também é um campo do formulário; quem cuida dele é o próprio mapa.
-    if ((event.target as HTMLElement).closest('[data-zone-map]')) return;
+    const target = event.target as HTMLInputElement;
+    if (target.closest('[data-zone-map]')) return;
     render();
+    // No celular a etapa 2 fica fora da tela: depois do caminho, leva até ela se a zona ainda falta.
+    const next = form.querySelectorAll('fieldset')[1];
+    if (
+      target.name === 'path' &&
+      !form.querySelector('input[name="zone"]:checked') &&
+      next.getBoundingClientRect().top > innerHeight * 0.7
+    ) {
+      next.scrollIntoView({
+        block: 'start',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    }
   });
   render();
 </script>
@@ -458,6 +471,7 @@ const species = (await getSpecies(locale)).sort(
     border: 0;
     padding: 0;
     margin: 0 0 2rem;
+    scroll-margin-top: 5rem;
   }
   /* Mesmo título de etapa do Identificar: 1,3rem em 600, o peso dos títulos (ADR 0012). */
   legend {
