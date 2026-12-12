@@ -495,6 +495,7 @@ const pt = {
     'identify.matchesMany': 'espécies combinam',
     'identify.none':
       'Nenhuma espécie do site combina com essas respostas. Desmarque um detalhe ou veja a lista de espécies.',
+    'identify.showAll': 'Mostrar todas',
     'identify.reset': 'Limpar respostas',
     'identify.leaf': 'Folha',
     'identify.marks': 'Sinais',

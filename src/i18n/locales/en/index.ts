@@ -493,6 +493,7 @@ const en: LocaleDefinition = {
     'identify.matchesMany': 'species match',
     'identify.none':
       'No species on this site matches those answers. Clear one of the details or browse the species list.',
+    'identify.showAll': 'Show all',
     'identify.reset': 'Clear answers',
     'identify.leaf': 'Leaf',
     'identify.marks': 'Signs',

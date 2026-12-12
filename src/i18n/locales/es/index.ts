@@ -496,6 +496,7 @@ const es: LocaleDefinition = {
     'identify.matchesMany': 'especies coinciden',
     'identify.none':
       'Ninguna especie del sitio coincide con esas respuestas. Desmarca un detalle o mira la lista de especies.',
+    'identify.showAll': 'Mostrar todas',
     'identify.reset': 'Borrar respuestas',
     'identify.leaf': 'Hoja',
     'identify.marks': 'Señales',

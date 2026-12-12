@@ -290,6 +290,9 @@ const groups = foliages.map((f) => ({
         </ul>
       </section>
     ))}
+    <button type="button" class="reset show-all" data-show-all hidden>
+      {t('identify.showAll')}
+    </button>
   </section>
 </div>
 
@@ -302,6 +305,11 @@ const groups = foliages.map((f) => ({
   const empty = document.querySelector<HTMLElement>('[data-empty]');
   const barCount = document.querySelector<HTMLElement>('[data-bar-count]');
   const fields = ['type', 'arrangement', 'size', 'margin'];
+  const showAllButton = document.querySelector<HTMLButtonElement>('[data-show-all]');
+  const showAllLabel = showAllButton?.textContent?.trim() ?? '';
+  // Só as primeiras combinações aparecem: com 77 cartões a página não acabava no celular.
+  const LIMIT = 12;
+  let showAll = false;
 
   function apply() {
     if (!form) return;
@@ -321,9 +329,13 @@ const groups = foliages.map((f) => ({
         (!foliage || foliage === 'succulent' || li.dataset.foliage === foliage) &&
         fields.every((f) => !wanted[f] || list(li, f).includes(wanted[f])) &&
         marks.every((m) => list(li, 'marks').includes(m));
-      li.hidden = !show;
+      li.hidden = !show || (!showAll && visible >= LIMIT);
       if (show) visible++;
     });
+    if (showAllButton) {
+      showAllButton.hidden = showAll || visible <= LIMIT;
+      showAllButton.textContent = `${showAllLabel} (${visible})`;
+    }
     groups.forEach((g) => {
       g.hidden = !g.querySelector('.cards > li:not([hidden])');
     });
@@ -335,8 +347,22 @@ const groups = foliages.map((f) => ({
   }
 
   if (form) form.hidden = false;
-  form?.addEventListener('change', apply);
-  form?.addEventListener('reset', () => setTimeout(apply));
+  form?.addEventListener('change', () => {
+    showAll = false;
+    apply();
+  });
+  form?.addEventListener('reset', () => {
+    showAll = false;
+    setTimeout(apply);
+  });
+  showAllButton?.addEventListener('click', () => {
+    const before = [...items].filter((li) => !li.hidden).length;
+    showAll = true;
+    apply();
+    // O botão some: o foco vai para o primeiro cartão que acabou de aparecer.
+    const shown = [...items].filter((li) => !li.hidden);
+    shown[before]?.querySelector('a')?.focus();
+  });
   apply();
 </script>
 
@@ -621,6 +647,26 @@ const groups = foliages.map((f) => ({
     padding-left: 1rem;
     display: grid;
     gap: 0.35rem;
+  }
+  .show-all {
+    margin-top: 1.5rem;
+  }
+  /* Celular: linha compacta (miniatura, nome e o traço que distingue); os traços completos ficam na ficha. */
+  @media (max-width: 40rem) {
+    .card-link {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      column-gap: 0.75rem;
+      align-content: center;
+    }
+    .card :global(.thumb) {
+      grid-row: span 2;
+      aspect-ratio: 1;
+      margin-bottom: 0;
+    }
+    .traits {
+      display: none;
+    }
   }
   .empty {
     padding: 1rem;
