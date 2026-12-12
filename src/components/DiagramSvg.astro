@@ -58,18 +58,12 @@ const uid = `dg-${Math.random().toString(36).slice(2, 9)}`;
 
 <style>
   .diagram-svg {
-    --bad: #a4502c;
     display: block;
     width: 100%;
     max-width: 36rem;
     height: auto;
     margin: 0 auto;
     color: var(--text-muted);
-  }
-  @media (prefers-color-scheme: dark) {
-    .diagram-svg {
-      --bad: #e3916c;
-    }
   }
   .diagram-svg :global(.foliage) {
     fill: var(--primary);
