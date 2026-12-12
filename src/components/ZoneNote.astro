@@ -2,6 +2,8 @@
 /**
  * Marca um trecho que vale só para algumas zonas climáticas.
  *   <ZoneNote zones={['subtropical', 'highland']}> … </ZoneNote>
+ * Se o leitor já confirmou a zona (nebari:zone), o trecho dela ganha o selo "Sua zona", e o atalho
+ * [data-zone-jump] do topo da página (se houver) passa a levar até ele.
  */
 import { localeFromUrl } from '../config';
 import { useTranslations, type MessageKey } from '../i18n';
@@ -15,12 +17,35 @@ const t = useTranslations(localeFromUrl(Astro.url));
 const names = Astro.props.zones.map((z) => t(`zone.${z}` as MessageKey)).join(' · ');
 ---
 
-<div class="zone-note">
+<div class="zone-note" data-zone-note={Astro.props.zones.join(' ')}>
   <p class="label">
     {t('zone.appliesTo')}: {names}
+    <span class="yours" hidden>
+      {t('zone.yours')}
+    </span>
   </p>
   <slot />
 </div>
+
+<script>
+  import { recall } from '../lib/zoneStore';
+  const zone = recall();
+  const mine = zone
+    ? [...document.querySelectorAll<HTMLElement>('[data-zone-note]')].filter((n) =>
+        n.dataset.zoneNote!.split(' ').includes(zone),
+      )
+    : [];
+  mine.forEach((n) => {
+    n.classList.add('is-yours');
+    n.querySelector<HTMLElement>('.yours')!.hidden = false;
+  });
+  const jump = document.querySelector<HTMLAnchorElement>('[data-zone-jump]');
+  if (jump && mine[0]) {
+    mine[0].id ||= 'sua-zona';
+    jump.href = `#${mine[0].id}`;
+    jump.hidden = false;
+  }
+</script>
 
 <style>
   .zone-note {
@@ -29,9 +54,28 @@ const names = Astro.props.zones.map((z) => t(`zone.${z}` as MessageKey)).join(' 
     padding: 0.25rem 1.1rem 0.6rem;
     margin: 1.5rem 0;
   }
+  .zone-note.is-yours {
+    border: 1px solid var(--primary);
+    background: var(--primary-soft);
+  }
   .label {
     font-size: 0.8rem;
     color: var(--primary);
     margin: 0.6rem 0 0;
+  }
+  .is-yours .label {
+    color: var(--primary-strong);
+  }
+  .yours {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .yours[hidden] {
+    display: none;
   }
 </style>

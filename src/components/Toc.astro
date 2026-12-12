@@ -1,27 +1,71 @@
 ---
-/** "Nesta lição" / "Nesta página": links para os subtítulos (h2) do texto. */
+/**
+ * "Nesta lição" / "Nesta página": links para os subtítulos (h2) do texto.
+ * `collapsible`: recolhido num <details> (sem JS), para o celular, onde não há barra lateral.
+ */
 import type { MarkdownHeading } from 'astro';
 
 interface Props {
   headings: MarkdownHeading[];
   label: string;
+  collapsible?: boolean;
 }
-const { headings, label } = Astro.props;
+const { headings, label, collapsible = false } = Astro.props;
 const items = headings.filter((h) => h.depth === 2);
 ---
 
-{items.length > 1 && (
-  <nav class="toc" aria-label={label}>
-    <p class="label">{label}</p>
-    <ul>
-      {items.map((h) => (
-        <li>
-          <a href={`#${h.slug}`}>{h.text}</a>
-        </li>
-      ))}
-    </ul>
-  </nav>
-)}
+{items.length > 1 &&
+  (collapsible ? (
+    <nav class="toc-fold" aria-label={label}>
+      <details>
+        <summary>
+          <span class="fold-label">{label}</span>
+          <span class="count">{items.length}</span>
+        </summary>
+        <ul>
+          {items.map((h) => (
+            <li>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </nav>
+  ) : (
+    <nav class="toc" aria-label={label}>
+      <p class="label">{label}</p>
+      <ul>
+        {items.map((h) => (
+          <li>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  ))}
+
+<script>
+  // Marca no sumário lateral a seção que está sendo lida: o último h2 que já passou do topo da tela.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav.toc a[href^="#"]'));
+  const targets = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((el): el is HTMLElement => el !== null);
+  if (targets.length > 0) {
+    const mark = () => {
+      const line = window.innerHeight * 0.25;
+      let current = targets[0];
+      for (const el of targets) if (el.getBoundingClientRect().top <= line) current = el;
+      for (const a of links) {
+        if (decodeURIComponent(a.hash.slice(1)) === current.id)
+          a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    const observer = new IntersectionObserver(mark, { rootMargin: '0px 0px -75% 0px' });
+    targets.forEach((el) => observer.observe(el));
+    mark();
+  }
+</script>
 
 <style>
   .toc {
@@ -37,20 +81,102 @@ const items = headings.filter((h) => h.depth === 2);
     color: var(--text-faint);
     margin: 0 0 0.6rem;
   }
-  ul {
+  .toc ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     gap: 0.45rem;
   }
-  a {
+  .toc a {
     color: var(--text-muted);
     text-decoration: none;
     line-height: 1.35;
     display: block;
   }
-  a:hover {
+  .toc a:hover {
     color: var(--primary);
+  }
+  .toc a {
+    position: relative;
+  }
+  .toc a[aria-current] {
+    color: var(--text);
+    font-weight: 600;
+  }
+  /* Traço verde sobre a linha do sumário, na altura da seção atual. */
+  .toc a[aria-current]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(-1rem - 1.5px);
+    width: 2px;
+    background: var(--primary);
+  }
+
+  /* Recolhido: mesma caixa do LessonNav, que fica logo abaixo. */
+  .toc-fold {
+    font-size: 0.93rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .toc-fold summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--radius);
+  }
+  .toc-fold summary::-webkit-details-marker {
+    display: none;
+  }
+  .fold-label {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .count {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .count::after {
+    content: '';
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-left: 0.5rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-0.15rem) rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+  .toc-fold details[open] .count::after {
+    transform: translateY(0.05rem) rotate(-135deg);
+  }
+  .toc-fold ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0.5rem 0.5rem;
+    display: grid;
+  }
+  .toc-fold a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-control);
+    color: var(--text-muted);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+  .toc-fold a:hover {
+    background: var(--surface-muted);
+    color: var(--text);
   }
 </style>

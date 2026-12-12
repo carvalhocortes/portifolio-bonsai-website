@@ -5,3 +5,6 @@ dist/
 node_modules/
 package-lock.json
 src/content/**/*.mdx
+
+# Saída das ferramentas do impeccable (críticas e cache)
+.impeccable/

@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from '../config';
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import { speciesImage } from '../lib/speciesImages';
@@ -11,6 +12,9 @@ import AskForm from '../components/AskForm.astro';
 import Comments from '../components/Comments.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
+import Toc from '../components/Toc.astro';
+import { lookalikeText } from '../lib/identify';
+import { zones } from '../lib/taxonomy';
 import ZoneBadges from '../components/ZoneBadges.astro';
 import InspirationPhoto from '../components/InspirationPhoto.astro'; // inspiracao
 import SourceList from '../components/SourceList.astro';
@@ -32,7 +36,7 @@ interface Props {
 }
 const { locale, species, isFallback } = Astro.props;
 const t = useTranslations(locale);
-const { Content } = await render(species);
+const { Content, headings } = await render(species);
 const d = species.data;
 const portrait = speciesImage(d.key);
 const plate = botanyPlate(d.key);
@@ -43,6 +47,16 @@ const photos = webPhotos(d.key);
 const { single: specimens, progressions } = splitProgressions(photos.filter(isSpecimen));
 const details = photos.filter((p) => !isSpecimen(p));
 const photoAlt = `${d.commonName} (${d.scientificName})`;
+// Índice da ficha: os ## do MDX e as seções que a própria página desenha, na ordem em que aparecem.
+const h2 = (slug: string, text: string) => ({ depth: 2, slug, text });
+const tocItems = [
+  ...headings,
+  ...(d.lookalikes.some((k) => lookalikeText(d.key, k, locale))
+    ? [h2('lookalikes-title', t('identify.lookalikes'))]
+    : []),
+  ...(plate ? [h2('plate-title', isConifer ? t('species.plateConifer') : t('species.plate'))] : []),
+  ...(photos.length > 0 ? [h2('inspiration-title', t('inspiration.title'))] : []),
+];
 const potEntry = potForSpecies(d.key);
 const pot = potEntry ? potSummary(locale, potEntry) : undefined;
 const bookSource = fromBook ? getSource(fromBook.source) : undefined;
@@ -69,6 +83,7 @@ const bookTitle = !bookSource
   : /^[a-z[]/.test(bookSource.title)
     ? bookSource.author
     : bookSource.title;
+const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.categoryId);
 ---
 
 <script type="application/ld+json" set:html={structured} />
@@ -86,6 +101,9 @@ const bookTitle = !bookSource
     </p>
     <p class="lead">{d.description}</p>
     {isFallback && <TranslationNotice locale={locale} />}
+    <div class="toc-narrow">
+      <Toc headings={tocItems} label={t('page.toc')} collapsible />
+    </div>
   </header>
 
   <div class="reading">
@@ -137,6 +155,26 @@ const bookTitle = !bookSource
               </dd>
             </div>
           )}
+          {/* Preenchido no navegador com a zona confirmada (nebari:zone); sem zona, fica escondido. */}
+          <div
+            class="wide your-zone"
+            data-verdict
+            data-good={d.zones.good.join(' ')}
+            data-careful={d.zones.careful.join(' ')}
+            data-poor={d.zones.poor.join(' ')}
+            data-labels={JSON.stringify({
+              good: t('species.zonesGood'),
+              careful: t('species.zonesCareful'),
+              poor: t('species.zonesPoor'),
+            })}
+            data-names={JSON.stringify(
+              Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKey)])),
+            )}
+            hidden
+          >
+            <dt>{t('species.yourZone')}</dt>
+            <dd data-verdict-text></dd>
+          </div>
           <div class="wide">
             <dt>{t('species.zonesGood')}</dt>
             <dd>
@@ -247,7 +285,8 @@ const bookTitle = !bookSource
       <SpeciesProjects locale={locale} speciesKey={d.key} />
       <SourceList locale={locale} />
       <Comments locale={locale} term={`species:${d.key}`} />
-      <AskForm locale={locale} subject={d.commonName} />
+      {/* Com os comentários ativos, o formulário entra sob o mesmo título ("Comentários e dúvidas"). */}
+      <AskForm locale={locale} subject={d.commonName} title={hasComments ? '' : undefined} />
     </article>
   </div>
 </div>
@@ -260,6 +299,17 @@ const bookTitle = !bookSource
   }
   .species-header h1 {
     margin-bottom: 0.2rem;
+  }
+  /* A descrição acompanha a coluna do texto, como na lição (ADR 0013), e não passa por cima da barra lateral. */
+  @media (min-width: 64rem) {
+    .species-header .lead {
+      max-width: calc(100% - var(--aside) - 3rem);
+    }
+  }
+  /* No celular o retrato e os dados vêm antes do texto: o índice leva direto à seção. */
+  .toc-narrow {
+    margin-top: 1.25rem;
+    max-width: 28rem;
   }
   .scientific {
     margin: 0 0 0.75rem;
@@ -358,4 +408,30 @@ const bookTitle = !bookSource
   article > :global(:first-child) {
     margin-top: 0;
   }
+  .your-zone dd {
+    font-weight: 600;
+    color: var(--primary-strong);
+  }
+  .your-zone[hidden] {
+    display: none;
+  }
 </style>
+
+<script>
+  import { recall } from '../lib/zoneStore';
+  const box = document.querySelector<HTMLElement>('[data-verdict]');
+  const zone = recall();
+  if (box && zone) {
+    const tone = (['good', 'careful', 'poor'] as const).find((k) =>
+      (box.dataset[k] ?? '').split(' ').includes(zone),
+    );
+    const names: Record<string, string> = JSON.parse(box.dataset.names!);
+    const labels: Record<string, string> = JSON.parse(box.dataset.labels!);
+    if (tone && names[zone]) {
+      box.querySelector('[data-verdict-text]')!.textContent =
+        `${names[zone]}: ${labels[tone].toLowerCase()}`;
+      box.classList.add(tone);
+      box.hidden = false;
+    }
+  }
+</script>

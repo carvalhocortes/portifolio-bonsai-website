@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import hero from '../assets/generated/IMG-001.jpg';
-import { levels } from '../lib/taxonomy';
+import { levels, zones } from '../lib/taxonomy';
 import { getLessons, getSpecies } from '../lib/content';
 import { speciesImage } from '../lib/speciesImages';
 import { lessonUrl, pageUrl, speciesUrl } from '../i18n/routes';
 import { htmlLang, useTranslations, type Locale, type MessageKey } from '../i18n';
 import { websiteLd } from '../layouts/jsonLd';
+import { sources } from '../lib/sources';
 
 interface Props {
   locale: Locale;
@@ -15,6 +16,19 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const pathUrl = pageUrl(locale, 'path');
 const lessons = await getLessons(locale);
+const sourceList = Object.values(sources);
+// Idiomas das obras, por extenso no idioma da página, na ordem em que mais aparecem.
+const languageCount = new Map<string, number>();
+for (const s of sourceList) languageCount.set(s.language, (languageCount.get(s.language) ?? 0) + 1);
+const languageNames = new Intl.DisplayNames([htmlLang[locale]], { type: 'language' });
+const sourceLanguages = new Intl.ListFormat(htmlLang[locale], { type: 'conjunction' }).format(
+  [...languageCount.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([code]) => {
+      const name = languageNames.of(code) ?? code;
+      return locale === 'en' ? name : name.toLowerCase();
+    }),
+);
 const structured = websiteLd({
   name: t('site.name'),
   description: t('site.description'),
@@ -23,8 +37,9 @@ const structured = websiteLd({
 });
 // Todas as espécies com retrato vão para a página; um script sorteia 4 a cada carga.
 // Sem JS, aparecem as 4 primeiras (nativas na frente).
+// "Espécies para começar": só as fáceis (as médias e difíceis desanimam quem está começando).
 const featured = (await getSpecies(locale))
-  .filter((s) => speciesImage(s.species.data.key))
+  .filter((s) => s.species.data.difficulty === 'easy' && speciesImage(s.species.data.key))
   .sort((a, b) => Number(b.species.data.native) - Number(a.species.data.native));
 ---
 
@@ -41,6 +56,7 @@ const featured = (await getSpecies(locale))
         {t('nav.path')}
       </a>
     </div>
+    <p class="start-note">{t('home.startText')}</p>
   </div>
   <Image
     class="hero-image"
@@ -52,6 +68,61 @@ const featured = (await getSpecies(locale))
     fetchpriority="high"
   />
 </section>
+
+{/* Para quem volta: a zona confirmada e a próxima lição não lida (localStorage, preenchido no navegador). */}
+<div
+  class="container returning"
+  data-returning
+  data-zones={JSON.stringify(
+    Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKey)])),
+  )}
+  data-lessons={JSON.stringify(
+    lessons.map(({ lesson, slug }) => [
+      lesson.data.key,
+      lesson.data.title,
+      lessonUrl(locale, slug),
+    ]),
+  )}
+  hidden
+>
+  <p data-zone-line hidden>
+    {t('zone.yours')}: <strong data-zone-name></strong>
+    <a href={pageUrl(locale, 'calendar')}>
+      {t('start.seasonTitle')} <span aria-hidden="true">→</span>
+    </a>
+  </p>
+  <p data-continue-line hidden>
+    <a data-continue-link href={pathUrl}>
+      {t('path.continue')}: <span data-continue-title></span> <span aria-hidden="true">→</span>
+    </a>
+  </p>
+</div>
+
+{/* Atalhos para quem já sabe o que quer: as ferramentas ficavam só no menu "Mais". */}
+<nav class="container tools" aria-labelledby="tools-title">
+  <h2 id="tools-title" class="tools-title">
+    {t('nav.groupTools')}
+  </h2>
+  <ul>
+    {(['identify', 'zones', 'calendar'] as const).map((page) => (
+      <li>
+        <a href={pageUrl(locale, page)}>
+          {t(`nav.${page}` as MessageKey)}
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path
+              d="M6 4l4 4-4 4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
 
 <section class="container levels">
   <h2>{t('home.levels')}</h2>
@@ -65,11 +136,12 @@ const featured = (await getSpecies(locale))
               <a href={`${pathUrl}#${level}`}>{t(`level.${level}` as MessageKey)}</a>
             </h3>
             <p>{t(`level.${level}.text` as MessageKey)}</p>
-            <span class="count">
-              {inLevel.length} {t('path.lessonsCount')}
-            </span>
+            <a class="count" href={`${pathUrl}#${level}`}>
+              {inLevel.length} {t('path.lessonsCount')} <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <ol class="first-lessons">
+          {/* role="list": o Safari tira a semântica de lista quando o CSS apaga os marcadores. */}
+          <ol class="first-lessons" role="list">
             {inLevel.slice(0, 4).map(({ lesson, slug }) => (
               <li>
                 <a href={lessonUrl(locale, slug)}>
@@ -88,7 +160,9 @@ const featured = (await getSpecies(locale))
 <section class="container species">
   <div class="section-head">
     <h2>{t('home.featuredSpecies')}</h2>
-    <a href={pageUrl(locale, 'species')}>{t('home.allSpecies')} →</a>
+    <a href={pageUrl(locale, 'species')}>
+      {t('home.allSpecies')} <span aria-hidden="true">→</span>
+    </a>
   </div>
   <ul class="species-grid" id="featured-species">
     {featured.map(({ species, slug }) => (
@@ -108,28 +182,70 @@ const featured = (await getSpecies(locale))
   </ul>
 </section>
 
+{/* Fecha com a promessa de confiança: fontes citadas e divergências à vista (números lidos do sources.yaml). */}
 <section class="container">
-  <div class="start-band">
-    <div>
-      <h2>{t('home.startTitle')}</h2>
-      <p>{t('home.startText')}</p>
-    </div>
-    <a class="button" href={pageUrl(locale, 'start')}>
-      {t('home.ctaStart')}
+  <div class="sources-band">
+    <p>
+      {t('home.sourcesText')
+        .replace('{n}', String(sourceList.length))
+        .replace('{languages}', sourceLanguages)}
+    </p>
+    <a href={pageUrl(locale, 'references')}>
+      {t('home.sourcesLink')} <span aria-hidden="true">→</span>
     </a>
   </div>
 </section>
 
 <script>
-  // Sorteia a ordem das espécies em destaque a cada carga (o CSS mostra só as primeiras).
+  import { recall } from '../lib/zoneStore';
+
+  // Sorteia a ordem das espécies em destaque (o CSS mostra só as primeiras). A semente é o dia:
+  // a seleção muda de um dia para o outro (no fuso do leitor), mas não a cada recarga.
   const list = document.getElementById('featured-species');
   if (list) {
     const items = Array.from(list.children);
+    const today = new Date();
+    let seed = today.getFullYear() * 10_000 + (today.getMonth() + 1) * 100 + today.getDate();
+    const random = () => {
+      // mulberry32: gerador pequeno e determinístico, basta para embaralhar.
+      seed = (seed + 0x6d2b79f5) | 0;
+      let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
     for (let i = items.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(random() * (i + 1));
       [items[i], items[j]] = [items[j], items[i]];
     }
     list.append(...items);
+  }
+
+  // Faixa de quem volta.
+  const back = document.querySelector<HTMLElement>('[data-returning]');
+  if (back) {
+    const zone = recall();
+    const zoneNames: Record<string, string> = JSON.parse(back.dataset.zones!);
+    if (zone && zoneNames[zone]) {
+      back.querySelector('[data-zone-name]')!.textContent = zoneNames[zone];
+      back.querySelector<HTMLElement>('[data-zone-line]')!.hidden = false;
+      back.hidden = false;
+    }
+    let read: string[] = [];
+    try {
+      const list = JSON.parse(localStorage.getItem('nebari:read') ?? '[]');
+      if (Array.isArray(list)) read = list;
+    } catch {
+      /* sem armazenamento */
+    }
+    const all: [string, string, string][] = JSON.parse(back.dataset.lessons!);
+    const next = read.length > 0 ? all.find(([key]) => !read.includes(key)) : undefined;
+    if (next) {
+      const link = back.querySelector<HTMLAnchorElement>('[data-continue-link]')!;
+      link.href = next[2];
+      back.querySelector('[data-continue-title]')!.textContent = next[1];
+      back.querySelector<HTMLElement>('[data-continue-line]')!.hidden = false;
+      back.hidden = false;
+    }
   }
 </script>
 
@@ -167,6 +283,67 @@ const featured = (await getSpecies(locale))
   .section-head h2 {
     margin-top: 0;
   }
+  .returning {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    padding-block: 0 1.5rem;
+  }
+  .returning[hidden],
+  .returning [hidden] {
+    display: none;
+  }
+  .returning p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.75rem;
+    min-height: 2.75rem;
+    margin: 0;
+  }
+  .returning a {
+    font-weight: 500;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    padding-block: 0 2.5rem;
+  }
+  .tools-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .tools ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tools a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.75rem 0.4rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .tools a:hover {
+    border-color: var(--primary);
+    color: var(--primary-strong);
+  }
+  .tools svg {
+    color: var(--text-faint);
+  }
   .levels {
     padding-block: 1rem 3rem;
   }
@@ -200,8 +377,18 @@ const featured = (await getSpecies(locale))
     color: var(--text-muted);
   }
   .count {
-    font-size: 0.85rem;
-    color: var(--text-faint);
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--link);
+  }
+  /* No celular, duas lições por nível; o link da contagem leva às outras. */
+  @media (max-width: 56rem) {
+    .first-lessons li:nth-child(n + 3) {
+      display: none;
+    }
   }
   .first-lessons {
     list-style: none;
@@ -287,22 +474,41 @@ const featured = (await getSpecies(locale))
     font-size: 0.9rem;
   }
 
-  .start-band {
+  /* Coluna estreita (~23rem): justificado abria buracos e hifenizava ("funda-ção"). O texto corrido das lições segue justificado. */
+  .hero .lead {
+    text-align: left;
+    hyphens: manual;
+  }
+  .start-note {
+    margin: 1rem 0 0;
+    max-width: 30rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    text-align: left;
+    hyphens: manual;
+  }
+  .sources-band {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: 1rem 2rem;
     padding: clamp(1.5rem, 4vw, 2.5rem);
     border-radius: var(--radius);
     background: var(--primary-soft);
   }
-  .start-band h2 {
-    margin: 0 0 0.4rem;
-  }
-  .start-band p {
+  .sources-band p {
     margin: 0;
-    max-width: 38rem;
-    color: var(--text-muted);
+    max-width: 44rem;
+    color: var(--text);
+    text-align: left;
+    hyphens: manual;
+  }
+  .sources-band a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--primary-strong);
   }
 </style>

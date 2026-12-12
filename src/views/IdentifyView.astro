@@ -97,6 +97,12 @@ const groups = foliages.map((f) => ({
   <form class="steps" data-identify hidden>
     <fieldset class="step">
       <legend class="step-title">{t('identify.step1')}</legend>
+      {/* Como no passo 2: a dica e o "Não sei" vêm antes das opções, não escondidos depois delas. */}
+      <p class="hint">{t('identify.step1Hint')}</p>
+      <label class="pill unsure-first">
+        <input type="radio" name="foliage" value="" checked />
+        {t('identify.unsure')}
+      </label>
       <div class="foliage-options">
         {step1.map((o) => {
           const img = step1Image(o);
@@ -118,11 +124,6 @@ const groups = foliages.map((f) => ({
           );
         })}
       </div>
-      <label class="pill">
-        <input type="radio" name="foliage" value="" checked />
-        {t('identify.unsure')}
-      </label>
-      <p class="hint">{t('identify.step1Hint')}</p>
     </fieldset>
 
     <div class="step">
@@ -168,6 +169,20 @@ const groups = foliages.map((f) => ({
         {t('identify.reset')}
       </button>
     </div>
+    {/* Fica presa ao pé da tela enquanto o leitor responde: o resultado está bem abaixo das perguntas. */}
+    <a class="match-bar" href="#identify-results">
+      <span data-bar-count></span>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M4 6l4 4 4-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </a>
   </form>
 
   <section class="step results" aria-labelledby="identify-results">
@@ -285,6 +300,7 @@ const groups = foliages.map((f) => ({
   const groups = document.querySelectorAll<HTMLElement>('[data-group]');
   const count = document.querySelector<HTMLElement>('[data-count]');
   const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const barCount = document.querySelector<HTMLElement>('[data-bar-count]');
   const fields = ['type', 'arrangement', 'size', 'margin'];
 
   function apply() {
@@ -313,6 +329,8 @@ const groups = foliages.map((f) => ({
     });
     if (count)
       count.textContent = `· ${visible} ${visible === 1 ? count.dataset.one : count.dataset.many}`;
+    if (barCount && count)
+      barCount.textContent = `${visible} ${visible === 1 ? count.dataset.one : count.dataset.many}`;
     if (empty) empty.hidden = visible > 0;
   }
 
@@ -326,12 +344,18 @@ const groups = foliages.map((f) => ({
   .identify {
     padding-bottom: 3rem;
   }
+  /* Ilustração de abertura: pequena, para a primeira pergunta aparecer sem rolar; some no celular. */
   .hero {
     width: 100%;
-    max-width: 40rem;
+    max-width: 22rem;
     height: auto;
     border-radius: var(--radius);
     margin-bottom: 1.5rem;
+  }
+  @media (max-width: 47.99rem) {
+    .hero {
+      display: none;
+    }
   }
   .step {
     border: 0;
@@ -340,8 +364,10 @@ const groups = foliages.map((f) => ({
   }
   .step-title {
     font-family: var(--font-heading, inherit);
-    font-weight: 700;
+    font-weight: 600;
     font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
     margin: 0 0 0.75rem;
     padding: 0;
   }
@@ -423,6 +449,9 @@ const groups = foliages.map((f) => ({
     font-size: 0.88rem;
     cursor: pointer;
   }
+  .unsure-first {
+    margin: 0.25rem 0 1rem;
+  }
   .pill:has(input:checked) {
     border-color: var(--primary);
     color: var(--primary);
@@ -459,6 +488,29 @@ const groups = foliages.map((f) => ({
   }
   .choice.unsure {
     justify-content: center;
+  }
+  .match-bar {
+    position: sticky;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    margin-top: 1.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 4px 16px -6px rgb(0 0 0 / 0.25);
+    color: var(--primary-strong);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+  .match-bar:hover {
+    background: var(--primary-soft);
   }
   .reset {
     margin-top: 1rem;
