@@ -100,23 +100,9 @@ provideCitations(
 </div>
 
 <script>
+  import { recall, remember } from '../lib/zoneStore';
   const form = document.querySelector<HTMLFormElement>('[data-calendar-filter]');
   const sections = document.querySelectorAll<HTMLElement>('[data-zone]');
-  const KEY = 'nebari:zone';
-  const recall = () => {
-    try {
-      return localStorage.getItem(KEY);
-    } catch {
-      return null;
-    }
-  };
-  const remember = (zone: string) => {
-    try {
-      localStorage.setItem(KEY, zone);
-    } catch {
-      /* sem armazenamento, só não lembra a zona */
-    }
-  };
   function apply() {
     if (!form) return;
     const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;

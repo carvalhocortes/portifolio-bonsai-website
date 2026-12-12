@@ -24,8 +24,8 @@ const t = useTranslations(locale);
 </aside>
 
 <script>
+  import { recall } from '../lib/zoneStore';
   const SEEN = 'nebari:notice-seen';
-  const ZONE = 'nebari:zone';
   // localStorage pode estar bloqueado (aba anônima): aí o aviso não aparece, para não repetir.
   const read = (key: string) => {
     try {
@@ -35,7 +35,7 @@ const t = useTranslations(locale);
     }
   };
   const notice = document.querySelector<HTMLElement>('[data-regional-notice]');
-  if (notice && !read(SEEN) && !read(ZONE)) {
+  if (notice && !read(SEEN) && !recall()) {
     notice.hidden = false;
     try {
       localStorage.setItem(SEEN, '1');

@@ -127,26 +127,11 @@ const standIn: Record<Foliage, string> = {
 </div>
 
 <script>
+  import { recall, remember } from '../lib/zoneStore';
   const form = document.querySelector<HTMLFormElement>('[data-species-filters]');
   const items = document.querySelectorAll<HTMLLIElement>('[data-species-list] li');
   const empty = document.querySelector<HTMLElement>('[data-species-empty]');
   const count = document.querySelector<HTMLElement>('[data-species-count]');
-  const KEY = 'nebari:zone';
-  // localStorage pode estar bloqueado (aba anônima, cookies desligados): a lista funciona sem ele.
-  const recall = () => {
-    try {
-      return localStorage.getItem(KEY);
-    } catch {
-      return null;
-    }
-  };
-  const remember = (zone: string) => {
-    try {
-      localStorage.setItem(KEY, zone);
-    } catch {
-      /* sem armazenamento, só não lembra a zona */
-    }
-  };
 
   function apply() {
     if (!form) return;
