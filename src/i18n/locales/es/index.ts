@@ -357,6 +357,7 @@ const es: LocaleDefinition = {
       'El riego, la luz y la poda cambian de una especie a otra. Responde lo que ves en las hojas y las ramas.',
     'start.seasonTitle': 'Qué hacer en esta estación',
     'start.seasonMore': 'Ver el calendario de todo el año',
+    'start.also': 'Otras consultas',
     'start.moreTitle': 'Para consultar cuando lo necesites',
     'start.card.species': 'Fichas de cada especie, con clima, cuidados y fotos.',
     'start.card.zones': 'Las zonas climáticas de Brasil y el mapa para encontrar la tuya.',

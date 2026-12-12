@@ -44,8 +44,8 @@ const pages = [
 type PageId = (typeof pages)[number];
 
 /**
- * As três portas. `lessons` são keys das lições, em ordem; `more`, as páginas de consulta
- * daquela porta (as de `common` aparecem para todas).
+ * As três portas. `lessons` são keys das lições, em ordem; `more`, as três páginas de consulta
+ * que viram cartões naquela porta. As outras ficam numa linha de links abaixo.
  */
 const paths = {
   none: {
@@ -75,7 +75,7 @@ const paths = {
       'nursery-to-prebonsai',
       'front-and-design',
     ],
-    more: ['styles', 'sizes', 'pots', 'projects', 'display', 'calendar'],
+    more: ['styles', 'pots', 'projects'],
   },
 } as const satisfies Record<
   string,
@@ -83,7 +83,8 @@ const paths = {
 >;
 type Path = keyof typeof paths;
 const pathIds = Object.keys(paths) as Path[];
-const common: PageId[] = ['glossary', 'faq', 'places', 'arts'];
+const pathsWith = (id: PageId, has: boolean) =>
+  pathIds.filter((p) => (paths[p].more as readonly PageId[]).includes(id) === has).join(' ');
 
 const pageTitle: Record<PageId, MessageKey> = {
   species: 'nav.species',
@@ -300,18 +301,19 @@ const species = (await getSpecies(locale)).sort(
       <h2>{t('start.moreTitle')}</h2>
       <ul class="cards">
         {pages.map((id) => (
-          <li
-            data-page={id}
-            data-paths={
-              common.includes(id)
-                ? pathIds.join(' ')
-                : pathIds.filter((p) => (paths[p].more as readonly PageId[]).includes(id)).join(' ')
-            }
-          >
+          <li data-page={id} data-paths={pathsWith(id, true)}>
             <a href={pageUrl(locale, id)}>
               <strong>{t(pageTitle[id])}</strong>
               <span>{t(`start.card.${id}` as MessageKey)}</span>
             </a>
+          </li>
+        ))}
+      </ul>
+      <p class="also-title">{t('start.also')}</p>
+      <ul class="also">
+        {pages.map((id) => (
+          <li data-paths={pathsWith(id, false)}>
+            <a href={pageUrl(locale, id)}>{t(pageTitle[id])}</a>
           </li>
         ))}
       </ul>
@@ -653,6 +655,23 @@ const species = (await getSpecies(locale)).sort(
   .more-link {
     margin: 0.75rem 0 0;
     font-size: 0.95rem;
+  }
+  .also-title {
+    margin: 1.5rem 0 0.25rem;
+    font-weight: 600;
+  }
+  .also {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .also a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
   .identify {

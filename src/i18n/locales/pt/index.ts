@@ -356,6 +356,7 @@ const pt = {
       'Rega, luz e poda mudam de uma espécie para outra. Responda o que você vê nas folhas e nos galhos.',
     'start.seasonTitle': 'O que fazer nesta estação',
     'start.seasonMore': 'Ver o calendário do ano todo',
+    'start.also': 'Outras consultas',
     'start.moreTitle': 'Para consultar quando precisar',
     'start.card.species': 'Fichas de cada espécie, com clima, cuidados e fotos.',
     'start.card.zones': 'As zonas climáticas do Brasil e o mapa para achar a sua.',

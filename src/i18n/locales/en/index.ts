@@ -354,6 +354,7 @@ const en: LocaleDefinition = {
       'Watering, light and pruning change from one species to another. Answer what you see in the leaves and branches.',
     'start.seasonTitle': 'What to do this season',
     'start.seasonMore': 'See the whole-year calendar',
+    'start.also': 'More to look up',
     'start.moreTitle': 'To look up when you need it',
     'start.card.species': 'A profile of each species, with climate, care and photos.',
     'start.card.zones': "Brazil's climate zones and the map to find yours.",
