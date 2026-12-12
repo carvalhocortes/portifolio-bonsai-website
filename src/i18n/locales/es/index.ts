@@ -391,7 +391,9 @@ const es: LocaleDefinition = {
     'arts.back': 'Todas las artes afines',
     'home.featuredSpecies': 'Especies para empezar',
     'home.allSpecies': 'Ver todas las especies',
-    'home.startTitle': '¿No sabes por dónde empezar?',
+    'home.sourcesText':
+      'Cada recomendación cita la fuente, con autor, año y página. Son {n} obras en {languages}, y cuando los autores discrepan el sitio muestra las posiciones.',
+    'home.sourcesLink': 'Ver las referencias',
     'home.startText':
       'Di en qué punto estás y dónde vives, y ve las lecciones, las especies y las tareas de la estación para ti.',
     'path.lessonsCount': 'lecciones',

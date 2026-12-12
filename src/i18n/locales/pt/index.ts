@@ -390,7 +390,9 @@ const pt = {
     'arts.back': 'Todas as artes relacionadas',
     'home.featuredSpecies': 'Espécies para começar',
     'home.allSpecies': 'Ver todas as espécies',
-    'home.startTitle': 'Não sabe por onde começar?',
+    'home.sourcesText':
+      'Cada recomendação cita a fonte, com autor, ano e página. São {n} obras em {languages}, e quando os autores discordam o site mostra as posições.',
+    'home.sourcesLink': 'Ver as referências',
     'home.startText':
       'Diga em que ponto você está e onde mora e veja as lições, as espécies e as tarefas da estação para você.',
     'path.lessonsCount': 'lições',

@@ -388,7 +388,9 @@ const en: LocaleDefinition = {
     'arts.back': 'All related arts',
     'home.featuredSpecies': 'Species to start with',
     'home.allSpecies': 'See all species',
-    'home.startTitle': 'Not sure where to start?',
+    'home.sourcesText':
+      'Every recommendation cites its source, with author, year and page. There are {n} works in {languages}, and when the authors disagree the site shows each position.',
+    'home.sourcesLink': 'See the references',
     'home.startText':
       'Tell us where you are and where you live, and see the lessons, species and seasonal tasks for you.',
     'path.lessonsCount': 'lessons',
