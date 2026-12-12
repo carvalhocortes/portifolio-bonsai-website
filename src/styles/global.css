@@ -25,6 +25,8 @@
   --line: #dde3da;
   /* Bordas de campos, pílulas e botões secundários: ≥ 3:1 sobre os fundos */
   --border-strong: #7a857c;
+  /* "Evite" nas comparações e nos diagramas */
+  --bad: #a4502c;
   --primary: var(--moss);
   --primary-strong: var(--moss-strong);
   --primary-soft: var(--moss-soft);
@@ -62,6 +64,7 @@
     --text-faint: #919d93;
     --line: #2a332b;
     --border-strong: #6e796f;
+    --bad: #e3916c;
     --primary: #8fbf84;
     --primary-strong: #a9d39e;
     --primary-soft: #223024;
@@ -150,8 +153,11 @@ img {
 .skip-link:focus {
   left: 1rem;
   top: 1rem;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
   background: var(--surface);
-  padding: 0.5rem 1rem;
+  padding: 0 1rem;
   z-index: 30;
 }
 
@@ -377,6 +383,17 @@ img {
   align-self: start;
   max-height: calc(100dvh - var(--header-h) - 3rem);
   overflow-y: auto;
+}
+
+/* Seletores do site (zona, estado, tipo): 44 px de altura e borda de controle (≥ 3:1). */
+select {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {

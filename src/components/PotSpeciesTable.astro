@@ -101,6 +101,17 @@ const rows = all.flatMap(({ species, slug }) => {
     font-weight: 600;
     white-space: nowrap;
   }
+  /* Linhas de 44 px: o nome da espécie (link) ocupa a altura toda da linha como área de toque. */
+  tbody th,
+  tbody td {
+    padding-block: 0.8rem;
+  }
+  tbody th a {
+    display: inline-block;
+    min-width: 1.5rem;
+    padding-block: 0.8rem;
+    margin-block: -0.8rem;
+  }
   tbody th :global(.source-refs) {
     margin-left: 0.25rem;
     font-weight: 400;

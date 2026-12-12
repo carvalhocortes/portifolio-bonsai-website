@@ -409,6 +409,15 @@ const names = Object.fromEntries([
     isolation: isolate;
     font-family: inherit;
   }
+  /* Zoom do mapa com 44 px nas telas de toque (o Leaflet usa 30 px). */
+  @media (pointer: coarse) {
+    /* .leaflet-touch fica no próprio elemento do mapa. */
+    .map:global(.leaflet-touch) :global(.leaflet-control-zoom a) {
+      width: 2.75rem;
+      height: 2.75rem;
+      line-height: 2.75rem;
+    }
+  }
   .map :global(.leaflet-interactive),
   .map :global(.leaflet-grab) {
     cursor: crosshair;
@@ -474,15 +483,7 @@ const names = Object.fromEntries([
     color: var(--text-muted);
   }
   select {
-    font: inherit;
     max-width: 100%;
-    min-height: 2.75rem;
-    padding: 0.3rem 0.5rem;
-    border-radius: 6px;
-    /* --line ficava em 1,15:1 contra o fundo; a borda de controle precisa de 3:1. */
-    border: 1px solid var(--border-strong);
-    background: var(--bg);
-    color: var(--text);
   }
   .fine {
     margin: 0.6rem 0 0;

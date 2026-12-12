@@ -23,4 +23,8 @@ const { refs } = Astro.props;
     flex-wrap: wrap;
     gap: 0.25rem;
   }
+  /* Logo depois de um link (nome da espécie nas tabelas): espaço para as áreas de toque não se tocarem. */
+  :global(a) + .source-refs {
+    margin-left: 0.4rem;
+  }
 </style>
