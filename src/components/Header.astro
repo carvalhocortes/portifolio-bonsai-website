@@ -15,10 +15,10 @@ const t = useTranslations(locale);
 const current = Astro.url.pathname.replace(/\/?$/, '/');
 const isActive = (href: string) => current.startsWith(href) && href !== pageUrl(locale, 'home');
 const menu: { page: Page; label: string }[] = [
+  { page: 'start', label: t('nav.start') },
   { page: 'path', label: t('nav.path') },
   { page: 'species', label: t('nav.species') },
   { page: 'styles', label: t('nav.styles') },
-  { page: 'sizes', label: t('nav.sizes') },
   { page: 'calendar', label: t('nav.calendar') },
   { page: 'glossary', label: t('nav.glossary') },
 ];
@@ -31,8 +31,8 @@ const groups: { label: string; items: { page: Page; label: string }[] }[] = [
   {
     label: t('nav.groupLearn'),
     items: [
-      { page: 'start', label: t('nav.start') },
       { page: 'projects', label: t('nav.projects') },
+      { page: 'sizes', label: t('nav.sizes') },
       { page: 'problems', label: t('nav.problems') },
       { page: 'pots', label: t('nav.pots') },
       { page: 'display', label: t('nav.display') },
@@ -286,6 +286,7 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
   }
   .main-nav a {
     display: block;
+    white-space: nowrap;
     padding: 0.4rem 0.7rem;
     border-radius: var(--radius-control);
     color: var(--text-muted);
@@ -396,7 +397,8 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
    * Celular e tablet: o menu do topo dá lugar a um botão "Menu" que abre um painel com todas as páginas e os
    * idiomas (<details>: funciona sem JS e pelo teclado). Antes era uma faixa rolável que escondia metade dos itens.
    */
-  @media (max-width: 56rem) {
+  /* Abaixo de 64rem os seis itens não cabem numa linha (sobretudo em inglês e espanhol): vira o botão Menu. */
+  @media (max-width: 63.99rem) {
     .main-nav,
     .languages {
       display: none;
@@ -409,6 +411,14 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
     }
     .mobile-menu {
       display: block;
+    }
+    /* Alvos de toque de 44px no celular. */
+    .search {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .mobile-menu summary {
+      min-height: 2.75rem;
     }
     .mobile-menu summary {
       gap: 0.4rem;

@@ -25,7 +25,7 @@ havia mais itens. O site não tinha rodapé (a 0013 o tirou) e não declarava po
   legendas do Instagram), ligada por uma linha, com o nível fixo à esquerda na tela larga. Cada lição mostra a
   primeira imagem do texto, a descrição, o tempo de leitura e as lições da seção "Antes de começar". A lição lida
   fica marcada (`localStorage`, chave `nebari:read`), gravada quando o leitor chega ao fim do texto ou pelo botão.
-- **Menu no celular:** abaixo de 56rem, um botão "Menu" (`<details>`) abre um painel com todas as páginas, as de
+- **Menu no celular:** abaixo de 64rem (era 56rem até 2026-12-12, quando "Comece aqui" entrou no menu principal), um botão "Menu" (`<details>`) abre um painel com todas as páginas, as de
   apoio e os idiomas. Abre pelo teclado e sem JS; com JS, fecha com Esc e com clique fora.
 - **Rodapé de volta:** autoria, licenças (textos CC BY-NC-SA 4.0, código AGPL v3, direitos reservados da marca, das
   ilustrações e das obras citadas), contato, repositório, idiomas e as páginas Sobre, Referências, Perguntas
