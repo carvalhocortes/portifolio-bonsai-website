@@ -379,6 +379,17 @@ img {
   overflow-y: auto;
 }
 
+/* Seletores do site (zona, estado, tipo): 44 px de altura e borda de controle (≥ 3:1). */
+select {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
