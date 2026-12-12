@@ -199,8 +199,14 @@ const policyAnchor = '#directory';
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem 1rem;
+    gap: 0 1rem;
     overflow-wrap: anywhere;
+  }
+  /* "Site" e "Instagram" são o toque principal desta página no celular: 44 px de altura. */
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
   .checked {
     margin-top: auto !important;

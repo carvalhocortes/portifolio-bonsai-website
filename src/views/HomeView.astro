@@ -365,7 +365,11 @@ const featured = (await getSpecies(locale))
     margin: 0 0 0.4rem;
     font-size: 1.5rem;
   }
+  /* Título-link com 44 px de área de toque; a margem negativa mantém o título no lugar. */
   .row-head h3 a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    margin-block: -0.4rem;
     color: var(--text);
     text-decoration: none;
   }
@@ -431,6 +435,8 @@ const featured = (await getSpecies(locale))
   }
   .section-head a {
     white-space: nowrap;
+    padding-block: 0.5rem;
+    margin-block: -0.5rem;
   }
   .species-grid {
     list-style: none;
