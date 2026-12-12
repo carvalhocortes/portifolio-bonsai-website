@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from '../config';
 import { render } from 'astro:content';
 import AskForm from '../components/AskForm.astro';
 import Comments from '../components/Comments.astro';
@@ -39,6 +40,7 @@ const structured = articleLd({
     { name: title, url: Astro.url.pathname },
   ],
 });
+const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.categoryId);
 ---
 
 <script type="application/ld+json" set:html={structured} />
@@ -61,8 +63,13 @@ const structured = articleLd({
       <p class="meta">
         {minutes} {t('path.minutes')}
       </p>
+      {/* Aparece só se a lição tiver um trecho "Por zona" da zona confirmada (script do ZoneNote). */}
+      <a class="zone-jump" href={pageUrl(locale, 'zones')} data-zone-jump hidden>
+        {t('zone.jump')} →
+      </a>
       {isFallback && <TranslationNotice locale={locale} />}
       <div class="nav-narrow">
+        <Toc headings={headings} label={t('lesson.toc')} collapsible />
         <LessonNav locale={locale} level={level} currentKey={key} />
       </div>
     </header>
@@ -79,7 +86,8 @@ const structured = articleLd({
     <SourceList locale={locale} />
     <PrevNext locale={locale} currentKey={key} />
     <Comments locale={locale} term={`lesson:${key}`} />
-    <AskForm locale={locale} subject={title} />
+    {/* Com os comentários ativos, o formulário entra sob o mesmo título ("Comentários e dúvidas"). */}
+    <AskForm locale={locale} subject={title} title={hasComments ? '' : undefined} />
   </article>
 
   <aside class="side">
@@ -198,8 +206,19 @@ const structured = articleLd({
   .toc-wrap:not(:empty) {
     margin-bottom: 2rem;
   }
+  .zone-jump {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+  }
+  .zone-jump[hidden] {
+    display: none;
+  }
   .nav-narrow {
     margin-top: 1.25rem;
+    display: grid;
+    gap: 0.6rem;
   }
   /* Abaixo de 1024px: o título vem primeiro; a lista de lições, recolhida, logo abaixo dele; a barra lateral some */
   @media (max-width: 63.99rem) {

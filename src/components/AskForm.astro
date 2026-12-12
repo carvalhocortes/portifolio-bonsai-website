@@ -32,7 +32,7 @@ const t = useTranslations(locale);
 
 {siteConfig.web3formsKey && (
   <>
-    <section class="ask">
+    <section class:list={['ask', { joined: title === '' }]}>
       {title !== '' && <h2>{title ?? t('ask.title')}</h2>}
       {intro !== '' && <p class="muted">{intro ?? t('ask.intro')}</p>}
       <form
@@ -121,6 +121,10 @@ const t = useTranslations(locale);
 <style>
   .ask {
     margin-top: 3rem;
+  }
+  /* Sem título próprio, continua o bloco de cima (os comentários): fica mais perto dele. */
+  .ask.joined {
+    margin-top: 1.5rem;
   }
   form {
     display: grid;
