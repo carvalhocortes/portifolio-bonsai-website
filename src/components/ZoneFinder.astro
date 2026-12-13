@@ -171,6 +171,8 @@ const names = Object.fromEntries([
       ],
       worldCopyJump: true,
       scrollWheelZoom: false,
+      // Na tela de toque, arrastar com um dedo rola a página; o mapa só passa a mover depois do primeiro toque nele.
+      dragging: !L.Browser.mobile,
     });
     const showBrazil = () => map.fitBounds(brazil, { padding: [8, 8] });
     showBrazil();
@@ -192,7 +194,10 @@ const names = Object.fromEntries([
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     // A roda do mouse só dá zoom depois de um clique no mapa, para não prender a rolagem da página.
-    map.on('click', () => map.scrollWheelZoom.enable());
+    map.on('click', () => {
+      map.scrollWheelZoom.enable();
+      map.dragging.enable();
+    });
     map.getContainer().addEventListener('mouseleave', () => map.scrollWheelZoom.disable());
 
     /**
