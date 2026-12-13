@@ -340,7 +340,7 @@ const es: LocaleDefinition = {
     'start.description':
       '¿Empiezas en el bonsái? Di en qué punto estás y dónde vives: la página reúne las lecciones adecuadas, especies para tu clima en Brasil y qué hacer en esta estación.',
     'start.intro':
-      'Di en qué punto estás y dónde vives. La página reúne lo que vale leer primero: las lecciones adecuadas, especies para tu clima y qué hacer en esta estación.',
+      'Di en qué punto estás y dónde vives. La página reúne lo que vale leer primero: las lecciones adecuadas y, según tu caso, qué hacer en esta estación y especies para tu clima.',
     'start.resultSpecies': 'Especies para ti',
     'start.resultLessons': 'Empieza por estas lecciones',
     'start.noscript':

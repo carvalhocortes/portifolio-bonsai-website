@@ -337,7 +337,7 @@ const en: LocaleDefinition = {
     'start.description':
       'New to bonsai? Tell us where you are and where you live: the page gathers the right lessons, species for your climate in Brazil and what to do this season.',
     'start.intro':
-      'Tell us where you are and where you live. The page gathers what to read first: the right lessons, species for your climate and what to do this season.',
+      'Tell us where you are and where you live. The page gathers what to read first: the right lessons and, depending on where you are, what to do this season and species for your climate.',
     'start.resultSpecies': 'Species for you',
     'start.resultLessons': 'Start with these lessons',
     'start.noscript':

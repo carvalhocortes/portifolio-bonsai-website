@@ -339,7 +339,7 @@ const pt = {
     'start.description':
       'Começando no bonsai? Diga em que ponto você está e onde mora: a página junta as lições certas, espécies para o seu clima no Brasil e o que fazer nesta estação.',
     'start.intro':
-      'Diga em que ponto você está e onde mora. A página junta o que vale ler primeiro: as lições certas, espécies para o seu clima e o que fazer nesta estação.',
+      'Diga em que ponto você está e onde mora. A página junta o que vale ler primeiro: as lições certas e, conforme o seu caso, o que fazer nesta estação e espécies para o seu clima.',
     'start.resultSpecies': 'Espécies indicadas para você',
     'start.resultLessons': 'Comece por estas lições',
     'start.noscript':
