@@ -249,14 +249,14 @@ const en: LocaleDefinition = {
     'calendar.pickZone':
       'Pick your zone above, or find it on the map, to see only what applies where you live.',
     'calendar.intro':
-      'What to do in each season, in the Southern Hemisphere, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',
+      'What to do in each season, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',
     'calendar.chooseZone': 'Zone',
     'calendar.lesson': 'How to',
     'calendar.hemisphere': 'Hemisphere',
     'calendar.south': 'Southern (Brazil)',
     'calendar.north': 'Northern',
     'calendar.northNote':
-      'Season names and months in the headings are already set for the northern hemisphere; months mentioned inside the tasks are Brazilian (add six months).',
+      'Seasons and months are already set for the Northern Hemisphere, six months after Brazil.',
     'calendar.specific': 'By species or group',
     'calendar.aboutZone': 'About this zone',
     'season.spring': 'Spring',
@@ -376,10 +376,10 @@ const en: LocaleDefinition = {
     'start.outside': 'Outside Brazil',
     'start.outsideWhere': 'In another country',
     'start.outsideNote':
-      'The five zones are Brazilian. The lessons apply anywhere; for the timing of each task, see which zone is closest to your climate, and remember that seasons are reversed in the northern hemisphere.',
+      'The five zones are Brazilian. Below are the tasks for the subtropical zone, the coldest in Brazil, for the current season in your hemisphere; the lessons apply anywhere.',
     'start.outsideLink': 'Compare with the zones',
     'start.outsideSpecies':
-      'The easiest overall, Brazilian natives first. On each page, check that your climate suits it.',
+      'Those that do well in the subtropical zone, the coldest in Brazil. On each page, check that your climate suits it.',
     'start.path.none': "I don't have a bonsai yet",
     'start.path.none.text':
       'Learn what bonsai is, pick a species that does well in your climate and buy without falling into a trap.',
@@ -415,6 +415,8 @@ const en: LocaleDefinition = {
     'home.nowPick': 'Choose your zone to see what to do now:',
     'home.nowUnknown': 'I don’t know mine',
     'home.nowAll': 'Full calendar',
+    'home.nowOutside':
+      'Tasks for the subtropical zone, the coldest in Brazil, for the current season in your hemisphere.',
     'nav.menu': 'Main menu',
     'nav.more': 'More',
     'nav.groupLearn': 'Learn',

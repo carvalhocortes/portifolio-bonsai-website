@@ -26,6 +26,17 @@ export function isOutside(): boolean {
   return stored() === OUTSIDE;
 }
 
+/** Hemisfério marcado no calendário; sem escolha, o norte para quem mora fora do Brasil. */
+export function northern(): boolean {
+  try {
+    const value = localStorage.getItem('nebari:hemisphere');
+    if (value) return value === 'north';
+  } catch {
+    /* sem armazenamento, decide pela zona */
+  }
+  return isOutside();
+}
+
 /** Grava a zona (ou OUTSIDE); vazio apaga a escolha. */
 export function remember(zone: string) {
   try {

@@ -9,6 +9,8 @@ import { htmlLang, useTranslations, type Locale, type MessageKey } from '../i18n
 import { websiteLd } from '../layouts/jsonLd';
 import { sources } from '../lib/sources';
 import { seasons, tasksFor } from '../lib/calendar';
+import { oppositeSeason } from '../lib/currentSeason';
+import { toNorth } from '../lib/shiftMonths';
 
 interface Props {
   locale: Locale;
@@ -18,25 +20,32 @@ const t = useTranslations(locale);
 const pathUrl = pageUrl(locale, 'path');
 const lessons = await getLessons(locale);
 /** "Nesta estação, na sua zona": as três primeiras tarefas gerais de cada zona e estação (o script escolhe). */
-const nowTasks = Object.fromEntries(
-  zones.map((z) => [
-    z,
-    Object.fromEntries(
-      seasons.map((season) => [
-        season,
-        tasksFor(z, season, locale)
-          .map((task) => task.text)
-          .filter((text) => !/^[^:.]{2,32}:\s/.test(text))
-          .slice(0, 3),
-      ]),
-    ),
-  ]),
-);
-const seasonNames = Object.fromEntries(
-  seasons.map((season) => [
-    season,
-    `${t(`season.${season}` as MessageKey)} (${t(`season.${season}.months` as MessageKey)})`,
-  ]),
+const generalTasks = (zone: (typeof zones)[number]) =>
+  Object.fromEntries(
+    seasons.map((season) => [
+      season,
+      tasksFor(zone, season, locale)
+        .map((task) => task.text)
+        .filter((text) => !/^[^:.]{2,32}:\s/.test(text))
+        .slice(0, 3),
+    ]),
+  );
+// Fora do Brasil, no norte: as da zona subtropical (a mais fria), com os meses trocados.
+const nowTasks = {
+  ...Object.fromEntries(zones.map((z) => [z, generalTasks(z)])),
+  north: Object.fromEntries(
+    Object.entries(generalTasks('subtropical')).map(([season, list]) => [
+      season,
+      list.map((text) => toNorth(text, locale)),
+    ]),
+  ),
+};
+const seasonName = (season: (typeof seasons)[number], months: (typeof seasons)[number]) =>
+  `${t(`season.${season}` as MessageKey)} (${t(`season.${months}.months` as MessageKey)})`;
+const seasonNames = Object.fromEntries(seasons.map((s) => [s, seasonName(s, s)]));
+// No norte, o inverno cai nos meses do verão daqui.
+const seasonNamesNorth = Object.fromEntries(
+  seasons.map((s) => [s, seasonName(s, oppositeSeason[s])]),
 );
 const sourceList = Object.values(sources);
 // Idiomas das obras, por extenso no idioma da página, na ordem em que mais aparecem.
@@ -92,6 +101,7 @@ const featured = (await getSpecies(locale))
       data-now
       data-tasks={JSON.stringify(nowTasks)}
       data-seasons={JSON.stringify(seasonNames)}
+      data-seasons-north={JSON.stringify(seasonNamesNorth)}
       data-zones={JSON.stringify(
         Object.fromEntries([
           ...zones.map((z) => [z, t(`zone.${z}` as MessageKey)]),
@@ -107,6 +117,9 @@ const featured = (await getSpecies(locale))
         <a class="change" href={pageUrl(locale, 'zones')}>
           {t('zone.change')}
         </a>
+      </p>
+      <p class="now-outside" data-now-outside hidden>
+        {t('home.nowOutside')}
       </p>
       <ul class="now-tasks" data-now-tasks hidden></ul>
       <div class="now-pick" data-now-pick hidden>
@@ -251,8 +264,8 @@ const featured = (await getSpecies(locale))
 </section>
 
 <script>
-  import { OUTSIDE, isOutside, recall, remember } from '../lib/zoneStore';
-  import { currentSeason } from '../lib/currentSeason';
+  import { OUTSIDE, isOutside, northern, recall, remember } from '../lib/zoneStore';
+  import { currentSeason, oppositeSeason } from '../lib/currentSeason';
 
   // Sorteia a ordem das espécies em destaque (o CSS mostra só as primeiras). A semente é o dia:
   // a seleção muda de um dia para o outro (no fuso do leitor), mas não a cada recarga.
@@ -280,17 +293,25 @@ const featured = (await getSpecies(locale))
   if (now) {
     const tasks: Record<string, Record<string, string[]>> = JSON.parse(now.dataset.tasks!);
     const seasonNames: Record<string, string> = JSON.parse(now.dataset.seasons!);
+    const seasonNamesNorth: Record<string, string> = JSON.parse(now.dataset.seasonsNorth!);
     const zoneNames: Record<string, string> = JSON.parse(now.dataset.zones!);
     const season = currentSeason();
     const show = () => {
       const zone = isOutside() ? OUTSIDE : recall();
       const known = Boolean(zone && zoneNames[zone]);
-      now.querySelector('[data-now-season]')!.textContent =
-        known && zone !== OUTSIDE ? `· ${seasonNames[season]}` : '';
+      const outside = zone === OUTSIDE;
+      // Fora do Brasil vale a zona subtropical; no norte, a estação de lá (com os meses de lá).
+      const north = outside && northern();
+      const brSeason = north ? oppositeSeason[season] : season;
+      now.querySelector('[data-now-season]')!.textContent = known
+        ? `· ${(north ? seasonNamesNorth : seasonNames)[brSeason]}`
+        : '';
       now.querySelector<HTMLElement>('[data-now-zone]')!.hidden = !known;
+      now.querySelector<HTMLElement>('[data-now-outside]')!.hidden = !outside;
       if (known) now.querySelector('[data-now-zone-name]')!.textContent = zoneNames[zone!];
       const list = now.querySelector<HTMLElement>('[data-now-tasks]')!;
-      const items = known && zone !== OUTSIDE ? (tasks[zone!]?.[season] ?? []) : [];
+      const key = outside ? (north ? 'north' : 'subtropical') : zone!;
+      const items = known ? (tasks[key]?.[brSeason] ?? []) : [];
       list.replaceChildren(
         ...items.map((text) => {
           const li = document.createElement('li');
@@ -427,6 +448,11 @@ const featured = (await getSpecies(locale))
     align-items: baseline;
     gap: 0 0.5rem;
     margin: 0;
+  }
+  .now-outside {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
   }
   .now .change {
     display: inline-block;
