@@ -522,7 +522,7 @@ input[type='search'] {
 /* No modo escuro, as ilustrações (fundo papel) ficam um pouco mais baixas para não ofuscar. */
 @media (prefers-color-scheme: dark) {
   main img {
-    filter: brightness(0.86) contrast(1.02);
+    filter: brightness(0.74) contrast(1.02);
   }
 }
 

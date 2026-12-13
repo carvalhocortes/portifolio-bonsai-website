@@ -202,9 +202,10 @@ const names = Object.fromEntries([
 
     /**
      * As zonas de uma grade pintadas por cima do mapa, já na projeção de Mercator que o Leaflet
-     * usa. `width` limita a largura da imagem; `skip` deixa transparente o que outra grade cobre.
+     * usa. `width` limita a largura da imagem; `skip` deixa transparente o que outra grade cobre;
+     * `fade` desfaz as bordas da grade em uns 2°, para ela não terminar numa linha reta.
      */
-    function paint(source: ZoneGrid, width: number, skip?: ZoneGrid) {
+    function paint(source: ZoneGrid, width: number, skip?: ZoneGrid, fade = false) {
       const mercator = (lat: number) => Math.asinh(Math.tan((lat * Math.PI) / 180));
       const top = mercator(source.north);
       const bottom = mercator(source.north - source.rows * source.step);
@@ -256,13 +257,30 @@ const names = Object.fromEntries([
       context.filter = 'none';
       context.globalAlpha = 0.85;
       context.drawImage(coast, 0, 0);
+      if (fade) {
+        const edge = (2 * width) / span;
+        context.globalAlpha = 1;
+        context.globalCompositeOperation = 'destination-in';
+        for (const length of [width, height]) {
+          const g =
+            length === width
+              ? context.createLinearGradient(0, 0, width, 0)
+              : context.createLinearGradient(0, 0, 0, height);
+          g.addColorStop(0, 'transparent');
+          g.addColorStop(edge / length, '#000');
+          g.addColorStop(1 - edge / length, '#000');
+          g.addColorStop(1, 'transparent');
+          context.fillStyle = g;
+          context.fillRect(0, 0, width, height);
+        }
+      }
       return L.imageOverlay(canvas.toDataURL(), gridBounds(source), {
         opacity: 1,
         interactive: false,
       });
     }
 
-    const overlays = [paint(grid, grid.cols)];
+    const overlays = [paint(grid, grid.cols, undefined, true)];
     const showOverlays = () =>
       overlays.forEach((layer) => (overlayToggle.checked ? layer.addTo(map) : layer.remove()));
     overlayToggle.addEventListener('change', showOverlays);
@@ -273,7 +291,9 @@ const names = Object.fromEntries([
     function loadWorld() {
       world ??= import('../data/zone-grid-world.json').then((file) => {
         const loaded = decodeGrid(file.default);
-        overlays.push(paint(loaded, loaded.cols / 2, grid));
+        // Com o mundo por perto, a grade do Brasil encosta nele: sem bordas esfumadas, para não abrir uma fresta.
+        overlays.shift()!.remove();
+        overlays.push(paint(grid, grid.cols), paint(loaded, loaded.cols / 2, grid));
         showOverlays();
         return loaded;
       });
