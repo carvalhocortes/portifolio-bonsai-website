@@ -124,6 +124,8 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
         class="search"
         href={pageUrl(locale, 'search')}
         aria-label={t('nav.search')}
+        aria-keyshortcuts="/"
+        data-search-link
       >
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <circle
@@ -238,6 +240,18 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
     menus.forEach((menu) => {
       if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
     });
+  });
+  // Atalho "/": na página de busca, vai para o campo; em qualquer outra, abre a busca. Não age dentro de campos.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const target = e.target as HTMLElement;
+    if (target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    const field = document.querySelector<HTMLInputElement>('#search input');
+    const link = document.querySelector<HTMLAnchorElement>('[data-search-link]');
+    if (!field && !link) return;
+    e.preventDefault();
+    if (field) field.focus();
+    else location.href = link!.href;
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
