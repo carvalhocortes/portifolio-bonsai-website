@@ -113,7 +113,8 @@ if ((img || pending) && !alt?.trim())
   }
   /* Em lista, a imagem fica à esquerda do texto quando há largura. */
   @media (min-width: 40rem) {
-    :global(.steps.list) > .step.has-media {
+    :global(.steps.list) > .step.has-media,
+    :global(.steps.grid:has(> .step:not(.has-media))) > .step.has-media {
       display: grid;
       grid-template-columns: minmax(0, 15rem) 1fr;
       gap: 1.25rem;
