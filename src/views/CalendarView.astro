@@ -1,6 +1,7 @@
 ---
 import Ref from '../components/Ref.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
+import MonthText from '../components/MonthText.astro';
 import { zones } from '../lib/taxonomy';
 import { seasons, tasksFor } from '../lib/calendar';
 import { oppositeSeason } from '../lib/currentSeason';
@@ -56,7 +57,7 @@ provideCitations(
         ))}
       </select>
     </label>
-    {/* Quem mora no hemisfério norte vê as estações e os meses dos títulos já trocados (script). */}
+    {/* Quem mora no hemisfério norte vê a estação de agora e todos os meses já trocados (script). */}
     <fieldset class="hemisphere">
       <legend>{t('calendar.hemisphere')}</legend>
       <label>
@@ -119,10 +120,11 @@ provideCitations(
                         <li>
                           {task.lead ? (
                             <>
-                              <strong>{task.lead[1]}:</strong> {task.lead[2]}
+                              <strong>{task.lead[1]}:</strong>{' '}
+                              <MonthText text={task.lead[2]} locale={locale} />
                             </>
                           ) : (
-                            task.text
+                            <MonthText text={task.text} locale={locale} />
                           )}
                           {task.source && (
                             <>
@@ -151,7 +153,7 @@ provideCitations(
 </div>
 
 <script>
-  import { isOutside, recall } from '../lib/zoneStore';
+  import { northern, recall } from '../lib/zoneStore';
   import { currentSeason, oppositeSeason } from '../lib/currentSeason';
   const HEMI_KEY = 'nebari:hemisphere';
   const form = document.querySelector<HTMLFormElement>('[data-calendar-filter]');
@@ -164,18 +166,17 @@ provideCitations(
     if (pickZone) pickZone.hidden = Boolean(zone);
     form.closest('.container')?.classList.toggle('overview', !zone);
   }
-  const store = (value?: string) => {
+  const store = (value: string) => {
     try {
-      if (value) localStorage.setItem(HEMI_KEY, value);
-      return localStorage.getItem(HEMI_KEY);
+      localStorage.setItem(HEMI_KEY, value);
     } catch {
-      return null;
+      /* sem armazenamento, só não lembra o hemisfério */
     }
   };
   // Estação de agora aberta, em largura cheia e primeiro; as outras recolhidas, na ordem do ano.
   function placeNow(north: boolean) {
     const now = north ? oppositeSeason[currentSeason()] : currentSeason();
-    document.querySelectorAll<HTMLElement>('.months').forEach((m) => {
+    document.querySelectorAll<HTMLElement>('.months, .month').forEach((m) => {
       m.textContent = (north ? m.dataset.north : m.dataset.south) ?? m.textContent;
     });
     document.querySelectorAll<HTMLElement>('.seasons').forEach((row) => {
@@ -196,11 +197,14 @@ provideCitations(
     });
     const note = document.querySelector<HTMLElement>('[data-north-note]');
     if (note) note.hidden = !north;
+    // O aviso "Pensado para o Brasil" manda trocar as estações; com o norte marcado, isso já foi feito.
+    const notice = document.querySelector<HTMLElement>('[data-regional-notice]');
+    if (notice && north) notice.hidden = true;
   }
   if (form) {
     const hemi = form.elements.namedItem('hemisphere') as RadioNodeList;
     // Sem escolha guardada, quem disse morar fora do Brasil começa no norte.
-    hemi.value = store() ?? (isOutside() ? 'north' : 'south');
+    hemi.value = northern() ? 'north' : 'south';
     placeNow(hemi.value === 'north');
     form.addEventListener('change', (e) => {
       if ((e.target as HTMLInputElement).name !== 'hemisphere') return;

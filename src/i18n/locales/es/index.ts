@@ -250,14 +250,14 @@ const es: LocaleDefinition = {
     'calendar.pickZone':
       'Elige tu zona arriba, o descúbrela en el mapa, para ver solo lo que vale donde vives.',
     'calendar.intro':
-      'Qué hacer en cada estación, en el hemisferio sur, para cada zona climática. Es una guía general: la especie y el ritmo de tu árbol importan más que el calendario.',
+      'Qué hacer en cada estación, para cada zona climática. Es una guía general: la especie y el ritmo de tu árbol importan más que el calendario.',
     'calendar.chooseZone': 'Zona',
     'calendar.lesson': 'Cómo hacerlo',
     'calendar.hemisphere': 'Hemisferio',
     'calendar.south': 'Sur (Brasil)',
     'calendar.north': 'Norte',
     'calendar.northNote':
-      'Las estaciones y los meses de los títulos ya están en el hemisferio norte; los meses citados dentro de las tareas son los de Brasil (suma seis meses).',
+      'Las estaciones y los meses ya están en el hemisferio norte, seis meses después de Brasil.',
     'calendar.specific': 'Por especie o grupo',
     'calendar.aboutZone': 'Sobre esta zona',
     'season.spring': 'Primavera',

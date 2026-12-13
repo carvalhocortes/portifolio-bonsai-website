@@ -249,14 +249,14 @@ const en: LocaleDefinition = {
     'calendar.pickZone':
       'Pick your zone above, or find it on the map, to see only what applies where you live.',
     'calendar.intro':
-      'What to do in each season, in the Southern Hemisphere, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',
+      'What to do in each season, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',
     'calendar.chooseZone': 'Zone',
     'calendar.lesson': 'How to',
     'calendar.hemisphere': 'Hemisphere',
     'calendar.south': 'Southern (Brazil)',
     'calendar.north': 'Northern',
     'calendar.northNote':
-      'Season names and months in the headings are already set for the northern hemisphere; months mentioned inside the tasks are Brazilian (add six months).',
+      'Seasons and months are already set for the Northern Hemisphere, six months after Brazil.',
     'calendar.specific': 'By species or group',
     'calendar.aboutZone': 'About this zone',
     'season.spring': 'Spring',
