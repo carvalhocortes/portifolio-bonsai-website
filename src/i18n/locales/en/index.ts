@@ -306,6 +306,8 @@ const en: LocaleDefinition = {
     'social.basedOn': 'Based on',
     'search.type': 'Type',
     'search.typePage': 'Guides and pages',
+    'search.empty':
+      'Nothing with that term. Try another spelling, a shorter word or the plant’s common name, or start here:',
     'search.title': 'Search',
     'search.description':
       'Search lessons, species sheets, styles and glossary terms across Nebari.',

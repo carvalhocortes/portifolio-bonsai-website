@@ -60,6 +60,7 @@ const hasAside = hasToc || isArt;
       class="prose"
       data-pagefind-body
       data-pagefind-filter={`${t('search.type')}:${t('search.typePage')}`}
+      data-pagefind-meta={`kind:${t('search.typePage')}`}
     >
       <Content components={mdxComponents} />
       {isArtChild && <ArtsNav locale={locale} current={key} variant="footer" />}

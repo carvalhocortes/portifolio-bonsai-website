@@ -57,7 +57,11 @@ const policyAnchor = '#directory';
     </label>
   </form>
 
-  <div data-pagefind-body data-pagefind-filter={`${t('search.type')}:${t('nav.places')}`}>
+  <div
+    data-pagefind-body
+    data-pagefind-filter={`${t('search.type')}:${t('nav.places')}`}
+    data-pagefind-meta={`kind:${t('nav.places')}`}
+  >
     {groups.map(({ state, places }) => (
       <section class="state" data-state={state}>
         <h2 id={state.toLowerCase()}>{brazilianStates[state]}</h2>

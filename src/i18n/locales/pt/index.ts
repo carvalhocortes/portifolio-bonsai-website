@@ -308,6 +308,8 @@ const pt = {
     'social.basedOn': 'Baseado em',
     'search.type': 'Tipo',
     'search.typePage': 'Guias e páginas',
+    'search.empty':
+      'Nada com esse termo. Tente outra grafia, uma palavra mais curta ou o nome popular da planta, ou comece por aqui:',
     'search.title': 'Buscar',
     'search.description':
       'Busque lições, fichas de espécies, estilos e termos do glossário em todo o Nebari.',

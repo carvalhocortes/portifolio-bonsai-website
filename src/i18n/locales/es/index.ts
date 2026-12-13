@@ -309,6 +309,8 @@ const es: LocaleDefinition = {
     'social.basedOn': 'Basado en',
     'search.type': 'Tipo',
     'search.typePage': 'Guías y páginas',
+    'search.empty':
+      'Nada con ese término. Prueba otra grafía, una palabra más corta o el nombre común de la planta, o empieza por aquí:',
     'search.title': 'Buscar',
     'search.description':
       'Busca lecciones, fichas de especies, estilos y términos del glosario en todo Nebari.',
