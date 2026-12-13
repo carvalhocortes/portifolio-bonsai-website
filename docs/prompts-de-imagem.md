@@ -10,7 +10,8 @@ escrever trechos do próprio prompt embaixo dos desenhos, por isso todo prompt t
 completely wordless…". Não apague essa frase ao adaptar um prompt.
 
 As pranchas de folha, flor e fruto das 73 espécies e as ilustrações das três categorias da lista de espécies ficam
-em [prompts-folha-flor-fruto.md](prompts-folha-flor-fruto.md).
+em [prompts-folha-flor-fruto.md](prompts-folha-flor-fruto.md). A edição das fotos das revistas (demonstrações) segue o
+padrão de [prompts-fotos-revistas.md](prompts-fotos-revistas.md).
 
 ---
 
