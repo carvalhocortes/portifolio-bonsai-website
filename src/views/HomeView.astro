@@ -8,6 +8,7 @@ import { lessonUrl, pageUrl, speciesUrl } from '../i18n/routes';
 import { htmlLang, useTranslations, type Locale, type MessageKey } from '../i18n';
 import { websiteLd } from '../layouts/jsonLd';
 import { sources } from '../lib/sources';
+import { seasons, tasksFor } from '../lib/calendar';
 
 interface Props {
   locale: Locale;
@@ -16,6 +17,27 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const pathUrl = pageUrl(locale, 'path');
 const lessons = await getLessons(locale);
+/** "Nesta estação, na sua zona": as três primeiras tarefas gerais de cada zona e estação (o script escolhe). */
+const nowTasks = Object.fromEntries(
+  zones.map((z) => [
+    z,
+    Object.fromEntries(
+      seasons.map((season) => [
+        season,
+        tasksFor(z, season, locale)
+          .map((task) => task.text)
+          .filter((text) => !/^[^:.]{2,32}:\s/.test(text))
+          .slice(0, 3),
+      ]),
+    ),
+  ]),
+);
+const seasonNames = Object.fromEntries(
+  seasons.map((season) => [
+    season,
+    `${t(`season.${season}` as MessageKey)} (${t(`season.${season}.months` as MessageKey)})`,
+  ]),
+);
 const sourceList = Object.values(sources);
 // Idiomas das obras, por extenso no idioma da página, na ordem em que mais aparecem.
 const languageCount = new Map<string, number>();
@@ -48,15 +70,64 @@ const featured = (await getSpecies(locale))
   <div class="hero-text">
     <h1>{t('home.title')}</h1>
     <p class="lead">{t('home.text')}</p>
+    {/* Quem volta com uma lição em andamento: "Continuar" vira o botão principal (script). */}
     <div class="actions">
-      <a class="button" href={pageUrl(locale, 'start')}>
+      <a class="button" href={pathUrl} data-continue-link hidden>
+        {t('path.continue')}: <span data-continue-title></span>
+      </a>
+      <a class="button" href={pageUrl(locale, 'start')} data-start-link>
         {t('home.ctaStart')}
       </a>
       <a class="button secondary" href={pathUrl}>
-        {t('nav.path')}
+        {t('home.ctaPath')}
       </a>
     </div>
     <p class="start-note">{t('home.startText')}</p>
+
+    {/* O que diferencia o site, logo na primeira tela: o que fazer agora na zona do leitor. Sem zona,
+        cinco botões gravam a escolha num toque. Sem JS, só o link para o calendário. */}
+    <section
+      class="now"
+      aria-labelledby="now-title"
+      data-now
+      data-tasks={JSON.stringify(nowTasks)}
+      data-seasons={JSON.stringify(seasonNames)}
+      data-zones={JSON.stringify(
+        Object.fromEntries([
+          ...zones.map((z) => [z, t(`zone.${z}` as MessageKey)]),
+          ['outside', t('start.outside')],
+        ]),
+      )}
+    >
+      <h2 id="now-title">
+        {t('home.nowTitle')} <span class="now-season" data-now-season></span>
+      </h2>
+      <p class="now-zone" data-now-zone hidden>
+        <strong data-now-zone-name></strong>{' '}
+        <a class="change" href={pageUrl(locale, 'zones')}>
+          {t('zone.change')}
+        </a>
+      </p>
+      <ul class="now-tasks" data-now-tasks hidden></ul>
+      <div class="now-pick" data-now-pick hidden>
+        <p>{t('home.nowPick')}</p>
+        <div class="now-zones">
+          {zones.map((z) => (
+            <button type="button" class="chip" data-zone-pick={z}>
+              {t(`zone.${z}.short` as MessageKey)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p class="now-links">
+        <a href={pageUrl(locale, 'calendar')}>
+          {t('home.nowAll')} <span aria-hidden="true">→</span>
+        </a>
+        <a href={pageUrl(locale, 'zones')} data-now-unknown hidden>
+          {t('home.nowUnknown')} <span aria-hidden="true">→</span>
+        </a>
+      </p>
+    </section>
   </div>
   <Image
     class="hero-image"
@@ -69,16 +140,9 @@ const featured = (await getSpecies(locale))
   />
 </section>
 
-{/* Para quem volta: a zona confirmada e a próxima lição não lida (localStorage, preenchido no navegador). */}
+{/* As lições, para o script do "Continuar" (chave, título, endereço). */}
 <div
-  class="container returning"
-  data-returning
-  data-zones={JSON.stringify(
-    Object.fromEntries([
-      ...zones.map((z) => [z, t(`zone.${z}` as MessageKey)]),
-      ['outside', t('start.outside')],
-    ]),
-  )}
+  hidden
   data-lessons={JSON.stringify(
     lessons.map(({ lesson, slug }) => [
       lesson.data.key,
@@ -86,25 +150,7 @@ const featured = (await getSpecies(locale))
       lessonUrl(locale, slug),
     ]),
   )}
-  hidden
->
-  <p data-zone-line hidden>
-    <span>
-      {t('zone.yours')}: <strong data-zone-name></strong>{' '}
-      <a class="change" href={pageUrl(locale, 'zones')}>
-        {t('zone.change')}
-      </a>
-    </span>
-    <a href={pageUrl(locale, 'calendar')}>
-      {t('start.seasonTitle')} <span aria-hidden="true">→</span>
-    </a>
-  </p>
-  <p data-continue-line hidden>
-    <a data-continue-link href={pathUrl}>
-      {t('path.continue')}: <span data-continue-title></span> <span aria-hidden="true">→</span>
-    </a>
-  </p>
-</div>
+></div>
 
 {/* Atalhos para quem já sabe o que quer: as ferramentas ficavam só no menu "Mais". */}
 <nav class="container tools" aria-labelledby="tools-title">
@@ -205,7 +251,8 @@ const featured = (await getSpecies(locale))
 </section>
 
 <script>
-  import { OUTSIDE, isOutside, recall } from '../lib/zoneStore';
+  import { OUTSIDE, isOutside, recall, remember } from '../lib/zoneStore';
+  import { currentSeason } from '../lib/currentSeason';
 
   // Sorteia a ordem das espécies em destaque (o CSS mostra só as primeiras). A semente é o dia:
   // a seleção muda de um dia para o outro (no fuso do leitor), mas não a cada recarga.
@@ -228,31 +275,56 @@ const featured = (await getSpecies(locale))
     list.append(...items);
   }
 
-  // Faixa de quem volta.
-  const back = document.querySelector<HTMLElement>('[data-returning]');
-  if (back) {
-    const zone = isOutside() ? OUTSIDE : recall();
-    const zoneNames: Record<string, string> = JSON.parse(back.dataset.zones!);
-    if (zone && zoneNames[zone]) {
-      back.querySelector('[data-zone-name]')!.textContent = zoneNames[zone];
-      back.querySelector<HTMLElement>('[data-zone-line]')!.hidden = false;
-      back.hidden = false;
-    }
+  // "Nesta estação, na sua zona".
+  const now = document.querySelector<HTMLElement>('[data-now]');
+  if (now) {
+    const tasks: Record<string, Record<string, string[]>> = JSON.parse(now.dataset.tasks!);
+    const seasonNames: Record<string, string> = JSON.parse(now.dataset.seasons!);
+    const zoneNames: Record<string, string> = JSON.parse(now.dataset.zones!);
+    const season = currentSeason();
+    const show = () => {
+      const zone = isOutside() ? OUTSIDE : recall();
+      const known = Boolean(zone && zoneNames[zone]);
+      now.querySelector('[data-now-season]')!.textContent =
+        known && zone !== OUTSIDE ? `· ${seasonNames[season]}` : '';
+      now.querySelector<HTMLElement>('[data-now-zone]')!.hidden = !known;
+      if (known) now.querySelector('[data-now-zone-name]')!.textContent = zoneNames[zone!];
+      const list = now.querySelector<HTMLElement>('[data-now-tasks]')!;
+      const items = known && zone !== OUTSIDE ? (tasks[zone!]?.[season] ?? []) : [];
+      list.replaceChildren(
+        ...items.map((text) => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          return li;
+        }),
+      );
+      list.hidden = items.length === 0;
+      now.querySelector<HTMLElement>('[data-now-pick]')!.hidden = known;
+      now.querySelector<HTMLElement>('[data-now-unknown]')!.hidden = known;
+    };
+    now.addEventListener('click', (e) => {
+      const button = (e.target as HTMLElement).closest<HTMLElement>('[data-zone-pick]');
+      if (!button) return;
+      remember(button.dataset.zonePick!);
+      show();
+      now.querySelector<HTMLElement>('.change')?.focus();
+    });
+    show();
+  }
+
+  // "Continuar de onde parei": a última lição aberta, se ainda não foi lida; senão, a próxima não lida.
+  const lessonData = document.querySelector<HTMLElement>('[data-lessons]');
+  if (lessonData) {
     let read: string[] = [];
+    let last: string | null = null;
     try {
       const list = JSON.parse(localStorage.getItem('nebari:read') ?? '[]');
       if (Array.isArray(list)) read = list;
-    } catch {
-      /* sem armazenamento */
-    }
-    let last: string | null = null;
-    try {
       last = localStorage.getItem('nebari:last');
     } catch {
       /* sem armazenamento */
     }
-    const all: [string, string, string][] = JSON.parse(back.dataset.lessons!);
-    // De onde parou: a última lição aberta, se ainda não foi lida; senão, a próxima não lida depois dela.
+    const all: [string, string, string][] = JSON.parse(lessonData.dataset.lessons!);
     const from = Math.max(
       0,
       all.findIndex(([key]) => key === last),
@@ -262,14 +334,14 @@ const featured = (await getSpecies(locale))
         ? [...all.slice(from), ...all.slice(0, from)].find(([key]) => !read.includes(key))
         : undefined;
     if (next) {
-      const link = back.querySelector<HTMLAnchorElement>('[data-continue-link]')!;
+      const link = document.querySelector<HTMLAnchorElement>('[data-continue-link]')!;
       link.href = next[2];
-      back.querySelector('[data-continue-title]')!.textContent = next[1];
-      back.querySelector<HTMLElement>('[data-continue-line]')!.hidden = false;
-      back.hidden = false;
+      link.querySelector('[data-continue-title]')!.textContent = next[1];
+      link.hidden = false;
+      // Quem já começou: "Comece aqui" sai e a nota de boas-vindas também.
+      document.querySelector<HTMLElement>('[data-start-link]')!.hidden = true;
+      document.querySelector('.hero')?.classList.add('is-returning');
     }
-    // Quem volta: no celular a ilustração e o convite "Comece aqui" saem, e a faixa sobe para a primeira tela.
-    if (!back.hidden) document.querySelector('.hero')?.classList.add('is-returning');
   }
 </script>
 
@@ -313,42 +385,96 @@ const featured = (await getSpecies(locale))
   .section-head h2 {
     margin-top: 0;
   }
-  .returning {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 2rem;
-    padding-block: 0 1.5rem;
-  }
-  .returning[hidden],
-  .returning [hidden] {
+  .actions [hidden] {
     display: none;
   }
-  .returning p {
+  /* O "Continuar: <título da lição>" é longo: quebra em vez de empurrar o hero para fora da tela. */
+  .actions [data-continue-link] {
+    display: block;
+    white-space: normal;
+    text-align: left;
+  }
+  .hero-text {
+    min-width: 0;
+  }
+  /* Painel "Nesta estação, na sua zona": superfície branca com borda, como os cartões do site. */
+  .now {
+    margin-top: 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .now [hidden] {
+    display: none;
+  }
+  /* Título de painel de interface: Geist, como os outros títulos pequenos (a serifa fica nos de página e seção). */
+  .now h2 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .now-season {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .now-zone {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0 0.75rem;
-    min-height: 2.75rem;
+    align-items: baseline;
+    gap: 0 0.5rem;
     margin: 0;
   }
-  /* inline-block (não flex) para manter o espaço antes da seta; o respiro vertical dá os 44 px de toque. */
-  .returning a {
+  .now .change {
     display: inline-block;
-    padding-block: 0.65rem;
-    line-height: 1.4;
-    font-weight: 500;
-  }
-  .returning .change {
-    margin-left: 0.5rem;
-    font-weight: 400;
+    padding-block: 0.6rem;
     font-size: 0.9rem;
   }
-  /* No celular: a zona numa linha, o link da estação na de baixo. */
-  @media (max-width: 40rem) {
-    .returning p {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+  .now-tasks {
+    margin: 0.25rem 0 0.5rem;
+    padding-left: 1.1rem;
+    font-size: 0.95rem;
+    text-align: left;
+  }
+  .now-tasks li {
+    margin-bottom: 0.3rem;
+  }
+  .now-pick p {
+    margin: 0 0 0.5rem;
+  }
+  .now-zones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  /* Zona num toque: chips (pílula é a forma das escolhas rápidas no sistema). */
+  .chip {
+    min-height: 2.75rem;
+    padding: 0.3rem 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .now-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0;
+  }
+  .now-links a {
+    display: inline-block;
+    padding-block: 0.65rem;
+    font-weight: 500;
   }
   .tools {
     display: flex;
@@ -360,6 +486,7 @@ const featured = (await getSpecies(locale))
   .tools-title {
     margin: 0;
     font-size: 0.95rem;
+    font-family: var(--font-heading);
     font-weight: 600;
     color: var(--text-muted);
   }
@@ -554,8 +681,9 @@ const featured = (await getSpecies(locale))
     justify-content: space-between;
     gap: 1rem 2rem;
     padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: var(--primary-soft);
+    background: var(--surface);
   }
   .sources-band p {
     margin: 0;
