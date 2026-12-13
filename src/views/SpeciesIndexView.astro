@@ -44,13 +44,7 @@ const standIn: Record<Foliage, string> = {
             <label class="foliage-option pick">
               <input type="radio" name="foliage" value={f} />
               {img && (
-                <Image
-                  class="foliage-img"
-                  src={img}
-                  alt=""
-                  widths={[240, 360, 480]}
-                  sizes="(min-width: 48rem) 18rem, 30vw"
-                />
+                <Image class="foliage-img" src={img} alt="" widths={[128, 192]} sizes="4rem" />
               )}
               <span class="foliage-name">{t(`foliage.${f}` as MessageKey)}</span>
               <span class="foliage-hint">{t(`foliage.${f}Hint` as MessageKey)}</span>
@@ -203,18 +197,19 @@ const standIn: Record<Foliage, string> = {
     font-size: 1.3rem;
     margin-bottom: 0.75rem;
   }
-  /* A imagem do cartão começa na margem do logo: a borda e o respiro do cartão ficam para fora. */
+  /* Categorias como filtro, não como vitrine: miniatura ao lado do nome, para a lista começar logo abaixo. */
   .foliage-options {
-    margin-inline: calc(-0.5rem - 1px);
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.5rem, 2vw, 1.5rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.5rem;
   }
   .foliage-option {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 0.5rem 0.5rem 0.75rem;
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 0.75rem;
+    padding: 0.5rem;
     border-radius: var(--radius);
   }
   .foliage-option:has(input:focus-visible) {
@@ -228,16 +223,20 @@ const standIn: Record<Foliage, string> = {
     pointer-events: none;
   }
   .foliage-option :global(.foliage-img) {
-    width: 100%;
-    aspect-ratio: 4 / 3;
+    grid-row: span 2;
+    width: 4rem;
+    aspect-ratio: 1;
     height: auto;
     object-fit: cover;
     border-radius: var(--radius-control);
-    margin-bottom: 0.5rem;
   }
   .foliage-name {
-    color: var(--primary);
+    align-self: end;
+    color: var(--text);
     font-weight: 600;
+  }
+  .foliage-hint {
+    align-self: start;
   }
   .foliage-hint {
     color: var(--text-muted);
@@ -257,13 +256,11 @@ const standIn: Record<Foliage, string> = {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
-  @media (max-width: 30rem) {
-    .foliage-hint {
-      display: none;
-    }
-  }
-  select {
-    margin-left: 0.5rem;
+  .filters > label:not(.check) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
   }
   .check {
     display: flex;
