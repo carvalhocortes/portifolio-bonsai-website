@@ -222,7 +222,7 @@ const species = (await getSpecies(locale)).sort(
           return (
             <div class="season" data-zone={zone} data-season={season} hidden>
               <p class="season-head">
-                {t(`season.${season}` as MessageKey)} (
+                {t(`season.${season}` as MessageKey)}{' '}
                 <span
                   class="months"
                   data-south={t(`season.${season}.months` as MessageKey)}
@@ -230,7 +230,7 @@ const species = (await getSpecies(locale)).sort(
                 >
                   {t(`season.${season}.months` as MessageKey)}
                 </span>
-                ){' · '}
+                {' · '}
                 {t(`zone.${zone}` as MessageKey)}
               </p>
               <ul>
@@ -753,6 +753,13 @@ const species = (await getSpecies(locale)).sort(
   .months {
     color: var(--text-muted);
     font-weight: 400;
+  }
+  /* Parênteses no CSS: o script troca só os meses (sul ou norte) dentro do span. */
+  .months::before {
+    content: '(';
+  }
+  .months::after {
+    content: ')';
   }
   .season ul {
     margin: 0;
