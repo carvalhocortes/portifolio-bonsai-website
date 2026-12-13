@@ -1,6 +1,6 @@
 # Demonstrações das revistas em /projetos/ — design
 
-Data: 2026-12-13 · Status: em aprovação (revisado por construtor independente)
+Data: 2026-12-13 · Status: Implementado
 
 ## Intenção
 
@@ -53,11 +53,11 @@ Miquel…), etapa por etapa, com a explicação do porquê em português e o lin
 
 ## Abordagens consideradas
 
-| Abordagem | Como é | Troca | Decisão |
-| --- | --- | --- | --- |
-| **A. Demonstrações novas** | Tipo novo em /projetos/; cada página reconta um artigo com as fotos dele. | Mais trabalho por página, mas aproveita o artigo inteiro e mostra árvores reais. | **Escolhida pelo dono.** |
-| B. Reforçar os 5 | Quadro "Na revista" com uma foto real em cada etapa dos projetos-modelo. | Barato, mas preso às técnicas dos 5 e com fotos de árvores diferentes da do projeto. | Recusada. |
-| C. Seção separada (`/demonstracoes/`) | Rota, view e coleção próprias. | Duplica rota, view, busca e testes sem ganho para o leitor. | Recusada: o dono pediu em /projetos/. |
+| Abordagem                             | Como é                                                                    | Troca                                                                                | Decisão                               |
+| ------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------- |
+| **A. Demonstrações novas**            | Tipo novo em /projetos/; cada página reconta um artigo com as fotos dele. | Mais trabalho por página, mas aproveita o artigo inteiro e mostra árvores reais.     | **Escolhida pelo dono.**              |
+| B. Reforçar os 5                      | Quadro "Na revista" com uma foto real em cada etapa dos projetos-modelo.  | Barato, mas preso às técnicas dos 5 e com fotos de árvores diferentes da do projeto. | Recusada.                             |
+| C. Seção separada (`/demonstracoes/`) | Rota, view e coleção próprias.                                            | Duplica rota, view, busca e testes sem ganho para o leitor.                          | Recusada: o dono pediu em /projetos/. |
 
 Pedido adicional do dono: os projetos-modelo existentes ficam no fim da fila.
 
@@ -203,13 +203,13 @@ Projeto-modelo. <aviso atual, agora só sobre este grupo>
 
 ### Pilotos
 
-| key (proposta) | Artigo | Revista | Páginas do PDF | Espécie |
-| --- | --- | --- | --- | --- |
-| `kimura-juniper` | KIMURA, Masahiko. The awakening of a bonsai asleep for thirty years | Bonsai Today n. 18 (1992) | 10–13 e seguintes (impressas 18–) | `juniper` |
-| `matsuo-black-pine` | MATSUO, Kusida. Black pine from seed | Bonsai Today n. 20 (1992) | 20 e seguintes (impressa 39–) | `black-pine` |
-| `cuttings-to-shohin` | Hatsugi Kato, Gansuke Hamano e Yamasaki Sakae (adapt. John Palmer; ordem dos nomes a conferir). Propagation techniques: the cutting | Bonsai Today n. 8 (1990) | 12–22 | a definir ao ler (junípero, ácer-tridente ou abeto; precisa existir no site) |
-| `real-prebonsai` | MIQUEL, J. M. El trabajo real de la formación de un prebonsái | Bonsái Pasión n. 45 | 48 e seguintes | `crabapple` (manzano; conferir) |
-| `maple-thirty-years` | «Mochikomi», 30 ans de travail sur un érable palmé (autor a conferir) | Esprit Bonsaï n. 59 (2012) | 54–58 | `maple` |
+| key (proposta)       | Artigo                                                                                                                              | Revista                    | Páginas do PDF                    | Espécie                                                                      |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | --------------------------------- | ---------------------------------------------------------------------------- |
+| `kimura-juniper`     | KIMURA, Masahiko. The awakening of a bonsai asleep for thirty years                                                                 | Bonsai Today n. 18 (1992)  | 10–13 e seguintes (impressas 18–) | `juniper`                                                                    |
+| `matsuo-black-pine`  | MATSUO, Kusida. Black pine from seed                                                                                                | Bonsai Today n. 20 (1992)  | 20 e seguintes (impressa 39–)     | `black-pine`                                                                 |
+| `cuttings-to-shohin` | Hatsugi Kato, Gansuke Hamano e Yamasaki Sakae (adapt. John Palmer; ordem dos nomes a conferir). Propagation techniques: the cutting | Bonsai Today n. 8 (1990)   | 12–22                             | a definir ao ler (junípero, ácer-tridente ou abeto; precisa existir no site) |
+| `real-prebonsai`     | MIQUEL, J. M. El trabajo real de la formación de un prebonsái                                                                       | Bonsái Pasión n. 45        | 48 e seguintes                    | `crabapple` (manzano; conferir)                                              |
+| `maple-thirty-years` | «Mochikomi», 30 ans de travail sur un érable palmé (autor a conferir)                                                               | Esprit Bonsaï n. 59 (2012) | 54–58                             | `maple`                                                                      |
 
 `black-pine-from-seed` já é a key do projeto-modelo do pinheiro-negro; por isso `matsuo-black-pine` (o artigo chama o autor de "Mr. Matsuo": Matsuo é o sobrenome). Os dois ficam
 lado a lado na ficha da espécie, de propósito: um ilustrado, outro real.
