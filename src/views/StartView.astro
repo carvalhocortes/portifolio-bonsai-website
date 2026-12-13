@@ -161,6 +161,14 @@ const species = (await getSpecies(locale)).sort(
             </span>
           </label>
         ))}
+        {/* Quem mora fora do Brasil não tem zona: o resultado explica como usar o site mesmo assim. */}
+        <label class="option">
+          <input type="radio" name="zone" value="outside" />
+          <span class="pick">
+            {t('start.outside')}
+            <small>{t('start.outsideWhere')}</small>
+          </span>
+        </label>
       </div>
       <details class="zone-map" data-zone-map>
         <summary>{t('start.zoneMap')}</summary>
@@ -202,6 +210,9 @@ const species = (await getSpecies(locale)).sort(
       <h2>{t('start.seasonTitle')}</h2>
       <p class="zone-needed" data-zone-needed>
         {t('start.zoneNeeded')}
+      </p>
+      <p class="zone-needed" data-outside-note hidden>
+        {t('start.outsideNote')} <a href={pageUrl(locale, 'zones')}>{t('start.outsideLink')} →</a>
       </p>
       {zones.map((zone) =>
         seasons.map((season) => {
@@ -255,6 +266,9 @@ const species = (await getSpecies(locale)).sort(
       <h2>{t('start.resultSpecies')}</h2>
       <p class="zone-needed" data-zone-needed>
         {t('start.zoneNeeded')}
+      </p>
+      <p class="zone-needed" data-outside-note hidden>
+        {t('start.outsideNote')} <a href={pageUrl(locale, 'zones')}>{t('start.outsideLink')} →</a>
       </p>
       <ul class="species" data-start-species>
         {species.map(({ species: s, slug }) => {
@@ -366,7 +380,8 @@ const species = (await getSpecies(locale)).sort(
 
   function render() {
     const path = radio('path');
-    const zone = radio('zone');
+    const outside = radio('zone') === 'outside';
+    const zone = outside ? '' : radio('zone');
     if (zone) remember(zone);
     if (!path) return;
     try {
@@ -387,7 +402,10 @@ const species = (await getSpecies(locale)).sort(
       el.hidden = !el.dataset.paths!.split(' ').includes(path);
     });
     result.querySelectorAll<HTMLElement>('[data-zone-needed]').forEach((el) => {
-      el.hidden = Boolean(zone);
+      el.hidden = Boolean(zone) || outside;
+    });
+    result.querySelectorAll<HTMLElement>('[data-outside-note]').forEach((el) => {
+      el.hidden = !outside;
     });
     result.querySelectorAll<HTMLElement>('.season').forEach((el) => {
       el.hidden = el.dataset.zone !== zone || el.dataset.season !== season;

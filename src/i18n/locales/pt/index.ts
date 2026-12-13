@@ -351,6 +351,11 @@ const pt = {
     'start.qZone': '2. Onde você mora?',
     'start.zoneMap': 'Não sabe a sua zona? Marque a sua cidade no mapa',
     'start.zoneNeeded': 'Escolha a sua zona acima para ver esta parte.',
+    'start.outside': 'Fora do Brasil',
+    'start.outsideWhere': 'Em outro país',
+    'start.outsideNote':
+      'As cinco zonas são brasileiras. As lições valem em qualquer lugar; para a época de cada tarefa, veja qual zona se parece com o seu clima e lembre que no hemisfério norte as estações são invertidas.',
+    'start.outsideLink': 'Comparar com as zonas',
     'start.path.none': 'Ainda não tenho bonsai',
     'start.path.none.text':
       'Entenda o que é bonsai, escolha uma espécie que vai bem no seu clima e compre sem cair em armadilha.',

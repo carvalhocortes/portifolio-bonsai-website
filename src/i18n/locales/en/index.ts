@@ -349,6 +349,11 @@ const en: LocaleDefinition = {
     'start.qZone': '2. Where do you live?',
     'start.zoneMap': 'Not sure of your zone? Mark your city on the map',
     'start.zoneNeeded': 'Choose your zone above to see this part.',
+    'start.outside': 'Outside Brazil',
+    'start.outsideWhere': 'In another country',
+    'start.outsideNote':
+      'The five zones are Brazilian. The lessons apply anywhere; for the timing of each task, see which zone is closest to your climate, and remember that seasons are reversed in the northern hemisphere.',
+    'start.outsideLink': 'Compare with the zones',
     'start.path.none': "I don't have a bonsai yet",
     'start.path.none.text':
       'Learn what bonsai is, pick a species that does well in your climate and buy without falling into a trap.',

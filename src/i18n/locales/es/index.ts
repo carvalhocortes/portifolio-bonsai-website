@@ -352,6 +352,11 @@ const es: LocaleDefinition = {
     'start.qZone': '2. ¿Dónde vives?',
     'start.zoneMap': '¿No sabes tu zona? Marca tu ciudad en el mapa',
     'start.zoneNeeded': 'Elige tu zona arriba para ver esta parte.',
+    'start.outside': 'Fuera de Brasil',
+    'start.outsideWhere': 'En otro país',
+    'start.outsideNote':
+      'Las cinco zonas son brasileñas. Las lecciones valen en cualquier lugar; para la época de cada tarea, mira qué zona se parece a tu clima y recuerda que en el hemisferio norte las estaciones están invertidas.',
+    'start.outsideLink': 'Comparar con las zonas',
     'start.path.none': 'Todavía no tengo bonsái',
     'start.path.none.text':
       'Entiende qué es el bonsái, elige una especie que vaya bien en tu clima y compra sin caer en trampas.',
