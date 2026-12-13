@@ -115,8 +115,21 @@ const t = useTranslations(Astro.props.locale);
   #search .pagefind-ui__result-nested .pagefind-ui__result-link::before {
     content: none;
   }
+  /* Seções achadas dentro da página: recuadas e menores que o título dela. */
   #search .pagefind-ui__result-nested {
-    padding-left: 0;
+    padding-left: 1rem;
+  }
+  #search .pagefind-ui__result-nested {
+    margin-top: 0.6rem;
+  }
+  #search .pagefind-ui__result-nested .pagefind-ui__result-title {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  #search .pagefind-ui__result-nested .pagefind-ui__result-excerpt {
+    margin-top: 0.15rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
   }
   #search .pagefind-ui__result-tags {
     margin-top: 0.5rem;
