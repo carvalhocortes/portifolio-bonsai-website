@@ -79,20 +79,14 @@ const groups = foliages.map((f) => ({
 ---
 
 <div class="container identify">
-  <header class="page-header">
-    <h1>{t('identify.title')}</h1>
-    <p>{t('identify.intro')}</p>
+  {/* A ilustração fica ao lado do título, não acima da primeira pergunta. */}
+  <header class="page-header identify-head">
+    <div>
+      <h1>{t('identify.title')}</h1>
+      <p>{t('identify.intro')}</p>
+    </div>
+    {hero && <Image class="hero" src={hero} alt="" widths={[240, 360, 480]} sizes="12rem" />}
   </header>
-
-  {hero && (
-    <Image
-      class="hero"
-      src={hero}
-      alt=""
-      widths={[480, 800, 1200]}
-      sizes="(min-width: 64rem) 40rem, 100vw"
-    />
-  )}
 
   <form class="steps" data-identify hidden>
     <fieldset class="step">
@@ -381,14 +375,21 @@ const groups = foliages.map((f) => ({
     padding-bottom: 3rem;
   }
   /* Ilustração de abertura: pequena, para a primeira pergunta aparecer sem rolar; some no celular. */
+  .identify-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
   .hero {
-    width: 100%;
-    max-width: 22rem;
+    width: 12rem;
     height: auto;
     border-radius: var(--radius);
-    margin-bottom: 1.5rem;
   }
   @media (max-width: 47.99rem) {
+    .identify-head {
+      grid-template-columns: 1fr;
+    }
     .hero {
       display: none;
     }
@@ -428,9 +429,7 @@ const groups = foliages.map((f) => ({
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
-  /* A imagem do cartão começa na margem do logo: a borda e o respiro do cartão ficam para fora. */
   .foliage-options {
-    margin-inline: calc(-0.5rem - 1px);
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: clamp(0.5rem, 2vw, 1.25rem);
