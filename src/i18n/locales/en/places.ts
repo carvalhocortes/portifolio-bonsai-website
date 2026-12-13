@@ -2,8 +2,20 @@ import type { LocaleDefinition } from '../../types';
 
 /** Meetings of each place in the "Bonsai in Brazil" directory (keys are ids from src/data/places.yaml). */
 const places: LocaleDefinition['places'] = {
+  'associacao-bonsai-campo-das-vertentes-mg':
+    'held the 1st Campo das Vertentes Bonsai Exhibition in 2026',
+  'associacao-maringaense-de-bonsai-pr':
+    'held an exhibition in August 2026 at the Acema cultural pavilion',
+  'associacao-paranaense-de-bonsai-pr':
+    'courses, live sessions with masters and exhibitions; membership form on the profile',
+  'associacao-uniao-bonsai-rj': 'meetings, courses and contests; events open to non-members',
+  'bonsai-clube-abc-sp': 'meetings throughout the year; dates are posted on the profile',
+  'clube-nipon-bonsai-sc':
+    'meets every Saturday morning at the shop; beginner and intermediate courses',
   'confraria-bonsai-de-brasilia-df': 'monthly meetings, open to everyone',
+  'museu-do-bonsai-mg': 'open to visitors; Bonsai Event every year in late May',
   'oficina-de-bonsai-umapaz-sp': 'one Wednesday a month; check the dates on the city hall page',
+  'viva-bonsai-rs': 'evening practice meetings and beginner classes',
 };
 
 export default places;
