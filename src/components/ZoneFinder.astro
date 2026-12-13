@@ -156,9 +156,13 @@ const names = Object.fromEntries([
     const fill = (template: string, climate: Climate) => template.replace('{zone}', names[climate]);
 
     // O zoom para em 12: basta para achar a cidade e o bairro, sem chegar ao nível da rua.
+    // O enquadramento inicial é o Brasil inteiro, do Acre à Paraíba, na largura que a tela tiver.
+    const brazil = L.latLngBounds([
+      [5.3, -74],
+      [-33.8, -34.7],
+    ]);
     const map = L.map(find('map'), {
-      center: [-14.5, -52],
-      zoom: 4,
+      zoomSnap: 0.5,
       minZoom: 2,
       maxZoom: 12,
       maxBounds: [
@@ -168,15 +172,16 @@ const names = Object.fromEntries([
       worldCopyJump: true,
       scrollWheelZoom: false,
     });
+    const showBrazil = () => map.fitBounds(brazil, { padding: [8, 8] });
+    showBrazil();
     // Num bloco fechado (como no "Comece aqui") o mapa nasce sem tamanho; ao aparecer, mede de novo
     // e volta ao Brasil inteiro, em vez de ficar deslocado.
-    const home = map.getCenter();
     let wasEmpty = map.getContainer().clientWidth === 0;
     new ResizeObserver(() => {
       const empty = map.getContainer().clientWidth === 0;
       if (wasEmpty && !empty) {
         map.invalidateSize({ pan: false });
-        if (!marker) map.setView(home, 4);
+        if (!marker) showBrazil();
       }
       wasEmpty = empty;
     }).observe(map.getContainer());
@@ -464,7 +469,6 @@ const names = Object.fromEntries([
     width: 0.8rem;
     height: 0.8rem;
     border-radius: 3px;
-    opacity: 0.75;
   }
   .panel {
     margin-top: 1rem;
