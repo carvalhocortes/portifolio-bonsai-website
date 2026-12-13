@@ -515,10 +515,12 @@ const species = (await getSpecies(locale)).sort(
       border-color 0.2s ease,
       box-shadow 0.2s ease;
   }
+  /* 4:3 e um pouco acima do centro: em 16:10 a árvore aramada perdia a copa e os pés do vaso. */
   .door-card :global(img) {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: 50% 46%;
     display: block;
   }
   /* No celular as portas viram linhas (imagem pequena ao lado do texto), para a pergunta da zona
