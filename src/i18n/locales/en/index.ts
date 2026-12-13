@@ -384,6 +384,7 @@ const en: LocaleDefinition = {
     'nav.projects': 'Project diaries',
     'nav.arts': 'Related arts',
     'nav.identify': 'Identify a tree',
+    'nav.identifyShort': 'Identify',
     'nav.places': 'Bonsai in Brazil',
     'lesson.toc': 'In this lesson',
     'lesson.prev': 'Previous',

@@ -18,9 +18,10 @@ const menu: { page: Page; label: string }[] = [
   { page: 'start', label: t('nav.start') },
   { page: 'path', label: t('nav.path') },
   { page: 'species', label: t('nav.species') },
-  { page: 'styles', label: t('nav.styles') },
+  // Ferramenta de quem tem uma árvore sem nome: no menu principal, não escondida em "Mais".
+  { page: 'identify', label: t('nav.identifyShort') },
   { page: 'calendar', label: t('nav.calendar') },
-  { page: 'glossary', label: t('nav.glossary') },
+  { page: 'styles', label: t('nav.styles') },
 ];
 /**
  * Páginas de apoio, em grupos: no computador ficam no menu "Mais" (um grupo por coluna); no celular entram no
@@ -31,6 +32,7 @@ const groups: { label: string; items: { page: Page; label: string }[] }[] = [
   {
     label: t('nav.groupLearn'),
     items: [
+      { page: 'glossary', label: t('nav.glossary') },
       { page: 'projects', label: t('nav.projects') },
       { page: 'sizes', label: t('nav.sizes') },
       { page: 'problems', label: t('nav.problems') },
@@ -42,7 +44,6 @@ const groups: { label: string; items: { page: Page; label: string }[] }[] = [
   {
     label: t('nav.groupTools'),
     items: [
-      { page: 'identify', label: t('nav.identify') },
       { page: 'zones', label: t('nav.zones') },
       { page: 'places', label: t('nav.places') },
     ],
@@ -119,7 +120,11 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
     </nav>
 
     <div class="tools">
-      <a class="search" href={pageUrl(locale, 'search')} aria-label={t('nav.search')}>
+      <a
+        class="search"
+        href={pageUrl(locale, 'search')}
+        aria-label={t('nav.search')}
+      >
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <circle
             cx="11"

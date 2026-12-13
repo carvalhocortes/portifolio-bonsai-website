@@ -386,6 +386,7 @@ const pt = {
     'nav.projects': 'Diários de projeto',
     'nav.arts': 'Artes relacionadas',
     'nav.identify': 'Identificar a árvore',
+    'nav.identifyShort': 'Identificar',
     'nav.places': 'Bonsai perto de você',
     'lesson.toc': 'Nesta lição',
     'lesson.prev': 'Anterior',
