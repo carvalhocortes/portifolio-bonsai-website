@@ -1,7 +1,8 @@
 # 0004. Citação de fontes (ABNT) e limites de direitos autorais
 
 Data: 2026-12-02 (crédito de ilustração e forma da chamada revistos em 2026-12-04) · Status: Aceito (forma da
-chamada substituída pela [0017](0017-citacoes-numeradas.md))
+chamada substituída pela [0017](0017-citacoes-numeradas.md); revista em parte pela
+[0019](0019-demonstracoes-das-revistas.md), que permite a sequência de fotos do artigo nas demonstrações de /projetos/)
 
 ## Contexto
 

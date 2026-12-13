@@ -5,19 +5,25 @@
  * O título, a época, as ilustrações (com o alt de cada uma em `alts`) e as lições vêm de
  * `stages[n-1]` no frontmatter; o texto (com <Ref>) vem do corpo. Ilustração ainda não gerada
  * simplesmente não aparece.
+ * Na demonstração (`kind: demo`), a época é o `when` (só se houver) e cada foto da revista sai
+ * numa <figure> com o crédito: fotógrafo, revista, número e página impressa.
  */
 import { Image } from 'astro:assets';
+import Ref from './Ref.astro';
 import { localeFromUrl } from '../config';
 import { useTranslations, type MessageKey } from '../i18n';
 import { lessonUrl } from '../i18n/routes';
 import { getLessons } from '../lib/content';
-import { stageImages, type Stage } from '../lib/projects';
+import { photoImage, stageImages, type DemoStage, type Stage } from '../lib/projects';
+import { periodicalLabel } from '../lib/sources';
 
 interface Props {
   /** Número da etapa, a partir de 1. */
   n: number;
   /** O frontmatter do projeto (`frontmatter` no MDX). */
-  of: { stages: Stage[] };
+  of:
+    | { kind?: 'model'; stages: Stage[] }
+    | { kind: 'demo'; source: string; photographer?: string; stages: DemoStage[] };
 }
 
 const { n, of } = Astro.props;
@@ -31,27 +37,64 @@ const links = (stage.lessons ?? []).map((key) => {
   if (!found) throw new Error(`Etapa ${n}: lição "${key}" não existe.`);
   return { href: lessonUrl(locale, found.slug), title: found.lesson.data.title };
 });
-const ids = stage.images ?? [];
-const alts = stage.alts ?? [];
+// Demonstração: as fotos da revista, cada uma com o seu crédito.
+const demo = of.kind === 'demo' ? of : undefined;
+const photos = (demo?.stages[n - 1].photos ?? []).map((p) => {
+  const image = photoImage(p.file);
+  if (!image) throw new Error(`Etapa ${n}: falta src/assets/magazine-photos/${p.file}.jpg.`);
+  return { ...p, image };
+});
+const credit =
+  demo && [demo.photographer, periodicalLabel(demo.source)].filter(Boolean).join(' · ');
+const model = of.kind === 'demo' ? undefined : of.stages[n - 1];
+const ids = model?.images ?? [];
+const alts = model?.alts ?? [];
 if (alts.length > 0 && alts.length !== ids.length)
   throw new Error(`Etapa ${n}: "alts" precisa ter um texto para cada imagem de "images".`);
 // Cada ilustração tem o seu alt (mesma ordem de `images`); sem ele, o título da etapa.
 const altOf = (id: string) =>
   alts[ids.indexOf(id)] ?? `${t('projects.stage')} ${n}: ${stage.title}`;
 const pictures = stageImages(ids);
-const season = t(`season.${stage.season}` as MessageKey);
-const months = t(`season.${stage.season}.months` as MessageKey);
+const season = model && t(`season.${model.season}` as MessageKey);
+const months = model && t(`season.${model.season}.months` as MessageKey);
+const when = demo?.stages[n - 1].when;
 ---
 
 <section class="stage" id={`stage-${n}`} aria-labelledby={`stage-${n}-title`}>
   <span class="dot" aria-hidden="true">
     {n}
   </span>
-  <p class="when">
-    {`${t('projects.year')} ${stage.year} · ${season} `}
-    <span>({months})</span>
-  </p>
+  {model && (
+    <p class="when">
+      {`${t('projects.year')} ${model.year} · ${season} `}
+      <span>({months})</span>
+    </p>
+  )}
+  {when && <p class="when">{when}</p>}
   <h2 id={`stage-${n}-title`}>{stage.title}</h2>
+  {photos.length > 0 && (
+    <div class:list={['pictures', { many: photos.length > 1 }]}>
+      {photos.map((p) => (
+        <figure>
+          <Image
+            src={p.image}
+            alt={p.alt}
+            widths={[480, 800, 1000]}
+            sizes={
+              photos.length > 1
+                ? '(min-width: 48rem) 22rem, 100vw'
+                : '(min-width: 48rem) 44rem, 100vw'
+            }
+            data-zoom
+          />
+          <figcaption>
+            {`${t('projects.photoCredit')}: ${credit}, ${t('references.page')} ${p.page}`}
+            <Ref source={demo!.source} page={p.page} />
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
   {pictures.length > 0 && (
     <div class:list={['pictures', { many: pictures.length > 1 }]}>
       {pictures.map(({ id, image }) => (
@@ -143,6 +186,17 @@ const months = t(`season.${stage.season}.months` as MessageKey);
     height: auto;
     border-radius: var(--radius);
     background: var(--surface-muted);
+  }
+  figure {
+    margin: 0;
+  }
+  /* Crédito da foto de revista: o mesmo de Figure.astro. */
+  figcaption {
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    text-indent: 0;
   }
   .text > :global(:first-child) {
     margin-top: 0;

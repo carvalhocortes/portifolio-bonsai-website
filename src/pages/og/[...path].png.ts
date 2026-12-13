@@ -16,7 +16,7 @@ import {
   type Page,
 } from '../../i18n/routes';
 import { getContentPage, getLessons, getSpecies } from '../../lib/content';
-import { getProjects } from '../../lib/projects';
+import { getProjects, isDemo } from '../../lib/projects';
 
 type Card = {
   eyebrow?: string;
@@ -66,12 +66,12 @@ export const getStaticPaths = (async () => {
         },
       });
     }
-    // projetos
+    // projetos (a demonstração não usa foto da revista: o cartão é só texto, como os outros)
     for (const { project, slug } of await getProjects(locale)) {
       paths.push({
         params: { path: keyOf(projectUrl(locale, slug)) },
         props: {
-          eyebrow: `${t('projects.title')} · ${t('projects.exampleTitle')}`,
+          eyebrow: `${t('projects.title')} · ${t(isDemo(project) ? 'projects.demoTitle' : 'projects.exampleTitle')}`,
           title: project.data.title,
           description: project.data.description,
         },

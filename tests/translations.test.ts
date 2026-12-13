@@ -88,7 +88,7 @@ describe.each(collections)('conteúdo: %s', (collection) => {
       'lookalikes',
     ],
     // projetos
-    projects: ['species', 'zone', 'sources'],
+    projects: ['kind', 'species', 'zone', 'sources', 'source', 'artist', 'photographer'],
   };
 
   it('traduções mantêm os mesmos dados factuais do original', () => {
@@ -245,17 +245,44 @@ describe('diários de projeto', () => {
   const projects = readCollection('projects');
   const lessonKeys = new Set(readCollection('lessons').map((f) => f.frontmatter.key));
   const speciesKeys = new Set(readCollection('species').map((f) => f.frontmatter.key));
+  const sources = readYaml('sources.yaml');
   const prompts = readFileSync(join(root, 'docs/prompts-de-imagem.md'), 'utf8');
-  type Stage = { year: number; season: string; lessons?: string[]; images?: string[] };
-  /** O que é fato numa etapa (o título é texto e se traduz). */
-  const skeleton = (stages: Stage[]) =>
-    stages.map(({ year, season, lessons, images }) => ({ year, season, lessons, images }));
+  type Photo = { file: string; page: number };
+  type Stage = {
+    year: number;
+    season: string;
+    lessons?: string[];
+    images?: string[];
+    photos?: Photo[];
+  };
+  /** O que é fato numa etapa (o título, o `when` e os alts são texto e se traduzem). */
+  const skeleton = (stages: Stage[], demo: boolean) =>
+    demo
+      ? stages.map(({ lessons, photos }) => ({
+          lessons,
+          photos: photos!.map(({ file, page }) => ({ file, page })),
+        }))
+      : stages.map(({ year, season, lessons, images }) => ({ year, season, lessons, images }));
 
   it.each(projects.map((f) => [f.file, f] as const))('%s', (_, f) => {
     const stages = f.frontmatter.stages as Stage[];
+    const demo = f.frontmatter.kind === 'demo';
     expect(speciesKeys, `${f.file}: espécie`).toContain(f.frontmatter.species);
+    if (demo) {
+      // O artigo da demonstração é uma referência de revista completa.
+      const source = sources[f.frontmatter.source as string];
+      expect(source, `${f.file}: fonte "${f.frontmatter.source}"`).toBeDefined();
+      expect(source.periodical, `${f.file}: periodical`).toBeTruthy();
+      expect(source.issue, `${f.file}: issue`).toBeTruthy();
+    }
     for (const [i, s] of stages.entries()) {
       for (const key of s.lessons ?? []) expect(lessonKeys, `etapa ${i + 1}`).toContain(key);
+      for (const { file } of s.photos ?? []) {
+        expect(
+          existsSync(join(root, `src/assets/magazine-photos/${file}.jpg`)),
+          `etapa ${i + 1}: falta src/assets/magazine-photos/${file}.jpg`,
+        ).toBe(true);
+      }
       for (const id of s.images ?? []) {
         // a imagem já entregue sai do arquivo de prompts, que só guarda as que faltam
         if (existsSync(join(root, `src/assets/generated/${id}.jpg`))) continue;
@@ -269,9 +296,9 @@ describe('diários de projeto', () => {
       );
     }
     expect(f.body.match(/<Stage\b/g)?.length, 'número de <Stage>').toBe(stages.length);
-    // As etapas andam para a frente no tempo.
+    // As etapas do projeto-modelo andam para a frente no tempo (a demonstração segue o artigo).
     const order = (s: Stage) => s.year * 4 + seasons.indexOf(s.season as (typeof seasons)[number]);
-    for (let i = 1; i < stages.length; i++) {
+    for (let i = 1; i < stages.length && !demo; i++) {
       expect(order(stages[i]), `etapa ${i + 1} antes da anterior`).toBeGreaterThanOrEqual(
         order(stages[i - 1]),
       );
@@ -280,7 +307,9 @@ describe('diários de projeto', () => {
       const original = projects.find(
         (o) => o.locale === defaultLocale && o.frontmatter.key === f.frontmatter.key,
       )!;
-      expect(skeleton(stages)).toEqual(skeleton(original.frontmatter.stages as Stage[]));
+      expect(skeleton(stages, demo)).toEqual(
+        skeleton(original.frontmatter.stages as Stage[], demo),
+      );
     }
   });
 });

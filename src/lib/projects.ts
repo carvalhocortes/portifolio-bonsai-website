@@ -4,19 +4,32 @@ import type { Locale } from '../i18n';
 import { getLocalized } from './content';
 
 /**
- * Diários de projeto (projetos-modelo). Ficam numa coleção própria, `projects`, ligada por `key`
- * como as outras. As imagens são ilustrações geradas (src/assets/generated/IMG-1xx.jpg): enquanto
- * o arquivo não existe, a etapa aparece sem imagem, como no resto do site.
+ * Diários de projeto. Ficam numa coleção própria, `projects`, ligada por `key` como as outras, e
+ * são de dois tipos (`kind`): projetos-modelo, com ilustrações geradas
+ * (src/assets/generated/IMG-1xx.jpg; enquanto o arquivo não existe, a etapa aparece sem imagem), e
+ * demonstrações das revistas, com as fotos do artigo em src/assets/magazine-photos/ (ADR 0019).
  */
 export type Project = CollectionEntry<'projects'>;
-export type Stage = Project['data']['stages'][number];
+export type ModelData = Extract<Project['data'], { kind: 'model' }>;
+export type DemoData = Extract<Project['data'], { kind: 'demo' }>;
+export type Stage = ModelData['stages'][number];
+export type DemoStage = DemoData['stages'][number];
+export type DemoPhoto = DemoStage['photos'][number];
 
-/** Projetos de um idioma, agrupados pela `key`, com o português como reserva, por título. */
+export function isDemo(p: Project): p is Project & { data: DemoData } {
+  return p.data.kind === 'demo';
+}
+
+/** Projetos de um idioma, agrupados pela `key`, com o português como reserva: demonstrações primeiro, por título. */
 export async function getProjects(locale: Locale) {
   const items = await getLocalized('projects', locale);
   return items
     .map(({ entry, ...rest }) => ({ project: entry, ...rest }))
-    .sort((a, b) => a.project.data.title.localeCompare(b.project.data.title, locale));
+    .sort(
+      (a, b) =>
+        Number(isDemo(b.project)) - Number(isDemo(a.project)) ||
+        a.project.data.title.localeCompare(b.project.data.title, locale),
+    );
 }
 
 /** Projetos de uma espécie (pela `key` da ficha). */
@@ -24,9 +37,10 @@ export async function projectsOfSpecies(locale: Locale, speciesKey: string) {
   return (await getProjects(locale)).filter((p) => p.project.data.species === speciesKey);
 }
 
-/** Quantos anos o projeto cobre, do primeiro ao último ano das etapas. */
-export function projectYears(project: Project): number {
-  return Math.max(...project.data.stages.map((s) => s.year));
+/** Quantos anos o projeto-modelo cobre, do primeiro ao último ano das etapas (demonstração: sem anos). */
+export function projectYears(project: Project): number | undefined {
+  const d = project.data;
+  return d.kind === 'demo' ? undefined : Math.max(...d.stages.map((s) => s.year));
 }
 
 const files = import.meta.glob<{ default: ImageMetadata }>(
@@ -48,8 +62,19 @@ export function stageImages(ids: string[]): { id: string; image: ImageMetadata }
   return ids.filter((id) => images[id]).map((id) => ({ id, image: images[id] }));
 }
 
-/** Imagem de capa: a última ilustração já gerada do projeto (a árvore mais formada). */
+const magazinePhotos = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/magazine-photos/**/*.jpg',
+  { eager: true },
+);
+
+/** Foto de revista pelo `file` da demonstração ("kimura-juniper/03"). */
+export function photoImage(file: string): ImageMetadata | undefined {
+  return magazinePhotos[`../assets/magazine-photos/${file}.jpg`]?.default;
+}
+
+/** Imagem de capa: a última ilustração já gerada do projeto, ou a última foto da demonstração (a árvore mais formada). */
 export function projectCover(project: Project): ImageMetadata | undefined {
-  const ids = project.data.stages.flatMap((s) => s.images);
-  return stageImages(ids).at(-1)?.image;
+  const d = project.data;
+  if (d.kind === 'demo') return photoImage(d.stages.flatMap((s) => s.photos).at(-1)!.file);
+  return stageImages(d.stages.flatMap((s) => s.images)).at(-1)?.image;
 }

@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { getSpecies } from '../lib/content';
-import { getProjects, projectCover, projectYears } from '../lib/projects';
+import { getProjects, isDemo, projectCover, projectYears } from '../lib/projects';
+import { periodicalLabel } from '../lib/sources';
 import { speciesImage } from '../lib/speciesImages';
 import { projectUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
@@ -13,16 +14,34 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const allSpecies = await getSpecies(locale);
 const projects = (await getProjects(locale)).map(({ project, slug }) => {
-  const species = allSpecies.find((s) => s.species.data.key === project.data.species)?.species;
+  const d = project.data;
+  const species = allSpecies.find((s) => s.species.data.key === d.species)?.species;
+  const stages = `${d.stages.length} ${t('projects.stages')}`;
   return {
     project,
     slug,
-    species,
     // Sem ilustração do projeto ainda, entra o retrato da espécie.
-    cover: projectCover(project) ?? speciesImage(project.data.species),
-    years: projectYears(project),
+    cover: projectCover(project) ?? speciesImage(d.species),
+    eyebrow: `${species?.data.commonName} · ${
+      d.kind === 'demo' ? periodicalLabel(d.source) : t(`zone.${d.zone}` as MessageKey)
+    }`,
+    meta:
+      d.kind === 'demo' ? stages : `${projectYears(project)} ${t('projects.years')} · ${stages}`,
   };
 });
+// Demonstrações primeiro, projetos-modelo depois (getProjects já vem nessa ordem); grupo vazio não aparece.
+const groups = [
+  {
+    id: 'demos',
+    heading: t('projects.demosHeading'),
+    items: projects.filter((p) => isDemo(p.project)),
+  },
+  {
+    id: 'models',
+    heading: t('projects.modelsHeading'),
+    items: projects.filter((p) => !isDemo(p.project)),
+  },
+].filter((g) => g.items.length > 0);
 ---
 
 <div class="container">
@@ -31,39 +50,41 @@ const projects = (await getProjects(locale)).map(({ project, slug }) => {
     <p>{t('projects.intro')}</p>
   </header>
 
-  <p class="example" role="note">
-    <strong>{t('projects.exampleTitle')}.</strong> {t('projects.exampleText')}
-  </p>
-
-  <ul class="grid">
-    {projects.map(({ project, slug, species, cover, years }) => (
-      <li>
-        <a href={projectUrl(locale, slug)}>
-          {cover ? (
-            <Image
-              class="cover"
-              src={cover}
-              alt=""
-              widths={[360, 560, 720]}
-              sizes="(min-width: 64rem) 24rem, 100vw"
-            />
-          ) : (
-            <span class="cover empty" aria-hidden="true" />
-          )}
-          <span class="body">
-            <span class="eyebrow">
-              {species?.data.commonName} · {t(`zone.${project.data.zone}` as MessageKey)}
-            </span>
-            <span class="title">{project.data.title}</span>
-            <span class="desc">{project.data.description}</span>
-            <span class="meta">
-              {`${years} ${t('projects.years')} · ${project.data.stages.length} ${t('projects.stages')}`}
-            </span>
-          </span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  {groups.map((g) => (
+    <section aria-labelledby={`projects-${g.id}`}>
+      <h2 id={`projects-${g.id}`}>{g.heading}</h2>
+      {g.id === 'models' && (
+        <p class="example" role="note">
+          <strong>{t('projects.exampleTitle')}.</strong> {t('projects.exampleText')}
+        </p>
+      )}
+      <ul class="grid">
+        {g.items.map(({ project, slug, cover, eyebrow, meta }) => (
+          <li>
+            <a href={projectUrl(locale, slug)}>
+              {cover ? (
+                <Image
+                  class="cover"
+                  src={cover}
+                  alt=""
+                  widths={[360, 560, 720]}
+                  sizes="(min-width: 64rem) 24rem, 100vw"
+                />
+              ) : (
+                <span class="cover empty" aria-hidden="true" />
+              )}
+              <span class="body">
+                <span class="eyebrow">{eyebrow}</span>
+                <span class="title">{project.data.title}</span>
+                <span class="desc">{project.data.description}</span>
+                <span class="meta">{meta}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </div>
 
 <style>
@@ -75,6 +96,9 @@ const projects = (await getProjects(locale)).map(({ project, slug }) => {
   }
   .example strong {
     color: var(--text);
+  }
+  section + section {
+    margin-top: 3rem;
   }
   .grid {
     list-style: none;

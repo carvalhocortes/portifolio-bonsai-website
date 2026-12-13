@@ -569,9 +569,9 @@ const en: LocaleDefinition = {
     // projetos
     'projects.title': 'Project diaries',
     'projects.description':
-      'Bonsai project diaries: one tree followed from raw material to its first shape, stage by stage and season by season, with the technique behind each step.',
+      "Bonsai project diaries: trees followed stage by stage, with masters' step-by-step work published in magazines and illustrated model projects for Brazil's climate, with the technique behind each step.",
     'projects.intro':
-      'One tree followed from raw material to its first shape, stage by stage, with what was done, when and why. Each stage links to the lesson on the technique used.',
+      "Trees followed stage by stage, with what was done, when and why. First, step-by-step work by masters published in magazines, with the original images; then, illustrated model projects for Brazil's climate. Each stage links to the lesson on the technique used.",
     'projects.exampleTitle': 'Model project',
     'projects.exampleText':
       'This is a teaching example, not a real tree that was followed. The stages and timings show a typical path for the climate indicated, put together from the cited sources; the illustrations imagine the same tree at each stage. Your tree will keep its own pace: watch it.',
@@ -584,11 +584,20 @@ const en: LocaleDefinition = {
     'projects.zone': 'Climate of the example',
     'projects.duration': 'Duration',
     'projects.stageLessons': 'Learn the technique',
-    'projects.forSpecies': 'Model projects with this species',
+    'projects.forSpecies': 'Projects with this species',
     'projects.all': 'See all project diaries',
     'projects.illustrationNote': 'Nebari illustrations, imagining the same tree at each stage.',
     'projects.pathCta':
       'Want to see the techniques applied to a single tree, from start to finish? See the project diaries.',
+    'projects.demosHeading': 'Step by step from the magazines',
+    'projects.modelsHeading': 'Model projects',
+    'projects.demoTitle': 'Magazine step by step',
+    'projects.demoNote':
+      'The photos and drawings on this page are reproduced from the magazine cited, for study, with the credit on each image. The text is by Nebari.',
+    'projects.basedOn': 'Based on',
+    'projects.artist': 'Artist',
+    'projects.magazine': 'Magazine',
+    'projects.photoCredit': 'Image',
     // design
     'cite.source': 'Source',
     'sources.title': 'Sources on this page',
