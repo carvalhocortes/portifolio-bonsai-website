@@ -37,6 +37,19 @@ const altText = own ?? (style ? `${alt}, ${style}` : alt);
     data-zoom
   />
   <figcaption>
+    {/* O crédito vem sempre primeiro: as legendas da galeria começam alinhadas, com ou sem estilo e ano. */}
+    <span>
+      {t('species.photoBy')}:{' '}
+      {p.author !== p.source && (
+        <>
+          <a href={`${pageUrl(locale, 'references')}#${photoAnchor(p.author)}`}>{p.author}</a>
+          {' · '}
+        </>
+      )}
+      <a href={p.url} rel="noopener" target="_blank">
+        {p.source}
+      </a>
+    </span>
     {(style || size) && (
       <span class="tags">
         {style && (
@@ -54,18 +67,6 @@ const altText = own ?? (style ? `${alt}, ${style}` : alt);
       </span>
     )}
     {where && <span>{where}</span>}
-    <span>
-      {t('species.photoBy')}:{' '}
-      {p.author !== p.source && (
-        <>
-          <a href={`${pageUrl(locale, 'references')}#${photoAnchor(p.author)}`}>{p.author}</a>
-          {' · '}
-        </>
-      )}
-      <a href={p.url} rel="noopener" target="_blank">
-        {p.source}
-      </a>
-    </span>
   </figcaption>
 </figure>
 
@@ -80,8 +81,9 @@ const altText = own ?? (style ? `${alt}, ${style}` : alt);
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: contain;
+    /* Mesmo quadro para todas (retrato ou paisagem), cortado pelo centro; a foto inteira abre no zoom. */
+    aspect-ratio: 1;
+    object-fit: cover;
     border-radius: var(--radius);
     background: var(--surface-muted);
   }

@@ -185,6 +185,9 @@ const en: LocaleDefinition = {
     'species.light': 'Light',
     'species.difficulty': 'Difficulty',
     'species.anyDifficulty': 'Any',
+    'species.difficultyMeta': '{d} difficulty',
+    'species.moreFilters': 'Filters',
+    'species.clearFilters': 'Clear filters',
     'species.filterName': 'Name',
     'species.filterNameHint': 'E.g. ficus, juniper',
     'species.zonesGood': 'Thrives',
@@ -241,6 +244,7 @@ const en: LocaleDefinition = {
     'calendar.description':
       'Bonsai calendar for the Southern Hemisphere: what to do each season in each climate zone of Brazil, from pruning and wiring to repotting and feeding.',
     'calendar.now': 'Now',
+    'calendar.overview': 'With no zone chosen, only the current season of each zone is shown.',
     'calendar.pickZone':
       'Pick your zone above, or find it on the map, to see only what applies where you live.',
     'calendar.intro':
@@ -301,7 +305,7 @@ const en: LocaleDefinition = {
     'display.shohin.3': 'Side table (hanedashi): a tree flowing towards the stand',
     'display.shohin.4': 'A single accent plant',
     'home.imageAlt':
-      'Illustration of a jaboticaba bonsai with dark fruits growing from the trunk, in a brown pot on a wooden stand.',
+      'Illustration of a jaboticaba bonsai with dark fruits growing from the trunk, in a brown pot, on a cream background.',
     'social.readMore': 'Read it all on the website',
     'social.basedOn': 'Based on',
     'search.type': 'Type',

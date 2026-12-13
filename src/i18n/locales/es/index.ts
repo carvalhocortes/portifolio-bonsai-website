@@ -186,6 +186,9 @@ const es: LocaleDefinition = {
     'species.light': 'Luz',
     'species.difficulty': 'Dificultad',
     'species.anyDifficulty': 'Cualquiera',
+    'species.difficultyMeta': 'Dificultad {d}',
+    'species.moreFilters': 'Filtros',
+    'species.clearFilters': 'Borrar filtros',
     'species.filterName': 'Nombre',
     'species.filterNameHint': 'Ej.: ficus, enebro',
     'species.zonesGood': 'Va bien',
@@ -242,6 +245,7 @@ const es: LocaleDefinition = {
     'calendar.description':
       'Calendario de bonsái para el hemisferio sur: qué hacer en cada estación según la zona climática de Brasil, de la poda y el alambrado al trasplante y el abono.',
     'calendar.now': 'Ahora',
+    'calendar.overview': 'Sin zona elegida, solo aparece la estación actual de cada zona.',
     'calendar.pickZone':
       'Elige tu zona arriba, o descúbrela en el mapa, para ver solo lo que vale donde vives.',
     'calendar.intro':
@@ -304,7 +308,7 @@ const es: LocaleDefinition = {
     'display.shohin.3': 'Mesita lateral (hanedashi): un árbol que fluye hacia el estante',
     'display.shohin.4': 'Una sola planta de acompañamiento',
     'home.imageAlt':
-      'Ilustración de un bonsái de jaboticaba con frutos oscuros que brotan del tronco, en una maceta marrón sobre una mesa de madera.',
+      'Ilustración de un bonsái de jaboticaba con frutos oscuros que brotan del tronco, en una maceta marrón, sobre fondo crema.',
     'social.readMore': 'Léelo completo en el sitio',
     'social.basedOn': 'Basado en',
     'search.type': 'Tipo',

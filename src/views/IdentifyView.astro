@@ -362,7 +362,7 @@ const groups = foliages.map((f) => ({
       g.hidden = !g.querySelector('.cards > li:not([hidden])');
     });
     if (count)
-      count.textContent = `· ${visible} ${visible === 1 ? count.dataset.one : count.dataset.many}`;
+      count.textContent = `${visible} ${visible === 1 ? count.dataset.one : count.dataset.many}`;
     if (barCount && count)
       barCount.textContent = `${visible} ${visible === 1 ? count.dataset.one : count.dataset.many}`;
     if (empty) empty.hidden = visible > 0;
@@ -393,6 +393,15 @@ const groups = foliages.map((f) => ({
 
   if (form) form.hidden = false;
   form?.addEventListener('click', (e) => answered(e.target));
+  // Pelo teclado, o "Não sei" já vem marcado e Espaço não o desmarca: entrar na pergunta já abre a seguinte.
+  form?.addEventListener('focusin', (e) => answered(e.target));
+  // A barra "N espécies combinam" some quando a lista já está na tela (senão fica por cima dos resultados).
+  const bar = form?.querySelector<HTMLElement>('.match-bar');
+  const resultsSection = document.querySelector('.results');
+  if (bar && resultsSection)
+    new IntersectionObserver(([entry]) => {
+      bar.classList.toggle('is-away', entry.isIntersecting);
+    }).observe(resultsSection);
   form?.addEventListener('change', (e) => {
     answered(e.target);
     showAll = false;
@@ -462,8 +471,10 @@ const groups = foliages.map((f) => ({
     margin: 0 0 0.75rem;
     padding: 0;
   }
+  /* A contagem desce para a linha de baixo do título, sem separador pendurado. */
   .count {
-    margin-left: 0.35rem;
+    display: block;
+    margin-top: 0.25rem;
     font-weight: 400;
     color: var(--text-muted);
     font-size: 1rem;
@@ -614,6 +625,9 @@ const groups = foliages.map((f) => ({
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     text-decoration: none;
+  }
+  .match-bar.is-away {
+    visibility: hidden;
   }
   .match-bar:hover {
     background: var(--primary-soft);

@@ -187,6 +187,9 @@ const pt = {
     'species.light': 'Luz',
     'species.difficulty': 'Dificuldade',
     'species.anyDifficulty': 'Qualquer',
+    'species.difficultyMeta': 'Dificuldade {d}',
+    'species.moreFilters': 'Filtros',
+    'species.clearFilters': 'Limpar filtros',
     'species.filterName': 'Nome',
     'species.filterNameHint': 'Ex.: ipê, ficus',
     'species.zonesGood': 'Vai bem',
@@ -243,6 +246,7 @@ const pt = {
     'calendar.description':
       'Calendário de bonsai para o hemisfério sul: o que fazer em cada estação, por zona climática do Brasil, da poda e aramação ao transplante e adubo.',
     'calendar.now': 'Agora',
+    'calendar.overview': 'Sem zona escolhida, aparece só a estação de agora em cada zona.',
     'calendar.pickZone':
       'Escolha sua zona acima, ou descubra no mapa, para ver só o que vale onde você mora.',
     'calendar.intro':
@@ -303,7 +307,7 @@ const pt = {
     'display.shohin.3': 'Mesinha ao lado (hanedashi): árvore que flui para a estante',
     'display.shohin.4': 'Uma única planta de acompanhamento',
     'home.imageAlt':
-      'Ilustração de uma jabuticabeira em bonsai, com frutos escuros brotando do tronco, num vaso marrom sobre uma bancada de madeira.',
+      'Ilustração de uma jabuticabeira em bonsai, com frutos escuros brotando do tronco, num vaso marrom, sobre fundo creme.',
     'social.readMore': 'Leia completo no site',
     'social.basedOn': 'Baseado em',
     'search.type': 'Tipo',

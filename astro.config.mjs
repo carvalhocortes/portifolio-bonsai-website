@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { excludedFromSitemap, lastModified } from './src/lib/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
+import { citeSpace } from './src/lib/citeSpace';
 
 const excluded = excludedFromSitemap();
 const updated = lastModified();
@@ -14,6 +16,12 @@ export default defineConfig({
   trailingSlash: 'ignore',
   // CSP por <meta>, com hash dos scripts e estilos do Astro; as diretivas ficam em BaseLayout.astro (ADR 0018).
   security: { csp: true },
+  // Espaço fino antes das chamadas de citação (src/lib/citeSpace.ts). Sem blocos de código no conteúdo,
+  // o realce de sintaxe fica desligado: o Shiki usa estilos inline, que a CSP barra.
+  markdown: {
+    processor: satteri({ mdastPlugins: [citeSpace] }),
+    syntaxHighlight: false,
+  },
   integrations: [
     mdx(),
     sitemap({

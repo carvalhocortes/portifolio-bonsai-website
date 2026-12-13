@@ -53,9 +53,9 @@ provideCitations(
         ))}
       </select>
     </label>
-    {/* Sem zona guardada, as cinco aparecem: o aviso leva ao mapa. */}
+    {/* Sem zona, um resumo: a estação de agora de cada zona (o resto do ano some); o aviso leva ao mapa. */}
     <p class="pick-zone" data-pick-zone hidden>
-      <a href={zonesUrl}>{t('calendar.pickZone')}</a>
+      {t('calendar.overview')} <a href={zonesUrl}>{t('calendar.pickZone')}</a>
     </p>
   </form>
 
@@ -114,6 +114,7 @@ provideCitations(
     const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
     sections.forEach((s) => (s.hidden = Boolean(zone) && s.dataset.zone !== zone));
     if (pickZone) pickZone.hidden = Boolean(zone);
+    form.closest('.container')?.classList.toggle('overview', !zone);
   }
   // Estação de agora em destaque e primeiro: as anteriores vão para o fim da fila.
   const now = currentSeason();
@@ -139,6 +140,9 @@ provideCitations(
 <style>
   .filters {
     margin: 1rem 0 1.5rem;
+  }
+  .overview .season:not(.now) {
+    display: none;
   }
   /* Espaço entre rótulo e seletor por gap: quando a linha quebra, o seletor fica na margem. */
   .filters label {

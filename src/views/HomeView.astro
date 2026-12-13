@@ -74,7 +74,10 @@ const featured = (await getSpecies(locale))
   class="container returning"
   data-returning
   data-zones={JSON.stringify(
-    Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKey)])),
+    Object.fromEntries([
+      ...zones.map((z) => [z, t(`zone.${z}` as MessageKey)]),
+      ['outside', t('start.outside')],
+    ]),
   )}
   data-lessons={JSON.stringify(
     lessons.map(({ lesson, slug }) => [
@@ -202,7 +205,7 @@ const featured = (await getSpecies(locale))
 </section>
 
 <script>
-  import { recall } from '../lib/zoneStore';
+  import { OUTSIDE, isOutside, recall } from '../lib/zoneStore';
 
   // Sorteia a ordem das espécies em destaque (o CSS mostra só as primeiras). A semente é o dia:
   // a seleção muda de um dia para o outro (no fuso do leitor), mas não a cada recarga.
@@ -228,7 +231,7 @@ const featured = (await getSpecies(locale))
   // Faixa de quem volta.
   const back = document.querySelector<HTMLElement>('[data-returning]');
   if (back) {
-    const zone = recall();
+    const zone = isOutside() ? OUTSIDE : recall();
     const zoneNames: Record<string, string> = JSON.parse(back.dataset.zones!);
     if (zone && zoneNames[zone]) {
       back.querySelector('[data-zone-name]')!.textContent = zoneNames[zone];
@@ -265,6 +268,8 @@ const featured = (await getSpecies(locale))
       back.querySelector<HTMLElement>('[data-continue-line]')!.hidden = false;
       back.hidden = false;
     }
+    // Quem volta: no celular a ilustração e o convite "Comece aqui" saem, e a faixa sobe para a primeira tela.
+    if (!back.hidden) document.querySelector('.hero')?.classList.add('is-returning');
   }
 </script>
 
@@ -290,6 +295,12 @@ const featured = (await getSpecies(locale))
     height: auto;
     border-radius: var(--radius);
     display: block;
+  }
+  @media (max-width: 40rem) {
+    .hero.is-returning :global(.hero-image),
+    .hero.is-returning .start-note {
+      display: none;
+    }
   }
   .actions {
     display: flex;

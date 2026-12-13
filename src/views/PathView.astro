@@ -119,8 +119,15 @@ const firstLesson = items[0] ? lessonUrl(locale, items[0].slug) : pageUrl(locale
                         {minutes} {t('path.minutes')}
                       </span>
                       {before.length > 0 && (
-                        <span data-before={before.map((b) => b.key).join(' ')}>
-                          {t('path.before')}: {before.map((b) => b.title).join(', ')}
+                        <span data-before>
+                          {t('path.before')}:{' '}
+                          {before.map((b, i) => (
+                            <span class="req" data-req={b.key}>
+                              {b.title}
+                              {i < before.length - 1 ? ', ' : ''}
+                            </span>
+                          ))}
+                          <span data-more hidden></span>
                         </span>
                       )}
                       <span class="read-flag" hidden>
@@ -160,9 +167,22 @@ const firstLesson = items[0] ? lessonUrl(locale, items[0].slug) : pageUrl(locale
     const flag = li.querySelector<HTMLElement>('.read-flag');
     if (flag) flag.hidden = !done;
   });
-  // "Antes, leia" some quando o leitor já leu tudo o que ele pede.
+  // "Antes, leia" mostra só a lição pedida mais próxima ainda não lida (e "+N" para as outras);
+  // some quando o leitor já leu todas. Sem JS, a lista inteira.
   document.querySelectorAll<HTMLElement>('[data-before]').forEach((el) => {
-    el.hidden = (el.dataset.before ?? '').split(' ').every((key) => read.includes(key));
+    const reqs = [...el.querySelectorAll<HTMLElement>('[data-req]')];
+    const unread = reqs.filter((r) => !read.includes(r.dataset.req ?? ''));
+    el.hidden = unread.length === 0;
+    const shown = unread.at(-1);
+    reqs.forEach((r) => {
+      r.hidden = r !== shown;
+      if (r === shown) r.textContent = (r.textContent ?? '').replace(/,\s*$/, '');
+    });
+    const more = el.querySelector<HTMLElement>('[data-more]');
+    if (more && unread.length > 1) {
+      more.textContent = ` +${unread.length - 1}`;
+      more.hidden = false;
+    }
   });
   document.querySelectorAll<HTMLElement>('[data-progress]').forEach((el) => {
     const inLevel = items.filter((li) => li.dataset.level === el.dataset.progress);

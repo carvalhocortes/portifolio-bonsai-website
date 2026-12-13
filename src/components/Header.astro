@@ -68,9 +68,10 @@ const groups: { label: string; items: { page: Page; label: string }[] }[] = [
 const more = groups.flatMap((g) => g.items);
 // Zona salva, mostrada pelo script: nome curto no topo (computador largo), nome inteiro no menu do celular.
 const zoneNames = JSON.stringify(
-  Object.fromEntries(
-    zones.map((z) => [z, [t(`zone.${z}` as MessageKey), t(`zone.${z}.short` as MessageKey)]]),
-  ),
+  Object.fromEntries([
+    ...zones.map((z) => [z, [t(`zone.${z}` as MessageKey), t(`zone.${z}.short` as MessageKey)]]),
+    ['outside', [t('start.outside'), t('start.outside')]],
+  ]),
 );
 const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
 ---
@@ -271,10 +272,10 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
 </header>
 
 <script>
-  import { recall } from '../lib/zoneStore';
+  import { OUTSIDE, isOutside, recall } from '../lib/zoneStore';
   // Um cabeçalho por idioma na 404 (BaseLayout everyLocale): preenche todos.
   {
-    const zone = recall();
+    const zone = isOutside() ? OUTSIDE : recall();
     document.querySelectorAll<HTMLElement>('.site-header').forEach((header) => {
       const chip = header.querySelector<HTMLAnchorElement>('[data-zone-chip]');
       const names: Record<string, [string, string]> = JSON.parse(chip?.dataset.names ?? '{}');
@@ -480,9 +481,14 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
   .panel-zone[hidden] {
     display: none;
   }
-  .panel-zone a {
+  /* Mesmo jeito de link da faixa da home: verde e sublinhado (o painel apaga o estilo dos links do menu). */
+  .panel .panel-zone a {
     display: inline-block;
-    padding-block: 0.65rem;
+    padding: 0.65rem 0;
+    color: var(--link);
+    text-decoration: underline;
+    font-weight: 400;
+    white-space: nowrap;
   }
   .search {
     display: grid;

@@ -325,7 +325,7 @@ const species = (await getSpecies(locale)).sort(
       </ul>
       {/* O resto das páginas de consulta fica recolhido: três cartões bastam para começar. */}
       <details class="also-more">
-        <summary class="also-title">{t('start.also')}</summary>
+        <summary class="also-title disclosure">{t('start.also')}</summary>
         <ul class="also">
           {pages.map((id) => (
             <li data-paths={pathsWith(id, false)}>
@@ -343,7 +343,7 @@ const species = (await getSpecies(locale)).sort(
 </div>
 
 <script>
-  import { recall, remember } from '../lib/zoneStore';
+  import { OUTSIDE, isOutside, recall, remember } from '../lib/zoneStore';
   import { currentSeason } from '../lib/currentSeason';
   const form = document.querySelector<HTMLFormElement>('[data-start]')!;
   const result = document.querySelector<HTMLElement>('[data-start-result]')!;
@@ -385,7 +385,8 @@ const species = (await getSpecies(locale)).sort(
     const path = radio('path');
     const outside = radio('zone') === 'outside';
     const zone = outside ? '' : radio('zone');
-    if (zone) remember(zone);
+    if (outside) remember(OUTSIDE);
+    else if (zone) remember(zone);
     if (!path) return;
     try {
       localStorage.setItem(PATH_KEY, path);
@@ -445,7 +446,7 @@ const species = (await getSpecies(locale)).sort(
     render();
   });
 
-  selectZone(recall());
+  selectZone(isOutside() ? OUTSIDE : recall());
   // Quem volta (ou foi interrompido) encontra o caminho que já tinha escolhido.
   try {
     const saved = localStorage.getItem(PATH_KEY);
@@ -656,12 +657,7 @@ const species = (await getSpecies(locale)).sort(
     margin-top: 1.25rem;
   }
   .also-title {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    font-weight: 600;
     color: var(--link);
-    cursor: pointer;
   }
   .also {
     display: flex;
