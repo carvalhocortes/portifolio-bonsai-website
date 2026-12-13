@@ -268,6 +268,8 @@ const featured = (await getSpecies(locale))
       back.querySelector<HTMLElement>('[data-continue-line]')!.hidden = false;
       back.hidden = false;
     }
+    // Quem volta: no celular a ilustração e o convite "Comece aqui" saem, e a faixa sobe para a primeira tela.
+    if (!back.hidden) document.querySelector('.hero')?.classList.add('is-returning');
   }
 </script>
 
@@ -293,6 +295,12 @@ const featured = (await getSpecies(locale))
     height: auto;
     border-radius: var(--radius);
     display: block;
+  }
+  @media (max-width: 40rem) {
+    .hero.is-returning :global(.hero-image),
+    .hero.is-returning .start-note {
+      display: none;
+    }
   }
   .actions {
     display: flex;

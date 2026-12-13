@@ -325,7 +325,7 @@ const species = (await getSpecies(locale)).sort(
       </ul>
       {/* O resto das páginas de consulta fica recolhido: três cartões bastam para começar. */}
       <details class="also-more">
-        <summary class="also-title">{t('start.also')}</summary>
+        <summary class="also-title disclosure">{t('start.also')}</summary>
         <ul class="also">
           {pages.map((id) => (
             <li data-paths={pathsWith(id, false)}>
@@ -657,12 +657,7 @@ const species = (await getSpecies(locale)).sort(
     margin-top: 1.25rem;
   }
   .also-title {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    font-weight: 600;
     color: var(--link);
-    cursor: pointer;
   }
   .also {
     display: flex;

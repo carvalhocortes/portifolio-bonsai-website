@@ -481,9 +481,14 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
   .panel-zone[hidden] {
     display: none;
   }
-  .panel-zone a {
+  /* Mesmo jeito de link da faixa da home: verde e sublinhado (o painel apaga o estilo dos links do menu). */
+  .panel .panel-zone a {
     display: inline-block;
-    padding-block: 0.65rem;
+    padding: 0.65rem 0;
+    color: var(--link);
+    text-decoration: underline;
+    font-weight: 400;
+    white-space: nowrap;
   }
   .search {
     display: grid;
