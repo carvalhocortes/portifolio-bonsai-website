@@ -419,6 +419,9 @@ const pt = {
     'home.nowAll': 'Calendário completo',
     'home.nowOutside':
       'Tarefas da zona subtropical, a mais fria do Brasil, na estação de agora no seu hemisfério.',
+    'hemisphere.ask': 'Em que hemisfério você mora?',
+    'hemisphere.north': 'Hemisfério norte',
+    'hemisphere.south': 'Hemisfério sul',
     'nav.menu': 'Menu principal',
     'nav.more': 'Mais',
     'nav.groupLearn': 'Aprender',

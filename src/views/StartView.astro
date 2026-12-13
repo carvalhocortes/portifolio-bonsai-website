@@ -216,6 +216,16 @@ const species = (await getSpecies(locale)).sort(
       <p class="zone-needed" data-outside-note hidden>
         {t('start.outsideNote')} <a href={pageUrl(locale, 'zones')}>{t('start.outsideLink')} →</a>
       </p>
+      {/* Fora do Brasil, o hemisfério não se adivinha: as tarefas só aparecem depois da resposta. */}
+      <div class="hemi-ask" data-hemi-ask hidden>
+        <p>{t('hemisphere.ask')}</p>
+        <button type="button" class="button secondary" data-hemi-pick="north">
+          {t('hemisphere.north')}
+        </button>
+        <button type="button" class="button secondary" data-hemi-pick="south">
+          {t('hemisphere.south')}
+        </button>
+      </div>
       {zones.map((zone) =>
         seasons.map((season) => {
           const tasks = tasksFor(zone, season, locale);
@@ -352,7 +362,15 @@ const species = (await getSpecies(locale)).sort(
 </div>
 
 <script>
-  import { OUTSIDE, isOutside, northern, recall, remember } from '../lib/zoneStore';
+  import {
+    OUTSIDE,
+    hemisphere,
+    isOutside,
+    recall,
+    remember,
+    rememberHemisphere,
+    type Hemisphere,
+  } from '../lib/zoneStore';
   import { currentSeason, oppositeSeason as opposite } from '../lib/currentSeason';
   const form = document.querySelector<HTMLFormElement>('[data-start]')!;
   const result = document.querySelector<HTMLElement>('[data-start-result]')!;
@@ -399,7 +417,10 @@ const species = (await getSpecies(locale)).sort(
     // Fora do Brasil, a zona subtropical (a mais fria) faz as vezes da zona do leitor; no norte,
     // com a estação de lá e os meses trocados.
     const tasksZone = outside ? 'subtropical' : zone;
-    const north = outside && northern();
+    const hemi = outside ? hemisphere() : 'south';
+    const north = hemi === 'north';
+    const askHemi = result.querySelector<HTMLElement>('[data-hemi-ask]');
+    if (askHemi) askHemi.hidden = !(outside && !hemi);
     const season = north ? opposite[currentSeason()] : currentSeason();
     result.querySelectorAll<HTMLElement>('.season .months, .season .month').forEach((m) => {
       m.textContent = (north ? m.dataset.north : m.dataset.south) ?? m.textContent;
@@ -425,7 +446,7 @@ const species = (await getSpecies(locale)).sort(
     const outsideSpecies = result.querySelector<HTMLElement>('[data-outside-species]');
     if (outsideSpecies) outsideSpecies.hidden = !outside;
     result.querySelectorAll<HTMLElement>('.season').forEach((el) => {
-      el.hidden = el.dataset.zone !== tasksZone || el.dataset.season !== season;
+      el.hidden = !hemi || el.dataset.zone !== tasksZone || el.dataset.season !== season;
     });
     result.querySelectorAll<HTMLElement>('.season [data-advanced]').forEach((li) => {
       li.hidden = path === 'have';
@@ -452,6 +473,13 @@ const species = (await getSpecies(locale)).sort(
     );
     if (input) input.checked = true;
   }
+
+  result.addEventListener('click', (e) => {
+    const button = (e.target as HTMLElement).closest<HTMLElement>('[data-hemi-pick]');
+    if (!button) return;
+    rememberHemisphere(button.dataset.hemiPick as Hemisphere);
+    render();
+  });
 
   // Zona confirmada no mapa: marca o botão correspondente e atualiza o resultado.
   document.addEventListener('nebari:zone', (event) => {
@@ -755,6 +783,21 @@ const species = (await getSpecies(locale)).sort(
     font-weight: 400;
   }
   /* Parênteses no CSS: o script troca só os meses (sul ou norte) dentro do span. */
+  .hemi-ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0.75rem 0 1rem;
+  }
+  .hemi-ask p {
+    flex-basis: 100%;
+    margin: 0;
+    font-weight: 600;
+  }
+  .hemi-ask[hidden] {
+    display: none;
+  }
   .months::before {
     content: '(';
   }

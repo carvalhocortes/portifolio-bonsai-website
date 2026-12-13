@@ -26,15 +26,25 @@ export function isOutside(): boolean {
   return stored() === OUTSIDE;
 }
 
-/** Hemisfério marcado no calendário; sem escolha, o norte para quem mora fora do Brasil. */
-export function northern(): boolean {
+const HEMI = 'nebari:hemisphere';
+export type Hemisphere = 'north' | 'south';
+
+/** Hemisfério que o leitor escolheu (no calendário, na home ou no Comece aqui); null se ainda não disse. */
+export function hemisphere(): Hemisphere | null {
   try {
-    const value = localStorage.getItem('nebari:hemisphere');
-    if (value) return value === 'north';
+    const value = localStorage.getItem(HEMI);
+    return value === 'north' || value === 'south' ? value : null;
   } catch {
-    /* sem armazenamento, decide pela zona */
+    return null;
   }
-  return isOutside();
+}
+
+export function rememberHemisphere(value: Hemisphere) {
+  try {
+    localStorage.setItem(HEMI, value);
+  } catch {
+    /* sem armazenamento, só não lembra o hemisfério */
+  }
 }
 
 /** Grava a zona (ou OUTSIDE); vazio apaga a escolha. */

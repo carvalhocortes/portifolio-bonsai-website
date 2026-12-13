@@ -153,9 +153,8 @@ provideCitations(
 </div>
 
 <script>
-  import { northern, recall } from '../lib/zoneStore';
+  import { hemisphere, recall, rememberHemisphere, type Hemisphere } from '../lib/zoneStore';
   import { currentSeason, oppositeSeason } from '../lib/currentSeason';
-  const HEMI_KEY = 'nebari:hemisphere';
   const form = document.querySelector<HTMLFormElement>('[data-calendar-filter]');
   const sections = document.querySelectorAll<HTMLElement>('[data-zone]');
   const pickZone = document.querySelector<HTMLElement>('[data-pick-zone]');
@@ -166,13 +165,6 @@ provideCitations(
     if (pickZone) pickZone.hidden = Boolean(zone);
     form.closest('.container')?.classList.toggle('overview', !zone);
   }
-  const store = (value: string) => {
-    try {
-      localStorage.setItem(HEMI_KEY, value);
-    } catch {
-      /* sem armazenamento, só não lembra o hemisfério */
-    }
-  };
   // Estação de agora aberta, em largura cheia e primeiro; as outras recolhidas, na ordem do ano.
   function placeNow(north: boolean) {
     const now = north ? oppositeSeason[currentSeason()] : currentSeason();
@@ -203,12 +195,12 @@ provideCitations(
   }
   if (form) {
     const hemi = form.elements.namedItem('hemisphere') as RadioNodeList;
-    // Sem escolha guardada, quem disse morar fora do Brasil começa no norte.
-    hemi.value = northern() ? 'north' : 'south';
+    // Sem escolha guardada, o sul (o do Brasil); o seletor fica à vista para trocar.
+    hemi.value = hemisphere() ?? 'south';
     placeNow(hemi.value === 'north');
     form.addEventListener('change', (e) => {
       if ((e.target as HTMLInputElement).name !== 'hemisphere') return;
-      store(hemi.value);
+      rememberHemisphere(hemi.value as Hemisphere);
       placeNow(hemi.value === 'north');
     });
     const saved = recall();
