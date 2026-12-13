@@ -303,7 +303,7 @@ const pt = {
     'display.shohin.3': 'Mesinha ao lado (hanedashi): árvore que flui para a estante',
     'display.shohin.4': 'Uma única planta de acompanhamento',
     'home.imageAlt':
-      'Ilustração de uma jabuticabeira em bonsai, com frutos escuros brotando do tronco, num vaso marrom sobre uma bancada de madeira.',
+      'Ilustração de uma jabuticabeira em bonsai, com frutos escuros brotando do tronco, num vaso marrom, sobre fundo creme.',
     'social.readMore': 'Leia completo no site',
     'social.basedOn': 'Baseado em',
     'search.type': 'Tipo',

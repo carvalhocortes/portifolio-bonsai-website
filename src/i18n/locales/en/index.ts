@@ -301,7 +301,7 @@ const en: LocaleDefinition = {
     'display.shohin.3': 'Side table (hanedashi): a tree flowing towards the stand',
     'display.shohin.4': 'A single accent plant',
     'home.imageAlt':
-      'Illustration of a jaboticaba bonsai with dark fruits growing from the trunk, in a brown pot on a wooden stand.',
+      'Illustration of a jaboticaba bonsai with dark fruits growing from the trunk, in a brown pot, on a cream background.',
     'social.readMore': 'Read it all on the website',
     'social.basedOn': 'Based on',
     'search.type': 'Type',
