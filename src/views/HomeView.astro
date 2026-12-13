@@ -102,6 +102,10 @@ const featured = (await getSpecies(locale))
       data-tasks={JSON.stringify(nowTasks)}
       data-seasons={JSON.stringify(seasonNames)}
       data-seasons-north={JSON.stringify(seasonNamesNorth)}
+      data-hemispheres={JSON.stringify({
+        north: t('hemisphere.north'),
+        south: t('hemisphere.south'),
+      })}
       data-zones={JSON.stringify(
         Object.fromEntries([
           ...zones.map((z) => [z, t(`zone.${z}` as MessageKey)]),
@@ -121,6 +125,18 @@ const featured = (await getSpecies(locale))
       <p class="now-outside" data-now-outside hidden>
         {t('home.nowOutside')}
       </p>
+      {/* Fora do Brasil, o hemisfério não se adivinha: o Cone Sul tem as estações do Brasil. */}
+      <div class="now-pick" data-now-hemi hidden>
+        <p>{t('hemisphere.ask')}</p>
+        <div class="now-zones">
+          <button type="button" class="chip" data-hemi-pick="north">
+            {t('hemisphere.north')}
+          </button>
+          <button type="button" class="chip" data-hemi-pick="south">
+            {t('hemisphere.south')}
+          </button>
+        </div>
+      </div>
       <ul class="now-tasks" data-now-tasks hidden></ul>
       <div class="now-pick" data-now-pick hidden>
         <p>{t('home.nowPick')}</p>
@@ -264,7 +280,15 @@ const featured = (await getSpecies(locale))
 </section>
 
 <script>
-  import { OUTSIDE, isOutside, northern, recall, remember } from '../lib/zoneStore';
+  import {
+    OUTSIDE,
+    hemisphere,
+    isOutside,
+    recall,
+    remember,
+    rememberHemisphere,
+    type Hemisphere,
+  } from '../lib/zoneStore';
   import { currentSeason, oppositeSeason } from '../lib/currentSeason';
 
   // Sorteia a ordem das espécies em destaque (o CSS mostra só as primeiras). A semente é o dia:
@@ -295,20 +319,25 @@ const featured = (await getSpecies(locale))
     const seasonNames: Record<string, string> = JSON.parse(now.dataset.seasons!);
     const seasonNamesNorth: Record<string, string> = JSON.parse(now.dataset.seasonsNorth!);
     const zoneNames: Record<string, string> = JSON.parse(now.dataset.zones!);
+    const hemiNames: Record<string, string> = JSON.parse(now.dataset.hemispheres!);
     const season = currentSeason();
     const show = () => {
       const zone = isOutside() ? OUTSIDE : recall();
-      const known = Boolean(zone && zoneNames[zone]);
       const outside = zone === OUTSIDE;
-      // Fora do Brasil vale a zona subtropical; no norte, a estação de lá (com os meses de lá).
-      const north = outside && northern();
+      // Fora do Brasil vale a zona subtropical, na estação do hemisfério do leitor; sem saber qual, pergunta.
+      const hemi = outside ? hemisphere() : 'south';
+      const known = Boolean(zone && zoneNames[zone]) && hemi !== null;
+      const north = hemi === 'north';
       const brSeason = north ? oppositeSeason[season] : season;
       now.querySelector('[data-now-season]')!.textContent = known
         ? (north ? seasonNamesNorth : seasonNames)[brSeason]
         : '';
-      now.querySelector<HTMLElement>('[data-now-zone]')!.hidden = !known;
-      now.querySelector<HTMLElement>('[data-now-outside]')!.hidden = !outside;
-      if (known) now.querySelector('[data-now-zone-name]')!.textContent = zoneNames[zone!];
+      now.querySelector<HTMLElement>('[data-now-zone]')!.hidden = !zone;
+      now.querySelector<HTMLElement>('[data-now-outside]')!.hidden = !(outside && known);
+      now.querySelector<HTMLElement>('[data-now-hemi]')!.hidden = !(outside && !hemi);
+      if (zone && zoneNames[zone])
+        now.querySelector('[data-now-zone-name]')!.textContent =
+          outside && hemi ? `${zoneNames[zone]} · ${hemiNames[hemi]}` : zoneNames[zone];
       const list = now.querySelector<HTMLElement>('[data-now-tasks]')!;
       const key = outside ? (north ? 'north' : 'subtropical') : zone!;
       const items = known ? (tasks[key]?.[brSeason] ?? []) : [];
@@ -320,10 +349,17 @@ const featured = (await getSpecies(locale))
         }),
       );
       list.hidden = items.length === 0;
-      now.querySelector<HTMLElement>('[data-now-pick]')!.hidden = known;
-      now.querySelector<HTMLElement>('[data-now-unknown]')!.hidden = known;
+      now.querySelector<HTMLElement>('[data-now-pick]')!.hidden = Boolean(zone);
+      now.querySelector<HTMLElement>('[data-now-unknown]')!.hidden = Boolean(zone);
     };
     now.addEventListener('click', (e) => {
+      const hemiButton = (e.target as HTMLElement).closest<HTMLElement>('[data-hemi-pick]');
+      if (hemiButton) {
+        rememberHemisphere(hemiButton.dataset.hemiPick as Hemisphere);
+        show();
+        now.querySelector<HTMLElement>('.change')?.focus();
+        return;
+      }
       const button = (e.target as HTMLElement).closest<HTMLElement>('[data-zone-pick]');
       if (!button) return;
       remember(button.dataset.zonePick!);

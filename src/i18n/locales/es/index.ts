@@ -420,6 +420,9 @@ const es: LocaleDefinition = {
     'home.nowAll': 'Calendario completo',
     'home.nowOutside':
       'Tareas de la zona subtropical, la más fría de Brasil, en la estación actual de tu hemisferio.',
+    'hemisphere.ask': '¿En qué hemisferio vives?',
+    'hemisphere.north': 'Hemisferio norte',
+    'hemisphere.south': 'Hemisferio sur',
     'nav.menu': 'Menú principal',
     'nav.more': 'Más',
     'nav.groupLearn': 'Aprender',
