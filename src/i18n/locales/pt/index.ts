@@ -167,7 +167,7 @@ const pt = {
       'Fichas de cultivo de espécies para bonsai no Brasil, nativas e exóticas: luz, rega, poda e em que zonas climáticas cada uma vai bem.',
     'species.intro':
       'Fichas de cultivo das espécies mais usadas no Brasil, nativas e exóticas. Cada ficha diz em que zonas climáticas a espécie vai bem.',
-    'species.filterZone': 'Minha zona',
+    'species.filterZone': 'Zona',
     'species.allZones': 'Todas as zonas',
     'species.nativeOnly': 'Só nativas do Brasil',
     'species.origin': 'Origem',
@@ -242,7 +242,7 @@ const pt = {
       'Escolha sua zona acima, ou descubra no mapa, para ver só o que vale onde você mora.',
     'calendar.intro':
       'O que fazer em cada estação, no hemisfério sul, para cada zona climática. É um guia geral: a espécie e o ritmo da sua árvore mandam mais que o calendário.',
-    'calendar.chooseZone': 'Mostrar a zona',
+    'calendar.chooseZone': 'Zona',
     'calendar.lesson': 'Como fazer',
     'season.spring': 'Primavera',
     'season.summer': 'Verão',
@@ -394,6 +394,7 @@ const pt = {
     'nav.more': 'Mais',
     'nav.groupLearn': 'Aprender',
     'nav.groupTools': 'Ferramentas',
+    'home.shortcuts': 'Atalhos',
     'nav.groupSite': 'O site',
     'nav.projects': 'Diários de projeto',
     'nav.arts': 'Artes relacionadas',

@@ -166,7 +166,7 @@ const es: LocaleDefinition = {
       'Fichas de cultivo de especies para bonsái en Brasil, nativas y exóticas: luz, riego, poda y en qué zonas climáticas va bien cada una.',
     'species.intro':
       'Fichas de cultivo de las especies más usadas en Brasil, nativas y exóticas. Cada ficha indica en qué zonas climáticas va bien la especie.',
-    'species.filterZone': 'Mi zona',
+    'species.filterZone': 'Zona',
     'species.allZones': 'Todas las zonas',
     'species.nativeOnly': 'Solo nativas de Brasil',
     'species.origin': 'Origen',
@@ -241,7 +241,7 @@ const es: LocaleDefinition = {
       'Elige tu zona arriba, o descúbrela en el mapa, para ver solo lo que vale donde vives.',
     'calendar.intro':
       'Qué hacer en cada estación, en el hemisferio sur, para cada zona climática. Es una guía general: la especie y el ritmo de tu árbol importan más que el calendario.',
-    'calendar.chooseZone': 'Mostrar la zona',
+    'calendar.chooseZone': 'Zona',
     'calendar.lesson': 'Cómo hacerlo',
     'season.spring': 'Primavera',
     'season.summer': 'Verano',
@@ -395,6 +395,7 @@ const es: LocaleDefinition = {
     'nav.more': 'Más',
     'nav.groupLearn': 'Aprender',
     'nav.groupTools': 'Herramientas',
+    'home.shortcuts': 'Atajos',
     'nav.groupSite': 'El sitio',
     'nav.projects': 'Diarios de proyecto',
     'nav.arts': 'Artes afines',

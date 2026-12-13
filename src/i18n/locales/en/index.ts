@@ -165,7 +165,7 @@ const en: LocaleDefinition = {
       'Care sheets for bonsai species grown in Brazil, native and exotic: light, watering, pruning and the climate zones each one suits.',
     'species.intro':
       'Care sheets for the species most grown in Brazil, native and exotic. Each sheet shows which climate zones suit the species.',
-    'species.filterZone': 'My zone',
+    'species.filterZone': 'Zone',
     'species.allZones': 'All zones',
     'species.nativeOnly': 'Brazilian natives only',
     'species.origin': 'Origin',
@@ -240,7 +240,7 @@ const en: LocaleDefinition = {
       'Pick your zone above, or find it on the map, to see only what applies where you live.',
     'calendar.intro':
       'What to do in each season, in the Southern Hemisphere, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',
-    'calendar.chooseZone': 'Show zone',
+    'calendar.chooseZone': 'Zone',
     'calendar.lesson': 'How to',
     'season.spring': 'Spring',
     'season.summer': 'Summer',
@@ -392,6 +392,7 @@ const en: LocaleDefinition = {
     'nav.more': 'More',
     'nav.groupLearn': 'Learn',
     'nav.groupTools': 'Tools',
+    'home.shortcuts': 'Shortcuts',
     'nav.groupSite': 'The site',
     'nav.projects': 'Project diaries',
     'nav.arts': 'Related arts',

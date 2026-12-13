@@ -106,7 +106,7 @@ const featured = (await getSpecies(locale))
 {/* Atalhos para quem já sabe o que quer: as ferramentas ficavam só no menu "Mais". */}
 <nav class="container tools" aria-labelledby="tools-title">
   <h2 id="tools-title" class="tools-title">
-    {t('nav.groupTools')}
+    {t('home.shortcuts')}
   </h2>
   <ul>
     {(['identify', 'zones', 'calendar'] as const).map((page) => (
