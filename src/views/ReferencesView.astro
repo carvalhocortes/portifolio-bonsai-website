@@ -1,5 +1,12 @@
 ---
-import { sources, abntParts, authorParts, sourceAnchor, wikipediaUrl } from '../lib/sources';
+import {
+  sources,
+  abntParts,
+  endDot,
+  authorParts,
+  sourceAnchor,
+  wikipediaUrl,
+} from '../lib/sources';
 import { useTranslations, type Locale } from '../i18n';
 import { allWebPhotos, photoAnchor } from '../lib/webPhotos';
 
@@ -53,13 +60,14 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
             )}
             {periodical ? (
               <>
-                . {title}. <strong>{periodical}</strong>,
+                {endDot(source.author)} {title}
+                {endDot(title)} <strong>{periodical}</strong>,
               </>
             ) : titleEntry ? (
               <>: {title}</>
             ) : (
               <>
-                .{' '}
+                {endDot(source.author)}{' '}
                 <strong>
                   {titleWiki ? (
                     <a href={titleWiki} class="wiki" title="Wikipedia">

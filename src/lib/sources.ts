@@ -95,6 +95,11 @@ export function periodicalLabel(key: string) {
   return [s.periodical ?? s.title, s.issue != null && `n. ${s.issue}`].filter(Boolean).join(', ');
 }
 
+/** "." só quando o texto ainda não termina em ponto, "!" ou "?" (evita "palmé!." e "Josep M..").  */
+export function endDot(text: string) {
+  return /[.!?]$/.test(text) ? '' : '.';
+}
+
 /** Referência no padrão ABNT, em partes (o título vai em negrito no HTML). */
 export function abntParts(key: string, locale: Locale) {
   const s = getSource(key);

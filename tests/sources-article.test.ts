@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { articleImprint, sourceSchema } from '../src/lib/sources';
+import { articleImprint, endDot, sourceSchema } from '../src/lib/sources';
 
 describe('artigo de revista', () => {
   it('monta número, páginas e ano', () => {
@@ -22,5 +22,10 @@ describe('artigo de revista', () => {
       language: 'en',
     });
     expect(ok.success).toBe(true);
+  });
+  it('não duplica a pontuação final de autor e título', () => {
+    expect(endDot('MIQUEL, Josep M.')).toBe('');
+    expect(endDot('Un érable palmé!')).toBe('');
+    expect(endDot('Pré-bonsai')).toBe('.');
   });
 });
