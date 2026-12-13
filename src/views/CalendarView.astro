@@ -3,6 +3,7 @@ import Ref from '../components/Ref.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import { zones } from '../lib/taxonomy';
 import { seasons, tasksFor } from '../lib/calendar';
+import { oppositeSeason } from '../lib/currentSeason';
 import { lessonUrl, pageUrl } from '../i18n/routes';
 import { getLessons } from '../lib/content';
 import SourceList from '../components/SourceList.astro';
@@ -15,6 +16,8 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const zonesUrl = pageUrl(locale, 'zones');
+/** "Junípero: …", "Floríferas: …": tarefa de uma espécie ou grupo, que vai para o bloco de baixo. */
+const LEAD = /^([^:.]{2,32}):\s+(.*)$/s;
 /** Lição de cada key, no idioma da página, para o link "como fazer" das tarefas. */
 const lessons = new Map(
   (await getLessons(locale)).map(({ lesson, slug }) => [
@@ -53,6 +56,21 @@ provideCitations(
         ))}
       </select>
     </label>
+    {/* Quem mora no hemisfério norte vê as estações e os meses dos títulos já trocados (script). */}
+    <fieldset class="hemisphere">
+      <legend>{t('calendar.hemisphere')}</legend>
+      <label>
+        <input type="radio" name="hemisphere" value="south" checked />
+        {t('calendar.south')}
+      </label>
+      <label>
+        <input type="radio" name="hemisphere" value="north" />
+        {t('calendar.north')}
+      </label>
+    </fieldset>
+    <p class="north-note" data-north-note hidden>
+      {t('calendar.northNote')}
+    </p>
     {/* Sem zona, um resumo: a estação de agora de cada zona (o resto do ano some); o aviso leva ao mapa. */}
     <p class="pick-zone" data-pick-zone hidden>
       {t('calendar.overview')} <a href={zonesUrl}>{t('calendar.pickZone')}</a>
@@ -61,40 +79,69 @@ provideCitations(
 
   {zones.map((zone) => (
     <section class="zone" data-zone={zone} id={zone}>
-      <h2>
-        <a href={`${zonesUrl}#${zone}`}>{t(`zone.${zone}` as MessageKey)}</a>
-      </h2>
+      <div class="zone-head">
+        <h2>{t(`zone.${zone}` as MessageKey)}</h2>
+        <a href={`${zonesUrl}#${zone}`}>{t('calendar.aboutZone')} →</a>
+      </div>
       <div class="seasons" data-now-label={t('calendar.now')}>
         {seasons.map((season) => {
-          const tasks = tasksFor(zone, season, locale);
+          const tasks = tasksFor(zone, season, locale).map((task) => ({
+            ...task,
+            lead: LEAD.exec(task.text),
+          }));
+          const groups = [
+            { title: undefined, items: tasks.filter((x) => !x.lead) },
+            { title: t('calendar.specific'), items: tasks.filter((x) => x.lead) },
+          ].filter((g) => g.items.length > 0);
+          const north = oppositeSeason[season];
           return (
-            <div class="season" data-season={season}>
-              <h3>
-                {t(`season.${season}` as MessageKey)}{' '}
-                <span class="months">{t(`season.${season}.months` as MessageKey)}</span>
-              </h3>
-              <ul>
-                {tasks.map((task) => {
-                  const lesson = task.lesson ? lessons.get(task.lesson) : undefined;
-                  return (
-                    <li>
-                      {task.text}
-                      {task.source && (
-                        <>
-                          {' '}
-                          <Ref source={task.source} page={task.page} />
-                        </>
-                      )}
-                      {lesson && (
-                        <span class="how">
-                          {t('calendar.lesson')}: <a href={lesson.url}>{lesson.title}</a>
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+            <details class="season" data-season={season} data-order={seasons.indexOf(season)} open>
+              <summary class="disclosure">
+                <h3>
+                  {t(`season.${season}` as MessageKey)}{' '}
+                  {/* No norte, as tarefas do verão caem em jun–ago: o nome fica, os meses mudam. */}
+                  <span
+                    class="months"
+                    data-south={t(`season.${season}.months` as MessageKey)}
+                    data-north={t(`season.${north}.months` as MessageKey)}
+                  >
+                    {t(`season.${season}.months` as MessageKey)}
+                  </span>
+                </h3>
+              </summary>
+              {groups.map((group) => (
+                <>
+                  {group.title && <h4>{group.title}</h4>}
+                  <ul>
+                    {group.items.map((task) => {
+                      const lesson = task.lesson ? lessons.get(task.lesson) : undefined;
+                      return (
+                        <li>
+                          {task.lead ? (
+                            <>
+                              <strong>{task.lead[1]}:</strong> {task.lead[2]}
+                            </>
+                          ) : (
+                            task.text
+                          )}
+                          {task.source && (
+                            <>
+                              {' '}
+                              <Ref source={task.source} page={task.page} />
+                            </>
+                          )}
+                          {lesson && (
+                            <span class="how">
+                              {t('calendar.lesson')}: <a href={lesson.url}>{lesson.title}</a>
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              ))}
+            </details>
           );
         })}
       </div>
@@ -104,8 +151,9 @@ provideCitations(
 </div>
 
 <script>
-  import { recall } from '../lib/zoneStore';
-  import { currentSeason } from '../lib/currentSeason';
+  import { isOutside, recall } from '../lib/zoneStore';
+  import { currentSeason, oppositeSeason } from '../lib/currentSeason';
+  const HEMI_KEY = 'nebari:hemisphere';
   const form = document.querySelector<HTMLFormElement>('[data-calendar-filter]');
   const sections = document.querySelectorAll<HTMLElement>('[data-zone]');
   const pickZone = document.querySelector<HTMLElement>('[data-pick-zone]');
@@ -116,20 +164,49 @@ provideCitations(
     if (pickZone) pickZone.hidden = Boolean(zone);
     form.closest('.container')?.classList.toggle('overview', !zone);
   }
-  // Estação de agora em destaque e primeiro: as anteriores vão para o fim da fila.
-  const now = currentSeason();
-  document.querySelectorAll<HTMLElement>('.seasons').forEach((row) => {
-    const cards = [...row.querySelectorAll<HTMLElement>('[data-season]')];
-    const i = cards.findIndex((c) => c.dataset.season === now);
-    if (i < 0) return;
-    row.append(...cards.slice(0, i));
-    cards[i].classList.add('now');
-    const badge = document.createElement('span');
-    badge.className = 'now-badge';
-    badge.textContent = row.dataset.nowLabel!;
-    cards[i].querySelector('h3')!.append(' ', badge);
-  });
+  const store = (value?: string) => {
+    try {
+      if (value) localStorage.setItem(HEMI_KEY, value);
+      return localStorage.getItem(HEMI_KEY);
+    } catch {
+      return null;
+    }
+  };
+  // Estação de agora aberta, em largura cheia e primeiro; as outras recolhidas, na ordem do ano.
+  function placeNow(north: boolean) {
+    const now = north ? oppositeSeason[currentSeason()] : currentSeason();
+    document.querySelectorAll<HTMLElement>('.months').forEach((m) => {
+      m.textContent = (north ? m.dataset.north : m.dataset.south) ?? m.textContent;
+    });
+    document.querySelectorAll<HTMLElement>('.seasons').forEach((row) => {
+      const cards = [...row.querySelectorAll<HTMLDetailsElement>('[data-season]')].sort(
+        (a, b) => Number(a.dataset.order) - Number(b.dataset.order),
+      );
+      const i = cards.findIndex((c) => c.dataset.season === now);
+      row.append(...cards.slice(i), ...cards.slice(0, i));
+      cards.forEach((card, k) => {
+        card.classList.toggle('now', k === i);
+        card.open = k === i;
+        card.querySelector('.now-badge')?.remove();
+      });
+      const badge = document.createElement('span');
+      badge.className = 'now-badge';
+      badge.textContent = row.dataset.nowLabel!;
+      cards[i]?.querySelector('h3')!.append(badge);
+    });
+    const note = document.querySelector<HTMLElement>('[data-north-note]');
+    if (note) note.hidden = !north;
+  }
   if (form) {
+    const hemi = form.elements.namedItem('hemisphere') as RadioNodeList;
+    // Sem escolha guardada, quem disse morar fora do Brasil começa no norte.
+    hemi.value = store() ?? (isOutside() ? 'north' : 'south');
+    placeNow(hemi.value === 'north');
+    form.addEventListener('change', (e) => {
+      if ((e.target as HTMLInputElement).name !== 'hemisphere') return;
+      store(hemi.value);
+      placeNow(hemi.value === 'north');
+    });
     const saved = recall();
     if (saved) (form.elements.namedItem('zone') as HTMLSelectElement).value = saved;
     form.addEventListener('change', apply);
@@ -151,17 +228,70 @@ provideCitations(
     align-items: center;
     gap: 0.25rem 0.5rem;
   }
-  .zone h2 a {
-    display: inline-block;
-    padding-block: 0.45rem;
-    margin-block: -0.45rem;
-    color: inherit;
-    text-decoration-color: var(--accent);
+  .hemisphere {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    margin: 0 0 0 2rem;
+    padding: 0;
+    border: 0;
   }
+  .hemisphere legend {
+    float: left;
+    margin-right: 0.25rem;
+    padding: 0;
+  }
+  .hemisphere label {
+    min-height: 2.75rem;
+    gap: 0.4rem;
+  }
+  .north-note {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .north-note[hidden] {
+    display: none;
+  }
+  .zone-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+  .zone-head a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    font-size: 0.9rem;
+  }
+  /* A estação de agora ocupa a linha toda (lista em duas colunas no computador); as outras, recolhidas, embaixo. */
   .seasons {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 1rem;
+    align-items: start;
+  }
+  .season.now {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 56rem) {
+    .season.now ul {
+      columns: 2;
+      column-gap: 2.5rem;
+    }
+    .season.now li {
+      break-inside: avoid;
+    }
+  }
+  .season summary {
+    width: 100%;
+    justify-content: space-between;
+  }
+  h4 {
+    margin: 1rem 0 0.4rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
   }
   .season {
     border: 1px solid var(--line);
@@ -182,6 +312,7 @@ provideCitations(
     font-size: 0.75rem;
     font-weight: 600;
     vertical-align: 0.15em;
+    margin-left: 0.4rem;
   }
   .pick-zone {
     margin: 0.75rem 0 0;
@@ -191,8 +322,11 @@ provideCitations(
     display: none;
   }
   h3 {
-    margin: 0 0 0.5rem;
+    margin: 0;
     font-size: 1.15rem;
+  }
+  .season[open] summary {
+    margin-bottom: 0.5rem;
   }
   .months {
     font-family: var(--font-body);

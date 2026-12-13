@@ -253,6 +253,13 @@ const pt = {
       'O que fazer em cada estação, no hemisfério sul, para cada zona climática. É um guia geral: a espécie e o ritmo da sua árvore mandam mais que o calendário.',
     'calendar.chooseZone': 'Zona',
     'calendar.lesson': 'Como fazer',
+    'calendar.hemisphere': 'Hemisfério',
+    'calendar.south': 'Sul (Brasil)',
+    'calendar.north': 'Norte',
+    'calendar.northNote':
+      'Estações e meses dos títulos já estão no hemisfério norte; os meses citados dentro das tarefas são os do Brasil (some seis meses).',
+    'calendar.specific': 'Por espécie ou grupo',
+    'calendar.aboutZone': 'Sobre esta zona',
     'season.spring': 'Primavera',
     'season.summer': 'Verão',
     'season.autumn': 'Outono',

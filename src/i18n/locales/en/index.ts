@@ -251,6 +251,13 @@ const en: LocaleDefinition = {
       'What to do in each season, in the Southern Hemisphere, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',
     'calendar.chooseZone': 'Zone',
     'calendar.lesson': 'How to',
+    'calendar.hemisphere': 'Hemisphere',
+    'calendar.south': 'Southern (Brazil)',
+    'calendar.north': 'Northern',
+    'calendar.northNote':
+      'Season names and months in the headings are already set for the northern hemisphere; months mentioned inside the tasks are Brazilian (add six months).',
+    'calendar.specific': 'By species or group',
+    'calendar.aboutZone': 'About this zone',
     'season.spring': 'Spring',
     'season.summer': 'Summer',
     'season.autumn': 'Autumn',
