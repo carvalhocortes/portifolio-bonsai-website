@@ -48,7 +48,8 @@ const t = useTranslations(Astro.props.locale);
       element: '#search',
       showSubResults: true,
       showImages: false,
-      openFilters: [filter],
+      // No celular o filtro fica fechado, para os resultados aparecerem na primeira tela.
+      openFilters: matchMedia('(min-width: 40rem)').matches ? [filter] : [],
     });
     // O Pagefind redesenha os resultados a cada tecla: depois de cada mudança, o selo de tipo perde o
     // "Kind: ", os filtros sem resultado somem e, sem resultado nenhum, aparecem os caminhos de saída.
