@@ -151,11 +151,14 @@ const standIn: Record<Foliage, string> = {
             <span class="name">{d.commonName}</span>
             <em class="muted">{d.scientificName}</em>
             <span class="meta">
-              {d.native ? t('species.native') : t('species.exotic')} ·{' '}
-              {t('species.difficultyMeta').replace(
-                '{d}',
-                t(`difficulty.${d.difficulty}` as MessageKey).toLowerCase(),
-              )}
+              {/* Cada item inteiro numa linha: a quebra não deixa o "·" sozinho no fim. */}
+              <span>{d.native ? t('species.native') : t('species.exotic')} ·</span>{' '}
+              <span>
+                {t('species.difficultyMeta').replace(
+                  '{d}',
+                  t(`difficulty.${d.difficulty}` as MessageKey).toLowerCase(),
+                )}
+              </span>
             </span>
             {/* Com uma zona no filtro: "Vai bem" ou "Com cuidados" nela (script). */}
             <span class="verdict" data-card-verdict hidden></span>
@@ -484,6 +487,9 @@ const standIn: Record<Foliage, string> = {
     font-size: 0.8rem;
     color: var(--primary);
     margin-top: 0.3rem;
+  }
+  .meta span {
+    white-space: nowrap;
   }
   /* identificador */
   .identify-link {
