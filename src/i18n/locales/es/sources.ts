@@ -34,6 +34,8 @@ const sources: LocaleDefinition['sources'] = {
     'Tabla de mezclas de sustrato por tipo de árbol (general, pinos y coníferas, enebros, frutales, azalea).',
   'pastore-irrigacao':
     'Texto publicado en el sitio Atelier do Bonsai, con precios de diciembre de 2004.',
+  silva2019:
+    'Artículo de revisión sobre la propagación de la jaboticaba por semilla, injerto, acodo aéreo y esqueje, con la edad de fructificación de cada camino.',
 };
 
 export default sources;

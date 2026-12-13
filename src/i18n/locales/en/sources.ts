@@ -34,6 +34,8 @@ const sources: LocaleDefinition['sources'] = {
     'Table of soil mixes by type of tree (general, pines and conifers, junipers, fruit trees, azalea).',
   'pastore-irrigacao':
     'Text published on the Atelier do Bonsai website, with prices from December 2004.',
+  silva2019:
+    'Review article on propagating jaboticaba by seed, grafting, air layering and cuttings, with the fruiting age for each route.',
 };
 
 export default sources;

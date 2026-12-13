@@ -33,6 +33,8 @@ const sources = {
   'morro-velho-substrato-padrao':
     'Tabela de misturas de substrato por tipo de árvore (geral, pinheiros e coníferas, juníperos, frutíferas, azaleia).',
   'pastore-irrigacao': 'Texto publicado no site Atelier do Bonsai, com preços de dezembro de 2004.',
+  silva2019:
+    'Artigo de revisão sobre a propagação da jabuticabeira por semente, enxertia, alporquia e estaca, com a idade de frutificação de cada caminho.',
 };
 
 export default sources;
