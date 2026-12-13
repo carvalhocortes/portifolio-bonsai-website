@@ -18,18 +18,18 @@ mexer no assunto, e toda saída passa pela conferência no fim desta página.
 
 ## O padrão
 
-| Item           | Padrão                                                                                                                                                                                                                                                                                  |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Proporção      | O Nano Banana devolve na proporção do original, sem cortar nem estender. A ferramenta deixa **1:1** na publicação, para as fileiras da grade (3 colunas) ficarem alinhadas.                                                                                                             |
-| Tamanho        | O Nano Banana devolve cerca de 1000 px; o site publica com até 1000 px. Ampliar mais não melhora a página e aumenta o risco de o modelo inventar detalhe.                                                                                                                               |
-| Fundo          | Foto de estúdio (árvore inteira): fundo liso, o mesmo creme-claro de papel das ilustrações do site, **`#F4F0E6`**, iluminação uniforme, sem degradê; fica só a sombra natural do vaso e da mesa. Cena de oficina e detalhe: o fundo real fica; só se corrige a cor.                     |
-| Árvore inteira | A ferramenta centraliza a árvore na largura, com margem dos lados, e completa com a cor do fundo. Se o original corta a mesa embaixo, a foto fica apoiada na borda de baixo; se não, ganha margem embaixo também.                                                                       |
-| Detalhe e cena | A ferramenta completa até o quadrado com faixas da cor do fundo, sem cortar a foto.                                                                                                                                                                                                     |
-| Pares          | Antes e depois do mesmo ângulo passam pela mesma conta, então saem com o mesmo enquadramento quando os originais têm o mesmo tamanho.                                                                                                                                                   |
-| Cor            | Tirar a retícula da impressão (moiré), o amarelado do papel e a sombra da dobra da revista. Verdes e cascas naturais, sem saturar. Foto em preto e branco continua em preto e branco.                                                                                                   |
-| Texto          | Nenhuma letra da revista na imagem: nem legenda, nem número de página, nem logotipo, nem pedaço de foto vizinha ou borda de papel. Texto em japonês que faz parte da foto (no vaso, numa placa, num rolo) pode ficar. Setas e números impressos saem ou ficam conforme a linha da foto. |
-| Rostos         | Ficam como estão, sem embelezar nem mudar.                                                                                                                                                                                                                                              |
-| Desenhos       | Traço e proporções iguais aos da revista, sobre o mesmo fundo `#F4F0E6`. Sem redesenhar nem acrescentar detalhe.                                                                                                                                                                        |
+| Item           | Padrão                                                                                                                                                                                                                                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Proporção      | O Nano Banana devolve na proporção do original, sem cortar nem estender. A ferramenta deixa **1:1** na publicação, para as fileiras da grade (3 colunas) ficarem alinhadas.                                                                                                                                          |
+| Tamanho        | O Nano Banana devolve cerca de 1000 px; o site publica com até 1000 px. Ampliar mais não melhora a página e aumenta o risco de o modelo inventar detalhe.                                                                                                                                                            |
+| Fundo          | Foto de estúdio (árvore inteira): fundo liso, o mesmo creme-claro de papel das ilustrações do site, **`#F4F0E6`**, iluminação uniforme, sem degradê; fica só a sombra natural do vaso e da mesa. Cena de oficina e detalhe: o fundo real fica; só se corrige a cor.                                                  |
+| Árvore inteira | A ferramenta centraliza a árvore na largura, com margem dos lados, e completa com a cor do fundo. Se o original corta a mesa embaixo, a foto fica apoiada na borda de baixo; se não, ganha margem embaixo também.                                                                                                    |
+| Detalhe e cena | A ferramenta completa até o quadrado com faixas da cor do fundo, sem cortar a foto.                                                                                                                                                                                                                                  |
+| Pares          | Antes e depois do mesmo ângulo passam pela mesma conta, então saem com o mesmo enquadramento quando os originais têm o mesmo tamanho.                                                                                                                                                                                |
+| Cor            | Tirar a retícula da impressão (moiré), o amarelado do papel e a sombra da dobra da revista. Verdes e cascas naturais, sem saturar. Foto em preto e branco continua em preto e branco.                                                                                                                                |
+| Texto          | Nenhuma letra da revista na imagem: nem legenda, nem número de página, nem logotipo, nem pedaço de foto vizinha ou borda de papel. Texto em japonês pode ficar: o da cena (no vaso, numa placa, num rolo) e os rótulos do artigo japonês original. Setas e números impressos saem ou ficam conforme a linha da foto. |
+| Rostos         | Ficam como estão, sem embelezar nem mudar.                                                                                                                                                                                                                                                                           |
+| Desenhos       | Traço e proporções iguais aos da revista, sobre o mesmo fundo `#F4F0E6`. Sem redesenhar nem acrescentar detalhe.                                                                                                                                                                                                     |
 
 ## Prompt-padrão (copie igual, toda vez)
 
@@ -47,7 +47,7 @@ FIDELITY (most important):
 CLEAN-UP:
 - Remove the printing halftone/moiré, paper texture, dust, scratches and the yellow cast of aged paper. Remove the shadow or distortion of the magazine's center fold.
 - Remove every letter, number, caption, page number and logo, any fragment of a neighboring photo, and paper edges or page borders; fill those spots with the surrounding background only.
-- Exception: Japanese text that is part of the photographed scene (characters on a pot, a tag, a sign or a scroll) stays exactly as it is.
+- Exception: any Japanese text stays exactly as it is (characters on a pot, a tag, a sign or a scroll, and Japanese labels or handwriting in a drawing).
 - Correct white balance to neutral. Keep natural colors: real foliage greens, real bark tones, white deadwood. No added saturation, no HDR look, no sharpening halos, no smoothing that turns foliage into mush.
 - Make it sharp and clean at about 1000 px on the longest side, restoring only detail that is really in the photo.
 
@@ -94,7 +94,7 @@ Note: a corner of the neighboring photo's table shows at the top left, and part 
 - Jin, shari e madeira morta com a mesma forma.
 - Mesmo vaso (forma, cor, pés) e mesma mesinha.
 - Mãos, ferramentas e pessoas iguais ao original.
-- Nenhuma letra da revista, número ou marca d'água (texto em japonês da cena pode ficar); fundo de estúdio na cor do padrão.
+- Nenhuma letra da revista, número ou marca d'água (texto em japonês pode ficar); fundo de estúdio na cor do padrão.
 - Foto pequena no original (menos de 500 px no lado menor): ampliar duas a quatro vezes é onde o modelo mais inventa
   textura de casca, acículas e raminhos. E é a maioria: no Kimura, 42 dos 54 originais. Confira de perto, com zoom; se
   inventou, fique com o original, que no site sai menor mas certo.
