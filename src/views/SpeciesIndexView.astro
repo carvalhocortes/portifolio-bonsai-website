@@ -38,6 +38,10 @@ const standIn: Record<Foliage, string> = {
   <form class="filters" data-species-filters>
     <fieldset class="foliage">
       <legend>{t('species.chooseFoliage')}</legend>
+      <label class="foliage-all pick">
+        <input type="radio" name="foliage" value="" checked />
+        {t('species.allFoliage')}
+      </label>
       <div class="foliage-options">
         {foliages.map((f) => {
           const img = foliageImage(f) ?? speciesImage(standIn[f]);
@@ -53,42 +57,44 @@ const standIn: Record<Foliage, string> = {
           );
         })}
       </div>
-      <label class="foliage-all pick">
-        <input type="radio" name="foliage" value="" checked />
-        {t('species.allFoliage')}
-      </label>
     </fieldset>
-    <label>
-      {t('species.filterName')}
-      <input
-        type="search"
-        name="name"
-        placeholder={t('species.filterNameHint')}
-        autocomplete="off"
-      />
-    </label>
-    <label>
-      {t('species.filterZone')}
-      <select name="zone">
-        <option value="">{t('species.allZones')}</option>
-        {zones.map((z) => (
-          <option value={z}>{t(`zone.${z}` as MessageKey)}</option>
-        ))}
-      </select>
-    </label>
-    <label>
-      {t('species.difficulty')}
-      <select name="difficulty">
-        <option value="">{t('species.anyDifficulty')}</option>
-        {(['easy', 'medium', 'hard'] as const).map((k) => (
-          <option value={k}>{t(`difficulty.${k}`)}</option>
-        ))}
-      </select>
-    </label>
-    <label class="check">
-      <input type="checkbox" name="native" />
-      {t('species.nativeOnly')}
-    </label>
+    {/* No celular os filtros ficam recolhidos, para a lista aparecer logo; no computador o script os abre. */}
+    <details class="more-filters" data-more-filters>
+      <summary class="disclosure">{t('species.moreFilters')}</summary>
+      <div class="filter-row">
+        <label>
+          {t('species.filterName')}
+          <input
+            type="search"
+            name="name"
+            placeholder={t('species.filterNameHint')}
+            autocomplete="off"
+          />
+        </label>
+        <label>
+          {t('species.filterZone')}
+          <select name="zone">
+            <option value="">{t('species.allZones')}</option>
+            {zones.map((z) => (
+              <option value={z}>{t(`zone.${z}` as MessageKey)}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t('species.difficulty')}
+          <select name="difficulty">
+            <option value="">{t('species.anyDifficulty')}</option>
+            {(['easy', 'medium', 'hard'] as const).map((k) => (
+              <option value={k}>{t(`difficulty.${k}`)}</option>
+            ))}
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="native" />
+          {t('species.nativeOnly')}
+        </label>
+      </div>
+    </details>
   </form>
 
   <p
@@ -100,7 +106,14 @@ const standIn: Record<Foliage, string> = {
   >
     {t('species.countMany').replace('{n}', String(list.length))}
   </p>
-  <ul class="cards" data-species-list>
+  <ul
+    class="cards"
+    data-species-list
+    data-verdicts={JSON.stringify({
+      good: t('species.zonesGood'),
+      careful: t('species.zonesCareful'),
+    })}
+  >
     {list.map(({ species, slug }) => {
       const d = species.data;
       return (
@@ -130,16 +143,26 @@ const standIn: Record<Foliage, string> = {
             <em class="muted">{d.scientificName}</em>
             <span class="meta">
               {d.native ? t('species.native') : t('species.exotic')} ·{' '}
-              {t(`difficulty.${d.difficulty}` as MessageKey)}
+              {t('species.difficultyMeta').replace(
+                '{d}',
+                locale === 'en'
+                  ? t(`difficulty.${d.difficulty}` as MessageKey)
+                  : t(`difficulty.${d.difficulty}` as MessageKey).toLowerCase(),
+              )}
             </span>
+            {/* Com uma zona no filtro: "Vai bem" ou "Com cuidados" nela (script). */}
+            <span class="verdict" data-card-verdict hidden></span>
           </a>
         </li>
       );
     })}
   </ul>
-  <p class="muted" data-species-empty hidden>
-    {t('species.empty')}
-  </p>
+  <div class="empty" data-species-empty hidden>
+    <p class="muted">{t('species.empty')}</p>
+    <button type="button" class="button secondary" data-clear-filters>
+      {t('species.clearFilters')}
+    </button>
+  </div>
 </div>
 
 <script>
@@ -170,8 +193,17 @@ const standIn: Record<Foliage, string> = {
       li.hidden = !show;
       if (show) visible++;
     });
-    // Com uma zona, as que vão bem nela vêm antes das que pedem cuidados (cada grupo em ordem alfabética).
+    // Com uma zona, as que vão bem nela vêm antes das que pedem cuidados (cada grupo em ordem alfabética),
+    // e cada cartão diz em qual dos dois grupos está.
     const good = (li: HTMLElement) => (li.dataset.good ?? '').split(' ').includes(zone);
+    const verdicts: Record<string, string> = JSON.parse(list?.dataset.verdicts ?? '{}');
+    items.forEach((li) => {
+      const tag = li.querySelector<HTMLElement>('[data-card-verdict]');
+      if (!tag) return;
+      tag.hidden = !zone;
+      tag.textContent = zone ? verdicts[good(li) ? 'good' : 'careful'] : '';
+      tag.classList.toggle('careful', Boolean(zone) && !good(li));
+    });
     list?.append(...(zone ? [...items.filter(good), ...items.filter((li) => !good(li))] : items));
     if (empty) empty.hidden = visible > 0;
     if (count)
@@ -188,6 +220,12 @@ const standIn: Record<Foliage, string> = {
     form.addEventListener('change', apply);
     form.addEventListener('input', apply);
     form.addEventListener('submit', (e) => e.preventDefault());
+    document.querySelector('[data-clear-filters]')?.addEventListener('click', () => {
+      form.reset();
+      apply();
+    });
+    const more = form.querySelector<HTMLDetailsElement>('[data-more-filters]');
+    if (more && matchMedia('(min-width: 40rem)').matches) more.open = true;
     apply();
   }
 </script>
@@ -263,7 +301,7 @@ const standIn: Record<Foliage, string> = {
     align-items: center;
     gap: 0.4rem;
     min-height: 2.75rem;
-    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
     padding: 0 0.9rem;
     border-radius: var(--radius-pill);
     font-size: 0.85rem;
@@ -272,7 +310,7 @@ const standIn: Record<Foliage, string> = {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
-  .filters > label:not(.check) {
+  .filter-row > label:not(.check) {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
@@ -342,6 +380,47 @@ const standIn: Record<Foliage, string> = {
     .meta {
       margin-top: 0;
     }
+    .verdict {
+      grid-column: 2;
+    }
+  }
+  .more-filters {
+    flex-basis: 100%;
+  }
+  /* No computador os filtros já abrem: o resumo some. */
+  @media (min-width: 40rem) {
+    .more-filters summary {
+      display: none;
+    }
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+  }
+  .verdict {
+    align-self: start;
+    margin-top: 0.4rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--primary-soft);
+    color: var(--primary-strong);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .verdict.careful {
+    background: var(--surface-muted);
+    color: var(--text-muted);
+  }
+  .verdict[hidden] {
+    display: none;
+  }
+  .empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
   }
   .count {
     margin: 0 0 1rem;
