@@ -27,14 +27,18 @@ const pageName = (p: string) => pageLabel(p, t('references.page'));
     <h2 id="source-list-title">{t('sources.title')}</h2>
     <ol>
       {works.map((w) => {
-        const { author, titleEntry, title, brief, url } = abntParts(w.key, locale);
+        const { author, titleEntry, title, periodical, brief, url } = abntParts(w.key, locale);
         return (
           <li id={workAnchor(w.n)}>
             <span class="n" aria-hidden="true">
               {w.n}
             </span>
             <p>
-              {titleEntry ? (
+              {periodical ? (
+                <>
+                  {author.replace(/\.$/, '')}. {title}. <strong>{periodical}</strong>,
+                </>
+              ) : titleEntry ? (
                 <>
                   {author}: {title}.
                 </>
