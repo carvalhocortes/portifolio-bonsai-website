@@ -327,12 +327,30 @@ const groups = foliages.map((f) => ({
     );
     if (foliage === 'succulent' && !marks.includes('succulent')) marks.push('succulent');
     const list = (li: HTMLElement, f: string) => (li.dataset[f] ?? '').split(' ').filter(Boolean);
+    const fits = (
+      li: HTMLElement,
+      fol: string,
+      want: Record<string, string>,
+      mks: string[],
+    ): boolean =>
+      (!fol || fol === 'succulent' || li.dataset.foliage === fol) &&
+      fields.every((f) => !want[f] || list(li, f).includes(want[f])) &&
+      mks.every((m) => list(li, 'marks').includes(m));
+    // Opção que, somada às outras respostas, não deixa nenhuma espécie: desativada (decídua + escama, por exemplo).
+    const none = (fol: string, want: Record<string, string>, mks: string[]) =>
+      ![...items].some((li) => fits(li, fol, want, mks));
+    form.querySelectorAll<HTMLInputElement>('input[value]:not([value=""])').forEach((input) => {
+      if (input.checked) return void (input.disabled = false);
+      const v = input.value;
+      if (input.name === 'foliage') {
+        const mks = v === 'succulent' && !marks.includes(v) ? [...marks, v] : marks;
+        input.disabled = none(v, wanted, mks);
+      } else if (input.name === 'marks') input.disabled = none(foliage, wanted, [...marks, v]);
+      else input.disabled = none(foliage, { ...wanted, [input.name]: v }, marks);
+    });
     let visible = 0;
     items.forEach((li) => {
-      const show =
-        (!foliage || foliage === 'succulent' || li.dataset.foliage === foliage) &&
-        fields.every((f) => !wanted[f] || list(li, f).includes(wanted[f])) &&
-        marks.every((m) => list(li, 'marks').includes(m));
+      const show = fits(li, foliage, wanted, marks);
       li.hidden = !show || (!showAll && visible >= LIMIT);
       if (show) visible++;
     });
@@ -350,13 +368,40 @@ const groups = foliages.map((f) => ({
     if (empty) empty.hidden = visible > 0;
   }
 
+  // Uma pergunta de cada vez: a seguinte aparece quando o leitor responde a atual (vale "Não sei").
+  const units = form
+    ? [...form.querySelectorAll<HTMLFieldSetElement>('fieldset.step, fieldset.question')]
+    : [];
+  const step2 = form?.querySelector('.questions')?.closest<HTMLElement>('.step');
+  let shown = 1;
+  function reveal(n: number) {
+    shown = Math.min(Math.max(shown, n), units.length);
+    units.forEach((u, i) => (u.hidden = i >= shown));
+    if (step2) step2.hidden = shown < 2;
+  }
+  const answered = (target: EventTarget | null) => {
+    const unit = (target as HTMLElement | null)?.closest('fieldset.step, fieldset.question');
+    const i = units.indexOf(unit as HTMLFieldSetElement);
+    if (i >= 0 && (target as HTMLElement).matches('input')) reveal(i + 2);
+  };
+  // Com respostas guardadas pelo navegador (voltar), mostra até a última respondida.
+  const last = units.reduce(
+    (acc, u, i) => (u.querySelector('input:checked:not([value=""])') ? i : acc),
+    -1,
+  );
+  reveal(last + 2);
+
   if (form) form.hidden = false;
-  form?.addEventListener('change', () => {
+  form?.addEventListener('click', (e) => answered(e.target));
+  form?.addEventListener('change', (e) => {
+    answered(e.target);
     showAll = false;
     apply();
   });
   form?.addEventListener('reset', () => {
     showAll = false;
+    shown = 1;
+    reveal(1);
     setTimeout(apply);
   });
   showAllButton?.addEventListener('click', () => {
@@ -398,6 +443,15 @@ const groups = foliages.map((f) => ({
     border: 0;
     padding: 0;
     margin: 0 0 2.5rem;
+  }
+  .step[hidden],
+  .question[hidden] {
+    display: none;
+  }
+  /* Opção sem nenhuma espécie com as respostas atuais. */
+  .pick:has(input:disabled) {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
   .step-title {
     font-family: var(--font-heading, inherit);
