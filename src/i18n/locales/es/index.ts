@@ -245,6 +245,7 @@ const es: LocaleDefinition = {
     'calendar.description':
       'Calendario de bonsái para el hemisferio sur: qué hacer en cada estación según la zona climática de Brasil, de la poda y el alambrado al trasplante y el abono.',
     'calendar.now': 'Ahora',
+    'calendar.overview': 'Sin zona elegida, solo aparece la estación actual de cada zona.',
     'calendar.pickZone':
       'Elige tu zona arriba, o descúbrela en el mapa, para ver solo lo que vale donde vives.',
     'calendar.intro':
