@@ -241,11 +241,16 @@ legend {
   hyphenate-limit-chars: 7 3 3;
 }
 
-/* No celular o lead é uma coluna estreita: justificado, abria buracos entre as palavras. */
+/* No celular o lead e os itens de lista são colunas estreitas: justificados, abriam buracos entre as palavras
+   ("Peso.     Levante o vaso"). Os parágrafos continuam justificados. */
 @media (max-width: 40rem) {
   .lead {
     text-align: left;
     hyphens: manual;
+  }
+  .prose > :is(ul, ol) li,
+  .prose > :is(.zone-note, .authors, .quote, .stage) li {
+    text-align: left;
   }
 }
 
