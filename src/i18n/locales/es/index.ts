@@ -437,6 +437,7 @@ const es: LocaleDefinition = {
     'lesson.levelLessons': 'Lecciones del nivel',
     'lesson.allLevels': 'Todos los niveles',
     'page.toc': 'En esta página',
+    'page.tocCount': '{n} secciones',
     'arts.others': 'Otras artes afines',
     'arts.back': 'Todas las artes afines',
     'home.featuredSpecies': 'Especies para empezar',

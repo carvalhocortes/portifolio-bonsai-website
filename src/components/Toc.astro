@@ -4,6 +4,8 @@
  * `collapsible`: recolhido num <details> (sem JS), para o celular, onde não há barra lateral.
  */
 import type { MarkdownHeading } from 'astro';
+import { localeFromUrl } from '../config';
+import { useTranslations } from '../i18n';
 
 interface Props {
   headings: MarkdownHeading[];
@@ -12,6 +14,7 @@ interface Props {
 }
 const { headings, label, collapsible = false } = Astro.props;
 const items = headings.filter((h) => h.depth === 2);
+const t = useTranslations(localeFromUrl(Astro.url));
 ---
 
 {items.length > 1 &&
@@ -20,7 +23,7 @@ const items = headings.filter((h) => h.depth === 2);
       <details>
         <summary>
           <span class="fold-label">{label}</span>
-          <span class="count">{items.length}</span>
+          <span class="count">{t('page.tocCount').replace('{n}', String(items.length))}</span>
         </summary>
         <ul>
           {items.map((h) => (
