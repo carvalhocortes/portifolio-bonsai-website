@@ -327,6 +327,7 @@ const species = (await getSpecies(locale)).sort(
 
 <script>
   import { recall, remember } from '../lib/zoneStore';
+  import { currentSeason } from '../lib/currentSeason';
   const form = document.querySelector<HTMLFormElement>('[data-start]')!;
   const result = document.querySelector<HTMLElement>('[data-start-result]')!;
   const speciesList = document.querySelector<HTMLElement>('[data-start-species]')!;
@@ -340,15 +341,6 @@ const species = (await getSpecies(locale)).sort(
   };
   const ease: Record<string, number> = { easy: 0, medium: 1, hard: 2 };
   const radio = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
-
-  /** Estação do hemisfério sul pelo mês de hoje (mesma divisão do calendário). */
-  function currentSeason() {
-    const m = new Date().getMonth();
-    if (m >= 8 && m <= 10) return 'spring';
-    if (m === 11 || m <= 1) return 'summer';
-    if (m <= 4) return 'autumn';
-    return 'winter';
-  }
 
   function showSpecies(zone: string, path: string) {
     const items = Array.from(speciesList.children) as HTMLElement[];

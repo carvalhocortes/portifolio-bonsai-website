@@ -228,6 +228,9 @@ const en: LocaleDefinition = {
     'calendar.title': 'Calendar by zone',
     'calendar.description':
       'Bonsai calendar for the Southern Hemisphere: what to do each season in each climate zone of Brazil, from pruning and wiring to repotting and feeding.',
+    'calendar.now': 'Now',
+    'calendar.pickZone':
+      'Pick your zone above, or find it on the map, to see only what applies where you live.',
     'calendar.intro':
       'What to do in each season, in the Southern Hemisphere, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',
     'calendar.chooseZone': 'Show zone',

@@ -230,6 +230,9 @@ const pt = {
     'calendar.title': 'Calendário por zona',
     'calendar.description':
       'Calendário de bonsai para o hemisfério sul: o que fazer em cada estação, por zona climática do Brasil, da poda e aramação ao transplante e adubo.',
+    'calendar.now': 'Agora',
+    'calendar.pickZone':
+      'Escolha sua zona acima, ou descubra no mapa, para ver só o que vale onde você mora.',
     'calendar.intro':
       'O que fazer em cada estação, no hemisfério sul, para cada zona climática. É um guia geral: a espécie e o ritmo da sua árvore mandam mais que o calendário.',
     'calendar.chooseZone': 'Mostrar a zona',
