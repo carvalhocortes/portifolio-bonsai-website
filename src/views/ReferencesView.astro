@@ -38,7 +38,7 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   <div class="prose">
     <ul class="references">
       {sorted.map(([key, source]) => {
-        const { title, imprint, note, url } = abntParts(key, locale);
+        const { titleEntry, title, imprint, note, url } = abntParts(key, locale);
         const titleWiki = wikipediaUrl(source.wikipedia?.title, locale);
         return (
           <li id={sourceAnchor(key)}>
@@ -51,16 +51,22 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
                 p.text
               ),
             )}
-            .{' '}
-            <strong>
-              {titleWiki ? (
-                <a href={titleWiki} class="wiki" title="Wikipedia">
-                  {title}
-                </a>
-              ) : (
-                title
-              )}
-            </strong>
+            {titleEntry ? (
+              <>: {title}</>
+            ) : (
+              <>
+                .{' '}
+                <strong>
+                  {titleWiki ? (
+                    <a href={titleWiki} class="wiki" title="Wikipedia">
+                      {title}
+                    </a>
+                  ) : (
+                    title
+                  )}
+                </strong>
+              </>
+            )}
             . {imprint}
             {note && <span class="muted"> {note}</span>}
             {url && (

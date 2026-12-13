@@ -158,6 +158,7 @@ casadois:
   citation: GUIA…, [200-]
   author: GUIA como cultivar bonsai
   title: tudo o que você precisa saber para ter espécies com técnica e saúde
+  entry: title
   publisher: CasaDois
   language: pt
 
@@ -203,6 +204,7 @@ enebro2004:
   citation: ENEBRO, 2004
   author: ENEBRO
   title: cómo se forman los bonsái
+  entry: title
   publisher: Jardín Press
   year: 2004
   language: es
@@ -601,6 +603,7 @@ agua-como-molhar:
   citation: ÁGUA…, [s.d.]
   author: ÁGUA
   title: como, quanto, quando molhar
+  entry: title
   language: pt
 
 misho-germination:
@@ -742,6 +745,7 @@ plantas-acompanhamento:
   citation: PLANTAS…, [s.d.]
   author: PLANTAS
   title: de acompanhamento ou kusamono
+  entry: title
   language: pt
 
 haag2022:
