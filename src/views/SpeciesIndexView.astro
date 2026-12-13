@@ -138,7 +138,7 @@ const standIn: Record<Foliage, string> = {
 </div>
 
 <script>
-  import { recall, remember } from '../lib/zoneStore';
+  import { recall } from '../lib/zoneStore';
   const form = document.querySelector<HTMLFormElement>('[data-species-filters]');
   const list = document.querySelector<HTMLElement>('[data-species-list]');
   const items = [...document.querySelectorAll<HTMLLIElement>('[data-species-list] li')];
@@ -152,7 +152,6 @@ const standIn: Record<Foliage, string> = {
     const difficulty = (form.elements.namedItem('difficulty') as HTMLSelectElement).value;
     const foliage =
       form.querySelector<HTMLInputElement>('input[name="foliage"]:checked')?.value ?? '';
-    remember(zone);
     let visible = 0;
     items.forEach((li) => {
       const show =

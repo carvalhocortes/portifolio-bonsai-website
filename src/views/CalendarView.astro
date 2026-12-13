@@ -104,7 +104,7 @@ provideCitations(
 </div>
 
 <script>
-  import { recall, remember } from '../lib/zoneStore';
+  import { recall } from '../lib/zoneStore';
   import { currentSeason } from '../lib/currentSeason';
   const form = document.querySelector<HTMLFormElement>('[data-calendar-filter]');
   const sections = document.querySelectorAll<HTMLElement>('[data-zone]');
@@ -112,7 +112,6 @@ provideCitations(
   function apply() {
     if (!form) return;
     const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
-    remember(zone);
     sections.forEach((s) => (s.hidden = Boolean(zone) && s.dataset.zone !== zone));
     if (pickZone) pickZone.hidden = Boolean(zone);
   }
