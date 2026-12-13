@@ -150,6 +150,8 @@ const en: LocaleDefinition = {
     'translation.pending':
       'This page has not been translated into English yet. You are reading the Portuguese original.',
     'comments.title': 'Comments and questions',
+    'comments.loading':
+      'Comments come from GitHub and take a moment to appear. If they do not load, write to us with the form below.',
     'notFound.title': 'Page not found',
     'notFound.text': 'This branch has been pruned. Go back home and follow the path.',
     'nav.species': 'Species',

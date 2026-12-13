@@ -151,6 +151,8 @@ const es: LocaleDefinition = {
     'translation.pending':
       'Esta página aún no está traducida al español. Estás leyendo el original en portugués.',
     'comments.title': 'Comentarios y dudas',
+    'comments.loading':
+      'Los comentarios vienen de GitHub y tardan un instante en aparecer. Si no cargan, escríbenos con el formulario de abajo.',
     'notFound.title': 'Página no encontrada',
     'notFound.text': 'Esta rama fue podada. Vuelve al inicio y sigue la ruta.',
     'nav.species': 'Especies',

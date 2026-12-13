@@ -152,6 +152,8 @@ const pt = {
     'translation.pending':
       'Esta página ainda não foi traduzida para este idioma. Você está lendo o original em português.',
     'comments.title': 'Comentários e dúvidas',
+    'comments.loading':
+      'Os comentários vêm do GitHub e levam um instante para aparecer. Se não carregarem, escreva pelo formulário abaixo.',
     'notFound.title': 'Página não encontrada',
     'notFound.text': 'Esse galho foi podado. Volte para o início e siga a trilha.',
     'nav.species': 'Espécies',

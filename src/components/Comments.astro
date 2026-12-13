@@ -21,6 +21,8 @@ const { giscus } = siteConfig;
 {giscus.repoId && giscus.categoryId && (
   <section class="comments">
     <h2>{useTranslations(locale)('comments.title')}</h2>
+    {/* Some quando o Giscus põe o iframe; com o GitHub lento ou bloqueado, explica o vazio e aponta o formulário. */}
+    <p class="loading">{useTranslations(locale)('comments.loading')}</p>
     <script
       is:inline
       src="https://giscus.app/client.js"
@@ -45,5 +47,12 @@ const { giscus } = siteConfig;
 <style>
   .comments {
     margin-top: 4rem;
+  }
+  .loading {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .comments:has(:global(.giscus-frame)) .loading {
+    display: none;
   }
 </style>
