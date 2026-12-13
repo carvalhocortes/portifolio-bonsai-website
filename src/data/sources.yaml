@@ -497,6 +497,19 @@ mistral-digital2009:
   year: 2009
   language: es
 
+kimura-bt18:
+  citation: KIMURA, 1992b
+  author: KIMURA, Masahiko
+  title: The awakening of a bonsai asleep for thirty years
+  periodical: Bonsai Today
+  issue: 18
+  pages: 17–25
+  year: 1992
+  language: en
+  wikipedia:
+    'KIMURA, Masahiko':
+      en: Masahiko Kimura (bonsai artist)
+
 # --- Artigos e textos curtos ---
 
 atelier-bonsai:
