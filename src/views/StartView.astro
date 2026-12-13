@@ -688,7 +688,8 @@ const species = (await getSpecies(locale)).sort(
     list-style: none;
     counter-reset: lesson;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    /* Três colunas no máximo: cinco ou seis lições fecham em duas fileiras, sem cartão órfão. */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
     gap: 0.5rem;
   }
   .lessons li {

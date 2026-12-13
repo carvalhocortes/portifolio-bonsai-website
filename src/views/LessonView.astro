@@ -68,9 +68,9 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
         {t('zone.jump')} →
       </a>
       {isFallback && <TranslationNotice locale={locale} />}
+      {/* No celular, só o índice antes do texto; a lista do nível fica no fim, depois de anterior/próxima. */}
       <div class="nav-narrow">
         <Toc headings={headings} label={t('lesson.toc')} collapsible />
-        <LessonNav locale={locale} level={level} currentKey={key} />
       </div>
     </header>
     <RegionalNotice />
@@ -93,6 +93,9 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
     </div>
     <SourceList locale={locale} />
     <PrevNext locale={locale} currentKey={key} />
+    <div class="nav-narrow">
+      <LessonNav locale={locale} level={level} currentKey={key} />
+    </div>
     <Comments locale={locale} term={`lesson:${key}`} />
     {/* Com os comentários ativos, o formulário entra sob o mesmo título ("Comentários e dúvidas"). */}
     <AskForm locale={locale} subject={title} title={hasComments ? '' : undefined} />
