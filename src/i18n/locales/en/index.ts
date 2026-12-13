@@ -177,6 +177,7 @@ const en: LocaleDefinition = {
     'species.synonyms': 'Synonyms',
     'species.light': 'Light',
     'species.difficulty': 'Difficulty',
+    'species.anyDifficulty': 'Any',
     'species.zonesGood': 'Thrives',
     'species.zonesCareful': 'With care',
     'species.zonesPoor': 'Not recommended',

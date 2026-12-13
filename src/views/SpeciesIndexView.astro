@@ -72,6 +72,15 @@ const standIn: Record<Foliage, string> = {
         ))}
       </select>
     </label>
+    <label>
+      {t('species.difficulty')}
+      <select name="difficulty">
+        <option value="">{t('species.anyDifficulty')}</option>
+        {(['easy', 'medium', 'hard'] as const).map((k) => (
+          <option value={k}>{t(`difficulty.${k}`)}</option>
+        ))}
+      </select>
+    </label>
     <label class="check">
       <input type="checkbox" name="native" />
       {t('species.nativeOnly')}
@@ -93,6 +102,8 @@ const standIn: Record<Foliage, string> = {
       return (
         <li
           data-zones={[...d.zones.good, ...d.zones.careful].join(' ')}
+          data-good={d.zones.good.join(' ')}
+          data-difficulty={d.difficulty}
           data-native={d.native ? 'true' : 'false'}
           data-foliage={d.foliage}
         >
@@ -129,7 +140,8 @@ const standIn: Record<Foliage, string> = {
 <script>
   import { recall, remember } from '../lib/zoneStore';
   const form = document.querySelector<HTMLFormElement>('[data-species-filters]');
-  const items = document.querySelectorAll<HTMLLIElement>('[data-species-list] li');
+  const list = document.querySelector<HTMLElement>('[data-species-list]');
+  const items = [...document.querySelectorAll<HTMLLIElement>('[data-species-list] li')];
   const empty = document.querySelector<HTMLElement>('[data-species-empty]');
   const count = document.querySelector<HTMLElement>('[data-species-count]');
 
@@ -137,6 +149,7 @@ const standIn: Record<Foliage, string> = {
     if (!form) return;
     const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
     const nativeOnly = (form.elements.namedItem('native') as HTMLInputElement).checked;
+    const difficulty = (form.elements.namedItem('difficulty') as HTMLSelectElement).value;
     const foliage =
       form.querySelector<HTMLInputElement>('input[name="foliage"]:checked')?.value ?? '';
     remember(zone);
@@ -145,10 +158,14 @@ const standIn: Record<Foliage, string> = {
       const show =
         (!zone || (li.dataset.zones ?? '').split(' ').includes(zone)) &&
         (!nativeOnly || li.dataset.native === 'true') &&
-        (!foliage || li.dataset.foliage === foliage);
+        (!foliage || li.dataset.foliage === foliage) &&
+        (!difficulty || li.dataset.difficulty === difficulty);
       li.hidden = !show;
       if (show) visible++;
     });
+    // Com uma zona, as que vão bem nela vêm antes das que pedem cuidados (cada grupo em ordem alfabética).
+    const good = (li: HTMLElement) => (li.dataset.good ?? '').split(' ').includes(zone);
+    list?.append(...(zone ? [...items.filter(good), ...items.filter((li) => !good(li))] : items));
     if (empty) empty.hidden = visible > 0;
     if (count)
       count.textContent = (visible === 1 ? count.dataset.one : count.dataset.many)!.replace(

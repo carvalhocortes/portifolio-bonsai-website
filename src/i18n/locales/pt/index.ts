@@ -179,6 +179,7 @@ const pt = {
     'species.synonyms': 'Sinônimos',
     'species.light': 'Luz',
     'species.difficulty': 'Dificuldade',
+    'species.anyDifficulty': 'Qualquer',
     'species.zonesGood': 'Vai bem',
     'species.zonesCareful': 'Com cuidados',
     'species.zonesPoor': 'Não recomendada',

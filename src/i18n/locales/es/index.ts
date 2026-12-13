@@ -178,6 +178,7 @@ const es: LocaleDefinition = {
     'species.synonyms': 'Sinónimos',
     'species.light': 'Luz',
     'species.difficulty': 'Dificultad',
+    'species.anyDifficulty': 'Cualquiera',
     'species.zonesGood': 'Va bien',
     'species.zonesCareful': 'Con cuidados',
     'species.zonesPoor': 'No recomendada',
