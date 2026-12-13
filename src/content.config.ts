@@ -62,6 +62,11 @@ const species = defineCollection({
     commonName: z.string(),
     scientificName: z.string(),
     synonyms: z.array(z.string()).default([]),
+    /**
+     * Outros nomes populares e de loja, no idioma do arquivo ("zimbro", "tuia-kaizuka"): aparecem na ficha e valem
+     * no filtro por nome da lista de espécies e na busca. Só nomes conferidos na botânica.
+     */
+    otherNames: z.array(z.string()).default([]),
     family: z.string(),
     native: z.boolean(),
     zones: z.object({

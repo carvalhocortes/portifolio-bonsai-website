@@ -182,6 +182,7 @@ const en: LocaleDefinition = {
     'species.specimens': 'Specimens in collections',
     'species.photoBy': 'Photo',
     'species.synonyms': 'Synonyms',
+    'species.otherNames': 'Other names',
     'species.light': 'Light',
     'species.difficulty': 'Difficulty',
     'species.anyDifficulty': 'Any',

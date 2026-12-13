@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { fold } from '../src/lib/fold';
 import { collections, readCollection, readSources, readYaml } from './helpers';
 
 const sources = readSources();
@@ -167,4 +168,25 @@ describe('textos alternativos', () => {
         expect((stage.alts ?? []).length, stage.title).toBe((stage.images ?? []).length);
     },
   );
+});
+
+describe('outros nomes das fichas (otherNames)', () => {
+  const species = readCollection('species');
+  const names = (f: (typeof species)[number]) =>
+    ((f.frontmatter.otherNames ?? []) as string[]).map(fold);
+
+  it.each(species.map((f) => [f.file, f] as const))(
+    '%s: sem nome repetido nem o próprio nome popular',
+    (_, f) => {
+      expect(new Set(names(f)).size).toBe(names(f).length);
+      expect(names(f)).not.toContain(fold(String(f.frontmatter.commonName)));
+    },
+  );
+
+  it('ficha com outros nomes em português tem outros nomes também nas traduções', () => {
+    for (const f of species.filter((s) => s.locale !== 'pt')) {
+      const pt = species.find((s) => s.locale === 'pt' && s.frontmatter.key === f.frontmatter.key);
+      expect(names(f).length > 0, f.file).toBe(names(pt!).length > 0);
+    }
+  });
 });

@@ -184,6 +184,7 @@ const pt = {
     'species.specimens': 'Exemplares em coleções',
     'species.photoBy': 'Foto',
     'species.synonyms': 'Sinônimos',
+    'species.otherNames': 'Outros nomes',
     'species.light': 'Luz',
     'species.difficulty': 'Dificuldade',
     'species.anyDifficulty': 'Qualquer',

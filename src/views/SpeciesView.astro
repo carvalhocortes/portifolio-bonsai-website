@@ -153,6 +153,13 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
               </dd>
             </div>
           )}
+          {d.otherNames.length > 0 && (
+            <div class="wide">
+              <dt>{t('species.otherNames')}</dt>
+              {/* Fora do corpo indexado: entra na busca como metadado (pesquisável no Pagefind 1.6). */}
+              <dd data-pagefind-meta={t('species.otherNames')}>{d.otherNames.join(', ')}</dd>
+            </div>
+          )}
           <div>
             <dt>{t('species.origin')}</dt>
             <dd>{d.native ? t('species.native') : t('species.exotic')}</dd>
