@@ -328,6 +328,7 @@ const es: LocaleDefinition = {
       'Busca lecciones, fichas de especies, estilos y términos del glosario en todo Nebari.',
     'search.intro': 'Busca una técnica, especie o término en todo el sitio.',
     'nav.search': 'Buscar',
+    'nav.searchShortcut': 'Buscar (atajo: /)',
     'ask.title': 'Envíanos tu duda',
     'ask.intro':
       '¿No tienes cuenta en GitHub para comentar? Escribe aquí. El mensaje llega por correo y puede convertirse en contenido del sitio.',

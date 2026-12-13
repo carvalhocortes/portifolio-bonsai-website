@@ -325,6 +325,7 @@ const en: LocaleDefinition = {
       'Search lessons, species sheets, styles and glossary terms across Nebari.',
     'search.intro': 'Search for a technique, species or term across the site.',
     'nav.search': 'Search',
+    'nav.searchShortcut': 'Search (shortcut: /)',
     'ask.title': 'Send us your question',
     'ask.intro':
       'No GitHub account to comment? Write here. Your message arrives by email and may become site content.',

@@ -327,6 +327,7 @@ const pt = {
       'Busque lições, fichas de espécies, estilos e termos do glossário em todo o Nebari.',
     'search.intro': 'Procure por técnica, espécie ou termo em todo o site.',
     'nav.search': 'Buscar',
+    'nav.searchShortcut': 'Buscar (atalho: /)',
     'ask.title': 'Mande sua dúvida',
     'ask.intro':
       'Não tem conta no GitHub para comentar? Escreva aqui. A mensagem chega por e-mail e pode virar conteúdo do site.',
