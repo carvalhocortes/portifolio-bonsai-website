@@ -187,7 +187,9 @@ const standIn: Record<Foliage, string> = {
     font-size: 1.3rem;
     margin-bottom: 0.75rem;
   }
+  /* A imagem do cartão começa na margem do logo: a borda e o respiro do cartão ficam para fora. */
   .foliage-options {
+    margin-inline: calc(-0.5rem - 2px);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(0.5rem, 2vw, 1.5rem);

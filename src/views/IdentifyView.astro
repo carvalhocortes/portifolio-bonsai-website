@@ -418,7 +418,9 @@ const groups = foliages.map((f) => ({
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
+  /* A imagem do cartão começa na margem do logo: a borda e o respiro do cartão ficam para fora. */
   .foliage-options {
+    margin-inline: calc(-0.5rem - 2px);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(0.5rem, 2vw, 1.25rem);

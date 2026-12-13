@@ -194,6 +194,11 @@ img {
   color: var(--text-muted);
 }
 
+/* O navegador dá 2px de respiro à legenda; sem ele o título da etapa começa na margem, como os outros. */
+legend {
+  padding: 0;
+}
+
 /* Cabeçalho de página: título + descrição, mesma largura em todas as páginas */
 .page-header {
   padding: clamp(2rem, 5vw, 3.5rem) 0 1.5rem;
