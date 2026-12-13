@@ -489,7 +489,7 @@ const es: LocaleDefinition = {
       '¿Te regalaron un bonsái sin nombre? Responde lo que ves en las hojas y las ramas. Aparecen las especies del sitio que coinciden, con lo que distingue a cada una.',
     'identify.step1': '1. ¿Cómo es el follaje?',
     'identify.step1Hint':
-      '¿No sabes si el árbol pierde las hojas? Elige "No sé" y sigue con los detalles.',
+      '¿No sabes si el árbol pierde las hojas? Deja "No sé" marcado y responde los detalles de abajo.',
     'identify.step2': '2. Mira una hoja de cerca',
     'identify.step2Hint': 'Responde solo lo que tengas claro: todas las preguntas son opcionales.',
     'identify.step3': '3. Especies que coinciden',

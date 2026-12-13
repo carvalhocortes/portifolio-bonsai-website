@@ -488,7 +488,7 @@ const pt = {
       'Ganhou um bonsai sem nome? Responda o que você vê nas folhas e nos galhos. Aparecem as espécies do site que combinam, com o que diferencia cada uma.',
     'identify.step1': '1. Como é a folhagem?',
     'identify.step1Hint':
-      'Não sabe se a árvore perde as folhas? Escolha "Não sei" e siga para os detalhes.',
+      'Não sabe se a árvore perde as folhas? Deixe "Não sei" marcado e responda os detalhes abaixo.',
     'identify.step2': '2. Olhe uma folha de perto',
     'identify.step2Hint': 'Responda só o que tiver certeza: todas as perguntas são opcionais.',
     'identify.step3': '3. Espécies que combinam',

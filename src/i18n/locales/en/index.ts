@@ -486,7 +486,7 @@ const en: LocaleDefinition = {
       'Got a bonsai with no name? Answer what you can see on the leaves and branches. The species on this site that match will show up, with what sets each one apart.',
     'identify.step1': '1. What is the foliage like?',
     'identify.step1Hint':
-      'Not sure whether the tree drops its leaves? Choose "Not sure" and go on to the details.',
+      'Not sure whether the tree drops its leaves? Leave "Not sure" selected and answer the details below.',
     'identify.step2': '2. Take a close look at a leaf',
     'identify.step2Hint': 'Only answer what you are sure of: every question is optional.',
     'identify.step3': '3. Matching species',
