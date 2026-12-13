@@ -140,8 +140,12 @@ provideCitations(
   .filters {
     margin: 1rem 0 1.5rem;
   }
-  select {
-    margin-left: 0.5rem;
+  /* Espaço entre rótulo e seletor por gap: quando a linha quebra, o seletor fica na margem. */
+  .filters label {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
   }
   .zone h2 a {
     display: inline-block;
