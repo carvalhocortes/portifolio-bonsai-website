@@ -6,7 +6,8 @@
  * `stages[n-1]` no frontmatter; o texto (com <Ref>) vem do corpo. Ilustração ainda não gerada
  * simplesmente não aparece.
  * Na demonstração (`kind: demo`), a época é o `when` (só se houver) e cada foto da revista sai
- * numa <figure> com o crédito: fotógrafo, revista, número e página impressa.
+ * numa <figure> com o crédito: fotógrafo, revista, número e página impressa. As fotos de uma etapa
+ * formam um grupo do visualizador: setas, teclado e deslize passam de uma foto à outra.
  */
 import { Image } from 'astro:assets';
 import Ref from './Ref.astro';
@@ -73,7 +74,7 @@ const when = demo?.stages[n - 1].when;
   {when && <p class="when">{when}</p>}
   <h2 id={`stage-${n}-title`}>{stage.title}</h2>
   {photos.length > 0 && (
-    <div class:list={['pictures', { many: photos.length > 1 }]}>
+    <div class:list={['pictures', { many: photos.length > 1 }]} data-zoom-group>
       {photos.map((p) => (
         <figure>
           <Image
