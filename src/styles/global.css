@@ -507,6 +507,10 @@ input[type='search'] {
 .brand-logo {
   mask-image: url('../assets/brand/logo-line.svg');
 }
+::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
 
 .wordmark {
   mask-image: url('../assets/brand/wordmark.svg');

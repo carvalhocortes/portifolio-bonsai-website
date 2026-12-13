@@ -60,7 +60,10 @@ const standIn: Record<Foliage, string> = {
     </fieldset>
     {/* No celular os filtros ficam recolhidos, para a lista aparecer logo; no computador o script os abre. */}
     <details class="more-filters" data-more-filters>
-      <summary class="disclosure">{t('species.moreFilters')}</summary>
+      <summary class="disclosure">
+        {t('species.moreFilters')}
+        <span class="active-filters" data-active-filters></span>
+      </summary>
       <div class="filter-row">
         <label>
           {t('species.filterName')}
@@ -106,6 +109,12 @@ const standIn: Record<Foliage, string> = {
   >
     {t('species.countMany').replace('{n}', String(list.length))}
   </p>
+  {/* Algum filtro ativo (até a zona salva, aplicada sozinha): o atalho para ver tudo fica à vista. */}
+  <p class="see-all" data-see-all hidden>
+    <button type="button" class="link-button" data-clear-filters>
+      {t('species.seeAll').replace('{n}', String(list.length))}
+    </button>
+  </p>
   <ul
     class="cards"
     data-species-list
@@ -145,9 +154,7 @@ const standIn: Record<Foliage, string> = {
               {d.native ? t('species.native') : t('species.exotic')} ·{' '}
               {t('species.difficultyMeta').replace(
                 '{d}',
-                locale === 'en'
-                  ? t(`difficulty.${d.difficulty}` as MessageKey)
-                  : t(`difficulty.${d.difficulty}` as MessageKey).toLowerCase(),
+                t(`difficulty.${d.difficulty}` as MessageKey).toLowerCase(),
               )}
             </span>
             {/* Com uma zona no filtro: "Vai bem" ou "Com cuidados" nela (script). */}
@@ -206,6 +213,18 @@ const standIn: Record<Foliage, string> = {
     });
     list?.append(...(zone ? [...items.filter(good), ...items.filter((li) => !good(li))] : items));
     if (empty) empty.hidden = visible > 0;
+    // Resumo dos filtros ativos (o bloco fica recolhido no celular) e o atalho "Ver todas".
+    const labelOf = (el: HTMLSelectElement) => el.selectedOptions[0]?.textContent?.trim() ?? '';
+    const active = [
+      zone && labelOf(form.elements.namedItem('zone') as HTMLSelectElement),
+      difficulty && labelOf(form.elements.namedItem('difficulty') as HTMLSelectElement),
+      nativeOnly && form.querySelector('input[name="native"]')?.parentElement?.textContent?.trim(),
+      name && `"${(form.elements.namedItem('name') as HTMLInputElement).value.trim()}"`,
+    ].filter(Boolean);
+    const summary = form.querySelector<HTMLElement>('[data-active-filters]');
+    if (summary) summary.textContent = active.length ? `· ${active.join(' · ')}` : '';
+    const seeAll = document.querySelector<HTMLElement>('[data-see-all]');
+    if (seeAll) seeAll.hidden = (active.length === 0 && !foliage) || visible === 0;
     if (count)
       count.textContent = (visible === 1 ? count.dataset.one : count.dataset.many)!.replace(
         '{n}',
@@ -220,10 +239,12 @@ const standIn: Record<Foliage, string> = {
     form.addEventListener('change', apply);
     form.addEventListener('input', apply);
     form.addEventListener('submit', (e) => e.preventDefault());
-    document.querySelector('[data-clear-filters]')?.addEventListener('click', () => {
-      form.reset();
-      apply();
-    });
+    document.querySelectorAll('[data-clear-filters]').forEach((button) =>
+      button.addEventListener('click', () => {
+        form.reset();
+        apply();
+      }),
+    );
     const more = form.querySelector<HTMLDetailsElement>('[data-more-filters]');
     if (more && matchMedia('(min-width: 40rem)').matches) more.open = true;
     apply();
@@ -303,7 +324,7 @@ const standIn: Record<Foliage, string> = {
     min-height: 2.75rem;
     margin-bottom: 0.75rem;
     padding: 0 0.9rem;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     font-size: 0.85rem;
   }
   .foliage-all:has(input:focus-visible) {
@@ -401,6 +422,7 @@ const standIn: Record<Foliage, string> = {
   }
   .verdict {
     align-self: start;
+    justify-self: start;
     margin-top: 0.4rem;
     padding: 0.05rem 0.55rem;
     border-radius: var(--radius-pill);
@@ -415,6 +437,27 @@ const standIn: Record<Foliage, string> = {
   }
   .verdict[hidden] {
     display: none;
+  }
+  .active-filters {
+    margin-left: 0.4rem;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+  .see-all {
+    margin: -0.75rem 0 1rem;
+  }
+  .see-all[hidden] {
+    display: none;
+  }
+  .link-button {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
   }
   .empty {
     display: flex;
