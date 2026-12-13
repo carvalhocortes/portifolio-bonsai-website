@@ -94,7 +94,8 @@ const timeline =
       </aside>
     )}
 
-    <RegionalNotice />
+    {/* A demonstração segue as datas do artigo (outro hemisfério); as notas para o Brasil ficam no texto. */}
+    {d.kind !== 'demo' && <RegionalNotice />}
     <div class="body prose">
       <Content components={{ ...mdxComponents, Stage: ProjectStage }} />
     </div>
