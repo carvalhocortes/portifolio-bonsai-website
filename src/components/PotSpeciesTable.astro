@@ -53,17 +53,26 @@ const rows = all.flatMap(({ species, slug }) => {
                   <a href={r.url}>{r.name}</a>
                   {r.pot.refs && <SourceRefs refs={r.pot.refs} />}
                 </th>
-                <td>{r.shapes}</td>
-                <td>{r.finish}</td>
-                <td>
-                  <span class="swatches" aria-hidden="true">
-                    {r.pot.colors.map((c) => (
-                      <svg viewBox="0 0 12 12">
-                        <rect x="0.5" y="0.5" width="11" height="11" rx="3" fill={potColorHex[c]} />
-                      </svg>
-                    ))}
+                <td data-label={t('pots.colShape')}>{r.shapes}</td>
+                <td data-label={t('pots.colFinish')}>{r.finish}</td>
+                <td data-label={t('pots.colColors')}>
+                  <span>
+                    <span class="swatches" aria-hidden="true">
+                      {r.pot.colors.map((c) => (
+                        <svg viewBox="0 0 12 12">
+                          <rect
+                            x="0.5"
+                            y="0.5"
+                            width="11"
+                            height="11"
+                            rx="3"
+                            fill={potColorHex[c]}
+                          />
+                        </svg>
+                      ))}
+                    </span>
+                    {r.colors}
                   </span>
-                  {r.colors}
                 </td>
               </tr>
             ))}
@@ -124,6 +133,49 @@ const rows = all.flatMap(({ species, slug }) => {
     gap: 2px;
     margin-right: 0.4rem;
     vertical-align: -1px;
+  }
+  /* Celular: cada espécie vira um cartão (nome no topo, pares rótulo/valor), para as colunas
+     não ficarem com uma letra por linha. O rótulo vem de data-label; no computador, tabela normal. */
+  @media (max-width: 40rem) {
+    table,
+    tbody,
+    tr,
+    tbody th,
+    td {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tr {
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    tbody th {
+      white-space: normal;
+    }
+    td {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: 0.75rem;
+      padding-block: 0.35rem;
+      border-bottom: 0;
+      overflow-wrap: break-word;
+      hyphens: manual;
+    }
+    td:nth-of-type(1) {
+      padding-top: 0.7rem;
+    }
+    td:last-child {
+      padding-bottom: 0.8rem;
+    }
+    td::before {
+      content: attr(data-label);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
   }
   .swatches svg {
     width: 0.8rem;

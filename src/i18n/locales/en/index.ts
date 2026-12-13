@@ -105,6 +105,7 @@ const en: LocaleDefinition = {
     'authors.summary': 'What the authors say',
     'zone.appliesTo': 'Applies to',
     'zone.yours': 'Your zone',
+    'zone.change': 'change',
     'zone.jump': 'What changes in your zone',
     'species.yourZone': 'In your zone',
     'season.north': 'In the northern hemisphere, it is {season} now.',
@@ -149,6 +150,8 @@ const en: LocaleDefinition = {
     'translation.pending':
       'This page has not been translated into English yet. You are reading the Portuguese original.',
     'comments.title': 'Comments and questions',
+    'comments.loading':
+      'Comments come from GitHub and take a moment to appear. If they do not load, write to us with the form below.',
     'notFound.title': 'Page not found',
     'notFound.text': 'This branch has been pruned. Go back home and follow the path.',
     'nav.species': 'Species',
@@ -174,6 +177,7 @@ const en: LocaleDefinition = {
     'species.synonyms': 'Synonyms',
     'species.light': 'Light',
     'species.difficulty': 'Difficulty',
+    'species.anyDifficulty': 'Any',
     'species.zonesGood': 'Thrives',
     'species.zonesCareful': 'With care',
     'species.zonesPoor': 'Not recommended',
@@ -227,6 +231,9 @@ const en: LocaleDefinition = {
     'calendar.title': 'Calendar by zone',
     'calendar.description':
       'Bonsai calendar for the Southern Hemisphere: what to do each season in each climate zone of Brazil, from pruning and wiring to repotting and feeding.',
+    'calendar.now': 'Now',
+    'calendar.pickZone':
+      'Pick your zone above, or find it on the map, to see only what applies where you live.',
     'calendar.intro':
       'What to do in each season, in the Southern Hemisphere, for each climate zone. It is a general guide: the species and the rhythm of your tree matter more than the calendar.',
     'calendar.chooseZone': 'Show zone',
@@ -288,6 +295,8 @@ const en: LocaleDefinition = {
       'Illustration of a jaboticaba bonsai with dark fruits growing from the trunk, in a brown pot on a wooden stand.',
     'social.readMore': 'Read it all on the website',
     'social.basedOn': 'Based on',
+    'search.type': 'Type',
+    'search.typePage': 'Guides and pages',
     'search.title': 'Search',
     'search.description':
       'Search lessons, species sheets, styles and glossary terms across Nebari.',
@@ -331,7 +340,7 @@ const en: LocaleDefinition = {
     'start.description':
       'New to bonsai? Tell us where you are and where you live: the page gathers the right lessons, species for your climate in Brazil and what to do this season.',
     'start.intro':
-      'Tell us where you are and where you live. The page gathers what to read first: the right lessons, species for your climate and what to do this season.',
+      'Tell us where you are and where you live. The page gathers what to read first: the right lessons and, depending on where you are, what to do this season and species for your climate.',
     'start.resultSpecies': 'Species for you',
     'start.resultLessons': 'Start with these lessons',
     'start.noscript':
@@ -354,6 +363,7 @@ const en: LocaleDefinition = {
       'Watering, light and pruning change from one species to another. Answer what you see in the leaves and branches.',
     'start.seasonTitle': 'What to do this season',
     'start.seasonMore': 'See the whole-year calendar',
+    'start.also': 'More to look up',
     'start.moreTitle': 'To look up when you need it',
     'start.card.species': 'A profile of each species, with climate, care and photos.',
     'start.card.zones': "Brazil's climate zones and the map to find yours.",
@@ -377,6 +387,7 @@ const en: LocaleDefinition = {
     'nav.projects': 'Project diaries',
     'nav.arts': 'Related arts',
     'nav.identify': 'Identify a tree',
+    'nav.identifyShort': 'Identify',
     'nav.places': 'Bonsai in Brazil',
     'lesson.toc': 'In this lesson',
     'lesson.prev': 'Previous',
@@ -493,6 +504,7 @@ const en: LocaleDefinition = {
     'identify.matchesMany': 'species match',
     'identify.none':
       'No species on this site matches those answers. Clear one of the details or browse the species list.',
+    'identify.showAll': 'Show all',
     'identify.reset': 'Clear answers',
     'identify.leaf': 'Leaf',
     'identify.marks': 'Signs',
@@ -550,6 +562,7 @@ const en: LocaleDefinition = {
     'path.read': 'Read',
     'path.progress': '{n} of {total} read',
     'lesson.read': 'Lesson read',
+    'lesson.readAuto': 'Marked as read. Tap the button to undo.',
     'lesson.of': 'of',
     'nav.menuButton': 'Menu',
     'footer.by': 'Written and maintained by',

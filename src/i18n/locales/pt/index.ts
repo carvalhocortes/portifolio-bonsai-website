@@ -106,6 +106,7 @@ const pt = {
     'authors.summary': 'O que dizem os autores',
     'zone.appliesTo': 'Vale para',
     'zone.yours': 'Sua zona',
+    'zone.change': 'trocar',
     'zone.jump': 'O que muda na sua zona',
     'species.yourZone': 'Na sua zona',
     'season.north': 'No hemisfério norte, agora é {season}.',
@@ -151,6 +152,8 @@ const pt = {
     'translation.pending':
       'Esta página ainda não foi traduzida para este idioma. Você está lendo o original em português.',
     'comments.title': 'Comentários e dúvidas',
+    'comments.loading':
+      'Os comentários vêm do GitHub e levam um instante para aparecer. Se não carregarem, escreva pelo formulário abaixo.',
     'notFound.title': 'Página não encontrada',
     'notFound.text': 'Esse galho foi podado. Volte para o início e siga a trilha.',
     'nav.species': 'Espécies',
@@ -176,6 +179,7 @@ const pt = {
     'species.synonyms': 'Sinônimos',
     'species.light': 'Luz',
     'species.difficulty': 'Dificuldade',
+    'species.anyDifficulty': 'Qualquer',
     'species.zonesGood': 'Vai bem',
     'species.zonesCareful': 'Com cuidados',
     'species.zonesPoor': 'Não recomendada',
@@ -229,6 +233,9 @@ const pt = {
     'calendar.title': 'Calendário por zona',
     'calendar.description':
       'Calendário de bonsai para o hemisfério sul: o que fazer em cada estação, por zona climática do Brasil, da poda e aramação ao transplante e adubo.',
+    'calendar.now': 'Agora',
+    'calendar.pickZone':
+      'Escolha sua zona acima, ou descubra no mapa, para ver só o que vale onde você mora.',
     'calendar.intro':
       'O que fazer em cada estação, no hemisfério sul, para cada zona climática. É um guia geral: a espécie e o ritmo da sua árvore mandam mais que o calendário.',
     'calendar.chooseZone': 'Mostrar a zona',
@@ -290,6 +297,8 @@ const pt = {
       'Ilustração de uma jabuticabeira em bonsai, com frutos escuros brotando do tronco, num vaso marrom sobre uma bancada de madeira.',
     'social.readMore': 'Leia completo no site',
     'social.basedOn': 'Baseado em',
+    'search.type': 'Tipo',
+    'search.typePage': 'Guias e páginas',
     'search.title': 'Buscar',
     'search.description':
       'Busque lições, fichas de espécies, estilos e termos do glossário em todo o Nebari.',
@@ -333,7 +342,7 @@ const pt = {
     'start.description':
       'Começando no bonsai? Diga em que ponto você está e onde mora: a página junta as lições certas, espécies para o seu clima no Brasil e o que fazer nesta estação.',
     'start.intro':
-      'Diga em que ponto você está e onde mora. A página junta o que vale ler primeiro: as lições certas, espécies para o seu clima e o que fazer nesta estação.',
+      'Diga em que ponto você está e onde mora. A página junta o que vale ler primeiro: as lições certas e, conforme o seu caso, o que fazer nesta estação e espécies para o seu clima.',
     'start.resultSpecies': 'Espécies indicadas para você',
     'start.resultLessons': 'Comece por estas lições',
     'start.noscript':
@@ -356,6 +365,7 @@ const pt = {
       'Rega, luz e poda mudam de uma espécie para outra. Responda o que você vê nas folhas e nos galhos.',
     'start.seasonTitle': 'O que fazer nesta estação',
     'start.seasonMore': 'Ver o calendário do ano todo',
+    'start.also': 'Outras consultas',
     'start.moreTitle': 'Para consultar quando precisar',
     'start.card.species': 'Fichas de cada espécie, com clima, cuidados e fotos.',
     'start.card.zones': 'As zonas climáticas do Brasil e o mapa para achar a sua.',
@@ -379,6 +389,7 @@ const pt = {
     'nav.projects': 'Diários de projeto',
     'nav.arts': 'Artes relacionadas',
     'nav.identify': 'Identificar a árvore',
+    'nav.identifyShort': 'Identificar',
     'nav.places': 'Bonsai perto de você',
     'lesson.toc': 'Nesta lição',
     'lesson.prev': 'Anterior',
@@ -495,6 +506,7 @@ const pt = {
     'identify.matchesMany': 'espécies combinam',
     'identify.none':
       'Nenhuma espécie do site combina com essas respostas. Desmarque um detalhe ou veja a lista de espécies.',
+    'identify.showAll': 'Mostrar todas',
     'identify.reset': 'Limpar respostas',
     'identify.leaf': 'Folha',
     'identify.marks': 'Sinais',
@@ -552,6 +564,7 @@ const pt = {
     'path.read': 'Lida',
     'path.progress': '{n} de {total} lidas',
     'lesson.read': 'Lição lida',
+    'lesson.readAuto': 'Marcamos como lida. Toque no botão para desmarcar.',
     'lesson.of': 'de',
     'nav.menuButton': 'Menu',
     'footer.by': 'Escrito e mantido por',

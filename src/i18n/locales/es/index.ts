@@ -104,6 +104,7 @@ const es: LocaleDefinition = {
     'authors.summary': 'Lo que dicen los autores',
     'zone.appliesTo': 'Vale para',
     'zone.yours': 'Tu zona',
+    'zone.change': 'cambiar',
     'zone.jump': 'Qué cambia en tu zona',
     'species.yourZone': 'En tu zona',
     'season.north': 'En el hemisferio norte, ahora es {season}.',
@@ -150,6 +151,8 @@ const es: LocaleDefinition = {
     'translation.pending':
       'Esta página aún no está traducida al español. Estás leyendo el original en portugués.',
     'comments.title': 'Comentarios y dudas',
+    'comments.loading':
+      'Los comentarios vienen de GitHub y tardan un instante en aparecer. Si no cargan, escríbenos con el formulario de abajo.',
     'notFound.title': 'Página no encontrada',
     'notFound.text': 'Esta rama fue podada. Vuelve al inicio y sigue la ruta.',
     'nav.species': 'Especies',
@@ -175,6 +178,7 @@ const es: LocaleDefinition = {
     'species.synonyms': 'Sinónimos',
     'species.light': 'Luz',
     'species.difficulty': 'Dificultad',
+    'species.anyDifficulty': 'Cualquiera',
     'species.zonesGood': 'Va bien',
     'species.zonesCareful': 'Con cuidados',
     'species.zonesPoor': 'No recomendada',
@@ -228,6 +232,9 @@ const es: LocaleDefinition = {
     'calendar.title': 'Calendario por zona',
     'calendar.description':
       'Calendario de bonsái para el hemisferio sur: qué hacer en cada estación según la zona climática de Brasil, de la poda y el alambrado al trasplante y el abono.',
+    'calendar.now': 'Ahora',
+    'calendar.pickZone':
+      'Elige tu zona arriba, o descúbrela en el mapa, para ver solo lo que vale donde vives.',
     'calendar.intro':
       'Qué hacer en cada estación, en el hemisferio sur, para cada zona climática. Es una guía general: la especie y el ritmo de tu árbol importan más que el calendario.',
     'calendar.chooseZone': 'Mostrar la zona',
@@ -291,6 +298,8 @@ const es: LocaleDefinition = {
       'Ilustración de un bonsái de jaboticaba con frutos oscuros que brotan del tronco, en una maceta marrón sobre una mesa de madera.',
     'social.readMore': 'Léelo completo en el sitio',
     'social.basedOn': 'Basado en',
+    'search.type': 'Tipo',
+    'search.typePage': 'Guías y páginas',
     'search.title': 'Buscar',
     'search.description':
       'Busca lecciones, fichas de especies, estilos y términos del glosario en todo Nebari.',
@@ -334,7 +343,7 @@ const es: LocaleDefinition = {
     'start.description':
       '¿Empiezas en el bonsái? Di en qué punto estás y dónde vives: la página reúne las lecciones adecuadas, especies para tu clima en Brasil y qué hacer en esta estación.',
     'start.intro':
-      'Di en qué punto estás y dónde vives. La página reúne lo que vale leer primero: las lecciones adecuadas, especies para tu clima y qué hacer en esta estación.',
+      'Di en qué punto estás y dónde vives. La página reúne lo que vale leer primero: las lecciones adecuadas y, según tu caso, qué hacer en esta estación y especies para tu clima.',
     'start.resultSpecies': 'Especies para ti',
     'start.resultLessons': 'Empieza por estas lecciones',
     'start.noscript':
@@ -357,6 +366,7 @@ const es: LocaleDefinition = {
       'El riego, la luz y la poda cambian de una especie a otra. Responde lo que ves en las hojas y las ramas.',
     'start.seasonTitle': 'Qué hacer en esta estación',
     'start.seasonMore': 'Ver el calendario de todo el año',
+    'start.also': 'Otras consultas',
     'start.moreTitle': 'Para consultar cuando lo necesites',
     'start.card.species': 'Fichas de cada especie, con clima, cuidados y fotos.',
     'start.card.zones': 'Las zonas climáticas de Brasil y el mapa para encontrar la tuya.',
@@ -380,6 +390,7 @@ const es: LocaleDefinition = {
     'nav.projects': 'Diarios de proyecto',
     'nav.arts': 'Artes afines',
     'nav.identify': 'Identificar el árbol',
+    'nav.identifyShort': 'Identificar',
     'nav.places': 'Bonsái en Brasil',
     'lesson.toc': 'En esta lección',
     'lesson.prev': 'Anterior',
@@ -496,6 +507,7 @@ const es: LocaleDefinition = {
     'identify.matchesMany': 'especies coinciden',
     'identify.none':
       'Ninguna especie del sitio coincide con esas respuestas. Desmarca un detalle o mira la lista de especies.',
+    'identify.showAll': 'Mostrar todas',
     'identify.reset': 'Borrar respuestas',
     'identify.leaf': 'Hoja',
     'identify.marks': 'Señales',
@@ -554,6 +566,7 @@ const es: LocaleDefinition = {
     'path.read': 'Leída',
     'path.progress': '{n} de {total} leídas',
     'lesson.read': 'Lección leída',
+    'lesson.readAuto': 'La marcamos como leída. Toca el botón para desmarcarla.',
     'lesson.of': 'de',
     'nav.menuButton': 'Menú',
     'footer.by': 'Escrito y mantenido por',

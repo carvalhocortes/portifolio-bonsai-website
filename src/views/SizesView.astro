@@ -22,7 +22,11 @@ provideCitations(
 );
 ---
 
-<div class="container" data-pagefind-body>
+<div
+  class="container"
+  data-pagefind-body
+  data-pagefind-filter={`${t('search.type')}:${t('nav.sizes')}`}
+>
   <header class="page-header">
     <h1>{t('sizes.title')}</h1>
     <p>{t('sizes.intro')}</p>

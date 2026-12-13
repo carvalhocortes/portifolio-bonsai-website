@@ -1,7 +1,7 @@
 ---
 /**
  * Lista de fontes do fim da página: uma entrada por obra, numerada como as chamadas <Ref> do texto, com a
- * referência ABNT completa e um link de volta para cada página citada. Ver ADR 0017.
+ * referência ABNT sem os marcadores [S. l.]/[s. n.]/[s. d.] (a completa fica em Referências) e um link de volta para cada página citada. Ver ADR 0017.
  * A view monta as citações com provideCitations antes de renderizar o corpo.
  */
 import { abntParts } from '../lib/sources';
@@ -27,14 +27,23 @@ const pageName = (p: string) => pageLabel(p, t('references.page'));
     <h2 id="source-list-title">{t('sources.title')}</h2>
     <ol>
       {works.map((w) => {
-        const { author, title, imprint, url } = abntParts(w.key, locale);
+        const { author, titleEntry, title, brief, url } = abntParts(w.key, locale);
         return (
           <li id={workAnchor(w.n)}>
             <span class="n" aria-hidden="true">
               {w.n}
             </span>
             <p>
-              {author.replace(/\.$/, '')}. <strong>{title}</strong>. {imprint}
+              {titleEntry ? (
+                <>
+                  {author}: {title}.
+                </>
+              ) : (
+                <>
+                  {author.replace(/\.$/, '')}. <strong>{title}</strong>.
+                </>
+              )}{' '}
+              {brief}
               {url && (
                 <>
                   {' '}
@@ -48,7 +57,8 @@ const pageName = (p: string) => pageLabel(p, t('references.page'));
                     aria-label={p ? `${t('sources.back')}: ${pageName(p)}` : t('sources.back')}
                   >
                     <span aria-hidden="true">↑</span>
-                    {p ? ` ${pageName(p)}` : ''}
+                    {/* Sem página, a seta sozinha não dizia para onde ia. */}
+                    {` ${p ? pageName(p) : t('sources.back')}`}
                   </a>
                 ))}
               </span>

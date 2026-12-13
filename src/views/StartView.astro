@@ -44,8 +44,8 @@ const pages = [
 type PageId = (typeof pages)[number];
 
 /**
- * As três portas. `lessons` são keys das lições, em ordem; `more`, as páginas de consulta
- * daquela porta (as de `common` aparecem para todas).
+ * As três portas. `lessons` são keys das lições, em ordem; `more`, as três páginas de consulta
+ * que viram cartões naquela porta. As outras ficam numa linha de links abaixo.
  */
 const paths = {
   none: {
@@ -75,7 +75,7 @@ const paths = {
       'nursery-to-prebonsai',
       'front-and-design',
     ],
-    more: ['styles', 'sizes', 'pots', 'projects', 'display', 'calendar'],
+    more: ['styles', 'pots', 'projects'],
   },
 } as const satisfies Record<
   string,
@@ -83,7 +83,8 @@ const paths = {
 >;
 type Path = keyof typeof paths;
 const pathIds = Object.keys(paths) as Path[];
-const common: PageId[] = ['glossary', 'faq', 'places', 'arts'];
+const pathsWith = (id: PageId, has: boolean) =>
+  pathIds.filter((p) => (paths[p].more as readonly PageId[]).includes(id) === has).join(' ');
 
 const pageTitle: Record<PageId, MessageKey> = {
   species: 'nav.species',
@@ -130,7 +131,7 @@ const species = (await getSpecies(locale)).sort(
         {pathIds.map((p) => (
           <label class="door">
             <input type="radio" name="path" value={p} />
-            <span class="door-card">
+            <span class="door-card pick">
               <Image
                 src={paths[p].image}
                 alt=""
@@ -154,7 +155,7 @@ const species = (await getSpecies(locale)).sort(
         {zones.map((z) => (
           <label class="option">
             <input type="radio" name="zone" value={z} />
-            <span>
+            <span class="pick">
               {t(`zone.${z}` as MessageKey)}
               <small>{t(`zone.${z}.where` as MessageKey)}</small>
             </span>
@@ -300,18 +301,19 @@ const species = (await getSpecies(locale)).sort(
       <h2>{t('start.moreTitle')}</h2>
       <ul class="cards">
         {pages.map((id) => (
-          <li
-            data-page={id}
-            data-paths={
-              common.includes(id)
-                ? pathIds.join(' ')
-                : pathIds.filter((p) => (paths[p].more as readonly PageId[]).includes(id)).join(' ')
-            }
-          >
+          <li data-page={id} data-paths={pathsWith(id, true)}>
             <a href={pageUrl(locale, id)}>
               <strong>{t(pageTitle[id])}</strong>
               <span>{t(`start.card.${id}` as MessageKey)}</span>
             </a>
+          </li>
+        ))}
+      </ul>
+      <p class="also-title">{t('start.also')}</p>
+      <ul class="also">
+        {pages.map((id) => (
+          <li data-paths={pathsWith(id, false)}>
+            <a href={pageUrl(locale, id)}>{t(pageTitle[id])}</a>
           </li>
         ))}
       </ul>
@@ -325,6 +327,7 @@ const species = (await getSpecies(locale)).sort(
 
 <script>
   import { recall, remember } from '../lib/zoneStore';
+  import { currentSeason } from '../lib/currentSeason';
   const form = document.querySelector<HTMLFormElement>('[data-start]')!;
   const result = document.querySelector<HTMLElement>('[data-start-result]')!;
   const speciesList = document.querySelector<HTMLElement>('[data-start-species]')!;
@@ -338,15 +341,6 @@ const species = (await getSpecies(locale)).sort(
   };
   const ease: Record<string, number> = { easy: 0, medium: 1, hard: 2 };
   const radio = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
-
-  /** Estação do hemisfério sul pelo mês de hoje (mesma divisão do calendário). */
-  function currentSeason() {
-    const m = new Date().getMonth();
-    if (m >= 8 && m <= 10) return 'spring';
-    if (m === 11 || m <= 1) return 'summer';
-    if (m <= 4) return 'autumn';
-    return 'winter';
-  }
 
   function showSpecies(zone: string, path: string) {
     const items = Array.from(speciesList.children) as HTMLElement[];
@@ -443,8 +437,21 @@ const species = (await getSpecies(locale)).sort(
   }
   form.addEventListener('change', (event) => {
     // O seletor manual do mapa também é um campo do formulário; quem cuida dele é o próprio mapa.
-    if ((event.target as HTMLElement).closest('[data-zone-map]')) return;
+    const target = event.target as HTMLInputElement;
+    if (target.closest('[data-zone-map]')) return;
     render();
+    // No celular a etapa 2 fica fora da tela: depois do caminho, leva até ela se a zona ainda falta.
+    const next = form.querySelectorAll('fieldset')[1];
+    if (
+      target.name === 'path' &&
+      !form.querySelector('input[name="zone"]:checked') &&
+      next.getBoundingClientRect().top > innerHeight * 0.7
+    ) {
+      next.scrollIntoView({
+        block: 'start',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    }
   });
   render();
 </script>
@@ -458,6 +465,7 @@ const species = (await getSpecies(locale)).sort(
     border: 0;
     padding: 0;
     margin: 0 0 2rem;
+    scroll-margin-top: 5rem;
   }
   /* Mesmo título de etapa do Identificar: 1,3rem em 600, o peso dos títulos (ADR 0012). */
   legend {
@@ -490,19 +498,19 @@ const species = (await getSpecies(locale)).sort(
     display: flex;
     flex-direction: column;
     width: 100%;
-    border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
     overflow: hidden;
-    cursor: pointer;
     transition:
       border-color 0.2s ease,
       box-shadow 0.2s ease;
   }
+  /* 4:3 e um pouco acima do centro: em 16:10 a árvore aramada perdia a copa e os pés do vaso. */
   .door-card :global(img) {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: 50% 46%;
     display: block;
   }
   /* No celular as portas viram linhas (imagem pequena ao lado do texto), para a pergunta da zona
@@ -534,13 +542,6 @@ const species = (await getSpecies(locale)).sort(
     font-size: 0.95rem;
     line-height: 1.45;
   }
-  .door-card:hover {
-    border-color: var(--accent);
-  }
-  .door input:checked + .door-card {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 2px var(--primary);
-  }
   .door input:focus-visible + .door-card {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -561,14 +562,7 @@ const species = (await getSpecies(locale)).sort(
   .option span {
     display: inline-block;
     padding: 0.5rem 1rem;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .option input:checked + span {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: var(--bg);
+    border-radius: var(--radius-pill);
   }
   .sr-only {
     position: absolute;
@@ -599,9 +593,6 @@ const species = (await getSpecies(locale)).sort(
     font-weight: 400;
     color: var(--text-muted);
     line-height: 1.35;
-  }
-  .zone-options input:checked + span small {
-    color: inherit;
   }
   .option input:focus-visible + span {
     outline: 2px solid var(--accent);
@@ -639,6 +630,23 @@ const species = (await getSpecies(locale)).sort(
   .more-link {
     margin: 0.75rem 0 0;
     font-size: 0.95rem;
+  }
+  .also-title {
+    margin: 1.5rem 0 0.25rem;
+    font-weight: 600;
+  }
+  .also {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .also a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
   .identify {

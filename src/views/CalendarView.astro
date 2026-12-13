@@ -53,6 +53,10 @@ provideCitations(
         ))}
       </select>
     </label>
+    {/* Sem zona guardada, as cinco aparecem: o aviso leva ao mapa. */}
+    <p class="pick-zone" data-pick-zone hidden>
+      <a href={zonesUrl}>{t('calendar.pickZone')}</a>
+    </p>
   </form>
 
   {zones.map((zone) => (
@@ -60,11 +64,11 @@ provideCitations(
       <h2>
         <a href={`${zonesUrl}#${zone}`}>{t(`zone.${zone}` as MessageKey)}</a>
       </h2>
-      <div class="seasons">
+      <div class="seasons" data-now-label={t('calendar.now')}>
         {seasons.map((season) => {
           const tasks = tasksFor(zone, season, locale);
           return (
-            <div class="season">
+            <div class="season" data-season={season}>
               <h3>
                 {t(`season.${season}` as MessageKey)}{' '}
                 <span class="months">{t(`season.${season}.months` as MessageKey)}</span>
@@ -101,14 +105,30 @@ provideCitations(
 
 <script>
   import { recall, remember } from '../lib/zoneStore';
+  import { currentSeason } from '../lib/currentSeason';
   const form = document.querySelector<HTMLFormElement>('[data-calendar-filter]');
   const sections = document.querySelectorAll<HTMLElement>('[data-zone]');
+  const pickZone = document.querySelector<HTMLElement>('[data-pick-zone]');
   function apply() {
     if (!form) return;
     const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
     remember(zone);
     sections.forEach((s) => (s.hidden = Boolean(zone) && s.dataset.zone !== zone));
+    if (pickZone) pickZone.hidden = Boolean(zone);
   }
+  // Estação de agora em destaque e primeiro: as anteriores vão para o fim da fila.
+  const now = currentSeason();
+  document.querySelectorAll<HTMLElement>('.seasons').forEach((row) => {
+    const cards = [...row.querySelectorAll<HTMLElement>('[data-season]')];
+    const i = cards.findIndex((c) => c.dataset.season === now);
+    if (i < 0) return;
+    row.append(...cards.slice(0, i));
+    cards[i].classList.add('now');
+    const badge = document.createElement('span');
+    badge.className = 'now-badge';
+    badge.textContent = row.dataset.nowLabel!;
+    cards[i].querySelector('h3')!.append(' ', badge);
+  });
   if (form) {
     const saved = recall();
     if (saved) (form.elements.namedItem('zone') as HTMLSelectElement).value = saved;
@@ -140,6 +160,28 @@ provideCitations(
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 0.75rem 1rem;
+  }
+  .season.now {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .season :global(.now-badge) {
+    display: inline-block;
+    padding: 0 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    color: var(--bg);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    vertical-align: 0.15em;
+  }
+  .pick-zone {
+    margin: 0.75rem 0 0;
+    font-size: 0.95rem;
+  }
+  .pick-zone[hidden] {
+    display: none;
   }
   h3 {
     margin: 0 0 0.5rem;

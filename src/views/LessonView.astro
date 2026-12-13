@@ -45,7 +45,7 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
 
 <script type="application/ld+json" set:html={structured} />
 <div class="container reading lesson">
-  <article data-pagefind-body>
+  <article data-pagefind-body data-pagefind-filter={`${t('search.type')}:${t('nav.path')}`}>
     <header class="lesson-header">
       <ol class="crumbs">
         <li>
@@ -77,11 +77,19 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
     <div class="body prose">
       <Content components={mdxComponents} />
     </div>
-    <div class="read-mark" data-read-mark={key} hidden>
+    {/* Marca sozinha só depois de um terço do tempo de leitura na página, e avisa (com o botão para desfazer). */}
+    <div
+      class="read-mark"
+      data-read-mark={key}
+      data-min-seconds={Math.round(minutes * 20)}
+      data-auto-note={t('lesson.readAuto')}
+      hidden
+    >
       <button type="button" aria-pressed="false">
         <span class="box" aria-hidden="true"></span>
         {t('lesson.read')}
       </button>
+      <p class="read-note" aria-live="polite" data-read-note></p>
     </div>
     <SourceList locale={locale} />
     <PrevNext locale={locale} currentKey={key} />
@@ -105,6 +113,13 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
   // Guardada só neste navegador (localStorage). Sem JS ou sem acesso ao armazenamento, o botão não aparece.
   const box = document.querySelector<HTMLElement>('[data-read-mark]');
   const STORE = 'nebari:read';
+  const openedAt = Date.now();
+  // A última lição aberta: o "Continuar de onde parei" da home volta para ela.
+  try {
+    if (box) localStorage.setItem('nebari:last', box.dataset.readMark!);
+  } catch {
+    /* sem armazenamento */
+  }
   const load = (): string[] => {
     try {
       const list = JSON.parse(localStorage.getItem(STORE) ?? '[]');
@@ -130,16 +145,24 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
       save(done ? [...list, key] : list);
       show();
     };
-    button.addEventListener('click', () => set(button.getAttribute('aria-pressed') !== 'true'));
+    const note = box.querySelector<HTMLElement>('[data-read-note]')!;
+    button.addEventListener('click', () => {
+      note.textContent = '';
+      set(button.getAttribute('aria-pressed') !== 'true');
+    });
     box.hidden = false;
     show();
-    // Chegou ao fim do texto: conta como lida (uma vez por visita, para o botão poder desmarcar).
+    // Chegou ao fim do texto depois de ler um tempo: conta como lida (uma vez por visita). Pular pelo índice
+    // até o fim não marca.
+    const minMs = Number(box.dataset.minSeconds) * 1000;
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          if (!load().includes(key)) set(true);
-          io.disconnect();
+        if (!entries.some((e) => e.isIntersecting) || Date.now() - openedAt < minMs) return;
+        if (!load().includes(key)) {
+          set(true);
+          note.textContent = box.dataset.autoNote!;
         }
+        io.disconnect();
       });
       io.observe(box);
     }
@@ -149,6 +172,14 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
 <style>
   .read-mark {
     margin: 2.5rem 0 0;
+  }
+  .read-note {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .read-note:empty {
+    display: none;
   }
   .read-mark button {
     display: inline-flex;

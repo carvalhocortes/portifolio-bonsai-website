@@ -7,7 +7,9 @@
  *   todas com a mesma largura (--aside), na grade .reading.
  * - Tipografia: só Geist. Títulos em 600 com tracking fechado; texto em 400.
  * - Cor: neutros levemente esverdeados + musgo como única cor de destaque.
- * - Cantos: 8px em controles (botões, campos, pílulas de filtro), 12px em cartões e imagens.
+ * - Cantos: 8px em controles (botões, campos, seletores), 12px em cartões e imagens, pílula (--radius-pill) só em
+ *   chips de escolha e selos (zona, filtros, sinais marcantes).
+ * - Borda tracejada só para imagem que ainda não existe (PendingImage).
  */
 :root {
   --moss: #3f6b3a;
@@ -48,6 +50,7 @@
   --width: var(--page);
   --width-prose: var(--measure);
   --radius-control: 8px;
+  --radius-pill: 999px;
   --radius: 12px;
   --header-h: 4rem;
 
@@ -120,7 +123,9 @@ h3 {
 }
 
 p,
-li {
+li,
+figcaption,
+dd {
   text-wrap: pretty;
 }
 
@@ -192,6 +197,11 @@ img {
   color: var(--text-muted);
 }
 
+/* O navegador dá 2px de respiro à legenda; sem ele o título da etapa começa na margem, como os outros. */
+legend {
+  padding: 0;
+}
+
 /* Cabeçalho de página: título + descrição, mesma largura em todas as páginas */
 .page-header {
   padding: clamp(2rem, 5vw, 3.5rem) 0 1.5rem;
@@ -212,14 +222,24 @@ img {
 /*
  * Texto corrido justificado, com hifenização automática para não abrir buracos entre as palavras (o idioma vem do
  * `lang` da página). O texto ocupa toda a coluna principal, até a barra lateral; figuras, passos, comparações e
- * diagramas também. Componentes de coluna estreita (passos, comparações, legendas) voltam ao alinhamento à esquerda.
+ * diagramas também. Só o texto corrido justifica: parágrafos e listas da coluna e os blocos de largura total (nota de
+ * zona, autores, citação, etapa de projeto). Cartões, passos, resultados e legendas ficam à esquerda, sem hífen.
  */
-.prose p,
-.prose li,
+.prose > p,
+.prose > :is(ul, ol) li,
+.prose > :is(.zone-note, .authors, .quote, .stage) :is(p, li),
 .lead {
   text-align: justify;
   hyphens: auto;
   hyphenate-limit-chars: 7 3 3;
+}
+
+/* No celular o lead é uma coluna estreita: justificado, abria buracos entre as palavras. */
+@media (max-width: 40rem) {
+  .lead {
+    text-align: left;
+    hyphens: manual;
+  }
 }
 
 .prose :where(li > ul, li > ol) {
@@ -385,12 +405,31 @@ img {
   overflow-y: auto;
 }
 
+/*
+ * Cartões e pílulas de escolha (radio e checkbox): um só estado selecionado em todo o site. Borda de controle
+ * (≥ 3:1) e, marcado, borda musgo de 2px (sombra de 1px, sem mexer no layout) com fundo musgo suave.
+ * Serve para o rótulo que contém o input (.pick:has(input)) e para o elemento logo depois dele (input + .pick).
+ */
+.pick {
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+}
+.pick:hover {
+  border-color: var(--primary);
+}
+.pick:has(input:checked),
+input:checked + .pick {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+  background: var(--primary-soft);
+}
+
 /* Seletores do site (zona, estado, tipo): 44 px de altura e borda de controle (≥ 3:1). */
 select {
   font: inherit;
   min-height: 2.75rem;
   padding: 0.3rem 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-strong);
   background: var(--bg);
   color: var(--text);

@@ -13,6 +13,11 @@ export const sourceSchema = z.strictObject({
   citation: text,
   author: text,
   title: text,
+  /**
+   * Obra sem autor, com entrada pelo título (ABNT): `author` é a primeira palavra (ou o começo) do título, em
+   * maiúsculas, e `title` o resto. Sai "ÁGUA: como, quanto, quando molhar", sem negrito.
+   */
+  entry: z.literal('title').optional(),
   subtitle: text.optional(),
   edition: text.optional(),
   place: text.optional(),
@@ -67,6 +72,13 @@ export function getSource(key: string): Source {
   return source;
 }
 
+/** Edição, local, editora e ano que existem, sem marcador para o que falta ("" se não há nenhum). */
+export function briefImprint(s: Pick<Source, 'edition' | 'place' | 'publisher' | 'year'>) {
+  const where = [s.place, s.publisher].filter(Boolean).join(': ');
+  const text = [s.edition, [where, s.year].filter(Boolean).join(', ')].filter(Boolean).join(' ');
+  return !text || text.endsWith('.') ? text : `${text}.`;
+}
+
 /** Referência no padrão ABNT, em partes (o título vai em negrito no HTML). */
 export function abntParts(key: string, locale: Locale) {
   const s = getSource(key);
@@ -75,8 +87,11 @@ export function abntParts(key: string, locale: Locale) {
   const imprint = `${s.place ?? '[S. l.]'}: ${s.publisher ?? '[s. n.]'}, ${s.year ?? '[s. d.]'}.`;
   return {
     author: s.author,
+    titleEntry: s.entry === 'title',
     title,
     imprint: s.edition ? `${s.edition} ${imprint}` : imprint,
+    /** Sem os marcadores [S. l.], [s. n.] e [s. d.]: é a forma das fontes no fim de cada página. */
+    brief: briefImprint(s),
     note: (locales[locale].sources as Record<string, string>)[key],
     url: s.url,
   };

@@ -100,6 +100,29 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
       <em>{d.scientificName}</em> · {d.family}
     </p>
     <p class="lead">{d.description}</p>
+    {/* A recomendação vem primeiro: veredito da zona confirmada (preenchido no navegador), dificuldade e luz. */}
+    <p class="glance">
+      <span
+        data-verdict
+        data-good={d.zones.good.join(' ')}
+        data-careful={d.zones.careful.join(' ')}
+        data-poor={d.zones.poor.join(' ')}
+        data-labels={JSON.stringify({
+          good: t('species.zonesGood'),
+          careful: t('species.zonesCareful'),
+          poor: t('species.zonesPoor'),
+        })}
+        data-names={JSON.stringify(
+          Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKey)])),
+        )}
+        hidden
+      >
+        {t('species.yourZone')} (<span data-verdict-zone></span>):{' '}
+        <strong data-verdict-text></strong>
+      </span>
+      <span>{t(`difficulty.${d.difficulty}` as MessageKey)}</span>
+      <span>{t(`light.${d.light}` as MessageKey)}</span>
+    </p>
     {isFallback && <TranslationNotice locale={locale} />}
     <div class="toc-narrow">
       <Toc headings={tocItems} label={t('page.toc')} collapsible />
@@ -155,26 +178,6 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
               </dd>
             </div>
           )}
-          {/* Preenchido no navegador com a zona confirmada (nebari:zone); sem zona, fica escondido. */}
-          <div
-            class="wide your-zone"
-            data-verdict
-            data-good={d.zones.good.join(' ')}
-            data-careful={d.zones.careful.join(' ')}
-            data-poor={d.zones.poor.join(' ')}
-            data-labels={JSON.stringify({
-              good: t('species.zonesGood'),
-              careful: t('species.zonesCareful'),
-              poor: t('species.zonesPoor'),
-            })}
-            data-names={JSON.stringify(
-              Object.fromEntries(zones.map((z) => [z, t(`zone.${z}` as MessageKey)])),
-            )}
-            hidden
-          >
-            <dt>{t('species.yourZone')}</dt>
-            <dd data-verdict-text></dd>
-          </div>
           <div class="wide">
             <dt>{t('species.zonesGood')}</dt>
             <dd>
@@ -214,9 +217,17 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
           </figure>
         )}
       </div>
+      {/* No computador o índice fica na barra lateral, preso ao topo depois do retrato e dos dados. */}
+      <div class="toc-side sticky-aside">
+        <Toc headings={tocItems} label={t('page.toc')} />
+      </div>
     </aside>
 
-    <article class="prose" data-pagefind-body>
+    <article
+      class="prose"
+      data-pagefind-body
+      data-pagefind-filter={`${t('search.type')}:${t('nav.species')}`}
+    >
       <RegionalNotice />
       <Content components={mdxComponents} />
       {/* identificador */}
@@ -311,6 +322,19 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
     margin-top: 1.25rem;
     max-width: 28rem;
   }
+  .toc-side {
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 64rem) {
+    .toc-narrow {
+      display: none;
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .toc-side {
+      display: none;
+    }
+  }
   .scientific {
     margin: 0 0 0.75rem;
     color: var(--text-muted);
@@ -396,7 +420,7 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
     font-weight: 500;
   }
   /* Retrato, dados e foto do livro passam da altura da tela: a coluna rola com a página. */
-  .side .sticky-aside {
+  .side .sticky-aside:not(.toc-side) {
     position: static;
     max-height: none;
   }
@@ -408,12 +432,22 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
   article > :global(:first-child) {
     margin-top: 0;
   }
-  .your-zone dd {
-    font-weight: 600;
+  .glance {
+    margin: 0.75rem 0 0;
+    font-weight: 500;
+  }
+  .glance [hidden] {
+    display: none;
+  }
+  .glance > span:not([hidden]) ~ span::before {
+    content: ' · ';
+    color: var(--text-faint);
+  }
+  .glance strong {
     color: var(--primary-strong);
   }
-  .your-zone[hidden] {
-    display: none;
+  .glance .poor strong {
+    color: var(--bad);
   }
 </style>
 
@@ -428,8 +462,8 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
     const names: Record<string, string> = JSON.parse(box.dataset.names!);
     const labels: Record<string, string> = JSON.parse(box.dataset.labels!);
     if (tone && names[zone]) {
-      box.querySelector('[data-verdict-text]')!.textContent =
-        `${names[zone]}: ${labels[tone].toLowerCase()}`;
+      box.querySelector('[data-verdict-zone]')!.textContent = names[zone];
+      box.querySelector('[data-verdict-text]')!.textContent = labels[tone].toLowerCase();
       box.classList.add(tone);
       box.hidden = false;
     }

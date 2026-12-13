@@ -51,6 +51,10 @@ if (start < 1 || start > 20) throw new Error(`<Steps start={${start}}>: use um n
   .list {
     grid-template-columns: 1fr;
   }
+  /* Em grade, um passo sem imagem parecia legenda da foto do vizinho: a sequência vira lista. */
+  .grid:has(> :global(.step:not(.has-media))) {
+    grid-template-columns: 1fr;
+  }
   /*
    * Sequência que continua de outra (`start`): o contador começa no número certo por regra de CSS, e não por
    * style="counter-reset: …", que a CSP bloqueia. Cobre start de 2 a 20.

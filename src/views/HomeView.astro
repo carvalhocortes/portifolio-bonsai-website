@@ -87,6 +87,9 @@ const featured = (await getSpecies(locale))
 >
   <p data-zone-line hidden>
     {t('zone.yours')}: <strong data-zone-name></strong>
+    <a class="change" href={pageUrl(locale, 'zones')}>
+      {t('zone.change')}
+    </a>
     <a href={pageUrl(locale, 'calendar')}>
       {t('start.seasonTitle')} <span aria-hidden="true">→</span>
     </a>
@@ -237,8 +240,22 @@ const featured = (await getSpecies(locale))
     } catch {
       /* sem armazenamento */
     }
+    let last: string | null = null;
+    try {
+      last = localStorage.getItem('nebari:last');
+    } catch {
+      /* sem armazenamento */
+    }
     const all: [string, string, string][] = JSON.parse(back.dataset.lessons!);
-    const next = read.length > 0 ? all.find(([key]) => !read.includes(key)) : undefined;
+    // De onde parou: a última lição aberta, se ainda não foi lida; senão, a próxima não lida depois dela.
+    const from = Math.max(
+      0,
+      all.findIndex(([key]) => key === last),
+    );
+    const next =
+      read.length > 0 || last
+        ? [...all.slice(from), ...all.slice(0, from)].find(([key]) => !read.includes(key))
+        : undefined;
     if (next) {
       const link = back.querySelector<HTMLAnchorElement>('[data-continue-link]')!;
       link.href = next[2];
@@ -302,7 +319,14 @@ const featured = (await getSpecies(locale))
     margin: 0;
   }
   .returning a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     font-weight: 500;
+  }
+  .returning .change {
+    font-weight: 400;
+    font-size: 0.9rem;
   }
   .tools {
     display: flex;

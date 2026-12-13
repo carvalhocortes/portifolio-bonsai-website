@@ -41,7 +41,7 @@ const standIn: Record<Foliage, string> = {
         {foliages.map((f) => {
           const img = foliageImage(f) ?? speciesImage(standIn[f]);
           return (
-            <label class="foliage-option">
+            <label class="foliage-option pick">
               <input type="radio" name="foliage" value={f} />
               {img && (
                 <Image
@@ -58,7 +58,7 @@ const standIn: Record<Foliage, string> = {
           );
         })}
       </div>
-      <label class="foliage-all">
+      <label class="foliage-all pick">
         <input type="radio" name="foliage" value="" checked />
         {t('species.allFoliage')}
       </label>
@@ -69,6 +69,15 @@ const standIn: Record<Foliage, string> = {
         <option value="">{t('species.allZones')}</option>
         {zones.map((z) => (
           <option value={z}>{t(`zone.${z}` as MessageKey)}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {t('species.difficulty')}
+      <select name="difficulty">
+        <option value="">{t('species.anyDifficulty')}</option>
+        {(['easy', 'medium', 'hard'] as const).map((k) => (
+          <option value={k}>{t(`difficulty.${k}`)}</option>
         ))}
       </select>
     </label>
@@ -93,6 +102,8 @@ const standIn: Record<Foliage, string> = {
       return (
         <li
           data-zones={[...d.zones.good, ...d.zones.careful].join(' ')}
+          data-good={d.zones.good.join(' ')}
+          data-difficulty={d.difficulty}
           data-native={d.native ? 'true' : 'false'}
           data-foliage={d.foliage}
         >
@@ -129,7 +140,8 @@ const standIn: Record<Foliage, string> = {
 <script>
   import { recall, remember } from '../lib/zoneStore';
   const form = document.querySelector<HTMLFormElement>('[data-species-filters]');
-  const items = document.querySelectorAll<HTMLLIElement>('[data-species-list] li');
+  const list = document.querySelector<HTMLElement>('[data-species-list]');
+  const items = [...document.querySelectorAll<HTMLLIElement>('[data-species-list] li')];
   const empty = document.querySelector<HTMLElement>('[data-species-empty]');
   const count = document.querySelector<HTMLElement>('[data-species-count]');
 
@@ -137,6 +149,7 @@ const standIn: Record<Foliage, string> = {
     if (!form) return;
     const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
     const nativeOnly = (form.elements.namedItem('native') as HTMLInputElement).checked;
+    const difficulty = (form.elements.namedItem('difficulty') as HTMLSelectElement).value;
     const foliage =
       form.querySelector<HTMLInputElement>('input[name="foliage"]:checked')?.value ?? '';
     remember(zone);
@@ -145,10 +158,14 @@ const standIn: Record<Foliage, string> = {
       const show =
         (!zone || (li.dataset.zones ?? '').split(' ').includes(zone)) &&
         (!nativeOnly || li.dataset.native === 'true') &&
-        (!foliage || li.dataset.foliage === foliage);
+        (!foliage || li.dataset.foliage === foliage) &&
+        (!difficulty || li.dataset.difficulty === difficulty);
       li.hidden = !show;
       if (show) visible++;
     });
+    // Com uma zona, as que vão bem nela vêm antes das que pedem cuidados (cada grupo em ordem alfabética).
+    const good = (li: HTMLElement) => (li.dataset.good ?? '').split(' ').includes(zone);
+    list?.append(...(zone ? [...items.filter(good), ...items.filter((li) => !good(li))] : items));
     if (empty) empty.hidden = visible > 0;
     if (count)
       count.textContent = (visible === 1 ? count.dataset.one : count.dataset.many)!.replace(
@@ -187,7 +204,9 @@ const standIn: Record<Foliage, string> = {
     font-size: 1.3rem;
     margin-bottom: 0.75rem;
   }
+  /* A imagem do cartão começa na margem do logo: a borda e o respiro do cartão ficam para fora. */
   .foliage-options {
+    margin-inline: calc(-0.5rem - 1px);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(0.5rem, 2vw, 1.5rem);
@@ -197,16 +216,7 @@ const standIn: Record<Foliage, string> = {
     flex-direction: column;
     gap: 0.2rem;
     padding: 0.5rem 0.5rem 0.75rem;
-    border: 2px solid transparent;
     border-radius: var(--radius);
-    cursor: pointer;
-  }
-  .foliage-option:hover {
-    border-color: var(--line);
-  }
-  .foliage-option:has(input:checked) {
-    border-color: var(--primary);
-    background: var(--surface);
   }
   .foliage-option:has(input:focus-visible) {
     outline: 2px solid var(--primary);
@@ -241,14 +251,8 @@ const standIn: Record<Foliage, string> = {
     min-height: 2.75rem;
     margin-top: 0.75rem;
     padding: 0 0.9rem;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     font-size: 0.85rem;
-    cursor: pointer;
-  }
-  .foliage-all:has(input:checked) {
-    border-color: var(--primary);
-    color: var(--primary);
   }
   .foliage-all:has(input:focus-visible) {
     outline: 2px solid var(--primary);
