@@ -131,7 +131,7 @@ const species = (await getSpecies(locale)).sort(
         {pathIds.map((p) => (
           <label class="door">
             <input type="radio" name="path" value={p} />
-            <span class="door-card">
+            <span class="door-card pick">
               <Image
                 src={paths[p].image}
                 alt=""
@@ -155,7 +155,7 @@ const species = (await getSpecies(locale)).sort(
         {zones.map((z) => (
           <label class="option">
             <input type="radio" name="zone" value={z} />
-            <span>
+            <span class="pick">
               {t(`zone.${z}` as MessageKey)}
               <small>{t(`zone.${z}.where` as MessageKey)}</small>
             </span>
@@ -506,11 +506,9 @@ const species = (await getSpecies(locale)).sort(
     display: flex;
     flex-direction: column;
     width: 100%;
-    border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
     overflow: hidden;
-    cursor: pointer;
     transition:
       border-color 0.2s ease,
       box-shadow 0.2s ease;
@@ -552,13 +550,6 @@ const species = (await getSpecies(locale)).sort(
     font-size: 0.95rem;
     line-height: 1.45;
   }
-  .door-card:hover {
-    border-color: var(--accent);
-  }
-  .door input:checked + .door-card {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 2px var(--primary);
-  }
   .door input:focus-visible + .door-card {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -579,14 +570,7 @@ const species = (await getSpecies(locale)).sort(
   .option span {
     display: inline-block;
     padding: 0.5rem 1rem;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .option input:checked + span {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: var(--bg);
+    border-radius: var(--radius-pill);
   }
   .sr-only {
     position: absolute;
@@ -617,9 +601,6 @@ const species = (await getSpecies(locale)).sort(
     font-weight: 400;
     color: var(--text-muted);
     line-height: 1.35;
-  }
-  .zone-options input:checked + span small {
-    color: inherit;
   }
   .option input:focus-visible + span {
     outline: 2px solid var(--accent);

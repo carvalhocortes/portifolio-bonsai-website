@@ -41,7 +41,7 @@ const standIn: Record<Foliage, string> = {
         {foliages.map((f) => {
           const img = foliageImage(f) ?? speciesImage(standIn[f]);
           return (
-            <label class="foliage-option">
+            <label class="foliage-option pick">
               <input type="radio" name="foliage" value={f} />
               {img && (
                 <Image
@@ -58,7 +58,7 @@ const standIn: Record<Foliage, string> = {
           );
         })}
       </div>
-      <label class="foliage-all">
+      <label class="foliage-all pick">
         <input type="radio" name="foliage" value="" checked />
         {t('species.allFoliage')}
       </label>
@@ -189,7 +189,7 @@ const standIn: Record<Foliage, string> = {
   }
   /* A imagem do cartão começa na margem do logo: a borda e o respiro do cartão ficam para fora. */
   .foliage-options {
-    margin-inline: calc(-0.5rem - 2px);
+    margin-inline: calc(-0.5rem - 1px);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(0.5rem, 2vw, 1.5rem);
@@ -199,16 +199,7 @@ const standIn: Record<Foliage, string> = {
     flex-direction: column;
     gap: 0.2rem;
     padding: 0.5rem 0.5rem 0.75rem;
-    border: 2px solid transparent;
     border-radius: var(--radius);
-    cursor: pointer;
-  }
-  .foliage-option:hover {
-    border-color: var(--line);
-  }
-  .foliage-option:has(input:checked) {
-    border-color: var(--primary);
-    background: var(--surface);
   }
   .foliage-option:has(input:focus-visible) {
     outline: 2px solid var(--primary);
@@ -243,14 +234,8 @@ const standIn: Record<Foliage, string> = {
     min-height: 2.75rem;
     margin-top: 0.75rem;
     padding: 0 0.9rem;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     font-size: 0.85rem;
-    cursor: pointer;
-  }
-  .foliage-all:has(input:checked) {
-    border-color: var(--primary);
-    color: var(--primary);
   }
   .foliage-all:has(input:focus-visible) {
     outline: 2px solid var(--primary);

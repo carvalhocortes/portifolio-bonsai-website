@@ -405,6 +405,25 @@ legend {
   overflow-y: auto;
 }
 
+/*
+ * Cartões e pílulas de escolha (radio e checkbox): um só estado selecionado em todo o site. Borda de controle
+ * (≥ 3:1) e, marcado, borda musgo de 2px (sombra de 1px, sem mexer no layout) com fundo musgo suave.
+ * Serve para o rótulo que contém o input (.pick:has(input)) e para o elemento logo depois dele (input + .pick).
+ */
+.pick {
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+}
+.pick:hover {
+  border-color: var(--primary);
+}
+.pick:has(input:checked),
+input:checked + .pick {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+  background: var(--primary-soft);
+}
+
 /* Seletores do site (zona, estado, tipo): 44 px de altura e borda de controle (≥ 3:1). */
 select {
   font: inherit;
