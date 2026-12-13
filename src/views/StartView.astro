@@ -14,6 +14,8 @@ import img384 from '../assets/generated/IMG-384.jpg';
 import ZoneFinder from '../components/ZoneFinder.astro';
 import { zones } from '../lib/taxonomy';
 import { seasons, tasksFor } from '../lib/calendar';
+import { oppositeSeason } from '../lib/currentSeason';
+import MonthText from '../components/MonthText.astro';
 import { getLessons, getSpecies } from '../lib/content';
 import { speciesImage } from '../lib/speciesImages';
 import { lessonUrl, pageUrl, speciesUrl } from '../i18n/routes';
@@ -220,9 +222,15 @@ const species = (await getSpecies(locale)).sort(
           return (
             <div class="season" data-zone={zone} data-season={season} hidden>
               <p class="season-head">
-                {t(`season.${season}` as MessageKey)}{' '}
-                <span class="months">({t(`season.${season}.months` as MessageKey)})</span>
-                {' · '}
+                {t(`season.${season}` as MessageKey)} (
+                <span
+                  class="months"
+                  data-south={t(`season.${season}.months` as MessageKey)}
+                  data-north={t(`season.${oppositeSeason[season]}.months` as MessageKey)}
+                >
+                  {t(`season.${season}.months` as MessageKey)}
+                </span>
+                ){' · '}
                 {t(`zone.${zone}` as MessageKey)}
               </p>
               <ul>
@@ -231,7 +239,7 @@ const species = (await getSpecies(locale)).sort(
                   return (
                     // Tarefa ensinada fora do nível Iniciante: some no caminho de quem acabou de ganhar a árvore.
                     <li data-advanced={lesson && lesson.level !== 'beginner' ? '' : undefined}>
-                      {task.text}
+                      <MonthText text={task.text} locale={locale} />
                       {lesson && (
                         <>
                           {' '}
@@ -344,7 +352,7 @@ const species = (await getSpecies(locale)).sort(
 </div>
 
 <script>
-  import { OUTSIDE, isOutside, recall, remember } from '../lib/zoneStore';
+  import { OUTSIDE, isOutside, northern, recall, remember } from '../lib/zoneStore';
   import { currentSeason, oppositeSeason as opposite } from '../lib/currentSeason';
   const form = document.querySelector<HTMLFormElement>('[data-start]')!;
   const result = document.querySelector<HTMLElement>('[data-start-result]')!;
@@ -356,16 +364,6 @@ const species = (await getSpecies(locale)).sort(
 
   function showSpecies(zone: string, path: string) {
     const items = Array.from(speciesList.children) as HTMLElement[];
-    // Fora do Brasil não há zona: as fáceis, nativas primeiro.
-    if (!zone) {
-      const easy = items
-        .filter((li) => li.dataset.difficulty === 'easy')
-        .sort((a, b) => Number(b.dataset.native === 'true') - Number(a.dataset.native === 'true'))
-        .slice(0, LIMIT);
-      items.forEach((li) => (li.hidden = !easy.includes(li)));
-      speciesList.prepend(...easy);
-      return;
-    }
     const zonesOf = (li: HTMLElement, attr: 'good' | 'careful') =>
       (li.dataset[attr] ?? '').split(' ');
     // Quem está começando vê só o que vai bem na zona e não é difícil; quem já cultiva vê também
@@ -398,14 +396,22 @@ const species = (await getSpecies(locale)).sort(
     } catch {
       /* sem armazenamento, só não lembra o caminho */
     }
-    const season = currentSeason();
-    const north = result.querySelector<HTMLElement>('[data-north-note]');
-    if (north) {
-      const names: Record<string, string> = JSON.parse(north.dataset.names!);
-      north.textContent = north.dataset.template!.replace(
+    // Fora do Brasil, a zona subtropical (a mais fria) faz as vezes da zona do leitor; no norte,
+    // com a estação de lá e os meses trocados.
+    const tasksZone = outside ? 'subtropical' : zone;
+    const north = outside && northern();
+    const season = north ? opposite[currentSeason()] : currentSeason();
+    result.querySelectorAll<HTMLElement>('.season .months, .season .month').forEach((m) => {
+      m.textContent = (north ? m.dataset.north : m.dataset.south) ?? m.textContent;
+    });
+    const northNote = result.querySelector<HTMLElement>('[data-north-note]');
+    if (northNote) {
+      const names: Record<string, string> = JSON.parse(northNote.dataset.names!);
+      northNote.textContent = northNote.dataset.template!.replace(
         '{season}',
         names[opposite[season]].toLowerCase(),
       );
+      northNote.hidden = outside;
     }
     result.querySelectorAll<HTMLElement>('[data-paths]').forEach((el) => {
       el.hidden = !el.dataset.paths!.split(' ').includes(path);
@@ -419,7 +425,7 @@ const species = (await getSpecies(locale)).sort(
     const outsideSpecies = result.querySelector<HTMLElement>('[data-outside-species]');
     if (outsideSpecies) outsideSpecies.hidden = !outside;
     result.querySelectorAll<HTMLElement>('.season').forEach((el) => {
-      el.hidden = el.dataset.zone !== zone || el.dataset.season !== season;
+      el.hidden = el.dataset.zone !== tasksZone || el.dataset.season !== season;
     });
     result.querySelectorAll<HTMLElement>('.season [data-advanced]').forEach((li) => {
       li.hidden = path === 'have';
@@ -434,7 +440,7 @@ const species = (await getSpecies(locale)).sort(
         .filter(Boolean)
         .join(' · ');
     }
-    if (zone || outside) showSpecies(zone, path);
+    if (tasksZone) showSpecies(tasksZone, path);
     else Array.from(speciesList.children).forEach((li) => ((li as HTMLElement).hidden = true));
     result.hidden = false;
   }
