@@ -108,6 +108,8 @@ const pt = {
     'zone.yours': 'Sua zona',
     'zone.change': 'trocar',
     'zone.jump': 'O que muda na sua zona',
+    'zone.otherShow': 'Mostrar',
+    'zone.otherHide': 'Esconder',
     'species.yourZone': 'Na sua zona',
     'season.north': 'No hemisfério norte, agora é {season}.',
     'zone.equatorial': 'Equatorial úmida',

@@ -107,6 +107,8 @@ const en: LocaleDefinition = {
     'zone.yours': 'Your zone',
     'zone.change': 'change',
     'zone.jump': 'What changes in your zone',
+    'zone.otherShow': 'Show',
+    'zone.otherHide': 'Hide',
     'species.yourZone': 'In your zone',
     'season.north': 'In the northern hemisphere, it is {season} now.',
     'zone.equatorial': 'Humid equatorial',

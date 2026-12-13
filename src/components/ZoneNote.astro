@@ -23,6 +23,16 @@ const names = Astro.props.zones.map((z) => t(`zone.${z}` as MessageKey)).join(' 
     <span class="yours" hidden>
       {t('zone.yours')}
     </span>
+    <button
+      type="button"
+      class="toggle"
+      aria-expanded="false"
+      data-show={t('zone.otherShow')}
+      data-hide={t('zone.otherHide')}
+      hidden
+    >
+      {t('zone.otherShow')}
+    </button>
   </p>
   <slot />
 </div>
@@ -39,10 +49,31 @@ const names = Astro.props.zones.map((z) => t(`zone.${z}` as MessageKey)).join(' 
     n.classList.add('is-yours');
     n.querySelector<HTMLElement>('.yours')!.hidden = false;
   });
+  // Com zona salva, as notas das outras zonas ficam recolhidas na linha "Vale para", com botão para abrir.
+  if (zone) {
+    document.querySelectorAll<HTMLElement>('[data-zone-note]').forEach((n) => {
+      if (mine.includes(n)) return;
+      n.classList.add('is-other');
+      const toggle = n.querySelector<HTMLButtonElement>('.toggle')!;
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        const open = n.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = (open ? toggle.dataset.hide : toggle.dataset.show) ?? '';
+      });
+    });
+  }
   const jump = document.querySelector<HTMLAnchorElement>('[data-zone-jump]');
   if (jump && mine[0]) {
     mine[0].id ||= 'sua-zona';
     jump.href = `#${mine[0].id}`;
+    // Primeira frase da nota, sem as chamadas de citação [1].
+    const text = (mine[0].querySelector('p:not(.label), li')?.textContent ?? '')
+      .replace(/\s*\[\d+\]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const gist = jump.querySelector<HTMLElement>('[data-zone-gist]');
+    if (gist) gist.textContent = text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
     jump.hidden = false;
   }
 </script>
@@ -76,6 +107,36 @@ const names = Astro.props.zones.map((z) => t(`zone.${z}` as MessageKey)).join(' 
     font-weight: 600;
   }
   .yours[hidden] {
+    display: none;
+  }
+  /* Nota de outra zona, recolhida: só a linha "Vale para" e o botão. */
+  .zone-note.is-other:not(.open) {
+    padding-bottom: 0.25rem;
+  }
+  /* :global porque o conteúdo vem do slot, sem o atributo de escopo deste componente. */
+  .zone-note.is-other:not(.open) > :global(:not(.label)) {
+    display: none;
+  }
+  .is-other .label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin-top: 0.25rem;
+  }
+  .toggle {
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .toggle[hidden] {
     display: none;
   }
 </style>
