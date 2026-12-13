@@ -178,6 +178,8 @@ const en: LocaleDefinition = {
     'species.light': 'Light',
     'species.difficulty': 'Difficulty',
     'species.anyDifficulty': 'Any',
+    'species.filterName': 'Name',
+    'species.filterNameHint': 'E.g. ficus, juniper',
     'species.zonesGood': 'Thrives',
     'species.zonesCareful': 'With care',
     'species.zonesPoor': 'Not recommended',

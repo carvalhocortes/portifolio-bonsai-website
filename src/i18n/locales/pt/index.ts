@@ -180,6 +180,8 @@ const pt = {
     'species.light': 'Luz',
     'species.difficulty': 'Dificuldade',
     'species.anyDifficulty': 'Qualquer',
+    'species.filterName': 'Nome',
+    'species.filterNameHint': 'Ex.: ipê, ficus',
     'species.zonesGood': 'Vai bem',
     'species.zonesCareful': 'Com cuidados',
     'species.zonesPoor': 'Não recomendada',

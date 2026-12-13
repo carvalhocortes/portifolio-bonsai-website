@@ -3,6 +3,7 @@ import { foliages, zones, type Foliage } from '../lib/taxonomy';
 import { foliageImage } from '../lib/botanyImages';
 import { Image } from 'astro:assets';
 import { getSpecies } from '../lib/content';
+import { fold } from '../lib/fold';
 import { speciesImage } from '../lib/speciesImages';
 import Logo from '../components/Logo.astro';
 import { speciesUrl } from '../i18n/routes';
@@ -58,6 +59,15 @@ const standIn: Record<Foliage, string> = {
       </label>
     </fieldset>
     <label>
+      {t('species.filterName')}
+      <input
+        type="search"
+        name="name"
+        placeholder={t('species.filterNameHint')}
+        autocomplete="off"
+      />
+    </label>
+    <label>
       {t('species.filterZone')}
       <select name="zone">
         <option value="">{t('species.allZones')}</option>
@@ -98,6 +108,7 @@ const standIn: Record<Foliage, string> = {
           data-zones={[...d.zones.good, ...d.zones.careful].join(' ')}
           data-good={d.zones.good.join(' ')}
           data-difficulty={d.difficulty}
+          data-name={fold(`${d.commonName} ${d.scientificName}`)}
           data-native={d.native ? 'true' : 'false'}
           data-foliage={d.foliage}
         >
@@ -133,6 +144,7 @@ const standIn: Record<Foliage, string> = {
 
 <script>
   import { recall } from '../lib/zoneStore';
+  import { fold } from '../lib/fold';
   const form = document.querySelector<HTMLFormElement>('[data-species-filters]');
   const list = document.querySelector<HTMLElement>('[data-species-list]');
   const items = [...document.querySelectorAll<HTMLLIElement>('[data-species-list] li')];
@@ -144,6 +156,7 @@ const standIn: Record<Foliage, string> = {
     const zone = (form.elements.namedItem('zone') as HTMLSelectElement).value;
     const nativeOnly = (form.elements.namedItem('native') as HTMLInputElement).checked;
     const difficulty = (form.elements.namedItem('difficulty') as HTMLSelectElement).value;
+    const name = fold((form.elements.namedItem('name') as HTMLInputElement).value.trim());
     const foliage =
       form.querySelector<HTMLInputElement>('input[name="foliage"]:checked')?.value ?? '';
     let visible = 0;
@@ -152,7 +165,8 @@ const standIn: Record<Foliage, string> = {
         (!zone || (li.dataset.zones ?? '').split(' ').includes(zone)) &&
         (!nativeOnly || li.dataset.native === 'true') &&
         (!foliage || li.dataset.foliage === foliage) &&
-        (!difficulty || li.dataset.difficulty === difficulty);
+        (!difficulty || li.dataset.difficulty === difficulty) &&
+        (!name || (li.dataset.name ?? '').includes(name));
       li.hidden = !show;
       if (show) visible++;
     });
@@ -172,6 +186,8 @@ const standIn: Record<Foliage, string> = {
     const select = form.elements.namedItem('zone') as HTMLSelectElement;
     if (saved && select.querySelector(`option[value="${CSS.escape(saved)}"]`)) select.value = saved;
     form.addEventListener('change', apply);
+    form.addEventListener('input', apply);
+    form.addEventListener('submit', (e) => e.preventDefault());
     apply();
   }
 </script>
@@ -302,6 +318,30 @@ const standIn: Record<Foliage, string> = {
     margin-bottom: 0.7rem;
     /* Enquanto a imagem carrega, o quadrado já aparece com a cor do fundo dos retratos */
     background: var(--surface-muted);
+  }
+  /* No celular, uma espécie por linha (miniatura, nome, científico), como no identificador. */
+  @media (max-width: 40rem) {
+    .cards {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .cards a {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      column-gap: 0.75rem;
+      align-content: center;
+      padding: 0.5rem;
+    }
+    .cards a > :not(:global(.thumb)) {
+      padding-inline: 0;
+    }
+    .cards :global(.thumb) {
+      grid-row: span 3;
+      margin-bottom: 0;
+    }
+    .meta {
+      margin-top: 0;
+    }
   }
   .count {
     margin: 0 0 1rem;

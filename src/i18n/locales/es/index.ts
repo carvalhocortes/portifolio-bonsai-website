@@ -179,6 +179,8 @@ const es: LocaleDefinition = {
     'species.light': 'Luz',
     'species.difficulty': 'Dificultad',
     'species.anyDifficulty': 'Cualquiera',
+    'species.filterName': 'Nombre',
+    'species.filterNameHint': 'Ej.: ficus, enebro',
     'species.zonesGood': 'Va bien',
     'species.zonesCareful': 'Con cuidados',
     'species.zonesPoor': 'No recomendada',
