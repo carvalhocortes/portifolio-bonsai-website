@@ -296,6 +296,8 @@ const pt = {
       'Ilustração de uma jabuticabeira em bonsai, com frutos escuros brotando do tronco, num vaso marrom sobre uma bancada de madeira.',
     'social.readMore': 'Leia completo no site',
     'social.basedOn': 'Baseado em',
+    'search.type': 'Tipo',
+    'search.typePage': 'Guias e páginas',
     'search.title': 'Buscar',
     'search.description':
       'Busque lições, fichas de espécies, estilos e termos do glossário em todo o Nebari.',

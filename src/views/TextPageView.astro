@@ -56,7 +56,11 @@ const hasAside = hasToc || isArt;
     {isFallback && <TranslationNotice locale={locale} />}
   </header>
   <div class="reading">
-    <article class="prose" data-pagefind-body>
+    <article
+      class="prose"
+      data-pagefind-body
+      data-pagefind-filter={`${t('search.type')}:${t('search.typePage')}`}
+    >
       <Content components={mdxComponents} />
       {isArtChild && <ArtsNav locale={locale} current={key} variant="footer" />}
       <SourceList locale={locale} />

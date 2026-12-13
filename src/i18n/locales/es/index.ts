@@ -297,6 +297,8 @@ const es: LocaleDefinition = {
       'Ilustración de un bonsái de jaboticaba con frutos oscuros que brotan del tronco, en una maceta marrón sobre una mesa de madera.',
     'social.readMore': 'Léelo completo en el sitio',
     'social.basedOn': 'Basado en',
+    'search.type': 'Tipo',
+    'search.typePage': 'Guías y páginas',
     'search.title': 'Buscar',
     'search.description':
       'Busca lecciones, fichas de especies, estilos y términos del glosario en todo Nebari.',

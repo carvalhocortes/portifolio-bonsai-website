@@ -45,7 +45,7 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
 
 <script type="application/ld+json" set:html={structured} />
 <div class="container reading lesson">
-  <article data-pagefind-body>
+  <article data-pagefind-body data-pagefind-filter={`${t('search.type')}:${t('nav.path')}`}>
     <header class="lesson-header">
       <ol class="crumbs">
         <li>

@@ -12,7 +12,7 @@ interface Props {
 const t = useTranslations(Astro.props.locale);
 ---
 
-<div class="container">
+<div class="container" data-filter={t('search.type')}>
   <header class="page-header">
     <h1>{t('search.title')}</h1>
     <p>{t('search.intro')}</p>
@@ -30,7 +30,14 @@ const t = useTranslations(Astro.props.locale);
   const start = () => {
     const PagefindUI = (window as unknown as { PagefindUI?: PagefindUIConstructor }).PagefindUI;
     if (!PagefindUI) return;
-    new PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+    // O filtro "Tipo" (Trilha, Espécies, Glossário…) vem de data-pagefind-filter em cada view.
+    const filter = document.querySelector<HTMLElement>('[data-filter]')?.dataset.filter ?? '';
+    new PagefindUI({
+      element: '#search',
+      showSubResults: true,
+      showImages: false,
+      openFilters: [filter],
+    });
     const q = new URLSearchParams(location.search).get('q');
     const input = document.querySelector<HTMLInputElement>('#search input');
     if (q && input) {
@@ -47,9 +54,16 @@ const t = useTranslations(Astro.props.locale);
     --pagefind-ui-primary: var(--primary);
     --pagefind-ui-text: var(--text);
     --pagefind-ui-background: var(--bg);
-    --pagefind-ui-border: var(--line);
     --pagefind-ui-tag: var(--bg-muted);
     --pagefind-ui-font: var(--font-body);
-    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-border: var(--border-strong);
+    --pagefind-ui-border-radius: var(--radius-control);
+    --pagefind-ui-scale: 1;
+  }
+  /* O destaque padrão é amarelo puro, que ofusca no tema escuro. */
+  #search mark {
+    background: var(--primary-soft);
+    color: var(--text);
+    font-weight: 600;
   }
 </style>

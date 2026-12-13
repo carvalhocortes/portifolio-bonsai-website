@@ -294,6 +294,8 @@ const en: LocaleDefinition = {
       'Illustration of a jaboticaba bonsai with dark fruits growing from the trunk, in a brown pot on a wooden stand.',
     'social.readMore': 'Read it all on the website',
     'social.basedOn': 'Based on',
+    'search.type': 'Type',
+    'search.typePage': 'Guides and pages',
     'search.title': 'Search',
     'search.description':
       'Search lessons, species sheets, styles and glossary terms across Nebari.',

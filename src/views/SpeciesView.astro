@@ -223,7 +223,11 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
       </div>
     </aside>
 
-    <article class="prose" data-pagefind-body>
+    <article
+      class="prose"
+      data-pagefind-body
+      data-pagefind-filter={`${t('search.type')}:${t('nav.species')}`}
+    >
       <RegionalNotice />
       <Content components={mdxComponents} />
       {/* identificador */}
