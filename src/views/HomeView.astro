@@ -86,10 +86,12 @@ const featured = (await getSpecies(locale))
   hidden
 >
   <p data-zone-line hidden>
-    {t('zone.yours')}: <strong data-zone-name></strong>
-    <a class="change" href={pageUrl(locale, 'zones')}>
-      {t('zone.change')}
-    </a>
+    <span>
+      {t('zone.yours')}: <strong data-zone-name></strong>{' '}
+      <a class="change" href={pageUrl(locale, 'zones')}>
+        {t('zone.change')}
+      </a>
+    </span>
     <a href={pageUrl(locale, 'calendar')}>
       {t('start.seasonTitle')} <span aria-hidden="true">→</span>
     </a>
@@ -318,15 +320,24 @@ const featured = (await getSpecies(locale))
     min-height: 2.75rem;
     margin: 0;
   }
+  /* inline-block (não flex) para manter o espaço antes da seta; o respiro vertical dá os 44 px de toque. */
   .returning a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
+    display: inline-block;
+    padding-block: 0.65rem;
+    line-height: 1.4;
     font-weight: 500;
   }
   .returning .change {
+    margin-left: 0.5rem;
     font-weight: 400;
     font-size: 0.9rem;
+  }
+  /* No celular: a zona numa linha, o link da estação na de baixo. */
+  @media (max-width: 40rem) {
+    .returning p {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
   .tools {
     display: flex;
@@ -407,6 +418,7 @@ const featured = (await getSpecies(locale))
   .count {
     display: inline-flex;
     align-items: center;
+    gap: 0.3em;
     min-height: 2.75rem;
     font-size: 0.9rem;
     font-weight: 500;
@@ -456,6 +468,13 @@ const featured = (await getSpecies(locale))
     align-items: baseline;
     gap: 1rem;
     margin-bottom: 1.25rem;
+  }
+  /* No celular, o link vai para baixo do título em vez de espremê-lo em três linhas. */
+  @media (max-width: 40rem) {
+    .section-head {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
   }
   .section-head a {
     white-space: nowrap;
@@ -537,6 +556,7 @@ const featured = (await getSpecies(locale))
   .sources-band a {
     display: inline-flex;
     align-items: center;
+    gap: 0.3em;
     min-height: 2.75rem;
     font-weight: 600;
     color: var(--primary-strong);
