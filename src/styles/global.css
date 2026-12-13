@@ -7,7 +7,9 @@
  *   todas com a mesma largura (--aside), na grade .reading.
  * - Tipografia: só Geist. Títulos em 600 com tracking fechado; texto em 400.
  * - Cor: neutros levemente esverdeados + musgo como única cor de destaque.
- * - Cantos: 8px em controles (botões, campos, pílulas de filtro), 12px em cartões e imagens.
+ * - Cantos: 8px em controles (botões, campos, seletores), 12px em cartões e imagens, pílula (--radius-pill) só em
+ *   chips de escolha e selos (zona, filtros, sinais marcantes).
+ * - Borda tracejada só para imagem que ainda não existe (PendingImage).
  */
 :root {
   --moss: #3f6b3a;
@@ -48,6 +50,7 @@
   --width: var(--page);
   --width-prose: var(--measure);
   --radius-control: 8px;
+  --radius-pill: 999px;
   --radius: 12px;
   --header-h: 4rem;
 
@@ -407,7 +410,7 @@ select {
   font: inherit;
   min-height: 2.75rem;
   padding: 0.3rem 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-strong);
   background: var(--bg);
   color: var(--text);

@@ -37,7 +37,7 @@ const href = pageUrl(locale, 'zones');
     min-height: 2.75rem;
     font-size: 0.8rem;
     padding: 0 0.8rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     border: 1px solid var(--line);
     text-decoration: none;
     color: var(--text);
@@ -46,7 +46,7 @@ const href = pageUrl(locale, 'zones');
     border-color: var(--primary);
   }
   .careful a {
-    border-style: dashed;
+    border-color: var(--border-strong);
   }
   .poor a {
     color: var(--text-muted);
