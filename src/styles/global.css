@@ -1,11 +1,35 @@
 @import '@fontsource-variable/geist';
 
+/* Newsreader (variável, servida pelo próprio site): a serifa dos títulos de página e de seção. */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /*
  * Sistema visual do Nebari
  * - Uma largura de página (--page) para todo o site; o texto corrido ocupa a coluna toda, justificado.
  * - Título e texto começam sempre na margem do logo. Barras laterais (índice, lições, ficha) ficam à direita,
  *   todas com a mesma largura (--aside), na grade .reading.
- * - Tipografia: só Geist. Títulos em 600 com tracking fechado; texto em 400.
+ * - Tipografia: Newsreader (serifa de leitura) nos títulos de página e de seção (h1, h2), a voz de biblioteca do
+ *   guia; Geist no texto, nos subtítulos (h3) e na interface. Serifa em 500, sem tracking negativo.
  * - Cor: neutros levemente esverdeados + musgo como única cor de destaque.
  * - Cantos: 8px em controles (botões, campos, seletores), 12px em cartões e imagens, pílula (--radius-pill) só em
  *   chips de escolha e selos (zona, filtros, sinais marcantes).
@@ -38,6 +62,7 @@
   --bg-muted: var(--surface-muted);
 
   --font-heading: 'Geist Variable', system-ui, sans-serif;
+  --font-display: 'Newsreader', Georgia, serif;
   --font-body: 'Geist Variable', system-ui, sans-serif;
 
   --page: 80rem;
@@ -106,14 +131,21 @@ h3 {
   text-wrap: balance;
 }
 
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
 h1 {
-  font-size: clamp(2.1rem, 4vw, 3.25rem);
-  letter-spacing: -0.035em;
+  font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+  line-height: 1.05;
   margin: 0 0 1rem;
 }
 
 h2 {
-  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.55rem, 2.4vw, 1.95rem);
   margin: 2.75rem 0 0.75rem;
 }
 
@@ -475,6 +507,10 @@ input[type='search'] {
   background: var(--bg);
   color: var(--text);
 }
+::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
 
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -506,10 +542,6 @@ input[type='search'] {
 
 .brand-logo {
   mask-image: url('../assets/brand/logo-line.svg');
-}
-::placeholder {
-  color: var(--text-muted);
-  opacity: 1;
 }
 
 .wordmark {
