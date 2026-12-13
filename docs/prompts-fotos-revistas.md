@@ -23,7 +23,7 @@ mexer no assunto, e toda saída passa pela conferência no fim desta página.
 | Proporção      | O Nano Banana devolve na proporção do original, sem cortar nem estender. A ferramenta deixa **1:1** na publicação, para as fileiras da grade (3 colunas) ficarem alinhadas.                                                                                                                                          |
 | Tamanho        | O Nano Banana devolve cerca de 1000 px; o site publica com até 1000 px. Ampliar mais não melhora a página e aumenta o risco de o modelo inventar detalhe.                                                                                                                                                            |
 | Fundo          | Foto de estúdio (árvore inteira): fundo liso, o mesmo creme-claro de papel das ilustrações do site, **`#F4F0E6`**, iluminação uniforme, sem degradê; fica só a sombra natural do vaso e da mesa. Cena de oficina e detalhe: o fundo real fica; só se corrige a cor.                                                  |
-| Árvore inteira | A ferramenta centraliza a árvore na largura, com margem dos lados, e completa com a cor do fundo. Se o original corta a mesa embaixo, a foto fica apoiada na borda de baixo; se não, ganha margem embaixo também.                                                                                                    |
+| Árvore inteira | O Nano Banana abre margem de fundo dos lados e em cima (a árvore, centralizada, ocupa cerca de 75% da largura) e mantém a borda de baixo. A ferramenta depois completa o quadrado com a cor do fundo.                                                                                                                |
 | Detalhe e cena | A ferramenta completa até o quadrado com faixas da cor do fundo, sem cortar a foto.                                                                                                                                                                                                                                  |
 | Pares          | Antes e depois do mesmo ângulo passam pela mesma conta, então saem com o mesmo enquadramento quando os originais têm o mesmo tamanho.                                                                                                                                                                                |
 | Cor            | Tirar a retícula da impressão (moiré), o amarelado do papel e a sombra da dobra da revista. Verdes e cascas naturais, sem saturar. Foto em preto e branco continua em preto e branco.                                                                                                                                |
@@ -66,7 +66,23 @@ Printed arrows and numbers: [remove | keep].
 Note: [o que a coluna "mostra" do INDICE diz desta foto, se houver algo a limpar, em inglês curto].
 ```
 
-Exemplo:
+Na foto de árvore inteira, a linha leva também o fundo e a margem:
+
+```text
+Photo type: whole tree on a studio backdrop.
+Printed arrows and numbers: remove.
+Backdrop: one flat, even #F4F0E6 (very light warm cream, not gray) from corner to corner, with no gradient, no vignette and no darker corners.
+Margins (exception to keeping the framing): extend the canvas with that same backdrop on the left, on the right and above the crown, so the tree, centered, takes up only about 75% of the image width, with clear empty space above it. Keep the bottom edge where it is. Only plain backdrop is added: do not redraw, reshape, move or add any branch or foliage.
+Note: none.
+```
+
+Se o fundo vier acinzentado ou com cantos escuros, peça na mesma conversa:
+
+```text
+Good. Now only fix the backdrop: make it one flat, even #F4F0E6 (very light warm cream, not gray) from corner to corner, with no gradient and no darker corners. Keep the tree, pot, stand, framing and size exactly as they are.
+```
+
+Exemplo com nota:
 
 ```text
 Photo type: whole tree on a studio backdrop.
@@ -88,7 +104,7 @@ Note: a corner of the neighboring photo's table shows at the top left, and part 
 
 ## Conferência da saída
 
-- Mesmo enquadramento e mesma proporção do original: nada cortado, nada acrescentado nas bordas.
+- Mesmo enquadramento do original: nada cortado; nas fotos de árvore inteira, só fundo liso acrescentado dos lados e em cima.
 - Mesmo número de galhos principais, nos mesmos lugares; mesmas almofadas de folhagem.
 - Arame e ráfia onde estavam, sem fios a mais ou a menos.
 - Jin, shari e madeira morta com a mesma forma.
