@@ -389,7 +389,7 @@ const featured = (await getSpecies(locale))
     display: none;
   }
   /* O "Continuar: <título da lição>" é longo: quebra em vez de empurrar o hero para fora da tela. */
-  .actions [data-continue-link] {
+  .actions [data-continue-link]:not([hidden]) {
     display: block;
     white-space: normal;
     text-align: left;
