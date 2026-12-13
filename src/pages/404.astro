@@ -11,7 +11,12 @@ const destinations = ['start', 'path', 'species'] as const;
 const navKey = { start: 'nav.start', path: 'nav.path', species: 'nav.species' } as const;
 ---
 
-<BaseLayout locale={defaultLocale} title={messages[defaultLocale]['notFound.title']} noindex>
+<BaseLayout
+  locale={defaultLocale}
+  title={messages[defaultLocale]['notFound.title']}
+  noindex
+  everyLocale
+>
   <div class="container page-top">
     {localeCodes.map((l) => {
       const m = messages[l];
@@ -50,6 +55,10 @@ const navKey = { start: 'nav.start', path: 'nav.path', species: 'nav.species' } 
   if (match) {
     match.parentElement!.prepend(match);
     document.documentElement.lang = match.lang;
+    // Cabeçalho e rodapé no mesmo idioma (o BaseLayout monta os três com everyLocale).
+    document.querySelectorAll<HTMLElement>('[data-chrome]').forEach((c) => {
+      c.hidden = c.dataset.chrome !== prefix;
+    });
   }
 </script>
 
