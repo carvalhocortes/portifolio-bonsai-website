@@ -1,8 +1,16 @@
 ---
 import Logo from './Logo.astro';
 import Wordmark from './Wordmark.astro';
-import { htmlLang, localeCodes, localeName, useTranslations, type Locale } from '../i18n';
+import {
+  htmlLang,
+  localeCodes,
+  localeName,
+  useTranslations,
+  type Locale,
+  type MessageKey,
+} from '../i18n';
 import { pageUrl, type Page } from '../i18n/routes';
+import { zones } from '../lib/taxonomy';
 
 interface Props {
   locale: Locale;
@@ -58,6 +66,12 @@ const groups: { label: string; items: { page: Page; label: string }[] }[] = [
   },
 ];
 const more = groups.flatMap((g) => g.items);
+// Zona salva, mostrada pelo script: nome curto no topo (computador largo), nome inteiro no menu do celular.
+const zoneNames = JSON.stringify(
+  Object.fromEntries(
+    zones.map((z) => [z, [t(`zone.${z}` as MessageKey), t(`zone.${z}.short` as MessageKey)]]),
+  ),
+);
 const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
 ---
 
@@ -121,6 +135,26 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
 
     <div class="tools">
       <a
+        class="zone-chip"
+        href={pageUrl(locale, 'zones')}
+        data-zone-chip
+        data-names={zoneNames}
+        data-label={t('zone.yours')}
+        hidden
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path
+            d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          ></path>
+          <circle cx="12" cy="10" r="2.2" fill="currentColor"></circle>
+        </svg>
+        <span data-zone-chip-name></span>
+      </a>
+      <a
         class="search"
         href={pageUrl(locale, 'search')}
         aria-label={t('nav.search')}
@@ -182,6 +216,12 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
         <span>{t('nav.menuButton')}</span>
       </summary>
       <nav class="panel" aria-label={t('nav.menu')}>
+        <p class="panel-zone" data-zone-panel hidden>
+          <span>
+            {t('zone.yours')}: <strong data-zone-panel-name></strong>
+          </span>
+          <a href={pageUrl(locale, 'zones')}>{t('zone.change')}</a>
+        </p>
         <ul class="panel-main">
           {menu.map(({ page, label }) => {
             const href = pageUrl(locale, page);
@@ -231,6 +271,25 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
 </header>
 
 <script>
+  import { recall } from '../lib/zoneStore';
+  // Um cabeçalho por idioma na 404 (BaseLayout everyLocale): preenche todos.
+  {
+    const zone = recall();
+    document.querySelectorAll<HTMLElement>('.site-header').forEach((header) => {
+      const chip = header.querySelector<HTMLAnchorElement>('[data-zone-chip]');
+      const names: Record<string, [string, string]> = JSON.parse(chip?.dataset.names ?? '{}');
+      if (!zone || !chip || !names[zone]) return;
+      const [full, short] = names[zone];
+      chip.querySelector('[data-zone-chip-name]')!.textContent = short;
+      chip.setAttribute('aria-label', `${chip.dataset.label}: ${full}`);
+      chip.hidden = false;
+      const panel = header.querySelector<HTMLElement>('[data-zone-panel]');
+      if (panel) {
+        panel.querySelector('[data-zone-panel-name]')!.textContent = full;
+        panel.hidden = false;
+      }
+    });
+  }
   // Fecha os menus que abrem ("Mais" e o menu do celular) ao clicar fora ou apertar Esc.
   // Sem JS eles continuam abrindo e fechando pelo próprio <details>.
   const menus = document.querySelectorAll<HTMLDetailsElement>(
@@ -381,6 +440,49 @@ const moreActive = more.some(({ page }) => isActive(pageUrl(locale, page)));
     align-items: center;
     gap: 0.75rem;
     margin-left: auto;
+  }
+  .zone-chip {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.25rem;
+    padding: 0 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .zone-chip:hover {
+    border-color: var(--primary);
+    color: var(--text);
+  }
+  .zone-chip svg {
+    color: var(--primary);
+  }
+  /* Só onde sobra espaço ao lado do menu; no celular a zona aparece no topo do painel. */
+  @media (min-width: 75rem) {
+    .zone-chip:not([hidden]) {
+      display: inline-flex;
+    }
+  }
+  .panel-zone {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.75rem;
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+  .panel-zone[hidden] {
+    display: none;
+  }
+  .panel-zone a {
+    display: inline-block;
+    padding-block: 0.65rem;
   }
   .search {
     display: grid;

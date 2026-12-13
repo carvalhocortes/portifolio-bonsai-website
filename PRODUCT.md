@@ -28,7 +28,7 @@ Sucesso:
 
 Brasil primeiro: estações do hemisfério sul, espécies e materiais encontrados aqui, e cinco zonas climáticas
 (equatorial, semiárido, litoral, tropical de altitude, subtropical) que ajustam cada recomendação. Todo conteúdo
-parte de uma biblioteca pessoal de obras em cinco idiomas, parafraseado e com a fonte citada no ponto (autor, ano,
+parte de uma biblioteca pessoal de obras em vários idiomas (a home conta quantas e quais), parafraseado e com a fonte citada no ponto (autor, ano,
 página). Quando os autores discordam, o site recomenda e mostra as posições.
 
 ## Operating Context

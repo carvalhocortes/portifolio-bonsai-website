@@ -15,9 +15,21 @@ interface Props {
   alternates?: Partial<Record<Locale, string>>;
   /** Tira a página dos buscadores (404, busca). Quem passa é a página em src/pages. */
   noindex?: boolean;
+  /**
+   * Monta cabeçalho e rodapé nos três idiomas, só o de `locale` visível. Para a 404, que é uma página só
+   * para todos os endereços: o script dela mostra o do idioma do endereço.
+   */
+  everyLocale?: boolean;
 }
 
-const { locale, title, description, alternates = {}, noindex = false } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  alternates = {},
+  noindex = false,
+  everyLocale = false,
+} = Astro.props;
 const t = useTranslations(locale);
 const siteName = t('site.name');
 const fullTitle = title ? `${title} · ${siteName}` : `${siteName} · ${t('site.tagline')}`;
@@ -26,6 +38,11 @@ const canonical = new URL(Astro.url.pathname, siteConfig.url).href;
 const languageLinks = Object.fromEntries(
   localeCodes.map((l) => [l, alternates[l] ?? pageUrl(l, 'home')]),
 ) as Record<Locale, string>;
+// Na 404 não há "esta página" em outro idioma: o seletor leva ao início de cada um.
+const homeLinks = Object.fromEntries(localeCodes.map((l) => [l, pageUrl(l, 'home')])) as Record<
+  Locale,
+  string
+>;
 const absolute = (path: string) => new URL(path, siteConfig.url).href;
 const pathKey = Astro.url.pathname.replace(/^\/|\/$/g, '');
 const ogKey = !pathKey || pathKey.startsWith('404') ? 'index' : pathKey;
@@ -121,14 +138,22 @@ if (csp) {
     )}
   </head>
   <body>
-    <a class="skip-link" href="#content">
-      {t('nav.skip')}
-    </a>
-    <Header locale={locale} alternates={languageLinks} />
+    {(everyLocale ? localeCodes : [locale]).map((l) => (
+      <div class="chrome" data-chrome={l} hidden={l !== locale}>
+        <a class="skip-link" href="#content">
+          {useTranslations(l)('nav.skip')}
+        </a>
+        <Header locale={l} alternates={everyLocale ? homeLinks : languageLinks} />
+      </div>
+    ))}
     <main id="content">
       <slot />
     </main>
-    <Footer locale={locale} alternates={languageLinks} />
+    {(everyLocale ? localeCodes : [locale]).map((l) => (
+      <div class="chrome" data-chrome={l} hidden={l !== locale}>
+        <Footer locale={l} alternates={everyLocale ? homeLinks : languageLinks} />
+      </div>
+    ))}
     <Lightbox locale={locale} />
   </body>
 </html>

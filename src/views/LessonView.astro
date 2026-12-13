@@ -45,7 +45,11 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
 
 <script type="application/ld+json" set:html={structured} />
 <div class="container reading lesson">
-  <article data-pagefind-body data-pagefind-filter={`${t('search.type')}:${t('nav.path')}`}>
+  <article
+    data-pagefind-body
+    data-pagefind-filter={`${t('search.type')}:${t('nav.path')}`}
+    data-pagefind-meta={`kind:${t('nav.path')}`}
+  >
     <header class="lesson-header">
       <ol class="crumbs">
         <li>
@@ -64,13 +68,15 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
         {minutes} {t('path.minutes')}
       </p>
       {/* Aparece só se a lição tiver um trecho "Por zona" da zona confirmada (script do ZoneNote). */}
+      {/* Com zona salva, a recomendação da zona vem logo aqui (o resumo é a 1ª frase da nota, posta pelo ZoneNote). */}
       <a class="zone-jump" href={pageUrl(locale, 'zones')} data-zone-jump hidden>
-        {t('zone.jump')} →
+        <strong>{t('zone.jump')}</strong>
+        <span data-zone-gist></span> <span aria-hidden="true">→</span>
       </a>
       {isFallback && <TranslationNotice locale={locale} />}
+      {/* No celular, só o índice antes do texto; a lista do nível fica no fim, depois de anterior/próxima. */}
       <div class="nav-narrow">
         <Toc headings={headings} label={t('lesson.toc')} collapsible />
-        <LessonNav locale={locale} level={level} currentKey={key} />
       </div>
     </header>
     <RegionalNotice />
@@ -93,6 +99,9 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
     </div>
     <SourceList locale={locale} />
     <PrevNext locale={locale} currentKey={key} />
+    <div class="nav-narrow">
+      <LessonNav locale={locale} level={level} currentKey={key} />
+    </div>
     <Comments locale={locale} term={`lesson:${key}`} />
     {/* Com os comentários ativos, o formulário entra sob o mesmo título ("Comentários e dúvidas"). */}
     <AskForm locale={locale} subject={title} title={hasComments ? '' : undefined} />
@@ -238,10 +247,21 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
     margin-bottom: 2rem;
   }
   .zone-jump {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    font-weight: 500;
+    display: block;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--primary-soft);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .zone-jump strong {
+    display: block;
+    color: var(--primary-strong);
+  }
+  .zone-jump:hover span[aria-hidden] {
+    color: var(--primary);
   }
   .zone-jump[hidden] {
     display: none;

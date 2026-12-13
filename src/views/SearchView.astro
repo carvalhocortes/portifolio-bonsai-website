@@ -5,6 +5,7 @@
  * No servidor de desenvolvimento o índice não existe: a busca só funciona no build.
  */
 import { useTranslations, type Locale } from '../i18n';
+import { pageUrl } from '../i18n/routes';
 
 interface Props {
   locale: Locale;
@@ -19,6 +20,17 @@ const t = useTranslations(Astro.props.locale);
   </header>
   <div class="prose">
     <div id="search"></div>
+    {/* Mostrado pelo script quando a busca não acha nada: em vez de só "nenhum resultado", caminhos para seguir. */}
+    <div class="search-empty" data-search-empty hidden>
+      <p>{t('search.empty')}</p>
+      <ul>
+        {(['glossary', 'identify', 'species', 'start'] as const).map((page) => (
+          <li>
+            <a href={pageUrl(Astro.props.locale, page)}>{t(`nav.${page}`)} →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </div>
 
@@ -37,6 +49,31 @@ const t = useTranslations(Astro.props.locale);
       showSubResults: true,
       showImages: false,
       openFilters: [filter],
+    });
+    // O Pagefind redesenha os resultados a cada tecla: depois de cada mudança, o selo de tipo perde o
+    // "Kind: ", os filtros sem resultado somem e, sem resultado nenhum, aparecem os caminhos de saída.
+    const root = document.querySelector<HTMLElement>('#search')!;
+    const empty = document.querySelector<HTMLElement>('[data-search-empty]');
+    const tidy = () => {
+      root.querySelectorAll<HTMLElement>('[data-pagefind-ui-meta="kind"]').forEach((tag) => {
+        const text = tag.textContent ?? '';
+        if (text.includes(': ')) tag.textContent = text.slice(text.indexOf(': ') + 2).trim();
+      });
+      root.querySelectorAll<HTMLElement>('.pagefind-ui__filter-value').forEach((v) => {
+        v.hidden = /\(0\)\s*$/.test(v.textContent ?? '');
+      });
+      const term = root.querySelector<HTMLInputElement>('input')?.value.trim();
+      const none =
+        Boolean(term) &&
+        Boolean(root.querySelector('.pagefind-ui__message')) &&
+        !root.querySelector('.pagefind-ui__result');
+      root.classList.toggle('is-empty', none);
+      if (empty) empty.hidden = !none;
+    };
+    new MutationObserver(tidy).observe(root, {
+      childList: true,
+      subtree: true,
+      characterData: true,
     });
     const q = new URLSearchParams(location.search).get('q');
     const input = document.querySelector<HTMLInputElement>('#search input');
@@ -59,6 +96,59 @@ const t = useTranslations(Astro.props.locale);
     --pagefind-ui-border: var(--border-strong);
     --pagefind-ui-border-radius: var(--radius-control);
     --pagefind-ui-scale: 1;
+  }
+  /* Resultados em cartões, como o resto do site; o tipo (Trilha, Espécies…) vira selo. */
+  #search .pagefind-ui__result {
+    margin-bottom: 0.75rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  #search .pagefind-ui__result-title {
+    font-family: var(--font-heading);
+  }
+  #search .pagefind-ui__result-link {
+    color: var(--text);
+  }
+  #search .pagefind-ui__result-nested .pagefind-ui__result-link::before {
+    content: none;
+  }
+  #search .pagefind-ui__result-nested {
+    padding-left: 0;
+  }
+  #search .pagefind-ui__result-tags {
+    margin-top: 0.5rem;
+  }
+  #search .pagefind-ui__result-tag {
+    padding: 0.1rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--primary-soft);
+    color: var(--primary-strong);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  #search .pagefind-ui__search-clear {
+    color: var(--link);
+    text-decoration: underline;
+    font-size: 0.85rem;
+  }
+  #search .pagefind-ui__filter-value[hidden],
+  #search.is-empty .pagefind-ui__filter-panel {
+    display: none;
+  }
+  .search-empty ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .search-empty a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
   /* O destaque padrão é amarelo puro, que ofusca no tema escuro. */
   #search mark {

@@ -150,6 +150,13 @@ img {
   outline-offset: 2px;
 }
 
+/* Invólucro do cabeçalho e rodapé (um por idioma só na 404): sem caixa própria, para o cabeçalho continuar fixo. */
+.chrome {
+  display: contents;
+}
+.chrome[hidden] {
+  display: none;
+}
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -288,7 +295,8 @@ legend {
   text-align: left;
   vertical-align: top;
   overflow-wrap: anywhere;
-  hyphens: auto;
+  /* Célula não é texto corrido: sem hífen automático ("qua-drado"). */
+  hyphens: manual;
 }
 
 .prose th {

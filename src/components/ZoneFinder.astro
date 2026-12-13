@@ -200,11 +200,17 @@ const names = Object.fromEntries([
       const bottom = mercator(source.north - source.rows * source.step);
       const span = source.cols * source.step;
       const height = Math.round((width * (top - bottom)) / ((span * Math.PI) / 180));
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const context = canvas.getContext('2d')!;
-      const image = context.createImageData(width, height);
+      // Duas camadas: as zonas largas, com a divisa esfumada (as regras cortam em linhas retas, mas o clima
+      // muda aos poucos), e a faixa litorânea, fina, desenhada nítida e mais forte por cima.
+      const layer = () => {
+        const c = document.createElement('canvas');
+        c.width = width;
+        c.height = height;
+        return c;
+      };
+      const wide = layer();
+      const coast = layer();
+      const images = [wide, coast].map((c) => c.getContext('2d')!.createImageData(width, height));
       const rgb = new Map<Climate, number[]>();
       const colour = (climate: Climate) => {
         if (!rgb.has(climate))
@@ -223,12 +229,25 @@ const names = Object.fromEntries([
           const climate = unpackCell(source.cells[row * source.cols + col])?.zone;
           if (!climate) continue;
           if (skip && covers(skip, lat, source.west + (col + 0.5) * source.step)) continue;
-          image.data.set([...colour(climate), 255], (y * width + x) * 4);
+          images[climate === 'coastal' ? 1 : 0].data.set(
+            [...colour(climate), 255],
+            (y * width + x) * 4,
+          );
         }
       }
-      context.putImageData(image, 0, 0);
+      wide.getContext('2d')!.putImageData(images[0], 0, 0);
+      coast.getContext('2d')!.putImageData(images[1], 0, 0);
+      const canvas = layer();
+      const context = canvas.getContext('2d')!;
+      context.globalAlpha = 0.45;
+      // Uns 0,6° de transição (uns 65 km), na escala desta grade.
+      context.filter = `blur(${Math.round((0.6 * width) / span)}px)`;
+      context.drawImage(wide, 0, 0);
+      context.filter = 'none';
+      context.globalAlpha = 0.85;
+      context.drawImage(coast, 0, 0);
       return L.imageOverlay(canvas.toDataURL(), gridBounds(source), {
-        opacity: 0.45,
+        opacity: 1,
         interactive: false,
       });
     }

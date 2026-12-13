@@ -31,7 +31,11 @@ const hasImages = stageImages(d.stages.flatMap((s) => s.images)).length > 0;
 ---
 
 <div class="container reading project">
-  <article data-pagefind-body data-pagefind-filter={`${t('search.type')}:${t('nav.projects')}`}>
+  <article
+    data-pagefind-body
+    data-pagefind-filter={`${t('search.type')}:${t('nav.projects')}`}
+    data-pagefind-meta={`kind:${t('nav.projects')}`}
+  >
     <header class="project-header">
       <ol class="crumbs">
         <li>

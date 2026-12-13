@@ -2,11 +2,15 @@
 /** Lista compacta de referências: (NORONHA, 2010, p. 22; LEWIS, [s.d.]). */
 import Ref from './Ref.astro';
 import type { SourceRef } from '../lib/styles';
+import { pageCitations } from '../layouts/citations';
 
 interface Props {
   refs: SourceRef[];
 }
-const { refs } = Astro.props;
+// Em ordem de número ([1] [3] [4], não [3] [1] [4]); sem numeração na página, na ordem dada.
+const works = pageCitations(Astro.locals)?.works ?? [];
+const n = (r: SourceRef) => works.find((w) => w.key === r.source)?.n ?? 0;
+const refs = [...Astro.props.refs].sort((a, b) => n(a) - n(b));
 ---
 
 {refs.length > 0 && (

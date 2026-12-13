@@ -66,10 +66,10 @@ const year = new Date().getFullYear();
     </div>
 
     <div>
-      <p class="head" id="footer-languages">
+      <p class="head" id={`footer-languages-${locale}`}>
         {t('nav.language')}
       </p>
-      <ul aria-labelledby="footer-languages">
+      <ul aria-labelledby={`footer-languages-${locale}`}>
         {localeCodes.map((l) => (
           <li>
             <a

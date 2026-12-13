@@ -15,6 +15,7 @@ const termByKey = Object.fromEntries(terms.map((x) => [x.key, x.term]));
   class="container"
   data-pagefind-body
   data-pagefind-filter={`${t('search.type')}:${t('nav.glossary')}`}
+  data-pagefind-meta={`kind:${t('nav.glossary')}`}
 >
   <header class="page-header">
     <h1>{t('glossary.title')}</h1>
