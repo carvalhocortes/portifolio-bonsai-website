@@ -4,8 +4,10 @@
  * e as páginas funcionam sem lembrar a zona.
  */
 const KEY = 'nebari:zone';
+/** Valor guardado por quem respondeu "Fora do Brasil": não é zona, mas apaga a zona antiga. */
+export const OUTSIDE = 'outside';
 
-export function recall(): string | null {
+function stored(): string | null {
   try {
     return localStorage.getItem(KEY);
   } catch {
@@ -13,7 +15,18 @@ export function recall(): string | null {
   }
 }
 
-/** Grava a zona; vazio apaga a escolha. */
+/** A zona salva; null sem zona ou para quem mora fora do Brasil. */
+export function recall(): string | null {
+  const value = stored();
+  return value === OUTSIDE ? null : value;
+}
+
+/** O leitor disse que mora fora do Brasil. */
+export function isOutside(): boolean {
+  return stored() === OUTSIDE;
+}
+
+/** Grava a zona (ou OUTSIDE); vazio apaga a escolha. */
 export function remember(zone: string) {
   try {
     if (zone) localStorage.setItem(KEY, zone);
