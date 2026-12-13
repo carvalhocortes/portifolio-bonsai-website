@@ -91,6 +91,10 @@ describe.each(collections)('conteúdo: %s', (collection) => {
     projects: ['kind', 'species', 'zone', 'sources', 'source', 'artist', 'photographer'],
   };
 
+  /** `artist` é uma lista de nomes: só a conjunção antes do último se traduz (e, and, y). */
+  const fact = (field: string, v: unknown) =>
+    field === 'artist' && typeof v === 'string' ? v.split(/, | (?:e|and|y) /) : v;
+
   it('traduções mantêm os mesmos dados factuais do original', () => {
     const fields = sharedFields[collection];
     if (!fields) return;
@@ -100,7 +104,9 @@ describe.each(collections)('conteúdo: %s', (collection) => {
       );
       if (!original) continue;
       for (const field of fields) {
-        expect(f.frontmatter[field], `${f.file}: ${field}`).toEqual(original.frontmatter[field]);
+        expect(fact(field, f.frontmatter[field]), `${f.file}: ${field}`).toEqual(
+          fact(field, original.frontmatter[field]),
+        );
       }
     }
   });
