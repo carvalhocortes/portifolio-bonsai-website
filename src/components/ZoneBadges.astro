@@ -17,10 +17,25 @@ const href = pageUrl(locale, 'zones');
 <ul class={`zone-badges ${tone}`}>
   {zones.map((z) => (
     <li>
-      <a href={`${href}#${z}`}>{t(`zone.${z}` as MessageKey)}</a>
+      <a href={`${href}#${z}`} data-zone-badge={z}>
+        {t(`zone.${z}` as MessageKey)}
+      </a>
     </li>
   ))}
 </ul>
+
+<script>
+  // A etiqueta da zona do leitor ganha fundo e um selo, para ele se achar na lista.
+  import { recall } from '../lib/zoneStore';
+  const zone = recall();
+  if (zone)
+    document
+      .querySelectorAll<HTMLElement>(`[data-zone-badge="${CSS.escape(zone)}"]`)
+      .forEach((a) => {
+        a.classList.add('is-yours');
+        a.setAttribute('aria-current', 'true');
+      });
+</script>
 
 <style>
   .zone-badges {
@@ -51,5 +66,18 @@ const href = pageUrl(locale, 'zones');
   .poor a {
     color: var(--text-muted);
     text-decoration: line-through;
+  }
+  a.is-yours {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  a.is-yours::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: var(--primary);
   }
 </style>
