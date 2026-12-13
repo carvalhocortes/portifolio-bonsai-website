@@ -16,7 +16,9 @@
  *       padrão "1:1"), enquanto a imagem não existe;
  *     `diagram` (id de <Diagram>, ex.: 'wiring/coil-spacing'), desenho SVG próprio.
  *   e, opcional, `text`: uma frase sob o quadro dizendo o que está certo ou errado.
- * - `variant` "correct" (padrão: rótulos Certo / Errado) ou "prefer" (Prefira / Evite).
+ * - `variant` "correct" (padrão: rótulos Certo / Errado), "prefer" (Prefira / Evite) ou "state": dois
+ *   estados do mesmo objeto, sem certo nem errado (ex.: vaso seco × úmido). Em "state", cada quadro
+ *   traz o próprio `label`, e os dois quadros têm a mesma borda neutra, sem ✓ / ✗.
  * - `caption` legenda do conjunto.
  *
  * O rótulo vem de `locales` e leva ícone (✓ / ✗) e borda diferente (cheia × tracejada), então a
@@ -36,12 +38,14 @@ interface Panel {
   diagram?: string;
   alt?: string;
   text?: string;
+  /** Rótulo do quadro na variante "state". */
+  label?: string;
 }
 
 interface Props {
   good: Panel;
   bad: Panel;
-  variant?: 'correct' | 'prefer';
+  variant?: 'correct' | 'prefer' | 'state';
   caption?: string;
 }
 
@@ -57,16 +61,23 @@ for (const [side, panel] of [
     throw new Error(`<Compare> quadro "${side}": use exatamente um de img, pending ou diagram.`);
   if ((panel.img || panel.pending) && !panel.alt?.trim())
     throw new Error(`<Compare> quadro "${side}": imagem sem alt.`);
+  if (variant === 'state' && !panel.label?.trim())
+    throw new Error(`<Compare variant="state"> quadro "${side}": falta o label.`);
 }
 
+const state = variant === 'state';
 const panels = [
   {
-    kind: 'good',
+    kind: state ? 'state' : 'good',
     panel: good,
-    label: t(variant === 'prefer' ? 'compare.prefer' : 'compare.correct'),
+    label: state ? good.label! : t(variant === 'prefer' ? 'compare.prefer' : 'compare.correct'),
   },
-  { kind: 'bad', panel: bad, label: t(variant === 'prefer' ? 'compare.avoid' : 'compare.wrong') },
-] as const;
+  {
+    kind: state ? 'state' : 'bad',
+    panel: bad,
+    label: state ? bad.label! : t(variant === 'prefer' ? 'compare.avoid' : 'compare.wrong'),
+  },
+];
 ---
 
 <figure class="compare">
@@ -74,14 +85,16 @@ const panels = [
     {panels.map(({ kind, panel, label }) => (
       <div class:list={['panel', kind]}>
         <p class="tag">
-          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
-            <circle cx="10" cy="10" r="9" />
-            {kind === 'good' ? (
-              <path d="M5.5 10.5l3 3 6-7" />
-            ) : (
-              <path d="M6.5 6.5l7 7M13.5 6.5l-7 7" />
-            )}
-          </svg>
+          {kind !== 'state' && (
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" />
+              {kind === 'good' ? (
+                <path d="M5.5 10.5l3 3 6-7" />
+              ) : (
+                <path d="M6.5 6.5l7 7M13.5 6.5l-7 7" />
+              )}
+            </svg>
+          )}
           {label}
         </p>
         <div class="media">
@@ -126,6 +139,9 @@ const panels = [
   }
   .panel.bad {
     border-color: var(--bad);
+  }
+  .panel.state {
+    border: 1px solid var(--border-strong);
   }
   .tag {
     display: inline-flex;
