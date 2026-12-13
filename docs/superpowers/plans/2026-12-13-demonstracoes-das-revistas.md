@@ -57,6 +57,7 @@ Leia o design inteiro antes de qualquer tarefa.
 ### Task 1: Ferramenta de recorte e recortes do Kimura (fora do git)
 
 **Arquivos:**
+
 - Criar: `_acervo/ferramentas/fotos_revistas.py`
 - Criar: `_acervo/fotos-revistas/LEIA-ME.md`
 - Criar: `_acervo/fotos-revistas/kimura-juniper/recortes.yaml` (e o que a ferramenta gera: `originais/`, `editadas/`,
@@ -64,6 +65,7 @@ Leia o design inteiro antes de qualquer tarefa.
 - Gerado no repo (commit só na Tarefa 4): `src/assets/magazine-photos/kimura-juniper/NN.jpg`
 
 **Interfaces:**
+
 - Produz o CLI `fotos_revistas.py`:
   - `grade <pdf> <pagina_pdf> <saida.png>`: renderiza a página com uma grade de 10% numerada, para estimar as caixas.
   - `recortar <key>`: lê `_acervo/fotos-revistas/<key>/recortes.yaml` e, para cada item, faz
@@ -102,6 +104,7 @@ Esperado: `import pymupdf, yaml` funciona com `_acervo/ferramentas/.venv/bin/pyt
 - [ ] **Passo 2: Escrever `--self-test` primeiro**
 
 Asserts, numa pasta temporária:
+
 - `escolher_fonte(pasta, '03-x-p20')` devolve `editadas/03-x-p20.tif` quando ela existe junto de
   `originais/03-x-p20.png`; sem editada, devolve a original.
 - `numero('03-x-p20') == '03'`.
@@ -145,11 +148,13 @@ tarefa.
 ### Task 2: Referência ABNT de artigo de revista
 
 **Arquivos:**
+
 - Modificar: `src/lib/sources.ts` (`sourceSchema`, `abntParts`, função nova)
 - Modificar: `src/components/SourceList.astro`, `src/views/ReferencesView.astro`
 - Testar: `tests/sources-article.test.ts` (novo)
 
 **Interfaces:**
+
 - Produz:
   - `sourceSchema` com os campos opcionais `periodical: text`, `issue: z.union([z.number().int().positive(), text])`
     e `pages: text`.
@@ -170,15 +175,23 @@ import { articleImprint, sourceSchema } from '../src/lib/sources';
 
 describe('artigo de revista', () => {
   it('monta número, páginas e ano', () => {
-    expect(articleImprint({ issue: 18, pages: '18-25', year: 1992 })).toBe('n. 18, p. 18-25, 1992.');
+    expect(articleImprint({ issue: 18, pages: '18-25', year: 1992 })).toBe(
+      'n. 18, p. 18-25, 1992.',
+    );
   });
   it('omite o que falta', () => {
     expect(articleImprint({ issue: 45 })).toBe('n. 45.');
   });
   it('aceita os campos de periódico no schema', () => {
     const ok = sourceSchema.safeParse({
-      citation: 'KIMURA, 1992', author: 'KIMURA, Masahiko', title: 'T', periodical: 'Bonsai Today',
-      issue: 18, pages: '18-25', year: 1992, language: 'en',
+      citation: 'KIMURA, 1992',
+      author: 'KIMURA, Masahiko',
+      title: 'T',
+      periodical: 'Bonsai Today',
+      issue: 18,
+      pages: '18-25',
+      year: 1992,
+      language: 'en',
     });
     expect(ok.success).toBe(true);
   });
@@ -200,6 +213,7 @@ git commit -m "feat(fontes): referência ABNT de artigo de revista"
 ### Task 3: Tipo `demo` no schema, nas páginas e nos textos
 
 **Arquivos:**
+
 - Criar: `src/lib/contentSchemas.ts`, que recebe o `social` de hoje e passa a ter `modelProjectSchema`,
   `demoProjectSchema` e `projectSchema`
 - Modificar: `src/content.config.ts` (importa `social` e `projectSchema` de lá)
@@ -214,6 +228,7 @@ git commit -m "feat(fontes): referência ABNT de artigo de revista"
   design)
 
 **Interfaces:**
+
 - Consome: `periodicalLabel()` da Tarefa 2.
 - Produz:
   - `projectSchema = z.union([modelProjectSchema, demoProjectSchema])`.
@@ -221,7 +236,7 @@ git commit -m "feat(fontes): referência ABNT de artigo de revista"
     - Demo: `key`, `title`, `description`, `species`, `kind: z.literal('demo')`, `source`, `artist`,
       `photographer?`, `sources` (padrão `[]`), `translatedFrom?` e `updated`. As etapas
       (`stages`, `.min(1)`) têm `{ title, when?: string, lessons: string[] (padrão []), photos: { file, page: int > 0,
-      alt }[] (.min(1)) }`. Sem `zone` e sem `social`.
+alt }[] (.min(1)) }`. Sem `zone` e sem `social`.
   - Em `projects.ts`:
     - os tipos `ModelData`, `DemoData` e `DemoPhoto`;
     - `isDemo(p: Project): p is Project & { data: DemoData }`;
@@ -234,27 +249,27 @@ git commit -m "feat(fontes): referência ABNT de artigo de revista"
     `{t('projects.photoCredit')}: [fotógrafo · ]{periodicalLabel(source)}, p. {page} <Ref source page />`.
   - Chaves novas de i18n, com o texto em PT; EN e ES são traduções:
 
-| chave | PT |
-| --- | --- |
-| `projects.demosHeading` | Passo a passo das revistas |
-| `projects.modelsHeading` | Projetos-modelo |
-| `projects.demoTitle` | Passo a passo da revista |
-| `projects.demoNote` | As fotos e os desenhos desta página foram reproduzidos da revista citada, para estudo, com o crédito em cada imagem. O texto é do Nebari. |
-| `projects.basedOn` | Baseado em |
-| `projects.artist` | Artista |
-| `projects.magazine` | Revista |
-| `projects.photoCredit` | Imagem |
+| chave                    | PT                                                                                                                                        |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `projects.demosHeading`  | Passo a passo das revistas                                                                                                                |
+| `projects.modelsHeading` | Projetos-modelo                                                                                                                           |
+| `projects.demoTitle`     | Passo a passo da revista                                                                                                                  |
+| `projects.demoNote`      | As fotos e os desenhos desta página foram reproduzidos da revista citada, para estudo, com o crédito em cada imagem. O texto é do Nebari. |
+| `projects.basedOn`       | Baseado em                                                                                                                                |
+| `projects.artist`        | Artista                                                                                                                                   |
+| `projects.magazine`      | Revista                                                                                                                                   |
+| `projects.photoCredit`   | Imagem                                                                                                                                    |
 
-  - Chaves alteradas: `projects.intro` = "Árvores acompanhadas etapa por etapa, com o que foi feito, quando e por quê.
-    Primeiro, passo a passo de mestres publicados em revistas, com as imagens originais; depois, projetos-modelo
-    ilustrados para o clima do Brasil. Cada etapa leva à lição da técnica usada."; `projects.forSpecies` = "Projetos
-    com esta espécie"; `projects.description` é ajustada no mesmo sentido.
+- Chaves alteradas: `projects.intro` = "Árvores acompanhadas etapa por etapa, com o que foi feito, quando e por quê.
+  Primeiro, passo a passo de mestres publicados em revistas, com as imagens originais; depois, projetos-modelo
+  ilustrados para o clima do Brasil. Cada etapa leva à lição da técnica usada."; `projects.forSpecies` = "Projetos
+  com esta espécie"; `projects.description` é ajustada no mesmo sentido.
 - Comportamento das páginas (detalhes de layout ficam com quem implementa, conforme o design):
   - **ProjectView demo:** não tem o aviso de projeto-modelo nem a nota de ilustração. Tem `demoNote` e a linha
     "Baseado em" com a chamada do artigo. Na lateral ficam Espécie, Artista, Revista (`periodicalLabel` + ano) e o
     número de etapas, e a linha do tempo mostra só `when` quando há. As citações são montadas como
     `provideCitations(Astro.locals, [{ source: d.source }, ...fotos em ordem → { source: d.source, page },
-    ...refsInMdx(body)])`.
+...refsInMdx(body)])`.
   - **Índice:** tem dois `<h2>`, `demosHeading` primeiro e depois `modelsHeading`. O aviso de projeto-modelo fica
     só sob o segundo. O cartão de demo mostra "Espécie · Revista n. X" e "N etapas". Um grupo vazio não aparece.
   - **SpeciesProjects:** para demo, mostra "N etapas · Bonsai Today, n. 18" em vez de anos.
@@ -264,7 +279,7 @@ git commit -m "feat(fontes): referência ABNT de artigo de revista"
     - todo `alt` está preenchido;
     - `source` existe em `sources.yaml`, com `periodical` e `issue`;
     - o esqueleto `stages.map(({ lessons, photos }) => ({ lessons, photos: photos.map(({ file, page }) => ({ file,
-      page })) }))` é igual ao do PT;
+page })) }))` é igual ao do PT;
     - a ordem por ano e estação não se aplica.
     - Também entram `kind`, `source`, `artist` e `photographer` em `sharedFields.projects`.
 
@@ -278,13 +293,13 @@ git commit -m "feat(fontes): referência ABNT de artigo de revista"
 - [ ] **Passo 2:** `npx vitest run tests/project-schema.test.ts`. Esperado: FAIL (o módulo não existe).
 - [ ] **Passo 3:** crie `contentSchemas.ts` e ligue-o em `content.config.ts`. Esperado: o teste novo passa.
 - [ ] **Passo 4:** implemente `projects.ts`, as views, os componentes, a OG e o i18n, e ajuste os dois testes
-  existentes.
+      existentes.
 - [ ] **Passo 5: Sem regressão.** Rode `npm test && npm run lint && npm run build`. Esperado: tudo passa, e
-  `dist/projetos/index.html` mostra os 5 modelos sob "Projetos-modelo", sem o título de demos, porque o grupo ainda
-  está vazio.
+      `dist/projetos/index.html` mostra os 5 modelos sob "Projetos-modelo", sem o título de demos, porque o grupo ainda
+      está vazio.
 - [ ] **Passo 6: ADR 0019.** Registre o tipo `demo`, a regra das imagens (decisão do dono de 2026-12-13, art. 46,
-  III, restrita a esta seção), a forma do crédito, o limite de 1000 px e a exclusão de Instagram e OG. Status
-  "Aceito". Na 0004, acrescente ao status: "revista em parte pela 0019". Inclua a linha no README das ADRs.
+      III, restrita a esta seção), a forma do crédito, o limite de 1000 px e a exclusão de Instagram e OG. Status
+      "Aceito". Na 0004, acrescente ao status: "revista em parte pela 0019". Inclua a linha no README das ADRs.
 - [ ] **Passo 7: Commit**
 
 ```bash
@@ -304,13 +319,13 @@ Tarefa 1). Verificações a mais nesta tarefa:
 
 - [ ] `dist/projetos/index.html` tem "Passo a passo das revistas" **antes** de "Projetos-modelo".
 - [ ] Na página da demo em `dist/`, a lista de fontes tem **um** item para `kimura-bt18`, com todas as páginas das
-  fotos (Foco 3).
+      fotos (Foco 3).
 - [ ] Em etapa sem `when`, não sai elemento de época vazio (Foco 5).
 - [ ] Veja a página no navegador (`npm run dev`, em `/projetos/<slug>/`): fotos, créditos, chamada numerada, lightbox
-  e texto justificado.
+      e texto justificado.
 - [ ] Commit `feat(projetos): demonstração do Kimura reestilizando um junípero`.
 - [ ] **PARADA:** mostre a página ao dono (texto, crédito, bloco "Baseado em", recortes) e espere o OK antes da
-  Tarefa 5. Os ajustes que ele pedir entram aqui, antes de seguir.
+      Tarefa 5. Os ajustes que ele pedir entram aqui, antes de seguir.
 
 ---
 
@@ -326,13 +341,13 @@ fim, aplique os 4 commits na branch, em sequência (`git cherry-pick`), e rode `
 
 - [ ] `npm test && npm run lint && npm run format:check && npm run build`. Esperado: tudo passa.
 - [ ] `grep -rl "undefined" dist --include=index.html` não devolve página de projeto nem ficha de espécie (Foco 4).
-  Confira a ficha do pinheiro-negro com o modelo e a demo de Matsuo juntos.
+      Confira a ficha do pinheiro-negro com o modelo e a demo de Matsuo juntos.
 - [ ] `npm run check:links` e `npm run check:a11y`. Esperado: sem erro novo.
 - [ ] `npm run social` não quebra e não gera carrossel para demo.
 - [ ] Mude o design para "Status: Implementado".
 - [ ] Abra a PR com `gh pr create`, em português: resumo, os 5 pilotos, a nota de que as imagens publicadas são os
-  recortes brutos e que a edição do dono entra depois com `publicar`, e um link para a ADR 0019. Sem assinatura de
-  IA.
+      recortes brutos e que a edição do dono entra depois com `publicar`, e um link para a ADR 0019. Sem assinatura de
+      IA.
 
 ---
 
@@ -340,32 +355,32 @@ fim, aplique os 4 commits na branch, em sequência (`git cherry-pick`), e rode `
 
 Parâmetros:
 
-| key | slug pt / en / es | fonte (`sources.yaml`) | PDF · páginas do PDF | espécie | artista |
-| --- | --- | --- | --- | --- | --- |
-| `kimura-juniper` | `kimura-junipero-abandonado` / `kimura-neglected-juniper` / `kimura-enebro-abandonado` | `kimura-bt18` | BONSAI TODAY. n. 18 · 10– | `juniper` | Masahiko Kimura |
-| `matsuo-black-pine` | `pinheiro-negro-de-matsuo` / `matsuo-black-pine` / `pino-negro-de-matsuo` | `matsuo-bt20` | BONSAI TODAY. n. 20 · 20– | `black-pine` | Kusida Matsuo |
-| `cuttings-to-shohin` | `estacas-ate-o-shohin` / `cuttings-to-shohin` / `esquejes-hasta-el-shohin` | `kato-bt08` | BONSAI TODAY. n. 08 · 12–22 | a escolher entre as do artigo que existem no site | Hatsugi Kato, Gansuke Hamano e Yamasaki Sakae |
-| `real-prebonsai` | `pre-bonsai-de-verdade` / `real-prebonsai` / `prebonsai-real` | `miquel-bp45` | BONSÁI PASIÓN. n. 45 · 48– | `crabapple` (conferir se o manzano é *Malus*) | J. M. Miquel |
-| `maple-thirty-years` | `bordo-em-trinta-anos` / `maple-thirty-years` / `arce-en-treinta-anos` | `esprit59-mochikomi` | ESPRIT BONSAÏ. n. 59 · 54–58 | `maple` | a conferir no artigo |
+| key                  | slug pt / en / es                                                                      | fonte (`sources.yaml`) | PDF · páginas do PDF         | espécie                                           | artista                                       |
+| -------------------- | -------------------------------------------------------------------------------------- | ---------------------- | ---------------------------- | ------------------------------------------------- | --------------------------------------------- |
+| `kimura-juniper`     | `kimura-junipero-abandonado` / `kimura-neglected-juniper` / `kimura-enebro-abandonado` | `kimura-bt18`          | BONSAI TODAY. n. 18 · 10–    | `juniper`                                         | Masahiko Kimura                               |
+| `matsuo-black-pine`  | `pinheiro-negro-de-matsuo` / `matsuo-black-pine` / `pino-negro-de-matsuo`              | `matsuo-bt20`          | BONSAI TODAY. n. 20 · 20–    | `black-pine`                                      | Kusida Matsuo                                 |
+| `cuttings-to-shohin` | `estacas-ate-o-shohin` / `cuttings-to-shohin` / `esquejes-hasta-el-shohin`             | `kato-bt08`            | BONSAI TODAY. n. 08 · 12–22  | a escolher entre as do artigo que existem no site | Hatsugi Kato, Gansuke Hamano e Yamasaki Sakae |
+| `real-prebonsai`     | `pre-bonsai-de-verdade` / `real-prebonsai` / `prebonsai-real`                          | `miquel-bp45`          | BONSÁI PASIÓN. n. 45 · 48–   | `crabapple` (conferir se o manzano é _Malus_)     | J. M. Miquel                                  |
+| `maple-thirty-years` | `bordo-em-trinta-anos` / `maple-thirty-years` / `arce-en-treinta-anos`                 | `esprit59-mochikomi`   | ESPRIT BONSAÏ. n. 59 · 54–58 | `maple`                                           | a conferir no artigo                          |
 
 Passos:
 
 - [ ] **1. Ler o artigo** no OCR (`_acervo/ocr/<arquivo>`): autor, título exato, ano, páginas impressas de início e
-  fim, fotógrafo (se houver) e as etapas. Nome japonês: confira no texto qual é o sobrenome ("Mr. Matsuo" → MATSUO,
-  Kusida) antes de escrever o `author` ABNT.
+      fim, fotógrafo (se houver) e as etapas. Nome japonês: confira no texto qual é o sobrenome ("Mr. Matsuo" → MATSUO,
+      Kusida) antes de escrever o `author` ABNT.
 - [ ] **2. Recortes:** Tarefa 1, passos 6 a 8, com esta `key`. Se o artigo render menos de 4 etapas com imagem,
-  pare e proponha a troca ao coordenador (alternativas no design).
+      pare e proponha a troca ao coordenador (alternativas no design).
 - [ ] **3. Fonte:** acrescente a entrada em `src/data/sources.yaml`, na seção "Revistas", com `citation`, `author`,
-  `title`, `periodical`, `issue`, `pages`, `year` (se houver) e `language`. Preencha só o que foi conferido.
+      `title`, `periodical`, `issue`, `pages`, `year` (se houver) e `language`. Preencha só o que foi conferido.
 - [ ] **4. MDX em PT** em `src/content/projects/pt/<slug>.mdx`: frontmatter com `kind: demo` e todos os campos do
-  schema. Cada etapa tem `photos`, com `file: <key>/<NN>`, a `page` impressa e um `alt` que descreve a imagem. O
-  corpo tem um `<Stage n={i} of={frontmatter}>` por etapa, com o nosso texto: o que foi feito, por quê e o `<Ref>`
-  com página. Pode fechar com uma seção "O que levar deste caso". As lições existem (`grep -h "^key:"
-  src/content/lessons/pt/*.mdx`), e `sources:` lista as obras na ordem em que aparecem.
+      schema. Cada etapa tem `photos`, com `file: <key>/<NN>`, a `page` impressa e um `alt` que descreve a imagem. O
+      corpo tem um `<Stage n={i} of={frontmatter}>` por etapa, com o nosso texto: o que foi feito, por quê e o `<Ref>`
+      com página. Pode fechar com uma seção "O que levar deste caso". As lições existem (`grep -h "^key:"
+src/content/lessons/pt/*.mdx`), e `sources:` lista as obras na ordem em que aparecem.
 - [ ] **5. EN e ES:** o nosso texto traduzido, com o mesmo esqueleto (mesmas `photos`, `file`, `page` e `lessons`),
-  `alt` traduzido e `translatedFrom` com a data do PT.
+      `alt` traduzido e `translatedFrom` com a data do PT.
 - [ ] **6. Verificar:** `npm test && npm run build`. Abra a página em `dist/` e confira as imagens, os créditos, a
-  lista de fontes e o texto.
+      lista de fontes e o texto.
 - [ ] **7. Commit**, só com os arquivos do repo:
 
 ```bash
