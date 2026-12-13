@@ -1,0 +1,21 @@
+---
+/** Texto com os meses marcados; o script do calendário troca para os do hemisfério norte. */
+import { monthSegments } from '../lib/shiftMonths';
+import type { Locale } from '../i18n';
+
+interface Props {
+  text: string;
+  locale: Locale;
+}
+const { text, locale } = Astro.props;
+---
+
+{monthSegments(text, locale).map((part) =>
+  typeof part === 'string' ? (
+    part
+  ) : (
+    <span class="month" data-south={part.south} data-north={part.north}>
+      {part.south}
+    </span>
+  ),
+)}

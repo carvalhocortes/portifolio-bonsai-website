@@ -251,14 +251,14 @@ const pt = {
     'calendar.pickZone':
       'Escolha sua zona acima, ou descubra no mapa, para ver só o que vale onde você mora.',
     'calendar.intro':
-      'O que fazer em cada estação, no hemisfério sul, para cada zona climática. É um guia geral: a espécie e o ritmo da sua árvore mandam mais que o calendário.',
+      'O que fazer em cada estação, para cada zona climática. É um guia geral: a espécie e o ritmo da sua árvore mandam mais que o calendário.',
     'calendar.chooseZone': 'Zona',
     'calendar.lesson': 'Como fazer',
     'calendar.hemisphere': 'Hemisfério',
     'calendar.south': 'Sul (Brasil)',
     'calendar.north': 'Norte',
     'calendar.northNote':
-      'Estações e meses dos títulos já estão no hemisfério norte; os meses citados dentro das tarefas são os do Brasil (some seis meses).',
+      'Estações e meses já estão no hemisfério norte, seis meses depois do Brasil.',
     'calendar.specific': 'Por espécie ou grupo',
     'calendar.aboutZone': 'Sobre esta zona',
     'season.spring': 'Primavera',
@@ -378,10 +378,10 @@ const pt = {
     'start.outside': 'Fora do Brasil',
     'start.outsideWhere': 'Em outro país',
     'start.outsideNote':
-      'As cinco zonas são brasileiras. As lições valem em qualquer lugar; para a época de cada tarefa, veja qual zona se parece com o seu clima e lembre que no hemisfério norte as estações são invertidas.',
+      'As cinco zonas são brasileiras. Abaixo vão as tarefas da zona subtropical, a mais fria do Brasil, na estação de agora no seu hemisfério; as lições valem em qualquer lugar.',
     'start.outsideLink': 'Comparar com as zonas',
     'start.outsideSpecies':
-      'As mais fáceis em geral, nativas do Brasil primeiro. Em cada ficha, confira se o seu clima serve.',
+      'As que vão bem na zona subtropical, a mais fria do Brasil. Em cada ficha, confira se o seu clima serve.',
     'start.path.none': 'Ainda não tenho bonsai',
     'start.path.none.text':
       'Entenda o que é bonsai, escolha uma espécie que vai bem no seu clima e compre sem cair em armadilha.',
@@ -417,6 +417,8 @@ const pt = {
     'home.nowPick': 'Escolha sua zona para ver o que fazer agora:',
     'home.nowUnknown': 'Não sei a minha',
     'home.nowAll': 'Calendário completo',
+    'home.nowOutside':
+      'Tarefas da zona subtropical, a mais fria do Brasil, na estação de agora no seu hemisfério.',
     'nav.menu': 'Menu principal',
     'nav.more': 'Mais',
     'nav.groupLearn': 'Aprender',
@@ -434,6 +436,7 @@ const pt = {
     'lesson.levelLessons': 'Lições do nível',
     'lesson.allLevels': 'Todos os níveis',
     'page.toc': 'Nesta página',
+    'page.tocCount': '{n} seções',
     'arts.others': 'Outras artes relacionadas',
     'arts.back': 'Todas as artes relacionadas',
     'home.featuredSpecies': 'Espécies para começar',

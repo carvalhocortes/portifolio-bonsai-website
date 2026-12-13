@@ -250,14 +250,14 @@ const es: LocaleDefinition = {
     'calendar.pickZone':
       'Elige tu zona arriba, o descúbrela en el mapa, para ver solo lo que vale donde vives.',
     'calendar.intro':
-      'Qué hacer en cada estación, en el hemisferio sur, para cada zona climática. Es una guía general: la especie y el ritmo de tu árbol importan más que el calendario.',
+      'Qué hacer en cada estación, para cada zona climática. Es una guía general: la especie y el ritmo de tu árbol importan más que el calendario.',
     'calendar.chooseZone': 'Zona',
     'calendar.lesson': 'Cómo hacerlo',
     'calendar.hemisphere': 'Hemisferio',
     'calendar.south': 'Sur (Brasil)',
     'calendar.north': 'Norte',
     'calendar.northNote':
-      'Las estaciones y los meses de los títulos ya están en el hemisferio norte; los meses citados dentro de las tareas son los de Brasil (suma seis meses).',
+      'Las estaciones y los meses ya están en el hemisferio norte, seis meses después de Brasil.',
     'calendar.specific': 'Por especie o grupo',
     'calendar.aboutZone': 'Sobre esta zona',
     'season.spring': 'Primavera',
@@ -379,10 +379,10 @@ const es: LocaleDefinition = {
     'start.outside': 'Fuera de Brasil',
     'start.outsideWhere': 'En otro país',
     'start.outsideNote':
-      'Las cinco zonas son brasileñas. Las lecciones valen en cualquier lugar; para la época de cada tarea, mira qué zona se parece a tu clima y recuerda que en el hemisferio norte las estaciones están invertidas.',
+      'Las cinco zonas son brasileñas. Abajo van las tareas de la zona subtropical, la más fría de Brasil, en la estación actual de tu hemisferio; las lecciones valen en cualquier lugar.',
     'start.outsideLink': 'Comparar con las zonas',
     'start.outsideSpecies':
-      'Las más fáciles en general, nativas de Brasil primero. En cada ficha, comprueba que tu clima sirva.',
+      'Las que van bien en la zona subtropical, la más fría de Brasil. En cada ficha, comprueba que tu clima sirva.',
     'start.path.none': 'Todavía no tengo bonsái',
     'start.path.none.text':
       'Entiende qué es el bonsái, elige una especie que vaya bien en tu clima y compra sin caer en trampas.',
@@ -418,6 +418,8 @@ const es: LocaleDefinition = {
     'home.nowPick': 'Elige tu zona para ver qué hacer ahora:',
     'home.nowUnknown': 'No sé cuál es la mía',
     'home.nowAll': 'Calendario completo',
+    'home.nowOutside':
+      'Tareas de la zona subtropical, la más fría de Brasil, en la estación actual de tu hemisferio.',
     'nav.menu': 'Menú principal',
     'nav.more': 'Más',
     'nav.groupLearn': 'Aprender',
@@ -435,6 +437,7 @@ const es: LocaleDefinition = {
     'lesson.levelLessons': 'Lecciones del nivel',
     'lesson.allLevels': 'Todos los niveles',
     'page.toc': 'En esta página',
+    'page.tocCount': '{n} secciones',
     'arts.others': 'Otras artes afines',
     'arts.back': 'Todas las artes afines',
     'home.featuredSpecies': 'Especies para empezar',
