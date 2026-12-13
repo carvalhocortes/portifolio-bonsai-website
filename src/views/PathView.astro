@@ -36,7 +36,7 @@ const items = lessons.map(({ lesson, slug, minutes }, i) => {
   const before = lesson.data.requires
     .map((key) => byKey.get(key))
     .filter((l) => l !== undefined && position.get(l.lesson.data.key)! < i)
-    .map((l) => l!.lesson.data.title);
+    .map((l) => l!.lesson.data);
   return { lesson, slug, minutes, thumb, before };
 });
 // "Continuar de onde parei": o script troca o destino pela próxima lição não lida; sem JS o link fica escondido.
@@ -119,8 +119,8 @@ const firstLesson = items[0] ? lessonUrl(locale, items[0].slug) : pageUrl(locale
                         {minutes} {t('path.minutes')}
                       </span>
                       {before.length > 0 && (
-                        <span>
-                          {t('path.before')}: {before.join(', ')}
+                        <span data-before={before.map((b) => b.key).join(' ')}>
+                          {t('path.before')}: {before.map((b) => b.title).join(', ')}
                         </span>
                       )}
                       <span class="read-flag" hidden>
@@ -159,6 +159,10 @@ const firstLesson = items[0] ? lessonUrl(locale, items[0].slug) : pageUrl(locale
     li.classList.toggle('is-read', done);
     const flag = li.querySelector<HTMLElement>('.read-flag');
     if (flag) flag.hidden = !done;
+  });
+  // "Antes, leia" some quando o leitor já leu tudo o que ele pede.
+  document.querySelectorAll<HTMLElement>('[data-before]').forEach((el) => {
+    el.hidden = (el.dataset.before ?? '').split(' ').every((key) => read.includes(key));
   });
   document.querySelectorAll<HTMLElement>('[data-progress]').forEach((el) => {
     const inLevel = items.filter((li) => li.dataset.level === el.dataset.progress);
