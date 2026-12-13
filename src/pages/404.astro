@@ -21,7 +21,12 @@ const navKey = { start: 'nav.start', path: 'nav.path', species: 'nav.species' } 
     {localeCodes.map((l) => {
       const m = messages[l];
       return (
-        <section class="lost" lang={htmlLang[l]} data-locale={l}>
+        <section
+          class="lost"
+          lang={htmlLang[l]}
+          data-locale={l}
+          data-title={`${m['notFound.title']} · ${m['site.name']}`}
+        >
           {l === defaultLocale ? <h1>{m['notFound.title']}</h1> : <h2>{m['notFound.title']}</h2>}
           <p>{m['notFound.text']}</p>
           <form class="search" action={pageUrl(l, 'search')} role="search">
@@ -55,6 +60,7 @@ const navKey = { start: 'nav.start', path: 'nav.path', species: 'nav.species' } 
   if (match) {
     match.parentElement!.prepend(match);
     document.documentElement.lang = match.lang;
+    document.title = match.dataset.title ?? document.title;
     // Cabeçalho e rodapé no mesmo idioma (o BaseLayout monta os três com everyLocale).
     document.querySelectorAll<HTMLElement>('[data-chrome]').forEach((c) => {
       c.hidden = c.dataset.chrome !== prefix;
