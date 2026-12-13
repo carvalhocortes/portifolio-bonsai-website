@@ -376,6 +376,8 @@ const en: LocaleDefinition = {
     'start.outsideNote':
       'The five zones are Brazilian. The lessons apply anywhere; for the timing of each task, see which zone is closest to your climate, and remember that seasons are reversed in the northern hemisphere.',
     'start.outsideLink': 'Compare with the zones',
+    'start.outsideSpecies':
+      'The easiest overall, Brazilian natives first. On each page, check that your climate suits it.',
     'start.path.none': "I don't have a bonsai yet",
     'start.path.none.text':
       'Learn what bonsai is, pick a species that does well in your climate and buy without falling into a trap.',

@@ -379,6 +379,8 @@ const es: LocaleDefinition = {
     'start.outsideNote':
       'Las cinco zonas son brasileñas. Las lecciones valen en cualquier lugar; para la época de cada tarea, mira qué zona se parece a tu clima y recuerda que en el hemisferio norte las estaciones están invertidas.',
     'start.outsideLink': 'Comparar con las zonas',
+    'start.outsideSpecies':
+      'Las más fáciles en general, nativas de Brasil primero. En cada ficha, comprueba que tu clima sirva.',
     'start.path.none': 'Todavía no tengo bonsái',
     'start.path.none.text':
       'Entiende qué es el bonsái, elige una especie que vaya bien en tu clima y compra sin caer en trampas.',

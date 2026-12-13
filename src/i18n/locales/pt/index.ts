@@ -378,6 +378,8 @@ const pt = {
     'start.outsideNote':
       'As cinco zonas são brasileiras. As lições valem em qualquer lugar; para a época de cada tarefa, veja qual zona se parece com o seu clima e lembre que no hemisfério norte as estações são invertidas.',
     'start.outsideLink': 'Comparar com as zonas',
+    'start.outsideSpecies':
+      'As mais fáceis em geral, nativas do Brasil primeiro. Em cada ficha, confira se o seu clima serve.',
     'start.path.none': 'Ainda não tenho bonsai',
     'start.path.none.text':
       'Entenda o que é bonsai, escolha uma espécie que vai bem no seu clima e compre sem cair em armadilha.',

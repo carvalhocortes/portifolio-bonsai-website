@@ -267,8 +267,9 @@ const species = (await getSpecies(locale)).sort(
       <p class="zone-needed" data-zone-needed>
         {t('start.zoneNeeded')}
       </p>
-      <p class="zone-needed" data-outside-note hidden>
-        {t('start.outsideNote')} <a href={pageUrl(locale, 'zones')}>{t('start.outsideLink')} →</a>
+      {/* Fora do Brasil: em vez de repetir a nota das zonas, as espécies fáceis em geral. */}
+      <p class="zone-needed" data-outside-species hidden>
+        {t('start.outsideSpecies')}
       </p>
       <ul class="species" data-start-species>
         {species.map(({ species: s, slug }) => {
@@ -344,23 +345,27 @@ const species = (await getSpecies(locale)).sort(
 
 <script>
   import { OUTSIDE, isOutside, recall, remember } from '../lib/zoneStore';
-  import { currentSeason } from '../lib/currentSeason';
+  import { currentSeason, oppositeSeason as opposite } from '../lib/currentSeason';
   const form = document.querySelector<HTMLFormElement>('[data-start]')!;
   const result = document.querySelector<HTMLElement>('[data-start-result]')!;
   const speciesList = document.querySelector<HTMLElement>('[data-start-species]')!;
   const LIMIT = 6;
   const PATH_KEY = 'nebari:start-path';
-  const opposite: Record<string, string> = {
-    spring: 'autumn',
-    summer: 'winter',
-    autumn: 'spring',
-    winter: 'summer',
-  };
   const ease: Record<string, number> = { easy: 0, medium: 1, hard: 2 };
   const radio = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
 
   function showSpecies(zone: string, path: string) {
     const items = Array.from(speciesList.children) as HTMLElement[];
+    // Fora do Brasil não há zona: as fáceis, nativas primeiro.
+    if (!zone) {
+      const easy = items
+        .filter((li) => li.dataset.difficulty === 'easy')
+        .sort((a, b) => Number(b.dataset.native === 'true') - Number(a.dataset.native === 'true'))
+        .slice(0, LIMIT);
+      items.forEach((li) => (li.hidden = !easy.includes(li)));
+      speciesList.prepend(...easy);
+      return;
+    }
     const zonesOf = (li: HTMLElement, attr: 'good' | 'careful') =>
       (li.dataset[attr] ?? '').split(' ');
     // Quem está começando vê só o que vai bem na zona e não é difícil; quem já cultiva vê também
@@ -411,6 +416,8 @@ const species = (await getSpecies(locale)).sort(
     result.querySelectorAll<HTMLElement>('[data-outside-note]').forEach((el) => {
       el.hidden = !outside;
     });
+    const outsideSpecies = result.querySelector<HTMLElement>('[data-outside-species]');
+    if (outsideSpecies) outsideSpecies.hidden = !outside;
     result.querySelectorAll<HTMLElement>('.season').forEach((el) => {
       el.hidden = el.dataset.zone !== zone || el.dataset.season !== season;
     });
@@ -427,7 +434,7 @@ const species = (await getSpecies(locale)).sort(
         .filter(Boolean)
         .join(' · ');
     }
-    if (zone) showSpecies(zone, path);
+    if (zone || outside) showSpecies(zone, path);
     else Array.from(speciesList.children).forEach((li) => ((li as HTMLElement).hidden = true));
     result.hidden = false;
   }
@@ -470,6 +477,15 @@ const species = (await getSpecies(locale)).sort(
       next.getBoundingClientRect().top > innerHeight * 0.7
     ) {
       next.scrollIntoView({
+        block: 'start',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    } else if (
+      // Com as duas respostas, o resultado pode nascer abaixo da dobra: leva até ele.
+      form.querySelector('input[name="zone"]:checked') &&
+      result.getBoundingClientRect().top > innerHeight * 0.8
+    ) {
+      result.scrollIntoView({
         block: 'start',
         behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       });
