@@ -67,16 +67,14 @@ const projects = (await getProjects(locale)).map(({ project, slug }) => {
 </div>
 
 <style>
+  /* Aviso de projeto-modelo: uma linha de texto, sem caixa (o verde-claro fica para "sua zona / agora"). */
   .example {
-    max-width: var(--measure);
     margin: 0 0 2rem;
-    padding: 0.9rem 1.1rem;
-    border: 1px solid var(--primary);
-    border-left-width: 4px;
-    border-radius: var(--radius-control);
-    background: var(--primary-soft);
     font-size: 0.95rem;
-    line-height: 1.55;
+    color: var(--text-muted);
+  }
+  .example strong {
+    color: var(--text);
   }
   .grid {
     list-style: none;

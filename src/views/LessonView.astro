@@ -64,7 +64,10 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
         </li>
       </ol>
       <h1 data-pagefind-ignore>{title}</h1>
-      <p class="lead">{description}</p>
+      {/* Peso na busca: a lição sobre o tema vem antes das fichas que só o mencionam. */}
+      <p class="lead" data-pagefind-weight="7">
+        {description}
+      </p>
       <p class="meta">
         {minutes} {t('path.minutes')}
       </p>

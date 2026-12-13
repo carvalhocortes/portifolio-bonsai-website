@@ -14,14 +14,12 @@ type Props = DiagramDrawingProps;
   <g stroke-width="1.4">
     <path d="M60 210l24-24M76 226l40-40M92 242l56-56M124 242l56-56M156 242l56-56M188 242l56-56M220 242l30-30" />
   </g>
-  <!-- gotas saindo pelo furo -->
-  <path d="M150 256c-4 6-4 10 0 10s4-4 0-10zM150 274c-4 6-4 10 0 10s4-4 0-10z" class="accent" />
   <!-- palito tirado do substrato: ponta escura de umidade -->
   <path d="M300 110v120" stroke-width="7" />
   <path d="M300 110v76" stroke="var(--surface)" stroke-width="3" />
   <path d="M286 186h28" class="guide" />
-  <!-- vaso pesado: seta grande para baixo -->
-  <path d="M206 254v32m-10-10 10 10 10-10" class="accent" stroke-width="3" />
+  <!-- vaso pesado: peso grande e cheio, logo abaixo do vaso (sinal 3) -->
+  <path d="M136 258h28l8 28h-44z" class="accent" fill="currentColor" />
   <g class="callout" transform="translate(30 160)">
     <circle r="16" />
     <text>1</text>
@@ -30,7 +28,7 @@ type Props = DiagramDrawingProps;
     <circle r="16" />
     <text>2</text>
   </g>
-  <g class="callout" transform="translate(240 276)">
+  <g class="callout" transform="translate(196 273)">
     <circle r="16" />
     <text>3</text>
   </g>

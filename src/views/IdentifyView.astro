@@ -389,7 +389,8 @@ const groups = foliages.map((f) => ({
     (acc, u, i) => (u.querySelector('input:checked:not([value=""])') ? i : acc),
     -1,
   );
-  reveal(last + 2);
+  // O passo 2 e a primeira pergunta já aparecem: "Não sei" vem marcado, e o leitor não deve ver "1." e logo "3.".
+  reveal(Math.max(last + 2, 2));
 
   if (form) form.hidden = false;
   form?.addEventListener('click', (e) => answered(e.target));
@@ -410,7 +411,7 @@ const groups = foliages.map((f) => ({
   form?.addEventListener('reset', () => {
     showAll = false;
     shown = 1;
-    reveal(1);
+    reveal(2);
     setTimeout(apply);
   });
   showAllButton?.addEventListener('click', () => {
@@ -639,7 +640,7 @@ const groups = foliages.map((f) => ({
     min-height: 2.75rem;
     padding: 0 1rem;
     border: 1px solid var(--border-strong);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     background: var(--surface);
     color: var(--text);
     cursor: pointer;
