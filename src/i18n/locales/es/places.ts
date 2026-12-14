@@ -23,6 +23,10 @@ const places: LocaleDefinition['places'] = {
   'bonsai-mizuno-sp': 'curso de bonsái; también hace macetas propias, cocidas a 1.200 °C',
   'msan-bonsai-art-sc':
     'macetas de cerámica y bonsáis hechos a mano; clases y envíos a todo Brasil',
+  'flavio-costa-ceramica-rj':
+    'cerámica artesanal de alta temperatura; macetas hechas a mano y esmaltes propios',
+  'vasos-michel-vivian-sc':
+    'macetas de cerámica para bonsái; sin publicaciones nuevas desde dic. de 2024',
 };
 
 export default places;

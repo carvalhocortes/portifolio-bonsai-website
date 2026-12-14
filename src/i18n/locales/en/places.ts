@@ -20,6 +20,8 @@ const places: LocaleDefinition['places'] = {
     'pottery studio and school; bonsai pots for over 20 years and intensive classes',
   'bonsai-mizuno-sp': 'bonsai course; also makes its own pots, fired at 1,200 °C',
   'msan-bonsai-art-sc': 'handmade ceramic pots and bonsai; classes and shipping across Brazil',
+  'flavio-costa-ceramica-rj': 'handmade high-fire ceramics; hand-built pots and its own glazes',
+  'vasos-michel-vivian-sc': 'ceramic bonsai pots; no new posts since Dec. 2024',
 };
 
 export default places;

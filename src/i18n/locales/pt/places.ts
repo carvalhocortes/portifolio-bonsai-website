@@ -23,6 +23,9 @@ const places = {
   'bonsai-mizuno-sp': 'curso de bonsai; também faz vasos próprios, queimados a 1.200 °C',
   'msan-bonsai-art-sc':
     'vasos de cerâmica e bonsais feitos à mão; aulas e envio para todo o Brasil',
+  'flavio-costa-ceramica-rj':
+    'cerâmica artesanal de alta temperatura; vasos feitos à mão e esmaltes próprios',
+  'vasos-michel-vivian-sc': 'vasos de cerâmica para bonsai; sem posts novos desde dez. de 2024',
 };
 
 export default places;

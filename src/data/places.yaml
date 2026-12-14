@@ -297,3 +297,22 @@
   zone: subtropical
   instagram: msanbonsai
   checked: 2026-12-13
+
+# Consentimento dado pelos dois ceramistas ao dono do site em dez/2026.
+- id: flavio-costa-ceramica-rj
+  name: Flavio Costa Cerâmica & Bonsai
+  kind: ceramist
+  state: RJ
+  city: Cabo Frio
+  zone: coastal
+  instagram: flavioceramicaebonsai
+  checked: 2026-12-14
+
+- id: vasos-michel-vivian-sc
+  name: Vasos de Bonsai Michel Vivian
+  kind: ceramist
+  state: SC
+  city: Maravilha
+  zone: subtropical
+  instagram: vasosbonsaimv
+  checked: 2026-12-14
