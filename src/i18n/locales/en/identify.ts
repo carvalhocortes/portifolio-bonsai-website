@@ -180,6 +180,8 @@ const identify: LocaleDefinition['identify'] = {
       'Opposite, dark green leaves, smooth-edged or finely toothed, with a strong, unpleasant smell when crushed, a pale, twisted trunk and small white flowers in clusters.',
     loropetalum:
       'Alternate, small, oval leaves, green or purplish and slightly rough, and clustered flowers with four long, thin, ribbon-like petals.',
+    mango:
+      'Alternate, large, long, leathery leaves with a resinous smell when crushed, reddish new shoots that come in flushes and branches in a ring at the tip of each flush.',
   },
   pairs: {
     'acerola|surinam-cherry':

@@ -185,6 +185,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas opuestas, verde oscuro, de borde liso o con dientecitos, con un olor fuerte y desagradable al aplastarlas, tronco claro y retorcido y florecitas blancas en racimos.',
     loropetalum:
       'Hojas alternas, pequeñas y ovaladas, verdes o púrpuras, algo ásperas, y flores en racimos con cuatro pétalos finos y largos como cintas.',
+    mango:
+      'Hojas alternas, grandes, largas y coriáceas, con olor a resina al aplastarlas, brotes nuevos rojizos que salen en oleadas y ramas en corona en la punta de cada oleada.',
   },
   pairs: {
     'acerola|surinam-cherry':

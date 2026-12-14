@@ -742,3 +742,8 @@ species:
     shapes: [oval, round]
     finish: glazed
     colors: [cream, celadon, green]
+  mango:
+    group: evergreen
+    shapes: [oval, rectangular]
+    finish: unglazed
+    colors: [brown, red-brown]

@@ -191,6 +191,8 @@ const identify = {
       'Folhas opostas, verde-escuras, de borda lisa ou com dentinhos, com cheiro forte e desagradável quando amassadas, tronco claro e retorcido e florzinhas brancas em cachos.',
     loropetalum:
       'Folhas alternas, pequenas e ovais, verdes ou arroxeadas, um pouco ásperas, e flores em cachos com quatro pétalas finas e compridas como fitas.',
+    mango:
+      'Folhas alternas, grandes, compridas e coriáceas, com cheiro de resina quando amassadas, brotos novos avermelhados que saem em surtos e galhos em roda na ponta de cada surto.',
   },
   pairs: {
     'acerola|surinam-cherry':
