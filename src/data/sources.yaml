@@ -1120,3 +1120,23 @@ mistral-syzygium:
   subtitle: ficha técnica bonsái interior
   language: es
   url: https://web.archive.org/web/20190724051208/https://www.mistralbonsai.com/todo-sobre-el-bonsai/fichas-tecnicas-de-bonsais/bonsai-interior/syzygium-sp/
+gbif-premna-obtusifolia:
+  citation: GBIF SECRETARIAT, [s.d.]c
+  author: GBIF SECRETARIAT
+  title: Premna obtusifolia R.Br.
+  subtitle: GBIF Backbone Taxonomy (sinônimo de Premna serratifolia L.)
+  language: en
+  url: https://www.gbif.org/species/2925345
+mistral-premna:
+  citation: MISTRAL BONSAI, [s.d.]f
+  author: MISTRAL BONSAI
+  title: Premna sp.
+  subtitle: ficha técnica bonsái de interior
+  language: es
+  url: https://web.archive.org/web/20170108122412/http://www.mistralbonsai.com/todo-sobre-el-bonsai/fichas-tecnicas-de-bonsais/bonsai-interior/premna-sp/
+bonsaiempire-premna:
+  citation: BONSAI EMPIRE, [s.d.]
+  author: BONSAI EMPIRE
+  title: Premna bonsai tree
+  language: en
+  url: https://www.bonsaiempire.com/tree-species/premna

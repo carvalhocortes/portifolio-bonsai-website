@@ -187,6 +187,8 @@ const identify = {
       'Folhas alternas, estreitas e compridas como as do salgueiro, de borda lisa, látex branco ao cortar e raízes aéreas finas.',
     syzygium:
       'Folhas opostas, brilhantes e de borda lisa, brotos novos avermelhados, flores brancas em pompom, cheias de estames, e frutos carnudos.',
+    premna:
+      'Folhas opostas, verde-escuras, de borda lisa ou com dentinhos, com cheiro forte e desagradável quando amassadas, tronco claro e retorcido e florzinhas brancas em cachos.',
   },
   pairs: {
     'acerola|surinam-cherry':

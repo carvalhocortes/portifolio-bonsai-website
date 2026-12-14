@@ -176,6 +176,8 @@ const identify: LocaleDefinition['identify'] = {
       "Alternate leaves, narrow and long like a willow's, with smooth edges, white latex when cut and thin aerial roots.",
     syzygium:
       'Opposite, glossy leaves with smooth edges, reddish new shoots, white powder-puff flowers full of stamens and fleshy fruits.',
+    premna:
+      'Opposite, dark green leaves, smooth-edged or finely toothed, with a strong, unpleasant smell when crushed, a pale, twisted trunk and small white flowers in clusters.',
   },
   pairs: {
     'acerola|surinam-cherry':

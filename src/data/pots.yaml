@@ -732,3 +732,8 @@ species:
     shapes: [oval, round]
     finish: glazed
     colors: [dark-blue, cream, green]
+  premna:
+    group: evergreen
+    shapes: [oval, rectangular]
+    finish: unglazed
+    colors: [brown, gray]

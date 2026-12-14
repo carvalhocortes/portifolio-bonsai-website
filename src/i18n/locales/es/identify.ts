@@ -181,6 +181,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas alternas, estrechas y largas como las del sauce, de borde liso, látex blanco al cortar y raíces aéreas finas.',
     syzygium:
       'Hojas opuestas, brillantes y de borde liso, brotes nuevos rojizos, flores blancas en pompón, llenas de estambres, y frutos carnosos.',
+    premna:
+      'Hojas opuestas, verde oscuro, de borde liso o con dientecitos, con un olor fuerte y desagradable al aplastarlas, tronco claro y retorcido y florecitas blancas en racimos.',
   },
   pairs: {
     'acerola|surinam-cherry':
