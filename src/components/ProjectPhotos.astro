@@ -5,7 +5,8 @@
  *   <Photos of={frontmatter} n={['10', '11']} />
  * `n` são os nomes das fotos, o fim de `file` no frontmatter (kimura-juniper/10 → '10'), na ordem
  * do frontmatter. Cada foto sai numa <figure> com o crédito: fotógrafo, revista, número e página
- * impressa. Uma foto ocupa a coluna; duas ou três ficam lado a lado e se empilham na tela estreita.
+ * impressa. Uma foto fica no tamanho dela, centrada; duas ou três ficam lado a lado, com a mesma altura, e se
+ * empilham na tela estreita.
  * O grupo do visualizador é a etapa inteira (`data-zoom-group` em ProjectStage.astro).
  */
 import { Image } from 'astro:assets';
@@ -39,7 +40,10 @@ const sizes = `(min-width: 48rem) ${Math.ceil(44 / photos.length)}rem, 100vw`;
 
 <div class:list={['photos', { many: photos.length > 1 }]}>
   {photos.map((p) => (
-    <figure class:list={{ tall: photos.length === 1 && p.image.height > p.image.width }}>
+    <figure
+      class:list={{ tall: photos.length === 1 && p.image.height > p.image.width }}
+      style={`--ratio: ${(p.image.width / p.image.height).toFixed(3)}`}
+    >
       <Image src={p.image} alt={p.alt} widths={[480, 800, 1000]} sizes={sizes} data-zoom />
       <figcaption>
         {`${t('projects.photoCredit')}: ${credit}, ${t('references.page')} ${p.page}`}{' '}
@@ -56,8 +60,26 @@ const sizes = `(min-width: 48rem) ${Math.ceil(44 / photos.length)}rem, 100vw`;
     gap: 0.75rem;
     margin: 1.75rem 0 1rem;
   }
+  /*
+   * Lado a lado, cada foto cresce na proporção da sua largura pela altura: assim todas ficam com a mesma altura, como
+   * numa linha de revista, mesmo quando uma é em pé e a outra deitada.
+   */
   .photos.many {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    display: flex;
+    align-items: flex-start;
+  }
+  .photos.many figure {
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+  }
+  @media (max-width: 36rem) {
+    .photos.many {
+      flex-direction: column;
+    }
+    .photos.many figure {
+      flex: none;
+      width: 100%;
+    }
   }
   .photos :global(img) {
     display: block;
