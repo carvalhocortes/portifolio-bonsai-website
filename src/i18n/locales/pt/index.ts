@@ -426,7 +426,6 @@ const pt = {
     'nav.more': 'Mais',
     'nav.groupLearn': 'Aprender',
     'nav.groupTools': 'Ferramentas',
-    'home.shortcuts': 'Atalhos',
     'nav.groupSite': 'O site',
     'nav.projects': 'Diários de projeto',
     'nav.arts': 'Artes relacionadas',

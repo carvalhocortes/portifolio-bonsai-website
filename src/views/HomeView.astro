@@ -181,32 +181,6 @@ const featured = (await getSpecies(locale))
   )}
 ></div>
 
-{/* Atalhos para quem já sabe o que quer: as ferramentas ficavam só no menu "Mais". */}
-<nav class="container tools" aria-labelledby="tools-title">
-  <h2 id="tools-title" class="tools-title">
-    {t('home.shortcuts')}
-  </h2>
-  <ul>
-    {(['identify', 'zones', 'calendar'] as const).map((page) => (
-      <li>
-        <a href={pageUrl(locale, page)}>
-          {t(`nav.${page}` as MessageKey)}
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-            <path
-              d="M6 4l4 4-4 4"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </a>
-      </li>
-    ))}
-  </ul>
-</nav>
-
 <section class="container levels">
   <h2>{t('home.levels')}</h2>
   <div class="rows">
@@ -566,47 +540,6 @@ const featured = (await getSpecies(locale))
     display: inline-block;
     padding-block: 0.65rem;
     font-weight: 500;
-  }
-  .tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.25rem;
-    padding-block: 0 2.5rem;
-  }
-  .tools-title {
-    margin: 0;
-    font-size: 0.95rem;
-    font-family: var(--font-heading);
-    font-weight: 600;
-    color: var(--text-muted);
-  }
-  .tools ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .tools a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    min-height: 2.75rem;
-    padding: 0.4rem 0.75rem 0.4rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-control);
-    background: var(--surface);
-    color: var(--text);
-    text-decoration: none;
-  }
-  .tools a:hover {
-    border-color: var(--primary);
-    color: var(--primary-strong);
-  }
-  .tools svg {
-    color: var(--text-faint);
   }
   .levels {
     padding-block: 1rem 3rem;

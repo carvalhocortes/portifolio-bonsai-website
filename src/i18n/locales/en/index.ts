@@ -424,7 +424,6 @@ const en: LocaleDefinition = {
     'nav.more': 'More',
     'nav.groupLearn': 'Learn',
     'nav.groupTools': 'Tools',
-    'home.shortcuts': 'Shortcuts',
     'nav.groupSite': 'The site',
     'nav.projects': 'Project diaries',
     'nav.arts': 'Related arts',
