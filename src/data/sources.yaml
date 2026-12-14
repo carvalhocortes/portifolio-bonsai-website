@@ -813,3 +813,32 @@ pastore-irrigacao:
   title: Sistema de irrigação automatizado
   subtitle: eficiente e barato
   language: pt
+
+embrapa-bokashi:
+  citation: CARVALHO; RODRIGUES, 2007
+  author: CARVALHO, José Orestes Merola de; RODRIGUES, Carlos Daniel Souza
+  title: Bokashi
+  subtitle: composto fermentado para a melhoria da qualidade do solo
+  place: Porto Velho
+  publisher: Embrapa Rondônia
+  year: 2007
+  language: pt
+  url: https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/710116/1/folderbokashi.pdf
+
+ucanr-sonoma-myths:
+  citation: UC MASTER GARDENER PROGRAM OF SONOMA COUNTY, 2026
+  author: UC MASTER GARDENER PROGRAM OF SONOMA COUNTY
+  title: Debunking a few common garden remedy myths
+  year: 2026
+  language: en
+  url: https://ucanr.edu/site/mg-sonoma/article/debunking-few-common-garden-remedy-myths
+
+psu-coffee-eggshells:
+  citation: GIBSON, 2026
+  author: GIBSON, Mary Jo R.
+  title: Coffee grounds and eggshells
+  subtitle: garden myths vs. facts
+  publisher: Penn State Extension
+  year: 2026
+  language: en
+  url: https://extension.psu.edu/coffee-grounds-and-eggshells-garden-myths-vs-facts
