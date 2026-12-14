@@ -51,6 +51,8 @@ const pt = {
     moss: 'musgo',
     // faça você mesmo
     diy: 'faca-voce-mesmo',
+    // como apreciar
+    appreciation: 'como-apreciar',
     // projetos
     projects: 'projetos',
   },
@@ -364,6 +366,7 @@ const pt = {
     'nav.indoor': 'Bonsai em apartamento',
     'nav.moss': 'Musgo',
     'nav.diy': 'Faça você mesmo',
+    'nav.appreciation': 'Como apreciar um bonsai',
     'pots.styles': 'Estilos',
     'pots.drawingNote':
       'Desenhos esquemáticos: à esquerda o vaso de lado, à direita visto de cima.',

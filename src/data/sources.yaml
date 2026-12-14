@@ -1152,3 +1152,44 @@ chellini-raizes:
   author: CHELLINI RIERA, Eusebio
   title: 'Bonsai, arte y naturaleza: raíces y su uso en estilos'
   language: es
+omiya-appreciating:
+  citation: OMIYA BONSAI ART MUSEUM, [s.d.]a
+  author: OMIYA BONSAI ART MUSEUM
+  title: Appreciating bonsai
+  language: en
+  url: https://web.archive.org/web/2025/https://www.bonsai-art-museum.jp/en/about/appreciating/
+omiya-higurashi:
+  citation: OMIYA BONSAI ART MUSEUM, [s.d.]b
+  author: OMIYA BONSAI ART MUSEUM
+  title: 'Goyo-matsu (Japanese white pine): Higurashi'
+  subtitle: collection A-001
+  language: en
+  url: https://web.archive.org/web/2025/https://www.bonsai-art-museum.jp/en/collection/a-001/
+valavanis-kokufu2026:
+  citation: VALAVANIS, 2026
+  author: VALAVANIS, William N.
+  title: 100th Koku-Fu Bonsai Exhibition, 2026
+  subtitle: part 1
+  year: 2026
+  language: en
+  url: https://valavanisbonsaiblog.com/2026/02/08/100th-kofu-fu-bonsai-exhibition-part-i-2026-part-1/
+omiya-village-history:
+  citation: OMIYA BONSAI VILLAGE, [s.d.]
+  author: OMIYA BONSAI VILLAGE
+  title: History
+  language: en
+  url: https://omiyabonsai.jp/history
+mlit-omiya-garden:
+  citation: JAPAN TOURISM AGENCY, [s.d.]
+  author: JAPAN TOURISM AGENCY
+  title: Bonsai Garden
+  subtitle: Omiya Bonsai Art Museum, multilingual explanation text database
+  language: en
+  url: https://www.mlit.go.jp/tagengo-db/en/R1-01366.html
+curitiba-felab2026:
+  citation: PREFEITURA DE CURITIBA, 2026
+  author: PREFEITURA DE CURITIBA
+  title: Exposição de bonsai atrai 10 mil visitantes no fim de semana
+  year: 2026
+  language: pt
+  url: https://www.curitiba.pr.gov.br/noticias/exposicao-de-bonsai-atrai-10-mil-visitantes-no-fim-de-semana/85806
