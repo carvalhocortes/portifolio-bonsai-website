@@ -25,6 +25,7 @@ const textPages = [
   'zones',
   'problems',
   'rescue',
+  'myths',
   'display',
   'pots',
   'faq',

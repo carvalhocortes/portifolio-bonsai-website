@@ -28,6 +28,7 @@ const en: LocaleDefinition = {
     contact: 'contact',
     problems: 'problems',
     rescue: 'rescue',
+    myths: 'myths',
     display: 'display',
     pots: 'pot-guide',
     start: 'start-here',

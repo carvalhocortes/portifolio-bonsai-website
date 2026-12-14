@@ -30,6 +30,7 @@ const pt = {
     contact: 'fale-conosco',
     problems: 'problemas',
     rescue: 'resgate',
+    myths: 'mitos',
     display: 'como-expor',
     pots: 'guia-de-vasos',
     start: 'comece-aqui',

@@ -876,3 +876,43 @@ umd-lighting2023:
   year: 2023
   language: en
   url: https://extension.umd.edu/resource/lighting-indoor-plants
+harrington-misting:
+  citation: HARRINGTON, [s.d.]a
+  author: HARRINGTON, Harry
+  title: 'Bonsai myths part one'
+  subtitle: misting your bonsai
+  publisher: Bonsai4me
+  language: en
+  url: https://bonsai4me.com/bonsai-myths-part-one-misting-your-bonsai/
+harrington-overpotting:
+  citation: HARRINGTON, [s.d.]b
+  author: HARRINGTON, Harry
+  title: 'Bonsai myths part two'
+  subtitle: overpotting
+  publisher: Bonsai4me
+  language: en
+  url: https://bonsai4me.com/bonsai-myths-part-two-overpotting/
+pankau-lunar2022:
+  citation: PANKAU, 2022
+  author: PANKAU, Ryan
+  title: Lunar influence on gardening
+  publisher: University of Illinois Extension
+  year: 2022
+  language: en
+  url: https://extension.illinois.edu/blogs/garden-scoop/2022-04-16-lunar-influence-gardening
+nabayi2023:
+  citation: NABAYI et al., 2023
+  author: NABAYI, Abba et al.
+  title: Combined benefits of fermented washed rice water and NPK mineral fertilizer on plant growth and soil fertility over three field planting cycles
+  subtitle: Heliyon, v. 9, n. 9, e20213
+  year: 2023
+  language: en
+  url: https://doi.org/10.1016/j.heliyon.2023.e20213
+percival2004:
+  citation: PERCIVAL, 2004
+  author: PERCIVAL, Glynn C.
+  title: Sugar feeding enhances root vigor of young trees following containerization
+  subtitle: Arboriculture & Urban Forestry, v. 30, n. 6, p. 357-364
+  year: 2004
+  language: en
+  url: https://auf.isa-arbor.com/content/30/6/357
