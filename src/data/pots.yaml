@@ -692,3 +692,8 @@ species:
     shapes: [oval, tray]
     finish: either
     colors: [brown, cream]
+  mulungu:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [cream, blue]

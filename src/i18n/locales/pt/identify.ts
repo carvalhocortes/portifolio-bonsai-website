@@ -172,6 +172,8 @@ const identify = {
       'Tronco tortuoso com espinhos, casca lisa que se solta em lâminas enroladas, verde ou alaranjada, e folhas compostas de 3 a 9 folíolos com cheiro de resina.',
     tatarena:
       'Folha dividida duas vezes, de folíolos minúsculos e numerosos, espinhos curtos nos nós, cabecinhas de flores brancas e vagens largas curvadas em arco.',
+    mulungu:
+      'Folha de três folíolos grandes, aveludados no verso, ramos com acúleos e flores vermelho-alaranjadas na árvore sem folhas.',
   },
   pairs: {
     'acerola|surinam-cherry':

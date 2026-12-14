@@ -166,6 +166,8 @@ const identify: LocaleDefinition['identify'] = {
       'Tronco tortuoso con espinas, corteza lisa que se desprende en láminas enrolladas, verde o anaranjada, y hojas compuestas de 3 a 9 folíolos con olor a resina.',
     tatarena:
       'Hoja dividida dos veces, de folíolos diminutos y numerosos, espinas cortas en los nudos, cabezuelas de flores blancas y vainas anchas curvadas en arco.',
+    mulungu:
+      'Hoja de tres folíolos grandes, aterciopelados por debajo, ramas con aguijones y flores rojo anaranjadas en el árbol sin hojas.',
   },
   pairs: {
     'acerola|surinam-cherry':

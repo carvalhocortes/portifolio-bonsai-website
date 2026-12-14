@@ -161,6 +161,8 @@ const identify: LocaleDefinition['identify'] = {
       'Twisted, thorny trunk, smooth bark peeling in curling sheets, green or orange, and compound leaves of 3 to 9 leaflets that smell of resin.',
     tatarena:
       'Twice-divided leaf with many minute leaflets, short thorns at the nodes, small white flower heads and broad pods curved in an arc.',
+    mulungu:
+      'Leaves of three large leaflets, velvety underneath, prickly branches and orange-red flowers on the leafless tree.',
   },
   pairs: {
     'acerola|surinam-cherry':
