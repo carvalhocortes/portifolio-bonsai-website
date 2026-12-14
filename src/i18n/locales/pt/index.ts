@@ -53,6 +53,8 @@ const pt = {
     diy: 'faca-voce-mesmo',
     // como apreciar
     appreciation: 'como-apreciar',
+    // fotografia
+    photography: 'fotografia',
     // projetos
     projects: 'projetos',
   },
@@ -367,6 +369,7 @@ const pt = {
     'nav.moss': 'Musgo',
     'nav.diy': 'Faça você mesmo',
     'nav.appreciation': 'Como apreciar um bonsai',
+    'nav.photography': 'Fotografar bonsai',
     'pots.styles': 'Estilos',
     'pots.drawingNote':
       'Desenhos esquemáticos: à esquerda o vaso de lado, à direita visto de cima.',

@@ -43,6 +43,8 @@ const textPages = [
   'diy',
   // como apreciar
   'appreciation',
+  // fotografia
+  'photography',
 ] as const satisfies readonly Page[];
 type TextPage = (typeof textPages)[number];
 

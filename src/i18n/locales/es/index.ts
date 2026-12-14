@@ -51,6 +51,8 @@ const es: LocaleDefinition = {
     diy: 'hazlo-tu-mismo',
     // como apreciar
     appreciation: 'como-apreciar',
+    // fotografia
+    photography: 'fotografia',
     // projetos
     projects: 'proyectos',
   },
@@ -368,6 +370,7 @@ const es: LocaleDefinition = {
     'nav.moss': 'Musgo',
     'nav.diy': 'Hazlo tú mismo',
     'nav.appreciation': 'Cómo apreciar un bonsái',
+    'nav.photography': 'Fotografiar bonsái',
     'pots.styles': 'Estilos',
     'pots.drawingNote':
       'Dibujos esquemáticos: a la izquierda la maceta de lado, a la derecha vista desde arriba.',

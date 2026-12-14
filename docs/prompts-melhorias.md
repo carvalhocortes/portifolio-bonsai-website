@@ -523,3 +523,33 @@ Onde entra: `como-apreciar.mdx` (pt, es), `appreciating-bonsai.mdx` (en), `<Figu
 ```
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A quiet bonsai exhibition hall. One adult visitor, seen from behind and slightly to the side, stands about two steps away from a low, dark wooden display table, hands clasped behind the back, head level, looking at the tree. On the table, a Japanese black pine bonsai about 60 cm tall in a shallow unglazed brown rectangular pot: thick tapering trunk with flaky bark, roots spreading in all directions over the moss, alternating branches with dense needle pads and a slightly forward-leaning apex. The visitor's eyes are roughly level with the middle of the trunk. Behind the table, a plain pale beige backdrop panel; to one side, a small accent plant on a tiny slab. No other people. The visitor's face is not visible. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. No name cards, plaques or signs on the table. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
 ```
+
+#### IMG-760 · Fotografia de bonsai, montagem com fundo liso e celular no tripé · 4:3
+
+Arquivo: `IMG-760.jpg` (em `src/assets/generated/`)
+Onde entra: `fotografia.mdx` (pt, es), `photography.mdx` (en), `<Figure pending="IMG-760">`, abertura da página.
+Conjunto: IMG-760 a IMG-762, a mesma árvore (gerar na mesma conversa, usando a anterior como referência).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The same bonsai in every picture of this set: a Chinese elm about 40 cm tall with a gently curving tapered trunk, rounded layered canopy of small leaves and a shallow oval unglazed brown pot. Three-quarter side view of a simple photo setup in a Brazilian backyard: the bonsai stands on a small wooden table in soft daylight; about one metre behind it, a large plain matt black fabric panel on a wooden frame stands in the shade of a wall. In front of the tree, a smartphone sits on a small tripod, its lens level and pointing straight at the tree, at about one third of the height between the pot rim and the top of the tree. No people, no hands. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. No logos or text on the phone, its screen or the tripod. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+```
+
+#### IMG-761 · Fotografia de bonsai, certo: de frente, nivelada, fundo liso · 4:3
+
+Arquivo: `IMG-761.jpg` (em `src/assets/generated/`)
+Onde entra: `fotografia.mdx` (pt, es), `photography.mdx` (en), `<Compare>` da seção "Altura e ângulo", quadro "prefira" (`good`).
+Conjunto: IMG-760 a IMG-762, a mesma árvore (gerar na mesma conversa, usando a anterior como referência).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The same bonsai in every picture of this set: a Chinese elm about 40 cm tall with a gently curving tapered trunk, rounded layered canopy of small leaves and a shallow oval unglazed brown pot. The picture shows exactly what a good photo of this bonsai looks like: the tree seen straight from the front at a level angle from about one third of its height, centred, the whole pot and a little of the dark table edge visible, comfortable empty space around the canopy, against a plain smooth matt black background. Soft even light on the tree, gentle relief on the bark, no harsh shadows. No people, no hands, no phone visible. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. No logos or text on the phone, its screen or the tripod. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+```
+
+#### IMG-762 · Fotografia de bonsai, errado: de cima, de perto, quintal atrás · 4:3
+
+Arquivo: `IMG-762.jpg` (em `src/assets/generated/`)
+Onde entra: `fotografia.mdx` (pt, es), `photography.mdx` (en), `<Compare>` da seção "Altura e ângulo", quadro "evite" (`bad`).
+Conjunto: IMG-760 a IMG-762, a mesma árvore (gerar na mesma conversa, usando a anterior como referência).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. The same bonsai in every picture of this set: a Chinese elm about 40 cm tall with a gently curving tapered trunk, rounded layered canopy of small leaves and a shallow oval unglazed brown pot. The picture shows what a bad photo of the same bonsai looks like: seen from above and very close, the pot looks too big and distorted, the top of the canopy is cut off by the edge of the frame, and the tree stands on a tiled backyard floor with a cluttered background of plastic plant pots, a coiled green garden hose, a bucket and a wall with a drainpipe. Harsh midday sun with hard dark shadows. No people, no hands, no phone visible. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. No logos or text on the phone, its screen or the tripod. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+```

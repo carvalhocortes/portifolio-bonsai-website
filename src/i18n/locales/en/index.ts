@@ -51,6 +51,8 @@ const en: LocaleDefinition = {
     diy: 'diy',
     // como apreciar
     appreciation: 'appreciating-bonsai',
+    // fotografia
+    photography: 'photography',
     // projetos
     projects: 'projects',
   },
@@ -365,6 +367,7 @@ const en: LocaleDefinition = {
     'nav.moss': 'Moss',
     'nav.diy': 'Do it yourself',
     'nav.appreciation': 'Appreciating bonsai',
+    'nav.photography': 'Photographing bonsai',
     'pots.styles': 'Styles',
     'pots.drawingNote':
       'Schematic drawings: on the left the pot from the side, on the right from above.',
