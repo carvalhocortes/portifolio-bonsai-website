@@ -55,6 +55,7 @@ const height = Math.min(...photos.map((p) => p.image.height));
         data-zoom
       />
       <figcaption>
+        {p.labels && `${p.labels} `}
         {`${t('projects.photoCredit')}: ${credit}, ${t('references.page')} ${p.page}`}{' '}
         <Ref source={of.source} page={p.page} />
       </figcaption>

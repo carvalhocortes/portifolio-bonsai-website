@@ -23,14 +23,14 @@ mexer no assunto, e toda saída passa pela conferência no fim desta página.
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Proporção      | O Nano Banana devolve na proporção do original, sem cortar nem estender. A ferramenta deixa **1:1** na publicação, para as fileiras da grade (3 colunas) ficarem alinhadas.                                                                                                                                          |
 | Tamanho        | O Nano Banana devolve cerca de 1000 px; o site publica com até 1000 px. Ampliar mais não melhora a página e aumenta o risco de o modelo inventar detalhe.                                                                                                                                                            |
-| Fundo          | Foto de estúdio (árvore inteira): fundo liso, o mesmo creme-claro de papel das ilustrações do site, **`#F4F0E6`**, iluminação uniforme, sem degradê; fica só a sombra natural do vaso e da mesa. Cena de oficina e detalhe: o fundo real fica; só se corrige a cor.                                                  |
+| Fundo          | Foto de estúdio (árvore inteira): fundo liso, o mesmo creme-claro de papel das ilustrações do site, **`#F6F2EA`**, iluminação uniforme, sem degradê; fica só a sombra natural do vaso e da mesa. Cena de oficina e detalhe: o fundo real fica; só se corrige a cor.                                                  |
 | Árvore inteira | O Nano Banana abre margem de fundo dos lados e em cima (a árvore, centralizada, ocupa cerca de 75% da largura) e mantém a borda de baixo. A ferramenta depois completa o quadrado com a cor do fundo.                                                                                                                |
 | Detalhe e cena | O fundo real fica (não vira creme liso) e a foto sai na proporção própria, sem faixas: numa foto que vai até a borda, fundo trocado ou faixa acrescentada deixam a cena com cara de recorte colado (foi o que aconteceu com a 04 do Kimura).                                                                         |
 | Pares          | Antes e depois do mesmo ângulo passam pela mesma conta, então saem com o mesmo enquadramento quando os originais têm o mesmo tamanho.                                                                                                                                                                                |
 | Cor            | Tirar a retícula da impressão (moiré), o amarelado do papel e a sombra da dobra da revista. Verdes e cascas naturais, sem saturar. Foto em preto e branco continua em preto e branco.                                                                                                                                |
 | Texto          | Nenhuma letra da revista na imagem: nem legenda, nem número de página, nem logotipo, nem pedaço de foto vizinha ou borda de papel. Texto em japonês pode ficar: o da cena (no vaso, numa placa, num rolo) e os rótulos do artigo japonês original. Setas e números impressos saem ou ficam conforme a linha da foto. |
 | Rostos         | Ficam como estão, sem embelezar nem mudar.                                                                                                                                                                                                                                                                           |
-| Desenhos       | Traço e proporções iguais aos da revista, sobre o mesmo fundo `#F4F0E6`. Sem redesenhar nem acrescentar detalhe.                                                                                                                                                                                                     |
+| Desenhos       | Traço e proporções iguais aos da revista, sobre o mesmo fundo `#F6F2EA`. Sem redesenhar nem acrescentar detalhe.                                                                                                                                                                                                     |
 
 ## Prompt-padrão (copie igual, toda vez)
 
@@ -53,7 +53,7 @@ CLEAN-UP:
 - Make it sharp and clean at about 1000 px on the longest side, restoring only detail that is really in the photo.
 
 BACKDROP:
-- If the photo was taken against a plain studio backdrop, make the backdrop flat, evenly lit, warm off-white paper tone #F4F0E6, with no gradient and no vignette, keeping only the natural soft shadow of the pot and stand.
+- If the photo was taken against a plain studio backdrop, make the backdrop flat, evenly lit, warm off-white paper tone #F6F2EA, with no gradient and no vignette, keeping only the natural soft shadow of the pot and stand.
 - If the background is a real scene (workshop, garden, people), keep it as it is and only correct its color.
 
 OUTPUT: a single photo, no text, no frame, no border, no watermark.
@@ -72,7 +72,7 @@ Na foto de árvore inteira, a linha leva também o fundo e a margem:
 ```text
 Photo type: whole tree on a studio backdrop.
 Printed arrows and numbers: remove.
-Backdrop: one flat, even #F4F0E6 (very light warm cream, not gray) from corner to corner, with no gradient, no vignette and no darker corners.
+Backdrop: one flat, even #F6F2EA (very light warm cream, not gray) from corner to corner, with no gradient, no vignette and no darker corners.
 Margins (exception to keeping the framing): extend the canvas with that same backdrop on the left, on the right and above the crown, so the tree, centered, takes up only about 75% of the image width, with clear empty space above it. Keep the bottom edge where it is. Only plain backdrop is added: do not redraw, reshape, move or add any branch or foliage.
 Note: none.
 ```
@@ -90,7 +90,7 @@ Note: none.
 Se o fundo da árvore inteira vier acinzentado ou com cantos escuros, peça na mesma conversa:
 
 ```text
-Good. Now only fix the backdrop: make it one flat, even #F4F0E6 (very light warm cream, not gray) from corner to corner, with no gradient and no darker corners. Keep the tree, pot, stand, framing and size exactly as they are.
+Good. Now only fix the backdrop: make it one flat, even #F6F2EA (very light warm cream, not gray) from corner to corner, with no gradient and no darker corners. Keep the tree, pot, stand, framing and size exactly as they are.
 ```
 
 Exemplo com nota:
@@ -126,3 +126,10 @@ Note: a corner of the neighboring photo's table shows at the top left, and part 
 - Foto pequena no original (menos de 500 px no lado menor): ampliar duas a quatro vezes é onde o modelo mais inventa
   textura de casca, acículas e raminhos. E é a maioria: no Kimura, 42 dos 54 originais. Confira de perto, com zoom; se
   inventou, fique com o original, que no site sai menor mas certo.
+
+## Papel padrão e ilustrações (2026-12-14)
+
+- Fotos e ilustrações novas usam o papel `#F6F2EA`. As 9 árvores do Kimura ficaram em ≈`#F3EFE4` e não foram refeitas.
+- Ilustrações (`tipo: desenho`): redesenhar em **aquarela e nanquim** sobre o papel, sem cortar nas bordas e sem inclinar; as setas de fluxo ficam, as de rótulos saem. Se a cor original é amarela (hastes, placa), pedir que continue amarela.
+- Todo texto tirado da ilustração aparece na página: campo `labels` da foto no MDX (PT/EN/ES), mostrado na legenda.
+- Fotos: o mesmo prompt de antes, com o fundo limpo no papel; escolher `arvore`, `detalhe` ou `cena` pelo tipo.

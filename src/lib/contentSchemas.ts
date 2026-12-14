@@ -86,6 +86,8 @@ export const demoProjectSchema = z.object({
               /** Página impressa da revista (a do crédito), não a do PDF. */
               page: z.number().int().positive(),
               alt: z.string(),
+              /** Rótulos tirados do desenho original, traduzidos; saem na legenda. */
+              labels: z.string().optional(),
             }),
           )
           .min(1),
