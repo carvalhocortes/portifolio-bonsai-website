@@ -156,13 +156,14 @@ slugs já definidos: crie os arquivos com exatamente esses nomes nos três idiom
 | Intermediário | 2     | Do viveiro ao pré-bonsai         | `nursery-to-prebonsai`         | `do-viveiro-ao-pre-bonsai`      | `from-nursery-stock`           | `del-vivero-al-prebonsai`      |
 | Intermediário | 3     | Tronco e nebari                  | `trunk-and-nebari`             | `tronco-e-nebari`               | `trunk-and-nebari`             | `tronco-y-nebari`              |
 | Intermediário | 4     | Ramificação e desfolha           | `ramification-and-defoliation` | `ramificacao-e-desfolha`        | `ramification-and-defoliation` | `ramificacion-y-defoliacion`   |
-| Intermediário | 5     | **Poda de formação**             | `formative-pruning`            | `poda-de-formacao`              | `formative-pruning`            | `poda-de-formacion`            |
-| Intermediário | 6     | **Alporquia**                    | `air-layering`                 | `alporquia`                     | `air-layering`                 | `acodo-aereo`                  |
-| Intermediário | 7     | **Estilos em detalhe**           | `styles-in-depth`              | `estilos-em-detalhe`            | `styles-in-depth`              | `estilos-en-detalle`           |
-| Intermediário | 8     | Florestas e rochas               | `forests-and-rock`             | `florestas-e-rochas`            | `forests-and-rock-plantings`   | `bosques-y-rocas`              |
-| Intermediário | 9     | **Floríferas e frutíferas**      | `flowering-and-fruiting`       | `floriferas-e-frutiferas`       | `flowering-and-fruiting-trees` | `floriferos-y-frutales`        |
-| Intermediário | 10    | Vasos                            | `pots`                         | `vasos`                         | `pots`                         | `macetas`                      |
-| Intermediário | 11    | Método Hidaka                    | `hidaka-method`                | `metodo-hidaka`                 | `hidaka-method`                | `metodo-hidaka`                |
+| Intermediário | 5     | **Fisiologia e crescimento**     | `growth-physiology`            | `fisiologia-e-crescimento`      | `growth-physiology`            | `fisiologia-y-crecimiento`     |
+| Intermediário | 6     | **Poda de formação**             | `formative-pruning`            | `poda-de-formacao`              | `formative-pruning`            | `poda-de-formacion`            |
+| Intermediário | 7     | **Alporquia**                    | `air-layering`                 | `alporquia`                     | `air-layering`                 | `acodo-aereo`                  |
+| Intermediário | 8     | **Estilos em detalhe**           | `styles-in-depth`              | `estilos-em-detalhe`            | `styles-in-depth`              | `estilos-en-detalle`           |
+| Intermediário | 9     | Florestas e rochas               | `forests-and-rock`             | `florestas-e-rochas`            | `forests-and-rock-plantings`   | `bosques-y-rocas`              |
+| Intermediário | 10    | **Floríferas e frutíferas**      | `flowering-and-fruiting`       | `floriferas-e-frutiferas`       | `flowering-and-fruiting-trees` | `floriferos-y-frutales`        |
+| Intermediário | 11    | Vasos                            | `pots`                         | `vasos`                         | `pots`                         | `macetas`                      |
+| Intermediário | 12    | Método Hidaka                    | `hidaka-method`                | `metodo-hidaka`                 | `hidaka-method`                | `metodo-hidaka`                |
 | Avançado      | 1     | Design e estética                | `design-and-aesthetics`        | `design-e-estetica`             | `design-and-aesthetics`        | `diseno-y-estetica`            |
 | Avançado      | 2     | Reestilização                    | `restyling`                    | `reestilizacao`                 | `restyling`                    | `reestilizacion`               |
 | Avançado      | 3     | Enxertia (sobe do intermediário) | `grafting-and-layering`        | `enxertia-e-alporquia`          | `grafting-and-layering`        | `injerto-y-acodo`              |

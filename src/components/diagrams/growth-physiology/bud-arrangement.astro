@@ -1,0 +1,69 @@
+---
+/**
+ * Dois quadros. À esquerda, ramo de folhas opostas, com corte logo acima de um par e dois ramos
+ * novos em forquilha. À direita, ramo de folhas alternas, com corte acima de uma gema virada para
+ * fora e um ramo novo seguindo essa direção.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 640 340" {...Astro.props}>
+  <!-- opostas -->
+  <path d="M150 320 V150" class="wood" stroke-width="8" />
+  <path d="M150 150 V90" class="muted" stroke-width="6" />
+  <ellipse cx="118" cy="270" rx="26" ry="9" class="foliage" />
+  <ellipse cx="182" cy="270" rx="26" ry="9" class="foliage" />
+  <path d="M150 158 C120 130 100 100 86 60" stroke-width="5" />
+  <path d="M150 158 C180 130 200 100 214 60" stroke-width="5" />
+  <ellipse cx="80" cy="50" rx="22" ry="12" class="foliage" />
+  <ellipse cx="220" cy="50" rx="22" ry="12" class="foliage" />
+  <path d="M126 146 H174" class="guide" />
+
+  <!-- alternas -->
+  <path d="M470 320 V160" class="wood" stroke-width="8" />
+  <path d="M470 160 V90" class="muted" stroke-width="6" />
+  <ellipse cx="440" cy="280" rx="26" ry="9" class="foliage" />
+  <ellipse cx="500" cy="230" rx="26" ry="9" class="foliage" />
+  <path d="M470 172 C510 150 540 120 566 80" stroke-width="5" />
+  <ellipse cx="572" cy="70" rx="24" ry="12" class="foliage" />
+  <path d="M446 156 H494" class="guide" />
+
+  <g class="callout">
+    <circle cx="70" cy="290" r="16" />
+    <text x="70" y="290">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="200" cy="146" r="16" />
+    <text x="200" y="146">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="150" cy="40" r="16" />
+    <text x="150" y="40">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="400" cy="280" r="16" />
+    <text x="400" y="280">
+      4
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="420" cy="156" r="16" />
+    <text x="420" y="156">
+      5
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="600" cy="120" r="16" />
+    <text x="600" y="120">
+      6
+    </text>
+  </g>
+</DiagramSvg>
