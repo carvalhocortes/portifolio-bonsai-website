@@ -427,7 +427,6 @@ const es: LocaleDefinition = {
     'nav.more': 'Más',
     'nav.groupLearn': 'Aprender',
     'nav.groupTools': 'Herramientas',
-    'home.shortcuts': 'Atajos',
     'nav.groupSite': 'El sitio',
     'nav.projects': 'Diarios de proyecto',
     'nav.arts': 'Artes afines',
