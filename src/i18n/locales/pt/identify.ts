@@ -179,6 +179,8 @@ const identify = {
       'Folhas opostas, ovais, verde-escuras por cima e brancas e aveludadas por baixo, casca parda que descama e flores de estames vermelhos.',
     espinillo:
       'Folha composta duas vezes, de folíolos miúdos, pares de espinhos finos em cada nó e pompons amarelos perfumados no galho ainda sem folhas.',
+    'oriental-arborvitae':
+      'Folhagem em escamas, em raminhos achatados que ficam em pé, como leques verticais, e pinhas pequenas, carnudas e azuladas.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -307,6 +309,12 @@ const identify = {
       'A goiabeira tem folhas grandes, foscas e de nervuras salientes, verdes dos dois lados; a goiabeira-serrana tem folhas menores, brancas e aveludadas por baixo, e flores de estames vermelhos.',
     'espinillo|spiny-calliandra':
       'O espinilho tem pares de espinhos finos em cada nó e pompons amarelos; a caliandra-espinhosa tem galhos que terminam num espinho, casca de cortiça e pompons brancos que avermelham.',
+    'cypress|oriental-arborvitae':
+      'O cipreste tem raminhos arredondados que se espalham em todas as direções; a tuia tem raminhos achatados, em leques verticais.',
+    'hinoki|oriental-arborvitae':
+      'O hinoki tem leques horizontais com marcas brancas em Y no verso; a tuia tem leques em pé, verdes dos dois lados.',
+    'juniper|oriental-arborvitae':
+      'O junípero costuma ter agulhas que espetam, ao menos nos brotos novos, e frutinhos azuis redondos; a tuia só tem escamas macias, em leques achatados.',
   },
 };
 

@@ -168,6 +168,8 @@ const identify: LocaleDefinition['identify'] = {
       'Opposite, oval leaves, dark green above and white and felted beneath, flaking brown bark and flowers with red stamens.',
     espinillo:
       'Twice-compound leaf with tiny leaflets, pairs of thin thorns at every node and fragrant yellow puffs on still-bare branches.',
+    'oriental-arborvitae':
+      'Scale foliage on flat sprays that stand upright like vertical fans, and small, fleshy, bluish cones.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -296,6 +298,12 @@ const identify: LocaleDefinition['identify'] = {
       'Guava has large, dull leaves with raised veins, green on both sides; feijoa has smaller leaves, white and felted beneath, and flowers with red stamens.',
     'espinillo|spiny-calliandra':
       'Espinillo has pairs of thin thorns at every node and yellow puffs; spiny calliandra has branches that end in a thorn, corky bark and white puffs that turn red.',
+    'cypress|oriental-arborvitae':
+      'Cypress has rounded shoots that spread in all directions; the oriental arborvitae has flat shoots in vertical fans.',
+    'hinoki|oriental-arborvitae':
+      'Hinoki has horizontal sprays with white Y-shaped marks underneath; the oriental arborvitae has upright sprays, green on both sides.',
+    'juniper|oriental-arborvitae':
+      'Juniper usually has prickly needles, at least on new shoots, and round blue berries; the oriental arborvitae has only soft scales on flat sprays.',
   },
 };
 

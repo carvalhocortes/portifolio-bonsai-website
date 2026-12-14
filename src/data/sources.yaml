@@ -1069,3 +1069,10 @@ bonsaisul-espinilho:
   title: 'Espécies: espinilho'
   language: pt
   url: https://web.archive.org/web/20091023211342/http://www.bonsaisul.com.br:80/artigos.php?id=35
+gbif-platycladus-orientalis:
+  citation: GBIF SECRETARIAT, [s.d.]a
+  author: GBIF SECRETARIAT
+  title: Platycladus orientalis (L.) Franco
+  subtitle: GBIF Backbone Taxonomy
+  language: en
+  url: https://www.gbif.org/species/2684855

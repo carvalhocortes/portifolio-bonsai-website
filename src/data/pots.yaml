@@ -712,3 +712,8 @@ species:
     shapes: [oval, soft-rectangular]
     finish: either
     colors: [brown, cream, blue]
+  oriental-arborvitae:
+    group: conifer
+    shapes: [rectangular, oval]
+    finish: unglazed
+    colors: [brown, red-brown]

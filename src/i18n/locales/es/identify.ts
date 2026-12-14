@@ -173,6 +173,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas opuestas, ovaladas, verde oscuro por arriba y blancas y afelpadas por debajo, corteza parda que se descama y flores de estambres rojos.',
     espinillo:
       'Hoja compuesta dos veces, de folíolos diminutos, pares de espinas finas en cada nudo y pompones amarillos perfumados en la rama todavía sin hojas.',
+    'oriental-arborvitae':
+      'Follaje en escamas, en ramillas aplanadas que se mantienen de pie como abanicos verticales, y piñas pequeñas, carnosas y azuladas.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -301,6 +303,12 @@ const identify: LocaleDefinition['identify'] = {
       'El guayabo tiene hojas grandes, opacas y de nervaduras marcadas, verdes de los dos lados; el guayabo del país tiene hojas más chicas, blancas y afelpadas por debajo, y flores de estambres rojos.',
     'espinillo|spiny-calliandra':
       'El espinillo tiene pares de espinas finas en cada nudo y pompones amarillos; la caliandra espinosa tiene ramas que terminan en una espina, corteza de corcho y pompones blancos que enrojecen.',
+    'cypress|oriental-arborvitae':
+      'El ciprés tiene ramillas redondeadas que se abren en todas direcciones; la tuya oriental tiene ramillas aplanadas, en abanicos verticales.',
+    'hinoki|oriental-arborvitae':
+      'El hinoki tiene abanicos horizontales con marcas blancas en Y en el envés; la tuya oriental tiene abanicos de pie, verdes por ambos lados.',
+    'juniper|oriental-arborvitae':
+      'El enebro suele tener agujas que pinchan, al menos en los brotes nuevos, y frutitos azules redondos; la tuya oriental solo tiene escamas suaves, en abanicos aplanados.',
   },
 };
 
