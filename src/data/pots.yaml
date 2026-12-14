@@ -657,3 +657,8 @@ species:
     shapes: [oval, round]
     finish: glazed
     colors: [cream, dark-blue, celadon]
+  uvaia:
+    group: flowering
+    shapes: [oval, soft-rectangular]
+    finish: glazed
+    colors: [dark-blue, celadon, cream]

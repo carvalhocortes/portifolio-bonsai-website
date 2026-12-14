@@ -152,6 +152,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas alternas, ovaladas y aserradas, flores blancas o rosadas de cinco pétalos en las ramas cortas y manzanitas colgando en otoño.',
     cambui:
       'Hojas opuestas, pequeñas y de borde liso, ramas finas y muy ramificadas, flores blancas de muchos estambres y frutitos redondos en las ramas.',
+    uvaia:
+      'Hojas opuestas, estrechas y puntiagudas, de borde liso, corteza lisa y gris amarillenta que se desprende en manchas claras, y frutos amarillos o anaranjados grandes, de 2 a 4 cm.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -256,6 +258,10 @@ const identify: LocaleDefinition['identify'] = {
       'La eugenia tiene hojas aún más pequeñas y brillantes, en una copa densa de seto, y frutitos rojizos; el cambuí tiene hojas algo más grandes y frutitos redondos que nacen entre las hojas.',
     'cambui|jaboticaba':
       'La jaboticaba da flores y frutos directamente en el tronco y en las ramas gruesas y tiene corteza que se desprende en placas; el cambuí da flores y frutos en las ramas, entre las hojas.',
+    'surinam-cherry|uvaia':
+      'La pitanga tiene hojas de olor fuerte y frutos pequeños con gajos; la uvaia tiene hojas más estrechas y lanceoladas y frutos lisos, amarillos y mucho más grandes.',
+    'strawberry-guava|uvaia':
+      'El arazá tiene hojas gruesas, anchas y muy brillantes; la uvaia tiene hojas finas, estrechas y puntiagudas, con pelos finos en el envés.',
   },
 };
 

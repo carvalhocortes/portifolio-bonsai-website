@@ -158,6 +158,8 @@ const identify = {
       'Folhas alternas, ovais e serrilhadas, flores brancas ou rosadas de cinco pétalas nos ramos curtos e maçãzinhas penduradas no outono.',
     cambui:
       'Folhas opostas, pequenas e de borda lisa, ramos finos e muito ramificados, flores brancas de muitos estames e frutinhos redondos nos ramos.',
+    uvaia:
+      'Folhas opostas, estreitas e pontudas, de borda lisa, casca lisa e cinza-amarelada que descama em manchas claras, e frutos amarelos ou alaranjados grandes, de 2 a 4 cm.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -262,6 +264,10 @@ const identify = {
       'A eugênia tem folhas ainda menores e brilhantes, numa copa densa de cerca viva, e frutinhos avermelhados; o cambuí tem folhas um pouco maiores e frutinhos redondos nascidos junto às folhas.',
     'cambui|jaboticaba':
       'A jabuticabeira dá flores e frutos direto no tronco e nos galhos grossos e tem tronco que descama em placas; o cambuí dá flores e frutos nos ramos, junto às folhas.',
+    'surinam-cherry|uvaia':
+      'A pitangueira tem folhas de cheiro forte e frutos pequenos com gomos; a uvaia tem folhas mais estreitas e lanceoladas e frutos lisos, amarelos e bem maiores.',
+    'strawberry-guava|uvaia':
+      'O araçá tem folhas grossas, largas e muito brilhantes; a uvaia tem folhas finas, estreitas e pontudas, com pelos finos no verso.',
   },
 };
 

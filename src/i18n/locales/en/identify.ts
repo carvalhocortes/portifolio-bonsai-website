@@ -147,6 +147,8 @@ const identify: LocaleDefinition['identify'] = {
       'Alternate, oval, toothed leaves, white or pink five-petalled flowers on short shoots, and tiny apples hanging in autumn.',
     cambui:
       'Opposite, small leaves with smooth edges, thin and densely ramified branches, white flowers with many stamens and round little fruits on the shoots.',
+    uvaia:
+      'Opposite, narrow, pointed leaves with smooth edges, smooth yellowish-grey bark that flakes in pale patches, and large yellow or orange fruits, 2 to 4 cm across.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -251,6 +253,10 @@ const identify: LocaleDefinition['identify'] = {
       'Eugenia has even smaller, glossy leaves in a dense hedge-like crown and reddish little fruits; cambuí has slightly larger leaves and round fruits borne among the leaves.',
     'cambui|jaboticaba':
       'Jaboticaba bears flowers and fruit straight on the trunk and thick branches and has bark that flakes in plates; cambuí bears flowers and fruit on the shoots, among the leaves.',
+    'surinam-cherry|uvaia':
+      'Surinam cherry has strongly scented leaves and small ribbed fruits; uvaia has narrower, lance-shaped leaves and smooth, yellow, much larger fruits.',
+    'strawberry-guava|uvaia':
+      'Strawberry guava has thick, broad, very glossy leaves; uvaia has thin, narrow, pointed leaves with fine hairs underneath.',
   },
 };
 
