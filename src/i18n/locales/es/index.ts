@@ -38,6 +38,7 @@ const es: LocaleDefinition = {
     suiseki: 'artes-afines/suiseki',
     kusamono: 'artes-afines/kusamono',
     kokedama: 'artes-afines/kokedama',
+    saikei: 'artes-afines/saikei',
     // locais
     places: 'bonsai-en-brasil',
     // identificador
@@ -423,7 +424,7 @@ const es: LocaleDefinition = {
     'start.card.glossary': 'Los términos japoneses y técnicos explicados en pocas palabras.',
     'start.card.faq': 'Respuestas cortas a las dudas más comunes.',
     'start.card.places': 'Clubes, asociaciones y viveros para aprender con otras personas.',
-    'start.card.arts': 'Suiseki, kusamono y kokedama: artes que van junto con el bonsái.',
+    'start.card.arts': 'Suiseki, kusamono, kokedama y saikei: artes que van junto con el bonsái.',
     'home.ctaStart': 'Empieza aquí',
     'home.ctaPath': 'Ver las lecciones',
     'home.nowTitle': 'Esta estación, en tu zona',

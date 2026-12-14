@@ -34,6 +34,7 @@ const textPages = [
   'suiseki',
   'kusamono',
   'kokedama',
+  'saikei',
   // apartamento
   'indoor',
   // musgo

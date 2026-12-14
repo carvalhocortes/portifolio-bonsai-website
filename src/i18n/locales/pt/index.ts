@@ -40,6 +40,7 @@ const pt = {
     suiseki: 'artes-relacionadas/suiseki',
     kusamono: 'artes-relacionadas/kusamono',
     kokedama: 'artes-relacionadas/kokedama',
+    saikei: 'artes-relacionadas/saikei',
     // locais
     places: 'perto-de-voce',
     // identificador
@@ -422,7 +423,7 @@ const pt = {
     'start.card.glossary': 'Os termos japoneses e técnicos explicados em poucas palavras.',
     'start.card.faq': 'Respostas curtas para as dúvidas mais comuns.',
     'start.card.places': 'Clubes, associações e viveiros para aprender com outras pessoas.',
-    'start.card.arts': 'Suiseki, kusamono e kokedama: artes que andam junto com o bonsai.',
+    'start.card.arts': 'Suiseki, kusamono, kokedama e saikei: artes que andam junto com o bonsai.',
     'home.ctaStart': 'Comece aqui',
     'home.ctaPath': 'Ver as lições',
     'home.nowTitle': 'Nesta estação, na sua zona',
