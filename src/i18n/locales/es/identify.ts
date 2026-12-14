@@ -168,6 +168,7 @@ const identify: LocaleDefinition['identify'] = {
       'Hoja dividida dos veces, de folíolos diminutos y numerosos, espinas cortas en los nudos, cabezuelas de flores blancas y vainas anchas curvadas en arco.',
     mulungu:
       'Hoja de tres folíolos grandes, aterciopelados por debajo, ramas con aguijones y flores rojo anaranjadas en el árbol sin hojas.',
+    ombu: 'Hojas grandes, simples y coriáceas, con el pecíolo rojizo cuando es nuevo, base del tronco muy ancha y raíces que serpentean sobre el suelo.',
   },
   pairs: {
     'acerola|surinam-cherry':

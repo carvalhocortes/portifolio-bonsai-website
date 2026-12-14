@@ -174,6 +174,7 @@ const identify = {
       'Folha dividida duas vezes, de folíolos minúsculos e numerosos, espinhos curtos nos nós, cabecinhas de flores brancas e vagens largas curvadas em arco.',
     mulungu:
       'Folha de três folíolos grandes, aveludados no verso, ramos com acúleos e flores vermelho-alaranjadas na árvore sem folhas.',
+    ombu: 'Folhas grandes, simples e de couro, com cabo avermelhado quando novo, base do tronco muito larga e raízes que serpenteiam sobre o chão.',
   },
   pairs: {
     'acerola|surinam-cherry':

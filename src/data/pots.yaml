@@ -697,3 +697,8 @@ species:
     shapes: [oval, round]
     finish: glazed
     colors: [cream, blue]
+  ombu:
+    group: deciduous
+    shapes: [oval, tray]
+    finish: matte
+    colors: [brown, gray]

@@ -163,6 +163,7 @@ const identify: LocaleDefinition['identify'] = {
       'Twice-divided leaf with many minute leaflets, short thorns at the nodes, small white flower heads and broad pods curved in an arc.',
     mulungu:
       'Leaves of three large leaflets, velvety underneath, prickly branches and orange-red flowers on the leafless tree.',
+    ombu: 'Large, simple, leathery leaves with a stalk that is reddish when young, a very broad trunk base and roots that snake over the ground.',
   },
   pairs: {
     'acerola|surinam-cherry':
