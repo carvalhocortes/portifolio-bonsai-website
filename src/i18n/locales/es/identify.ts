@@ -154,6 +154,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas opuestas, pequeñas y de borde liso, ramas finas y muy ramificadas, flores blancas de muchos estambres y frutitos redondos en las ramas.',
     uvaia:
       'Hojas opuestas, estrechas y puntiagudas, de borde liso, corteza lisa y gris amarillenta que se desprende en manchas claras, y frutos amarillos o anaranjados grandes, de 2 a 4 cm.',
+    guabiroba:
+      'Hojas opuestas, grandes y lustrosas, con nervios amarillos marcados en el envés, que caen en invierno, corteza que se suelta en tiras finas y frutos redondos amarillos.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -262,6 +264,10 @@ const identify: LocaleDefinition['identify'] = {
       'La pitanga tiene hojas de olor fuerte y frutos pequeños con gajos; la uvaia tiene hojas más estrechas y lanceoladas y frutos lisos, amarillos y mucho más grandes.',
     'strawberry-guava|uvaia':
       'El arazá tiene hojas gruesas, anchas y muy brillantes; la uvaia tiene hojas finas, estrechas y puntiagudas, con pelos finos en el envés.',
+    'guabiroba|guava':
+      'El guayabo mantiene todo el año sus hojas mates y de nervios marcados y suelta la corteza en placas; la guabiroba pierde sus hojas lustrosas en invierno y suelta la corteza en tiras finas.',
+    'guabiroba|strawberry-guava':
+      'El arazá tiene hojas gruesas y brillantes que duran todo el año; la guabiroba tiene hojas más grandes y finas, que caen en invierno, y corteza que se suelta en tiras.',
   },
 };
 

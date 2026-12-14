@@ -160,6 +160,8 @@ const identify = {
       'Folhas opostas, pequenas e de borda lisa, ramos finos e muito ramificados, flores brancas de muitos estames e frutinhos redondos nos ramos.',
     uvaia:
       'Folhas opostas, estreitas e pontudas, de borda lisa, casca lisa e cinza-amarelada que descama em manchas claras, e frutos amarelos ou alaranjados grandes, de 2 a 4 cm.',
+    guabiroba:
+      'Folhas opostas, grandes e lustrosas, com nervuras amarelas salientes no verso, que caem no inverno, casca que se solta em tiras finas e frutos redondos amarelos.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -268,6 +270,10 @@ const identify = {
       'A pitangueira tem folhas de cheiro forte e frutos pequenos com gomos; a uvaia tem folhas mais estreitas e lanceoladas e frutos lisos, amarelos e bem maiores.',
     'strawberry-guava|uvaia':
       'O araçá tem folhas grossas, largas e muito brilhantes; a uvaia tem folhas finas, estreitas e pontudas, com pelos finos no verso.',
+    'guabiroba|guava':
+      'A goiabeira mantém as folhas o ano todo, foscas e de nervuras salientes, e solta a casca em placas; a guabiroba perde as folhas no inverno, tem folhas lustrosas e solta a casca em tiras finas.',
+    'guabiroba|strawberry-guava':
+      'O araçá tem folhas grossas e brilhantes que ficam o ano todo; a guabiroba tem folhas maiores e finas, que caem no inverno, e casca que se solta em tiras.',
   },
 };
 

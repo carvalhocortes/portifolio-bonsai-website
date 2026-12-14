@@ -662,3 +662,8 @@ species:
     shapes: [oval, soft-rectangular]
     finish: glazed
     colors: [dark-blue, celadon, cream]
+  guabiroba:
+    group: flowering
+    shapes: [oval, soft-rectangular]
+    finish: either
+    colors: [cream, celadon, brown]
