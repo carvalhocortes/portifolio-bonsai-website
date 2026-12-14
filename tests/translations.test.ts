@@ -345,9 +345,6 @@ describe('diários de projeto', () => {
       )!;
       expect(blocks, 'blocos de fotos diferentes do PT').toEqual(photoBlocks(original.body));
     }
-    // shortcut: só confere a colocação das fotos nas demonstrações que já usam <Photos>; o `if` sai
-    // quando as 5 demonstrações estiverem convertidas.
-    if (!f.body.includes('<Photos')) return;
     for (const [i, s] of (f.frontmatter.stages as Stage[]).entries()) {
       // Cada foto da etapa num bloco só, na ordem do frontmatter, sem foto de outra etapa.
       expect(blocks[i].flat(), `etapa ${i + 1}`).toEqual(

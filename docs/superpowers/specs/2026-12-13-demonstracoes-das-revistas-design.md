@@ -268,7 +268,7 @@ Como fica, por decisão minha:
   ordem do frontmatter. Grupos de 1 ou 2 fotos; até 3 quando forem uma sequência que não se separa.
 - **Texto:**
   - É o mesmo texto, redistribuído. Cada frase com `<Ref>` leva a sua chamada.
-  - Referências como "a primeira foto" viram referências ao próprio bloco ("nesta foto", "à esquerda").
+  - Referências como "a primeira foto" viram referências ao próprio bloco ("nesta foto", "na primeira", "na segunda"; nunca "à esquerda", porque no celular as fotos se empilham).
   - A etapa pode abrir com um parágrafo de contexto e fechar com o `<Quote>` e o parágrafo do Brasil.
 - **Teste:** prova que cada foto da etapa está em um bloco só. Prova também que EN e ES têm os mesmos blocos, na mesma
   ordem, que o PT.
