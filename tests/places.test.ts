@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { root } from './helpers';
 import { locales } from '../src/i18n';
-import { isStale, placesByState, publishedPlaces, validatePlace } from '../src/lib/places';
+import { agenda, isStale, placesByState, publishedPlaces, validatePlace } from '../src/lib/places';
 
 const raw = parse(readFileSync(join(root, 'src/data/places.yaml'), 'utf8')) as Record<
   string,
@@ -98,6 +98,18 @@ describe('página', () => {
     for (const { places } of groups) {
       const names = places.map((p) => p.name);
       expect(names).toEqual([...names].sort(new Intl.Collator('pt-BR').compare));
+    }
+  });
+});
+
+describe('agenda por mês típico', () => {
+  it('só traz lugares cadastrados, com mês válido e texto nos três idiomas', () => {
+    const ids = new Set(raw.map((p) => String(p.id)));
+    for (const { month, place } of agenda) {
+      expect(ids, place).toContain(place);
+      expect(month).toBeGreaterThanOrEqual(1);
+      expect(month).toBeLessThanOrEqual(12);
+      for (const l of Object.values(locales)) expect(l.agenda[place], place).toBeTruthy();
     }
   });
 });

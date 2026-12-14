@@ -69,6 +69,25 @@ export const placeSchema = z
 
 export type Place = Omit<z.infer<typeof placeSchema>, 'meetings'>;
 
+/**
+ * "Quando as coisas costumam acontecer": mês típico (1 a 12) de eventos que se repetem nos lugares
+ * da lista, visto nos perfis na data de `agendaChecked`. O texto de cada linha fica em
+ * src/i18n/locales/<idioma>/agenda.ts, com o `place` como chave (ADR 0014). Só entra o que a
+ * pesquisa viu publicado; nada de data inventada.
+ */
+export const agenda = [
+  { month: 2, place: 'bonsai-mizuno-sp' },
+  { month: 5, place: 'museu-do-bonsai-mg' },
+  { month: 7, place: 'associacao-paranaense-de-bonsai-pr' },
+  { month: 8, place: 'associacao-maringaense-de-bonsai-pr' },
+  { month: 10, place: 'confraria-bonsai-de-brasilia-df' },
+  { month: 11, place: 'clube-nipon-bonsai-sc' },
+  { month: 11, place: 'yamadory-sp' },
+  { month: 12, place: 'o-bonsai-pr' },
+] as const;
+export type AgendaPlace = (typeof agenda)[number]['place'];
+export const agendaChecked = '2026-12-13';
+
 /** Um item sem conferência há mais que isso sai da página. */
 export const maxAgeMonths = 12;
 

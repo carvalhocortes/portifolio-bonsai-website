@@ -5,6 +5,8 @@
  */
 import AskForm from '../components/AskForm.astro';
 import {
+  agenda,
+  agendaChecked,
   brazilianStates,
   placeKinds,
   placeMeetings,
@@ -19,13 +21,33 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const groups = placesByState(publishedPlaces());
+const published = publishedPlaces();
+const groups = placesByState(published);
 const kindsInUse = placeKinds.filter((k) => groups.some((g) => g.places.some((p) => p.kind === k)));
 const date = new Intl.DateTimeFormat(locales[locale].htmlLang, {
   dateStyle: 'medium',
   timeZone: 'UTC',
 });
 const formatDate = (iso: string) => date.format(new Date(`${iso}T00:00:00Z`));
+const monthName = new Intl.DateTimeFormat(locales[locale].htmlLang, {
+  month: 'long',
+  timeZone: 'UTC',
+});
+const monthYear = new Intl.DateTimeFormat(locales[locale].htmlLang, {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const capitalize = (s: string) =>
+  s.charAt(0).toLocaleUpperCase(locales[locale].htmlLang) + s.slice(1);
+/** Agenda só com lugares publicados (um item velho sai da lista e da agenda). */
+const agendaRows = agenda.flatMap(({ month, place }) => {
+  const p = published.find((x) => x.id === place);
+  if (!p) return [];
+  const href = p.instagram ? `https://www.instagram.com/${p.instagram}/` : p.url;
+  const name = capitalize(monthName.format(new Date(Date.UTC(2026, month - 1, 1))));
+  return [{ month: name, place: p, href, text: locales[locale].agenda[place] }];
+});
 /** Âncora da política de inclusão na página Sobre (mesmo id nos três idiomas). */
 const policyAnchor = '#directory';
 ---
@@ -108,6 +130,31 @@ const policyAnchor = '#directory';
   <p class="muted" data-places-empty hidden>
     {t('places.empty')}
   </p>
+
+  {agendaRows.length > 0 && (
+    <section class="agenda">
+      <h2 id="agenda">{t('places.agendaTitle')}</h2>
+      <p>{t('places.agendaIntro')}</p>
+      <ul>
+        {agendaRows.map((row) => (
+          <li>
+            <strong>{row.month}</strong> ·{' '}
+            <a href={row.href} rel="noopener" target="_blank">
+              {row.place.name}
+            </a>
+            : {row.text}{' '}
+            <span class="muted">
+              ({t('places.checked').toLowerCase()}{' '}
+              <time datetime={agendaChecked}>
+                {monthYear.format(new Date(`${agendaChecked}T00:00:00Z`))}
+              </time>
+              )
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <p class="note muted">
     {t('places.before')}{' '}
@@ -220,5 +267,11 @@ const policyAnchor = '#directory';
   }
   .note {
     margin-top: 2.5rem;
+  }
+  .agenda {
+    margin-top: 2.5rem;
+  }
+  .agenda li {
+    margin-bottom: 0.4rem;
   }
 </style>

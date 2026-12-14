@@ -1,6 +1,7 @@
 import type pt from './locales/pt';
 import type { StyleKey } from '../lib/styles';
 import type { SizeKey } from '../lib/sizes';
+import type { AgendaPlace } from '../lib/places';
 import type { PotColorKey, PotFinishKey, PotGroupKey, PotShapeKey } from '../lib/pots';
 
 /** As chaves de texto vêm do português, que é o original. */
@@ -114,6 +115,8 @@ export interface LocaleDefinition {
   };
   /** Encontros de cada lugar do diretório, pelo `id` em src/data/places.yaml. */
   places: Record<PlaceMeetingKey, string>;
+  /** Linhas da agenda por mês típico, pelo `place` de `agenda` em src/lib/places.ts. */
+  agenda: Record<AgendaPlace, string>;
   /**
    * Textos dos diagramas das lições, pela key da lição. Montado sozinho a partir dos arquivos de
    * ./locales/<idioma>/diagrams/ (ver src/i18n/diagrams.ts).

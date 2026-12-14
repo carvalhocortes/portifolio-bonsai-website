@@ -7,6 +7,7 @@ import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
 import places from './places';
+import agenda from './agenda';
 import diagrams from './diagrams';
 
 /** Espanhol. Precisa ter exatamente as mesmas chaves e rotas do português. */
@@ -491,6 +492,9 @@ const es: LocaleDefinition = {
     'places.meetings': 'Encuentros',
     'places.makes': 'Qué hace',
     'places.checked': 'Comprobado el',
+    'places.agendaTitle': 'Cuándo suelen pasar las cosas',
+    'places.agendaIntro':
+      'El mes en que suelen ocurrir los encuentros y exposiciones que se repiten, según lo que mostró cada perfil. Las fechas cambian cada año y muchas solo se anuncian cerca del día: revisa el perfil antes de ir.',
     'places.website': 'Sitio web',
     'places.email': 'Correo',
     'places.before':
@@ -653,6 +657,7 @@ const es: LocaleDefinition = {
   sources,
   identify,
   places,
+  agenda,
   diagrams,
 };
 

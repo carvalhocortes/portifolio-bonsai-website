@@ -6,6 +6,7 @@ import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
 import places from './places';
+import agenda from './agenda';
 import diagrams from './diagrams';
 
 /**
@@ -490,6 +491,9 @@ const pt = {
     'places.meetings': 'Encontros',
     'places.makes': 'O que faz',
     'places.checked': 'Conferido em',
+    'places.agendaTitle': 'Quando as coisas costumam acontecer',
+    'places.agendaIntro':
+      'O mês em que os encontros e exposições que se repetem costumam acontecer, pelo que cada perfil mostrou. As datas mudam a cada ano e muitas só saem em cartaz perto do dia: confira o perfil antes de ir.',
     'places.website': 'Site',
     'places.email': 'E-mail',
     'places.before':
@@ -651,6 +655,7 @@ const pt = {
   sources,
   identify,
   places,
+  agenda,
   diagrams,
 };
 
