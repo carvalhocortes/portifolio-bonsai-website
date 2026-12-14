@@ -183,6 +183,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas opuestas, brillantes y de borde liso, brotes nuevos rojizos, flores blancas en pompón, llenas de estambres, y frutos carnosos.',
     premna:
       'Hojas opuestas, verde oscuro, de borde liso o con dientecitos, con un olor fuerte y desagradable al aplastarlas, tronco claro y retorcido y florecitas blancas en racimos.',
+    loropetalum:
+      'Hojas alternas, pequeñas y ovaladas, verdes o púrpuras, algo ásperas, y flores en racimos con cuatro pétalos finos y largos como cintas.',
   },
   pairs: {
     'acerola|surinam-cherry':

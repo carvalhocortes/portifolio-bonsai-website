@@ -178,6 +178,8 @@ const identify: LocaleDefinition['identify'] = {
       'Opposite, glossy leaves with smooth edges, reddish new shoots, white powder-puff flowers full of stamens and fleshy fruits.',
     premna:
       'Opposite, dark green leaves, smooth-edged or finely toothed, with a strong, unpleasant smell when crushed, a pale, twisted trunk and small white flowers in clusters.',
+    loropetalum:
+      'Alternate, small, oval leaves, green or purplish and slightly rough, and clustered flowers with four long, thin, ribbon-like petals.',
   },
   pairs: {
     'acerola|surinam-cherry':

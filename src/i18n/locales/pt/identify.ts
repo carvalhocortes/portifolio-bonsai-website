@@ -189,6 +189,8 @@ const identify = {
       'Folhas opostas, brilhantes e de borda lisa, brotos novos avermelhados, flores brancas em pompom, cheias de estames, e frutos carnudos.',
     premna:
       'Folhas opostas, verde-escuras, de borda lisa ou com dentinhos, com cheiro forte e desagradável quando amassadas, tronco claro e retorcido e florzinhas brancas em cachos.',
+    loropetalum:
+      'Folhas alternas, pequenas e ovais, verdes ou arroxeadas, um pouco ásperas, e flores em cachos com quatro pétalas finas e compridas como fitas.',
   },
   pairs: {
     'acerola|surinam-cherry':

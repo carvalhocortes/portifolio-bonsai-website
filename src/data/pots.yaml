@@ -737,3 +737,8 @@ species:
     shapes: [oval, rectangular]
     finish: unglazed
     colors: [brown, gray]
+  loropetalum:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [cream, celadon, green]
