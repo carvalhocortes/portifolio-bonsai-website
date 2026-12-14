@@ -32,6 +32,12 @@ const sources: LocaleDefinition['sources'] = {
     'Consultado en el fragmento sobre el suelo de las azaleas, en una traducción al portugués hecha por un bonsaísta (Nelson).',
   'morro-velho-substrato-padrao':
     'Tabla de mezclas de sustrato por tipo de árbol (general, pinos y coníferas, enebros, frutales, azalea).',
+  'pastore-irrigacao':
+    'Texto publicado en el sitio Atelier do Bonsai, con precios de diciembre de 2004.',
+  silva2019:
+    'Artículo de revisión sobre la propagación de la jaboticaba por semilla, injerto, acodo aéreo y esqueje, con la edad de fructificación de cada camino.',
+  'chellini-raizes':
+    'Artículo publicado en el sitio Atelier do Bonsai; el autor es venezolano y escribe para clima tropical.',
 };
 
 export default sources;

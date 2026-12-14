@@ -1,8 +1,8 @@
 ---
 /**
- * Navegação da seção "Artes relacionadas" (página-índice e as páginas de suiseki, kusamono e kokedama).
+ * Navegação da seção "Artes relacionadas" (página-índice e as páginas de suiseki, kusamono, kokedama e saikei).
  * - `variant="aside"`: lista das artes na barra lateral, com a página atual marcada.
- * - `variant="footer"`: no fim de uma página de arte, cartões das outras duas e a volta para o índice da
+ * - `variant="footer"`: no fim de uma página de arte, cartões das outras e a volta para o índice da
  *   seção. Aparece em qualquer largura (no celular a barra lateral some).
  */
 import { getContentPage } from '../lib/content';
@@ -11,14 +11,14 @@ import { useTranslations, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
-  /** Key da página atual: 'arts', 'suiseki', 'kusamono' ou 'kokedama'. */
+  /** Key da página atual: 'arts', 'suiseki', 'kusamono', 'kokedama' ou 'saikei'. */
   current: string;
   variant: 'aside' | 'footer';
 }
 
 const { locale, current, variant } = Astro.props;
 const t = useTranslations(locale);
-const keys = ['suiseki', 'kusamono', 'kokedama'] as const;
+const keys = ['suiseki', 'kusamono', 'kokedama', 'saikei'] as const;
 const arts = await Promise.all(
   keys.map(async (key) => {
     const { page } = await getContentPage(key, locale);

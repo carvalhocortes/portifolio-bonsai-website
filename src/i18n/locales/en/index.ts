@@ -7,6 +7,7 @@ import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
 import places from './places';
+import agenda from './agenda';
 import diagrams from './diagrams';
 
 /** Inglês. Precisa ter exatamente as mesmas chaves e rotas do português. */
@@ -27,6 +28,8 @@ const en: LocaleDefinition = {
     search: 'search',
     contact: 'contact',
     problems: 'problems',
+    rescue: 'rescue',
+    myths: 'myths',
     display: 'display',
     pots: 'pot-guide',
     start: 'start-here',
@@ -36,10 +39,21 @@ const en: LocaleDefinition = {
     suiseki: 'related-arts/suiseki',
     kusamono: 'related-arts/kusamono',
     kokedama: 'related-arts/kokedama',
+    saikei: 'related-arts/saikei',
     // locais
     places: 'bonsai-in-brazil',
     // identificador
     identify: 'identify',
+    // apartamento
+    indoor: 'indoor-bonsai',
+    // musgo
+    moss: 'moss',
+    // faça você mesmo
+    diy: 'diy',
+    // como apreciar
+    appreciation: 'appreciating-bonsai',
+    // fotografia
+    photography: 'photography',
     // projetos
     projects: 'projects',
   },
@@ -182,6 +196,7 @@ const en: LocaleDefinition = {
     'species.specimens': 'Specimens in collections',
     'species.photoBy': 'Photo',
     'species.synonyms': 'Synonyms',
+    'species.otherNames': 'Other names',
     'species.light': 'Light',
     'species.difficulty': 'Difficulty',
     'species.anyDifficulty': 'Any',
@@ -349,6 +364,11 @@ const en: LocaleDefinition = {
     'nav.problems': 'Common problems',
     'nav.display': 'How to display',
     'nav.pots': 'Pot guide',
+    'nav.indoor': 'Indoor bonsai',
+    'nav.moss': 'Moss',
+    'nav.diy': 'Do it yourself',
+    'nav.appreciation': 'Appreciating bonsai',
+    'nav.photography': 'Photographing bonsai',
     'pots.styles': 'Styles',
     'pots.drawingNote':
       'Schematic drawings: on the left the pot from the side, on the right from above.',
@@ -408,7 +428,7 @@ const en: LocaleDefinition = {
     'start.card.glossary': 'Japanese and technical terms explained in a few words.',
     'start.card.faq': 'Short answers to the most common questions.',
     'start.card.places': 'Clubs, associations and nurseries to learn with other people.',
-    'start.card.arts': 'Suiseki, kusamono and kokedama: arts that go along with bonsai.',
+    'start.card.arts': 'Suiseki, kusamono, kokedama and saikei: arts that go along with bonsai.',
     'home.ctaStart': 'Start here',
     'home.ctaPath': 'See the lessons',
     'home.nowTitle': 'This season, in your zone',
@@ -451,9 +471,9 @@ const en: LocaleDefinition = {
     // locais
     'places.title': 'Bonsai in Brazil',
     'places.description':
-      'Bonsai associations, clubs, nurseries, shops and schools in Brazil, by state, checked on their official sites and profiles. No ranking, nothing paid.',
+      'Bonsai associations, clubs, nurseries, shops, schools and pot makers in Brazil, by state, checked on their official sites and profiles. No ranking, nothing paid.',
     'places.intro':
-      'Bonsai associations, clubs, nurseries, shops and schools in Brazil, by state. The list is alphabetical, with no ranking and nothing paid: each place was checked on its official website or profile on the date shown.',
+      'Bonsai associations, clubs, nurseries, shops, schools and pot makers in Brazil, by state. The list is alphabetical, with no ranking and nothing paid: each place was checked on its official website or profile on the date shown.',
     'places.filterState': 'State',
     'places.allStates': 'All states',
     'places.filterKind': 'Type',
@@ -464,8 +484,13 @@ const en: LocaleDefinition = {
     'places.kind.nursery': 'Nursery',
     'places.kind.shop': 'Shop',
     'places.kind.school': 'School or course',
+    'places.kind.ceramist': 'Potter (pots)',
     'places.meetings': 'Meetings',
+    'places.makes': 'What they make',
     'places.checked': 'Checked on',
+    'places.agendaTitle': 'When things usually happen',
+    'places.agendaIntro':
+      'The month when recurring meetings and exhibitions usually take place, based on what each profile showed. Dates change every year and many are only posted close to the day: check the profile before you go.',
     'places.website': 'Website',
     'places.email': 'Email',
     'places.before':
@@ -473,7 +498,7 @@ const en: LocaleDefinition = {
     'places.policy': 'How a place gets on the list',
     'places.askTitle': 'Ask for an addition or correction',
     'places.askIntro':
-      'Do you know a club, association, nursery or specialist shop that is missing here, or did you spot a wrong detail? Send the name, the city and the official website or Instagram. Additions follow the policy on the About page.',
+      'Do you know a club, association, nursery, specialist shop or pot studio that is missing here, or did you spot a wrong detail? Send the name, the city and the official website or Instagram. Additions follow the policy on the About page.',
     'places.askSubject': 'addition or correction to Bonsai in Brazil',
     // inspiracao
     'inspiration.title': 'Inspiration',
@@ -636,6 +661,7 @@ const en: LocaleDefinition = {
   sources,
   identify,
   places,
+  agenda,
   diagrams,
 };
 

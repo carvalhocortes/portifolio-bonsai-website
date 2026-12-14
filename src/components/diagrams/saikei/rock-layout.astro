@@ -1,0 +1,49 @@
+---
+/**
+ * Saikei visto de frente: bandeja rasa, pedra maior com o topo a um terço da largura, pedra menor mais
+ * atrás, triângulo assimétrico e veios das pedras na mesma direção. Números na legenda.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+const callouts = [
+  [1, 236, 60],
+  [2, 470, 150],
+  [3, 470, 228],
+  [4, 140, 196],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 360" {...Astro.props}>
+  <!-- bandeja rasa -->
+  <path d="M60 268H580L560 300H80Z" class="wood" />
+  <!-- terra e musgo -->
+  <path d="M80 268C140 250 200 246 260 254S420 248 560 268" class="soil" />
+  <!-- linha-guia do terço -->
+  <path d="M233 80V300" class="guide" />
+  <!-- triângulo assimétrico -->
+  <path d="M100 262 233 92 540 262" class="guide" />
+  <!-- pedra maior, topo a um terço -->
+  <path d="M140 262 170 180 205 140 233 96 262 150 300 196 322 262Z" class="wood" />
+  <!-- veios inclinados para o mesmo lado -->
+  <path d="M170 226 214 186M196 244 248 196M246 252 288 214" class="muted" />
+  <!-- pedra menor, mais atrás (base mais alta) -->
+  <path d="M392 252 408 222 430 204 452 214 470 252Z" class="wood" />
+  <path d="M404 244 428 222M428 248 452 228" class="muted" />
+  <!-- árvores atrás da pedra maior -->
+  <path d="M286 254V176M310 254V196M340 252V210" class="wood" stroke-width="3" />
+  <ellipse cx="286" cy="166" rx="24" ry="20" class="foliage" />
+  <ellipse cx="310" cy="188" rx="18" ry="15" class="foliage" />
+  <ellipse cx="340" cy="203" rx="14" ry="11" class="foliage" />
+  <!-- árvore pequena sobre a pedra distante -->
+  <path d="M440 210V190" class="wood" stroke-width="2" />
+  <ellipse cx="440" cy="185" rx="8" ry="7" class="foliage" />
+  {callouts.map(([n, x, y]) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

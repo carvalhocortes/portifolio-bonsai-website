@@ -1,0 +1,49 @@
+---
+/**
+ * Fotografia de bonsai vista de lado: árvore na mesa, câmera nivelada a um terço da altura entre a borda
+ * do vaso e o ápice, e o fundo liso bem atrás, na sombra. Números na legenda.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+const callouts = [
+  [1, 300, 196],
+  [2, 120, 150],
+  [3, 470, 300],
+  [4, 580, 60],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 360" {...Astro.props}>
+  <!-- chão -->
+  <path d="M30 330H610" class="muted" />
+  <!-- fundo liso, na sombra -->
+  <path d="M550 40H580V330H550Z" class="soil" />
+  <!-- mesa -->
+  <path d="M340 250H480M352 250V330M468 250V330" class="wood" stroke-width="4" />
+  <!-- vaso -->
+  <path d="M362 226H458L450 250H370Z" class="wood" />
+  <!-- tronco e copa -->
+  <path d="M410 226C404 196 418 170 408 140S414 100 410 90" class="wood" stroke-width="5" />
+  <ellipse cx="410" cy="96" rx="44" ry="22" class="foliage" />
+  <ellipse cx="380" cy="150" rx="34" ry="16" class="foliage" />
+  <ellipse cx="444" cy="170" rx="32" ry="15" class="foliage" />
+  <!-- marcas da borda do vaso e do ápice; terço de baixo -->
+  <path d="M344 226H330M344 74H330M337 226V74" class="guide" />
+  <path d="M326 175H348" class="accent" />
+  <!-- tripé e celular -->
+  <path d="M150 175V318M150 200 118 330M150 200 182 330" class="wood" />
+  <path d="M140 160H160V190H140Z" class="wood" />
+  <!-- linha de visada nivelada -->
+  <path d="M162 175H326" class="accent" stroke-dasharray="6 6" />
+  <!-- distância entre a árvore e o fundo -->
+  <path d="M470 300H548" class="guide" />
+  {callouts.map(([n, x, y]) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

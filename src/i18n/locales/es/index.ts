@@ -7,6 +7,7 @@ import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
 import places from './places';
+import agenda from './agenda';
 import diagrams from './diagrams';
 
 /** Espanhol. Precisa ter exatamente as mesmas chaves e rotas do português. */
@@ -27,6 +28,8 @@ const es: LocaleDefinition = {
     search: 'buscar',
     contact: 'contacto',
     problems: 'problemas',
+    rescue: 'rescate',
+    myths: 'mitos',
     display: 'como-exponer',
     pots: 'guia-de-macetas',
     start: 'empieza-aqui',
@@ -36,10 +39,21 @@ const es: LocaleDefinition = {
     suiseki: 'artes-afines/suiseki',
     kusamono: 'artes-afines/kusamono',
     kokedama: 'artes-afines/kokedama',
+    saikei: 'artes-afines/saikei',
     // locais
     places: 'bonsai-en-brasil',
     // identificador
     identify: 'identificar',
+    // apartamento
+    indoor: 'bonsai-en-interior',
+    // musgo
+    moss: 'musgo',
+    // faça você mesmo
+    diy: 'hazlo-tu-mismo',
+    // como apreciar
+    appreciation: 'como-apreciar',
+    // fotografia
+    photography: 'fotografia',
     // projetos
     projects: 'proyectos',
   },
@@ -183,6 +197,7 @@ const es: LocaleDefinition = {
     'species.specimens': 'Ejemplares en colecciones',
     'species.photoBy': 'Foto',
     'species.synonyms': 'Sinónimos',
+    'species.otherNames': 'Otros nombres',
     'species.light': 'Luz',
     'species.difficulty': 'Dificultad',
     'species.anyDifficulty': 'Cualquiera',
@@ -352,6 +367,11 @@ const es: LocaleDefinition = {
     'nav.problems': 'Problemas comunes',
     'nav.display': 'Cómo exponer',
     'nav.pots': 'Guía de macetas',
+    'nav.indoor': 'Bonsái en interior',
+    'nav.moss': 'Musgo',
+    'nav.diy': 'Hazlo tú mismo',
+    'nav.appreciation': 'Cómo apreciar un bonsái',
+    'nav.photography': 'Fotografiar bonsái',
     'pots.styles': 'Estilos',
     'pots.drawingNote':
       'Dibujos esquemáticos: a la izquierda la maceta de lado, a la derecha vista desde arriba.',
@@ -411,7 +431,7 @@ const es: LocaleDefinition = {
     'start.card.glossary': 'Los términos japoneses y técnicos explicados en pocas palabras.',
     'start.card.faq': 'Respuestas cortas a las dudas más comunes.',
     'start.card.places': 'Clubes, asociaciones y viveros para aprender con otras personas.',
-    'start.card.arts': 'Suiseki, kusamono y kokedama: artes que van junto con el bonsái.',
+    'start.card.arts': 'Suiseki, kusamono, kokedama y saikei: artes que van junto con el bonsái.',
     'home.ctaStart': 'Empieza aquí',
     'home.ctaPath': 'Ver las lecciones',
     'home.nowTitle': 'Esta estación, en tu zona',
@@ -454,9 +474,9 @@ const es: LocaleDefinition = {
     // locais
     'places.title': 'Bonsái en Brasil',
     'places.description':
-      'Asociaciones, clubes, viveros, tiendas y escuelas de bonsái en Brasil, por estado, comprobados en sus sitios y perfiles oficiales. Sin ranking ni nada pagado.',
+      'Asociaciones, clubes, viveros, tiendas, escuelas y ceramistas de macetas de bonsái en Brasil, por estado, comprobados en sus sitios y perfiles oficiales. Sin ranking ni nada pagado.',
     'places.intro':
-      'Asociaciones, clubes, viveros, tiendas y escuelas de bonsái en Brasil, por estado. La lista está en orden alfabético, sin ranking y sin nada pagado: cada lugar se comprobó en su sitio o perfil oficial en la fecha indicada.',
+      'Asociaciones, clubes, viveros, tiendas, escuelas y ceramistas de macetas de bonsái en Brasil, por estado. La lista está en orden alfabético, sin ranking y sin nada pagado: cada lugar se comprobó en su sitio o perfil oficial en la fecha indicada.',
     'places.filterState': 'Estado',
     'places.allStates': 'Todos los estados',
     'places.filterKind': 'Tipo',
@@ -467,8 +487,13 @@ const es: LocaleDefinition = {
     'places.kind.nursery': 'Vivero',
     'places.kind.shop': 'Tienda',
     'places.kind.school': 'Escuela o curso',
+    'places.kind.ceramist': 'Ceramista (macetas)',
     'places.meetings': 'Encuentros',
+    'places.makes': 'Qué hace',
     'places.checked': 'Comprobado el',
+    'places.agendaTitle': 'Cuándo suelen pasar las cosas',
+    'places.agendaIntro':
+      'El mes en que suelen ocurrir los encuentros y exposiciones que se repiten, según lo que mostró cada perfil. Las fechas cambian cada año y muchas solo se anuncian cerca del día: revisa el perfil antes de ir.',
     'places.website': 'Sitio web',
     'places.email': 'Correo',
     'places.before':
@@ -476,7 +501,7 @@ const es: LocaleDefinition = {
     'places.policy': 'Cómo entra un lugar en la lista',
     'places.askTitle': 'Pide una inclusión o corrección',
     'places.askIntro':
-      '¿Conoces un club, asociación, vivero o tienda especializada que falta aquí, o viste un dato incorrecto? Envía el nombre, la ciudad y el sitio o Instagram oficial. La inclusión sigue la política de la página Acerca de.',
+      '¿Conoces un club, asociación, vivero, tienda especializada o taller de macetas que falta aquí, o viste un dato incorrecto? Envía el nombre, la ciudad y el sitio o Instagram oficial. La inclusión sigue la política de la página Acerca de.',
     'places.askSubject': 'inclusión o corrección en Bonsái en Brasil',
     // inspiracao
     'inspiration.title': 'Inspiración',
@@ -640,6 +665,7 @@ const es: LocaleDefinition = {
   sources,
   identify,
   places,
+  agenda,
   diagrams,
 };
 

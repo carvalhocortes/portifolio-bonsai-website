@@ -1,0 +1,41 @@
+---
+/**
+ * Vaso de cimento em corte: parede fina com a tela no meio, furo de drenagem largo no centro do
+ * fundo, dois furinhos para o arame de fixação e dois pés. Números na legenda.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+const callouts = [
+  [1, 70, 180],
+  [2, 320, 316],
+  [3, 400, 316],
+  [4, 170, 320],
+];
+---
+
+<DiagramSvg viewBox="0 0 640 360" {...Astro.props}>
+  <!-- chão -->
+  <path d="M60 286H580" class="muted" />
+  <!-- substrato dentro do vaso -->
+  <path d="M128 140 144 238H496L512 140Z" class="soil" />
+  <!-- paredes e fundo em corte, com os furos -->
+  <path d="M100 120H124L144 238H250V262H124Z" class="wood" />
+  <path d="M258 238H300V262H258Z" class="wood" />
+  <path d="M340 238H382V262H340Z" class="wood" />
+  <path d="M390 238H496L516 120H540L516 262H390Z" class="wood" />
+  <!-- pés -->
+  <path d="M150 262H190V286H150ZM450 262H490V286H450Z" class="wood" />
+  <!-- tela no meio da parede -->
+  <path d="M112 124 134 250H506L528 124" class="guide" />
+  <!-- água saindo pelo furo de drenagem -->
+  <path d="M320 268V300" class="accent" stroke-width="2.5" />
+  {callouts.map(([n, x, y]) => (
+    <g class="callout">
+      <circle cx={x} cy={y} r="16" />
+      <text x={x} y={y}>
+        {n}
+      </text>
+    </g>
+  ))}
+</DiagramSvg>

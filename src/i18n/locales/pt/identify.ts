@@ -156,6 +156,43 @@ const identify = {
       'Folhas opostas, grossas, lisas e brilhantes, casca clara que descama em placas e frutinhos redondos amarelos ou vermelhos.',
     crabapple:
       'Folhas alternas, ovais e serrilhadas, flores brancas ou rosadas de cinco pétalas nos ramos curtos e maçãzinhas penduradas no outono.',
+    cambui:
+      'Folhas opostas, pequenas e de borda lisa, ramos finos e muito ramificados, flores brancas de muitos estames e frutinhos redondos nos ramos.',
+    uvaia:
+      'Folhas opostas, estreitas e pontudas, de borda lisa, casca lisa e cinza-amarelada que descama em manchas claras, e frutos amarelos ou alaranjados grandes, de 2 a 4 cm.',
+    guabiroba:
+      'Folhas opostas, grandes e lustrosas, com nervuras amarelas salientes no verso, que caem no inverno, casca que se solta em tiras finas e frutos redondos amarelos.',
+    'eugenia-mattosii':
+      'Folhas opostas, pequenas, ovais e brilhantes, verde-escuras, brotos novos avermelhados, florzinhas brancas perfumadas e frutinhos vermelhos e lisos.',
+    'ficus-cestrifolia':
+      'Folhas alternas, de borda lisa e tamanho médio, látex branco ao cortar e figuinhos redondos nas axilas das folhas.',
+    'spiny-calliandra':
+      'Galhos duros terminados em espinho, casca clara e grossa como cortiça, folhinhas miúdas que caem na seca e pompons brancos que avermelham ao murchar.',
+    umburana:
+      'Tronco tortuoso com espinhos, casca lisa que se solta em lâminas enroladas, verde ou alaranjada, e folhas compostas de 3 a 9 folíolos com cheiro de resina.',
+    tatarena:
+      'Folha dividida duas vezes, de folíolos minúsculos e numerosos, espinhos curtos nos nós, cabecinhas de flores brancas e vagens largas curvadas em arco.',
+    mulungu:
+      'Folha de três folíolos grandes, aveludados no verso, ramos com acúleos e flores vermelho-alaranjadas na árvore sem folhas.',
+    ombu: 'Folhas grandes, simples e de couro, com cabo avermelhado quando novo, base do tronco muito larga e raízes que serpenteiam sobre o chão.',
+    feijoa:
+      'Folhas opostas, ovais, verde-escuras por cima e brancas e aveludadas por baixo, casca parda que descama e flores de estames vermelhos.',
+    espinillo:
+      'Folha composta duas vezes, de folíolos miúdos, pares de espinhos finos em cada nó e pompons amarelos perfumados no galho ainda sem folhas.',
+    'oriental-arborvitae':
+      'Folhagem em escamas, em raminhos achatados que ficam em pé, como leques verticais, e pinhas pequenas, carnudas e azuladas.',
+    persimmon:
+      'Folhas alternas, lisas e de borda inteira, que caem no inverno, florzinhas cor de creme e frutos laranja com um cálice verde em forma de estrela.',
+    'willow-leaf-fig':
+      'Folhas alternas, estreitas e compridas como as do salgueiro, de borda lisa, látex branco ao cortar e raízes aéreas finas.',
+    syzygium:
+      'Folhas opostas, brilhantes e de borda lisa, brotos novos avermelhados, flores brancas em pompom, cheias de estames, e frutos carnudos.',
+    premna:
+      'Folhas opostas, verde-escuras, de borda lisa ou com dentinhos, com cheiro forte e desagradável quando amassadas, tronco claro e retorcido e florzinhas brancas em cachos.',
+    loropetalum:
+      'Folhas alternas, pequenas e ovais, verdes ou arroxeadas, um pouco ásperas, e flores em cachos com quatro pétalas finas e compridas como fitas.',
+    mango:
+      'Folhas alternas, grandes, compridas e coriáceas, com cheiro de resina quando amassadas, brotos novos avermelhados que saem em surtos e galhos em roda na ponta de cada surto.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -256,6 +293,46 @@ const identify = {
       'A cerejeira tem flores de cabo longo, em cachos, e casca com faixas horizontais; a macieira tem flores com cinco estiletes no centro e dá maçãzinhas.',
     'crabapple|flowering-quince':
       'O marmeleiro-japonês tem espinhos, orelhas na base das folhas e flores quase coladas ao galho nu; a macieira não tem espinhos e floresce junto com as folhas novas.',
+    'cambui|eugenia':
+      'A eugênia tem folhas ainda menores e brilhantes, numa copa densa de cerca viva, e frutinhos avermelhados; o cambuí tem folhas um pouco maiores e frutinhos redondos nascidos junto às folhas.',
+    'cambui|jaboticaba':
+      'A jabuticabeira dá flores e frutos direto no tronco e nos galhos grossos e tem tronco que descama em placas; o cambuí dá flores e frutos nos ramos, junto às folhas.',
+    'surinam-cherry|uvaia':
+      'A pitangueira tem folhas de cheiro forte e frutos pequenos com gomos; a uvaia tem folhas mais estreitas e lanceoladas e frutos lisos, amarelos e bem maiores.',
+    'strawberry-guava|uvaia':
+      'O araçá tem folhas grossas, largas e muito brilhantes; a uvaia tem folhas finas, estreitas e pontudas, com pelos finos no verso.',
+    'guabiroba|guava':
+      'A goiabeira mantém as folhas o ano todo, foscas e de nervuras salientes, e solta a casca em placas; a guabiroba perde as folhas no inverno, tem folhas lustrosas e solta a casca em tiras finas.',
+    'guabiroba|strawberry-guava':
+      'O araçá tem folhas grossas e brilhantes que ficam o ano todo; a guabiroba tem folhas maiores e finas, que caem no inverno, e casca que se solta em tiras.',
+    'eugenia|eugenia-mattosii':
+      'A eugênia tem folhas ainda mais miúdas, numa copa densa de cerca viva; a cereja-anã tem folhas um pouco maiores, verde-escuras, com brotos bem vermelhos e frutinhos vermelhos brilhantes.',
+    'eugenia-mattosii|surinam-cherry':
+      'A pitangueira tem folhas maiores, de cheiro forte, e frutos com oito gomos; a cereja-anã tem folhas menores e frutinhos vermelhos lisos.',
+    'ficus-cestrifolia|ficus-guaranitica':
+      'As duas são figueiras nativas e as duas podem ser chamadas de figueira-branca; confirme a espécie com quem vende, porque só pela folha a diferença é sutil.',
+    'ficus-cestrifolia|ficus-microcarpa':
+      'O ficus-microcarpa é asiático, de folhas grossas e brilhantes, e é o fícus de bonsai mais vendido; a figueira-de-folha-miúda é nativa do Sul do Brasil e aguenta mais frio.',
+    'calliandra|spiny-calliandra':
+      'A caliandra-espinhosa tem galhos terminados em espinho, casca grossa de cortiça e perde as folhas na seca; a caliandra dos viveiros não tem espinhos, tem casca lisa e fica com folhas o ano todo.',
+    'brazilian-raintree|tatarena':
+      'O pithecellobium tem casca manchada e vagens enroladas em espiral; a tatarena tem tronco liso, mais pares de folíolos em cada folha e vagens largas, só curvadas em arco.',
+    'feijoa|guava':
+      'A goiabeira tem folhas grandes, foscas e de nervuras salientes, verdes dos dois lados; a goiabeira-serrana tem folhas menores, brancas e aveludadas por baixo, e flores de estames vermelhos.',
+    'espinillo|spiny-calliandra':
+      'O espinilho tem pares de espinhos finos em cada nó e pompons amarelos; a caliandra-espinhosa tem galhos que terminam num espinho, casca de cortiça e pompons brancos que avermelham.',
+    'cypress|oriental-arborvitae':
+      'O cipreste tem raminhos arredondados que se espalham em todas as direções; a tuia tem raminhos achatados, em leques verticais.',
+    'hinoki|oriental-arborvitae':
+      'O hinoki tem leques horizontais com marcas brancas em Y no verso; a tuia tem leques em pé, verdes dos dois lados.',
+    'juniper|oriental-arborvitae':
+      'O junípero costuma ter agulhas que espetam, ao menos nos brotos novos, e frutinhos azuis redondos; a tuia só tem escamas macias, em leques achatados.',
+    'ficus-microcarpa|willow-leaf-fig':
+      'O ficus-microcarpa tem folhas ovais, grossas e brilhantes; o ficus folha-de-salgueiro tem folhas finas, estreitas e compridas.',
+    'weeping-fig|willow-leaf-fig':
+      'O ficus-benjamina tem folhas mais largas, com ponta fina, em galhos que pendem; o ficus folha-de-salgueiro tem folhas estreitas, quase lineares.',
+    'eugenia|syzygium':
+      'A eugênia nativa tem folhas ainda mais miúdas, numa copa de cerca viva; a cereja-australiana (Syzygium) tem folhas um pouco maiores, brotos avermelhados e flores em pompom. Os livros estrangeiros chamam as duas de eugenia.',
   },
 };
 

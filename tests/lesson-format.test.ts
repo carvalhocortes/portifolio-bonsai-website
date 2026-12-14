@@ -97,8 +97,8 @@ describe('ordem da trilha (PLANO.md, seção 7)', () => {
     ),
   ].map(([, level, order, key]) => ({ level: levelNames[level], order: Number(order), key }));
 
-  it('a tabela tem 35 lições, numeradas sem buraco nem repetição em cada nível', () => {
-    expect(table).toHaveLength(35);
+  it('a tabela tem 37 lições, numeradas sem buraco nem repetição em cada nível', () => {
+    expect(table).toHaveLength(37);
     expect(new Set(table.map((r) => r.key)).size).toBe(table.length);
     for (const level of Object.values(levelNames)) {
       const orders = table.filter((r) => r.level === level).map((r) => r.order);

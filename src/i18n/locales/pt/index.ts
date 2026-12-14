@@ -6,6 +6,7 @@ import calendar from './calendar';
 import sources from './sources';
 import identify from './identify';
 import places from './places';
+import agenda from './agenda';
 import diagrams from './diagrams';
 
 /**
@@ -29,6 +30,8 @@ const pt = {
     search: 'buscar',
     contact: 'fale-conosco',
     problems: 'problemas',
+    rescue: 'resgate',
+    myths: 'mitos',
     display: 'como-expor',
     pots: 'guia-de-vasos',
     start: 'comece-aqui',
@@ -38,10 +41,21 @@ const pt = {
     suiseki: 'artes-relacionadas/suiseki',
     kusamono: 'artes-relacionadas/kusamono',
     kokedama: 'artes-relacionadas/kokedama',
+    saikei: 'artes-relacionadas/saikei',
     // locais
     places: 'perto-de-voce',
     // identificador
     identify: 'identificar',
+    // apartamento
+    indoor: 'bonsai-em-apartamento',
+    // musgo
+    moss: 'musgo',
+    // faça você mesmo
+    diy: 'faca-voce-mesmo',
+    // como apreciar
+    appreciation: 'como-apreciar',
+    // fotografia
+    photography: 'fotografia',
     // projetos
     projects: 'projetos',
   },
@@ -184,6 +198,7 @@ const pt = {
     'species.specimens': 'Exemplares em coleções',
     'species.photoBy': 'Foto',
     'species.synonyms': 'Sinônimos',
+    'species.otherNames': 'Outros nomes',
     'species.light': 'Luz',
     'species.difficulty': 'Dificuldade',
     'species.anyDifficulty': 'Qualquer',
@@ -351,6 +366,11 @@ const pt = {
     'nav.problems': 'Problemas comuns',
     'nav.display': 'Como expor',
     'nav.pots': 'Guia de vasos',
+    'nav.indoor': 'Bonsai em apartamento',
+    'nav.moss': 'Musgo',
+    'nav.diy': 'Faça você mesmo',
+    'nav.appreciation': 'Como apreciar um bonsai',
+    'nav.photography': 'Fotografar bonsai',
     'pots.styles': 'Estilos',
     'pots.drawingNote':
       'Desenhos esquemáticos: à esquerda o vaso de lado, à direita visto de cima.',
@@ -410,7 +430,7 @@ const pt = {
     'start.card.glossary': 'Os termos japoneses e técnicos explicados em poucas palavras.',
     'start.card.faq': 'Respostas curtas para as dúvidas mais comuns.',
     'start.card.places': 'Clubes, associações e viveiros para aprender com outras pessoas.',
-    'start.card.arts': 'Suiseki, kusamono e kokedama: artes que andam junto com o bonsai.',
+    'start.card.arts': 'Suiseki, kusamono, kokedama e saikei: artes que andam junto com o bonsai.',
     'home.ctaStart': 'Comece aqui',
     'home.ctaPath': 'Ver as lições',
     'home.nowTitle': 'Nesta estação, na sua zona',
@@ -453,9 +473,9 @@ const pt = {
     // locais
     'places.title': 'Bonsai perto de você',
     'places.description':
-      'Associações, clubes, viveiros, lojas e escolas de bonsai no Brasil, por estado, conferidos nos sites e perfis oficiais. Sem ranking e sem nada pago.',
+      'Associações, clubes, viveiros, lojas, escolas e ceramistas de vasos de bonsai no Brasil, por estado, conferidos nos sites e perfis oficiais. Sem ranking e sem nada pago.',
     'places.intro':
-      'Associações, clubes, viveiros, lojas e escolas de bonsai no Brasil, por estado. A lista está em ordem alfabética, sem ranking e sem nada pago: cada lugar foi conferido no site ou perfil oficial na data indicada.',
+      'Associações, clubes, viveiros, lojas, escolas e ceramistas de vasos de bonsai no Brasil, por estado. A lista está em ordem alfabética, sem ranking e sem nada pago: cada lugar foi conferido no site ou perfil oficial na data indicada.',
     'places.filterState': 'Estado',
     'places.allStates': 'Todos os estados',
     'places.filterKind': 'Tipo',
@@ -466,8 +486,13 @@ const pt = {
     'places.kind.nursery': 'Viveiro',
     'places.kind.shop': 'Loja',
     'places.kind.school': 'Escola ou curso',
+    'places.kind.ceramist': 'Ceramista (vasos)',
     'places.meetings': 'Encontros',
+    'places.makes': 'O que faz',
     'places.checked': 'Conferido em',
+    'places.agendaTitle': 'Quando as coisas costumam acontecer',
+    'places.agendaIntro':
+      'O mês em que os encontros e exposições que se repetem costumam acontecer, pelo que cada perfil mostrou. As datas mudam a cada ano e muitas só saem em cartaz perto do dia: confira o perfil antes de ir.',
     'places.website': 'Site',
     'places.email': 'E-mail',
     'places.before':
@@ -475,7 +500,7 @@ const pt = {
     'places.policy': 'Como um lugar entra na lista',
     'places.askTitle': 'Peça uma inclusão ou correção',
     'places.askIntro':
-      'Conhece um clube, associação, viveiro ou loja especializada que falta aqui, ou viu um dado errado? Mande o nome, a cidade e o site ou Instagram oficial. A inclusão segue a política da página Sobre.',
+      'Conhece um clube, associação, viveiro, loja especializada ou ateliê de vasos que falta aqui, ou viu um dado errado? Mande o nome, a cidade e o site ou Instagram oficial. A inclusão segue a política da página Sobre.',
     'places.askSubject': 'inclusão ou correção em Perto de você',
     // inspiracao
     'inspiration.title': 'Inspiração',
@@ -638,6 +663,7 @@ const pt = {
   sources,
   identify,
   places,
+  agenda,
   diagrams,
 };
 

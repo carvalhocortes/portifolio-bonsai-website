@@ -507,6 +507,111 @@ const glossary: LocaleDefinition['glossary'] = {
     definition:
       'Riego en el que el sustrato toma el agua desde abajo, por una mecha o por la base de la maceta apoyada en una bandeja, sin regar por arriba. Sirve para ausencias cortas, no como rutina.',
   },
+  saikei: {
+    term: 'Saikei',
+    definition:
+      'Paisaje en bandeja: varios árboles pequeños, piedras y a veces plantas rastreras dispuestos en una maceta plana para evocar un rincón de naturaleza. Se distingue del yose-ue porque las piedras y el relieve forman parte de la escena, y el conjunto vale más que cada árbol.',
+  },
+  bonseki: {
+    term: 'Bonseki',
+    definition:
+      'Paisaje en miniatura hecho solo con piedrecitas, arena blanca y polvo sobre una bandeja lacada negra, sin ninguna planta viva. Es un arte efímero: la escena se deshace al guardar la bandeja.',
+  },
+  shohaku: {
+    term: 'Shohaku',
+    definition:
+      'El grupo de las coníferas perennes en el bonsái japonés: pinos, enebros, cipreses y afines. Lo que se valora en ellas es la corteza vieja, la madera muerta y el follaje que dura todo el año.',
+  },
+  zoki: {
+    term: 'Zoki',
+    definition:
+      'Todo lo que no es shohaku: los árboles de hoja ancha, en general caducifolios, como arces, olmos y carpes. Incluye los árboles de flor (hana-mono) y de fruto (mi-mono); su fuerte es la ramificación fina y el cambio a lo largo de las estaciones.',
+  },
+  'hana-mono': {
+    term: 'Hana-mono',
+    definition:
+      'Bonsái cultivado sobre todo por su floración, como azaleas, albaricoqueros japoneses y cerezos. La poda tiene que respetar la época en que la planta forma los botones de la próxima floración.',
+  },
+  'mi-mono': {
+    term: 'Mi-mono',
+    definition:
+      'Bonsái cultivado por sus frutos, como granado, pitanga, manzano silvestre y piracanta. Se dejan menos frutos de los que daría la planta, para no agotarla.',
+  },
+  'tachi-agari': {
+    term: 'Tachi-agari',
+    definition:
+      'El tramo del tronco entre el suelo y la primera rama. Es lo primero que el ojo lee en el árbol: debe subir con una conicidad visible y mostrar hacia dónde va el tronco.',
+  },
+  'happo-nebari': {
+    term: 'Happo-nebari',
+    definition:
+      'El nebari ideal, con raíces que salen de la base hacia todos lados, como radios. Da la impresión de un árbol firme y bien plantado.',
+  },
+  edaburi: {
+    term: 'Edaburi',
+    definition:
+      'El conjunto de las ramas y su distribución: alternadas a un lado y al otro, algunas hacia atrás, cada vez más cortas y más juntas hasta el ápice. Es uno de los puntos que se observan al evaluar un bonsái.',
+  },
+  'imi-eda': {
+    term: 'Imi-eda',
+    definition:
+      'Rama que estropea el diseño y por eso suele cortarse o corregirse con alambre: dos ramas que salen del mismo punto, una rama que cruza el tronco, que crece hacia dentro, hacia abajo o justo hacia el frente.',
+  },
+  mei: {
+    term: 'Mei',
+    definition:
+      'Nombre propio dado a un árbol notable, como se titula una obra de arte. Los grandes bonsáis japoneses de museo y de exposición se conocen por su mei, a veces tomado de un poema.',
+  },
+  sankan: {
+    term: 'Sankan',
+    definition:
+      'Estilo de tres troncos que salen de la misma base, de alturas y grosores distintos. Es un caso de kabudachi; en la tradición japonesa los troncos van en número impar.',
+  },
+  gokan: {
+    term: 'Gokan',
+    definition:
+      'Estilo de cinco troncos que salen de una sola base. Como en el sankan, un tronco principal destaca por su altura y su grosor, y los demás lo acompañan.',
+  },
+  sharimiki: {
+    term: 'Sharimiki',
+    definition:
+      'Estilo en el que la mayor parte del tronco es madera muerta, clara y retorcida, y solo una o pocas franjas de corteza viva llevan la savia hasta la copa. Es común en enebros recolectados en la naturaleza.',
+  },
+  'wabi-sabi': {
+    term: 'Wabi-sabi',
+    definition:
+      'Idea estética japonesa que valora lo sencillo, lo gastado y lo imperfecto: corteza agrietada, maceta antigua, madera muerta, la huella del tiempo. Explica por qué un árbol discreto y envejecido puede valer más que uno vistoso.',
+  },
+  korabuki: {
+    term: 'Korabuki',
+    definition:
+      'Estilo poco común en el que las raíces se extienden alrededor de la base del tronco y forman una masa baja y redondeada, como un caparazón de tortuga, que da nombre al estilo.',
+  },
+  netsuranari: {
+    term: 'Netsuranari',
+    definition:
+      'Estilo de raíz continua: varios árboles nacen de una raíz que corre por la superficie del suelo. Parece un yose-ue, pero es una sola planta; se distingue del ikadabuki porque los troncos salen de una raíz y no de un tronco tumbado.',
+  },
+  kiryu: {
+    term: 'Kiryu',
+    definition:
+      'Sustrato granulado japonés, amarillento, duro y ácido, de la región de Kiryū. Drena bien y tarda en deshacerse; suele mezclarse con akadama en sustratos de pinos y enebros. Como la akadama, es importado y caro en Brasil.',
+  },
+  'zashiki-kazari': {
+    term: 'Zashiki-kazari',
+    definition:
+      'Disposición formal de objetos en la sala de tatami japonesa: pintura en rollo, jarrones y otras piezas en lugares fijos, como el tokonoma. Adquirió sus reglas en el período Muromachi (siglos XIV a XVI); el bonsái solo entró en ella a finales del período Edo, y de ahí viene la exposición de bonsái en el tokonoma.',
+  },
+  niwaki: {
+    term: 'Niwaki',
+    definition:
+      'Árbol de jardín japonés, plantado en el suelo y conducido con poda durante años para que parezca un árbol viejo, a menudo con la copa en nubes. Aplica los principios del bonsái a escala de jardín.',
+  },
+  'ground-layering': {
+    term: 'Acodo simple',
+    definition:
+      'Técnica que hace enraizar una rama sin separarla de la planta: se dobla la rama hasta el suelo o hasta una maceta al lado, se hiere y entierra un tramo y se sujeta en su sitio. Cuando forma raíces, se corta de la madre. Es más sencillo que el acodo aéreo y sirve para ramas bajas y flexibles.',
+  },
 };
 
 export default glossary;

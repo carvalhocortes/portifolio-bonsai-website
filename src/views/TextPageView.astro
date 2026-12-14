@@ -33,8 +33,8 @@ const headings = [...(page.body ?? '').matchAll(/^(?:<h2 id="([^"]+)">(.+?)<\/h2
   )
   .filter((h): h is MarkdownHeading => h !== undefined);
 const hasToc = headings.filter((h) => h.depth === 2).length > 1;
-/** Seção "Artes relacionadas": a página-índice e as três artes ganham navegação própria. */
-const artKeys = ['arts', 'suiseki', 'kusamono', 'kokedama'];
+/** Seção "Artes relacionadas": a página-índice e as artes ganham navegação própria. */
+const artKeys = ['arts', 'suiseki', 'kusamono', 'kokedama', 'saikei'];
 const key = page.data.key;
 const isArt = artKeys.includes(key);
 const isArtChild = isArt && key !== 'arts';

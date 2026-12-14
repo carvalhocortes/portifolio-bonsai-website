@@ -150,6 +150,43 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas opuestas, gruesas, lisas y muy brillantes, corteza clara que se descama en placas y frutitos redondos amarillos o rojos.',
     crabapple:
       'Hojas alternas, ovaladas y aserradas, flores blancas o rosadas de cinco pétalos en las ramas cortas y manzanitas colgando en otoño.',
+    cambui:
+      'Hojas opuestas, pequeñas y de borde liso, ramas finas y muy ramificadas, flores blancas de muchos estambres y frutitos redondos en las ramas.',
+    uvaia:
+      'Hojas opuestas, estrechas y puntiagudas, de borde liso, corteza lisa y gris amarillenta que se desprende en manchas claras, y frutos amarillos o anaranjados grandes, de 2 a 4 cm.',
+    guabiroba:
+      'Hojas opuestas, grandes y lustrosas, con nervios amarillos marcados en el envés, que caen en invierno, corteza que se suelta en tiras finas y frutos redondos amarillos.',
+    'eugenia-mattosii':
+      'Hojas opuestas, pequeñas, ovaladas y brillantes, verde oscuro, brotes nuevos rojizos, florecitas blancas perfumadas y frutitos rojos y lisos.',
+    'ficus-cestrifolia':
+      'Hojas alternas, de borde liso y tamaño mediano, látex blanco al cortar e higos pequeños y redondos en las axilas de las hojas.',
+    'spiny-calliandra':
+      'Ramas duras que terminan en espina, corteza clara y gruesa como corcho, folíolos diminutos que caen en la sequía y pompones blancos que enrojecen al marchitarse.',
+    umburana:
+      'Tronco tortuoso con espinas, corteza lisa que se desprende en láminas enrolladas, verde o anaranjada, y hojas compuestas de 3 a 9 folíolos con olor a resina.',
+    tatarena:
+      'Hoja dividida dos veces, de folíolos diminutos y numerosos, espinas cortas en los nudos, cabezuelas de flores blancas y vainas anchas curvadas en arco.',
+    mulungu:
+      'Hoja de tres folíolos grandes, aterciopelados por debajo, ramas con aguijones y flores rojo anaranjadas en el árbol sin hojas.',
+    ombu: 'Hojas grandes, simples y coriáceas, con el pecíolo rojizo cuando es nuevo, base del tronco muy ancha y raíces que serpentean sobre el suelo.',
+    feijoa:
+      'Hojas opuestas, ovaladas, verde oscuro por arriba y blancas y afelpadas por debajo, corteza parda que se descama y flores de estambres rojos.',
+    espinillo:
+      'Hoja compuesta dos veces, de folíolos diminutos, pares de espinas finas en cada nudo y pompones amarillos perfumados en la rama todavía sin hojas.',
+    'oriental-arborvitae':
+      'Follaje en escamas, en ramillas aplanadas que se mantienen de pie como abanicos verticales, y piñas pequeñas, carnosas y azuladas.',
+    persimmon:
+      'Hojas alternas, lisas y de borde entero, que caen en invierno, florecitas de color crema y frutos naranjas con un cáliz verde en forma de estrella.',
+    'willow-leaf-fig':
+      'Hojas alternas, estrechas y largas como las del sauce, de borde liso, látex blanco al cortar y raíces aéreas finas.',
+    syzygium:
+      'Hojas opuestas, brillantes y de borde liso, brotes nuevos rojizos, flores blancas en pompón, llenas de estambres, y frutos carnosos.',
+    premna:
+      'Hojas opuestas, verde oscuro, de borde liso o con dientecitos, con un olor fuerte y desagradable al aplastarlas, tronco claro y retorcido y florecitas blancas en racimos.',
+    loropetalum:
+      'Hojas alternas, pequeñas y ovaladas, verdes o púrpuras, algo ásperas, y flores en racimos con cuatro pétalos finos y largos como cintas.',
+    mango:
+      'Hojas alternas, grandes, largas y coriáceas, con olor a resina al aplastarlas, brotes nuevos rojizos que salen en oleadas y ramas en corona en la punta de cada oleada.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -250,6 +287,46 @@ const identify: LocaleDefinition['identify'] = {
       'El cerezo tiene flores de pedúnculo largo, en racimos, y corteza con bandas horizontales; el manzano tiene flores con cinco estilos en el centro y da manzanitas.',
     'crabapple|flowering-quince':
       'El membrillero japonés tiene espinas, orejuelas en la base de las hojas y flores casi pegadas a la rama desnuda; el manzano no tiene espinas y florece junto con las hojas nuevas.',
+    'cambui|eugenia':
+      'La eugenia tiene hojas aún más pequeñas y brillantes, en una copa densa de seto, y frutitos rojizos; el cambuí tiene hojas algo más grandes y frutitos redondos que nacen entre las hojas.',
+    'cambui|jaboticaba':
+      'La jaboticaba da flores y frutos directamente en el tronco y en las ramas gruesas y tiene corteza que se desprende en placas; el cambuí da flores y frutos en las ramas, entre las hojas.',
+    'surinam-cherry|uvaia':
+      'La pitanga tiene hojas de olor fuerte y frutos pequeños con gajos; la uvaia tiene hojas más estrechas y lanceoladas y frutos lisos, amarillos y mucho más grandes.',
+    'strawberry-guava|uvaia':
+      'El arazá tiene hojas gruesas, anchas y muy brillantes; la uvaia tiene hojas finas, estrechas y puntiagudas, con pelos finos en el envés.',
+    'guabiroba|guava':
+      'El guayabo mantiene todo el año sus hojas mates y de nervios marcados y suelta la corteza en placas; la guabiroba pierde sus hojas lustrosas en invierno y suelta la corteza en tiras finas.',
+    'guabiroba|strawberry-guava':
+      'El arazá tiene hojas gruesas y brillantes que duran todo el año; la guabiroba tiene hojas más grandes y finas, que caen en invierno, y corteza que se suelta en tiras.',
+    'eugenia|eugenia-mattosii':
+      'La eugenia tiene hojas aún más menudas, en una copa densa de seto; la cereja-anã tiene hojas algo más grandes, verde oscuro, con brotes bien rojos y frutitos rojos brillantes.',
+    'eugenia-mattosii|surinam-cherry':
+      'La pitanga tiene hojas más grandes, de olor fuerte, y frutos con ocho gajos; la cereja-anã tiene hojas más pequeñas y frutitos rojos lisos.',
+    'ficus-cestrifolia|ficus-guaranitica':
+      'Las dos son higueras nativas y las dos pueden llamarse figueira-branca; confirma la especie con quien vende, porque solo por la hoja la diferencia es sutil.',
+    'ficus-cestrifolia|ficus-microcarpa':
+      'El laurel de Indias es asiático, de hojas gruesas y brillantes, y es el ficus de bonsái más vendido; la higuera de hoja menuda es nativa del sur de Brasil y aguanta más frío.',
+    'calliandra|spiny-calliandra':
+      'La caliandra espinosa tiene ramas que terminan en espina, corteza gruesa de corcho y pierde las hojas en la sequía; la caliandra de vivero no tiene espinas, tiene corteza lisa y conserva las hojas todo el año.',
+    'brazilian-raintree|tatarena':
+      'El pithecellobium tiene corteza manchada y vainas enrolladas en espiral; la tatarena tiene tronco liso, más pares de folíolos en cada hoja y vainas anchas, solo curvadas en arco.',
+    'feijoa|guava':
+      'El guayabo tiene hojas grandes, opacas y de nervaduras marcadas, verdes de los dos lados; el guayabo del país tiene hojas más chicas, blancas y afelpadas por debajo, y flores de estambres rojos.',
+    'espinillo|spiny-calliandra':
+      'El espinillo tiene pares de espinas finas en cada nudo y pompones amarillos; la caliandra espinosa tiene ramas que terminan en una espina, corteza de corcho y pompones blancos que enrojecen.',
+    'cypress|oriental-arborvitae':
+      'El ciprés tiene ramillas redondeadas que se abren en todas direcciones; la tuya oriental tiene ramillas aplanadas, en abanicos verticales.',
+    'hinoki|oriental-arborvitae':
+      'El hinoki tiene abanicos horizontales con marcas blancas en Y en el envés; la tuya oriental tiene abanicos de pie, verdes por ambos lados.',
+    'juniper|oriental-arborvitae':
+      'El enebro suele tener agujas que pinchan, al menos en los brotes nuevos, y frutitos azules redondos; la tuya oriental solo tiene escamas suaves, en abanicos aplanados.',
+    'ficus-microcarpa|willow-leaf-fig':
+      'El ficus microcarpa tiene hojas ovaladas, gruesas y brillantes; el ficus hoja de sauce tiene hojas finas, estrechas y largas.',
+    'weeping-fig|willow-leaf-fig':
+      'El ficus benjamina tiene hojas más anchas, con punta fina, en ramas colgantes; el ficus hoja de sauce tiene hojas estrechas, casi lineales.',
+    'eugenia|syzygium':
+      'La eugenia nativa tiene hojas aún más menudas, en una copa de seto; el cerezo de cepillo (Syzygium) tiene hojas algo más grandes, brotes rojizos y flores en pompón. Los libros extranjeros llaman eugenia a las dos.',
   },
 };
 

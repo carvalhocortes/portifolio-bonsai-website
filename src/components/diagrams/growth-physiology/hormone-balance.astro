@@ -1,0 +1,56 @@
+---
+/**
+ * Árvore com copa, tronco e raízes sob a linha do substrato. Uma seta desce da ponta de um broto
+ * (auxina) e outra sobe da ponta de uma raiz (citocinina).
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 640 380" {...Astro.props}>
+  <!-- substrato -->
+  <path d="M60 220 H580 V360 H60 Z" class="soil" />
+  <!-- tronco e galhos -->
+  <path d="M308 220 C306 170 304 130 312 90 L326 90 C330 130 334 170 334 220 Z" class="wood" />
+  <path d="M312 150 C270 135 230 120 190 112" stroke-width="5" />
+  <path d="M328 125 C370 110 410 98 450 92" stroke-width="5" />
+  <ellipse cx="180" cy="104" rx="50" ry="22" class="foliage" />
+  <ellipse cx="460" cy="86" rx="52" ry="22" class="foliage" />
+  <ellipse cx="320" cy="62" rx="48" ry="30" class="foliage" />
+  <!-- raízes -->
+  <path d="M312 220 C290 250 250 270 200 290" stroke-width="5" />
+  <path d="M330 220 C350 250 390 275 450 296" stroke-width="5" />
+  <path d="M320 222 C322 260 318 300 322 336" stroke-width="4" />
+  <!-- auxina desce -->
+  <path d="M200 120 C230 150 280 180 300 250" class="accent" stroke-width="3" />
+  <path d="M290 240 L300 252 L306 236" class="accent" stroke-width="3" />
+  <!-- citocinina sobe -->
+  <path d="M440 290 C410 240 380 190 352 120" class="accent" stroke-width="3" />
+  <path d="M346 134 L352 118 L362 130" class="accent" stroke-width="3" />
+
+  <g class="callout">
+    <circle cx="130" cy="64" r="16" />
+    <text x="130" y="64">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="250" cy="196" r="16" />
+    <text x="250" y="196">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="486" cy="318" r="16" />
+    <text x="486" y="318">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="414" cy="176" r="16" />
+    <text x="414" y="176">
+      4
+    </text>
+  </g>
+</DiagramSvg>

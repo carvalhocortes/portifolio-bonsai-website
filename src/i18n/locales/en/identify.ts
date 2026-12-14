@@ -145,6 +145,43 @@ const identify: LocaleDefinition['identify'] = {
       'Opposite, thick, smooth and very glossy leaves, pale bark that peels in plates, and small round yellow or red fruits.',
     crabapple:
       'Alternate, oval, toothed leaves, white or pink five-petalled flowers on short shoots, and tiny apples hanging in autumn.',
+    cambui:
+      'Opposite, small leaves with smooth edges, thin and densely ramified branches, white flowers with many stamens and round little fruits on the shoots.',
+    uvaia:
+      'Opposite, narrow, pointed leaves with smooth edges, smooth yellowish-grey bark that flakes in pale patches, and large yellow or orange fruits, 2 to 4 cm across.',
+    guabiroba:
+      'Opposite, large, glossy leaves with prominent yellow veins underneath that fall in winter, bark that peels in thin strips and round yellow fruits.',
+    'eugenia-mattosii':
+      'Opposite, small, oval, glossy dark green leaves, reddish new shoots, small fragrant white flowers and smooth little red fruits.',
+    'ficus-cestrifolia':
+      'Alternate, medium-sized leaves with smooth edges, white latex when cut and small round figs in the leaf axils.',
+    'spiny-calliandra':
+      'Stiff branches ending in a thorn, pale bark thick like cork, tiny leaflets that fall in the drought and white puffs that turn red as they fade.',
+    umburana:
+      'Twisted, thorny trunk, smooth bark peeling in curling sheets, green or orange, and compound leaves of 3 to 9 leaflets that smell of resin.',
+    tatarena:
+      'Twice-divided leaf with many minute leaflets, short thorns at the nodes, small white flower heads and broad pods curved in an arc.',
+    mulungu:
+      'Leaves of three large leaflets, velvety underneath, prickly branches and orange-red flowers on the leafless tree.',
+    ombu: 'Large, simple, leathery leaves with a stalk that is reddish when young, a very broad trunk base and roots that snake over the ground.',
+    feijoa:
+      'Opposite, oval leaves, dark green above and white and felted beneath, flaking brown bark and flowers with red stamens.',
+    espinillo:
+      'Twice-compound leaf with tiny leaflets, pairs of thin thorns at every node and fragrant yellow puffs on still-bare branches.',
+    'oriental-arborvitae':
+      'Scale foliage on flat sprays that stand upright like vertical fans, and small, fleshy, bluish cones.',
+    persimmon:
+      'Alternate, smooth leaves with entire edges that fall in winter, small cream-coloured flowers and orange fruits with a green star-shaped calyx.',
+    'willow-leaf-fig':
+      "Alternate leaves, narrow and long like a willow's, with smooth edges, white latex when cut and thin aerial roots.",
+    syzygium:
+      'Opposite, glossy leaves with smooth edges, reddish new shoots, white powder-puff flowers full of stamens and fleshy fruits.',
+    premna:
+      'Opposite, dark green leaves, smooth-edged or finely toothed, with a strong, unpleasant smell when crushed, a pale, twisted trunk and small white flowers in clusters.',
+    loropetalum:
+      'Alternate, small, oval leaves, green or purplish and slightly rough, and clustered flowers with four long, thin, ribbon-like petals.',
+    mango:
+      'Alternate, large, long, leathery leaves with a resinous smell when crushed, reddish new shoots that come in flushes and branches in a ring at the tip of each flush.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -245,6 +282,46 @@ const identify: LocaleDefinition['identify'] = {
       'Flowering cherry has long-stalked flowers in clusters and bark with horizontal bands; crab apple has flowers with five styles in the centre and bears tiny apples.',
     'crabapple|flowering-quince':
       'Flowering quince has spines, ear-like stipules at the leaf base and flowers almost stuck to the bare branch; crab apple has no spines and flowers with the new leaves.',
+    'cambui|eugenia':
+      'Eugenia has even smaller, glossy leaves in a dense hedge-like crown and reddish little fruits; cambuí has slightly larger leaves and round fruits borne among the leaves.',
+    'cambui|jaboticaba':
+      'Jaboticaba bears flowers and fruit straight on the trunk and thick branches and has bark that flakes in plates; cambuí bears flowers and fruit on the shoots, among the leaves.',
+    'surinam-cherry|uvaia':
+      'Surinam cherry has strongly scented leaves and small ribbed fruits; uvaia has narrower, lance-shaped leaves and smooth, yellow, much larger fruits.',
+    'strawberry-guava|uvaia':
+      'Strawberry guava has thick, broad, very glossy leaves; uvaia has thin, narrow, pointed leaves with fine hairs underneath.',
+    'guabiroba|guava':
+      'Guava keeps its matte, strongly veined leaves all year and sheds its bark in plates; guabiroba drops its glossy leaves in winter and sheds its bark in thin strips.',
+    'guabiroba|strawberry-guava':
+      'Strawberry guava has thick, glossy leaves that stay all year; guabiroba has larger, thinner leaves that fall in winter, and bark that peels in strips.',
+    'eugenia|eugenia-mattosii':
+      'Eugenia has even tinier leaves in a dense hedge-like crown; cereja-anã has slightly larger, dark green leaves with bright red new shoots and shiny red little fruits.',
+    'eugenia-mattosii|surinam-cherry':
+      'Surinam cherry has larger, strongly scented leaves and fruits with eight ribs; cereja-anã has smaller leaves and smooth little red fruits.',
+    'ficus-cestrifolia|ficus-guaranitica':
+      'Both are native figs and both may be called figueira-branca; check the species with the seller, because the difference in the leaf alone is subtle.',
+    'ficus-cestrifolia|ficus-microcarpa':
+      'Chinese banyan is Asian, with thick, glossy leaves, and is the most sold bonsai ficus; the small-leaf fig is native to southern Brazil and handles more cold.',
+    'calliandra|spiny-calliandra':
+      'Spiny calliandra has branches ending in a thorn, thick corky bark and drops its leaves in the drought; the nursery calliandra has no thorns, smooth bark and keeps its leaves all year.',
+    'brazilian-raintree|tatarena':
+      'The Brazilian raintree has mottled bark and pods coiled in a spiral; tatarena has a smooth trunk, more leaflet pairs on each leaf and broad pods that are only curved in an arc.',
+    'feijoa|guava':
+      'Guava has large, dull leaves with raised veins, green on both sides; feijoa has smaller leaves, white and felted beneath, and flowers with red stamens.',
+    'espinillo|spiny-calliandra':
+      'Espinillo has pairs of thin thorns at every node and yellow puffs; spiny calliandra has branches that end in a thorn, corky bark and white puffs that turn red.',
+    'cypress|oriental-arborvitae':
+      'Cypress has rounded shoots that spread in all directions; the oriental arborvitae has flat shoots in vertical fans.',
+    'hinoki|oriental-arborvitae':
+      'Hinoki has horizontal sprays with white Y-shaped marks underneath; the oriental arborvitae has upright sprays, green on both sides.',
+    'juniper|oriental-arborvitae':
+      'Juniper usually has prickly needles, at least on new shoots, and round blue berries; the oriental arborvitae has only soft scales on flat sprays.',
+    'ficus-microcarpa|willow-leaf-fig':
+      'Chinese banyan has oval, thick, glossy leaves; the willow leaf fig has thin, narrow, long leaves.',
+    'weeping-fig|willow-leaf-fig':
+      'Weeping fig has wider leaves with a drip tip, on drooping branches; the willow leaf fig has narrow, almost linear leaves.',
+    'eugenia|syzygium':
+      'The native eugenia has even tinier leaves in a hedge-like crown; the brush cherry (Syzygium) has slightly larger leaves, reddish shoots and powder-puff flowers. Foreign books call both of them eugenia.',
   },
 };
 

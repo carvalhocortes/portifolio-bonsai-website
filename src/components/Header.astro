@@ -34,7 +34,7 @@ const menu: { page: Page; label: string }[] = [
 /**
  * Páginas de apoio, em grupos: no computador ficam no menu "Mais" (um grupo por coluna); no celular entram no
  * menu que abre. Toda página fixa do site precisa aparecer no menu principal ou aqui (as artes relacionadas
- * levam às páginas de suiseki, kusamono e kokedama).
+ * levam às páginas de suiseki, kusamono, kokedama e saikei).
  */
 const groups: { label: string; items: { page: Page; label: string }[] }[] = [
   {
@@ -46,6 +46,11 @@ const groups: { label: string; items: { page: Page; label: string }[] }[] = [
       { page: 'problems', label: t('nav.problems') },
       { page: 'pots', label: t('nav.pots') },
       { page: 'display', label: t('nav.display') },
+      { page: 'appreciation', label: t('nav.appreciation') },
+      { page: 'photography', label: t('nav.photography') },
+      { page: 'indoor', label: t('nav.indoor') },
+      { page: 'moss', label: t('nav.moss') },
+      { page: 'diy', label: t('nav.diy') },
       { page: 'arts', label: t('nav.arts') },
     ],
   },

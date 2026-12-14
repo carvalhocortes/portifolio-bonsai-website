@@ -130,7 +130,7 @@ const standIn: Record<Foliage, string> = {
           data-zones={[...d.zones.good, ...d.zones.careful].join(' ')}
           data-good={d.zones.good.join(' ')}
           data-difficulty={d.difficulty}
-          data-name={fold(`${d.commonName} ${d.scientificName}`)}
+          data-name={fold([d.commonName, d.scientificName, ...d.otherNames].join(' '))}
           data-native={d.native ? 'true' : 'false'}
           data-foliage={d.foliage}
         >

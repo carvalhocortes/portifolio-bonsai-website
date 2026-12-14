@@ -851,3 +851,438 @@ edinger1973:
   publisher: Lane Books
   year: 1973
   language: en
+
+ask-extension-chloramine:
+  citation: ASK EXTENSION, 2018
+  author: ASK EXTENSION
+  title: Chloramine in tap water and its effects on houseplants and gardens
+  year: 2018
+  language: en
+  url: https://ask.extension.org/kb/faq.php?id=460986
+
+pastore-irrigacao:
+  citation: PASTORE, [s.d.]
+  author: PASTORE, Olavo
+  title: Sistema de irrigação automatizado
+  subtitle: eficiente e barato
+  language: pt
+
+embrapa-bokashi:
+  citation: CARVALHO; RODRIGUES, 2007
+  author: CARVALHO, José Orestes Merola de; RODRIGUES, Carlos Daniel Souza
+  title: Bokashi
+  subtitle: composto fermentado para a melhoria da qualidade do solo
+  place: Porto Velho
+  publisher: Embrapa Rondônia
+  year: 2007
+  language: pt
+  url: https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/710116/1/folderbokashi.pdf
+
+ucanr-sonoma-myths:
+  citation: UC MASTER GARDENER PROGRAM OF SONOMA COUNTY, 2026
+  author: UC MASTER GARDENER PROGRAM OF SONOMA COUNTY
+  title: Debunking a few common garden remedy myths
+  year: 2026
+  language: en
+  url: https://ucanr.edu/site/mg-sonoma/article/debunking-few-common-garden-remedy-myths
+
+psu-coffee-eggshells:
+  citation: GIBSON, 2026
+  author: GIBSON, Mary Jo R.
+  title: Coffee grounds and eggshells
+  subtitle: garden myths vs. facts
+  publisher: Penn State Extension
+  year: 2026
+  language: en
+  url: https://extension.psu.edu/coffee-grounds-and-eggshells-garden-myths-vs-facts
+silva2019:
+  citation: SILVA et al., 2019
+  author: SILVA, José Antonio Alberto da et al.
+  title: Advances in the propagation of Jabuticaba tree
+  subtitle: Revista Brasileira de Fruticultura, v. 41, n. 3
+  year: 2019
+  language: en
+  url: https://doi.org/10.1590/0100-29452019024
+diez-rodriguez2011:
+  citation: DIEZ-RODRÍGUEZ et al., 2011
+  author: DIEZ-RODRÍGUEZ, Gabriela Inés et al.
+  title: Insetos galhadores da pitangueira e do araçazeiro no Sul do Rio Grande do Sul
+  place: Pelotas
+  publisher: Embrapa Clima Temperado
+  year: 2011
+  language: pt
+  url: https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/926270/1/documento337.pdf
+
+stallknecht2025:
+  citation: STALLKNECHT, 2025
+  author: STALLKNECHT, Eric
+  title: 'Calculating and using daily light integral (DLI): an introductory guide'
+  publisher: Virginia Cooperative Extension
+  year: 2025
+  language: en
+  url: https://pubs.ext.vt.edu/SPES/spes-720/spes-720.html
+
+umd-lighting2023:
+  citation: UNIVERSITY OF MARYLAND EXTENSION, 2023
+  author: UNIVERSITY OF MARYLAND EXTENSION
+  title: Lighting for indoor plants
+  year: 2023
+  language: en
+  url: https://extension.umd.edu/resource/lighting-indoor-plants
+harrington-misting:
+  citation: HARRINGTON, [s.d.]a
+  author: HARRINGTON, Harry
+  title: 'Bonsai myths part one'
+  subtitle: misting your bonsai
+  publisher: Bonsai4me
+  language: en
+  url: https://bonsai4me.com/bonsai-myths-part-one-misting-your-bonsai/
+harrington-overpotting:
+  citation: HARRINGTON, [s.d.]b
+  author: HARRINGTON, Harry
+  title: 'Bonsai myths part two'
+  subtitle: overpotting
+  publisher: Bonsai4me
+  language: en
+  url: https://bonsai4me.com/bonsai-myths-part-two-overpotting/
+pankau-lunar2022:
+  citation: PANKAU, 2022
+  author: PANKAU, Ryan
+  title: Lunar influence on gardening
+  publisher: University of Illinois Extension
+  year: 2022
+  language: en
+  url: https://extension.illinois.edu/blogs/garden-scoop/2022-04-16-lunar-influence-gardening
+nabayi2023:
+  citation: NABAYI et al., 2023
+  author: NABAYI, Abba et al.
+  title: Combined benefits of fermented washed rice water and NPK mineral fertilizer on plant growth and soil fertility over three field planting cycles
+  subtitle: Heliyon, v. 9, n. 9, e20213
+  year: 2023
+  language: en
+  url: https://doi.org/10.1016/j.heliyon.2023.e20213
+percival2004:
+  citation: PERCIVAL, 2004
+  author: PERCIVAL, Glynn C.
+  title: Sugar feeding enhances root vigor of young trees following containerization
+  subtitle: Arboriculture & Urban Forestry, v. 30, n. 6, p. 357-364
+  year: 2004
+  language: en
+  url: https://auf.isa-arbor.com/content/30/6/357
+
+abcp-construcoes-rurais:
+  citation: ASSOCIAÇÃO BRASILEIRA DE CIMENTO PORTLAND, [s.d.]
+  author: ASSOCIAÇÃO BRASILEIRA DE CIMENTO PORTLAND
+  title: 'Guia de construções rurais à base de cimento: fascículo 2, como usar os materiais'
+  place: São Paulo
+  publisher: ABCP
+  language: pt
+  url: https://www.esalq.usp.br/departamentos/leb/kesia/intranet/Guia_de_Construcoes_Rurais_2_2015.pdf
+
+cornell-hypertufa:
+  citation: CORNELL GARDEN-BASED LEARNING, [s.d.]
+  author: CORNELL GARDEN-BASED LEARNING
+  title: 'Hypertufa: creating simulated-stone containers, grown-up mudpies'
+  publisher: Cornell University
+  language: en
+  url: https://gardening.cals.cornell.edu/files/newlogohypertufa-1ytg2of-1xr3zog.pdf
+
+osu-hypertufa2023:
+  citation: MCMAHAN, 2023
+  author: MCMAHAN, Linda R.
+  title: Craft stone-look planters with hypertufa
+  publisher: Oregon State University Extension Service
+  year: 2023
+  language: en
+  url: https://extension.oregonstate.edu/news/craft-stone-look-planters-hypertufa
+flora-myrciaria-tenella:
+  citation: FLORA E FUNGA DO BRASIL, [s.d.]a
+  author: FLORA E FUNGA DO BRASIL
+  title: Myrciaria tenella (DC.) O.Berg
+  publisher: Jardim Botânico do Rio de Janeiro
+  language: pt
+  url: https://reflora.jbrj.gov.br/reflora/listaBrasil/FichaPublicaTaxonUC/FichaPublicaTaxonUC.do?id=FB10802
+lemos2018-cambui:
+  citation: LEMOS et al., 2018
+  author: LEMOS, E. E. P. et al.
+  title: Myrciaria floribunda
+  subtitle: 'cambuí. In: CORADIN, L.; CAMILLO, J.; PAREYN, F. G. C. (ed.). Espécies nativas da flora brasileira de valor econômico atual ou potencial: plantas para o futuro: região Nordeste, p. 205-216'
+  publisher: MMA
+  year: 2018
+  language: pt
+  url: https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1104673/1/Cambui.pdf
+carvalho2010-uvaieira:
+  citation: CARVALHO, 2010
+  author: CARVALHO, Paulo Ernani Ramalho
+  title: Uvaieira
+  subtitle: 'Eugenia pyriformis. In: CARVALHO, P. E. R. Espécies arbóreas brasileiras, v. 4, p. 545-553'
+  publisher: Embrapa
+  year: 2010
+  language: pt
+  url: https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140269/1/Especies-Arboreas-Brasileiras-vol-4-Uvaieira.pdf
+carvalho2006-guaviroveira:
+  citation: CARVALHO, 2006
+  author: CARVALHO, Paulo Ernani Ramalho
+  title: Guaviroveira
+  subtitle: 'Campomanesia xanthocarpa. In: CARVALHO, P. E. R. Espécies arbóreas brasileiras, v. 2, p. 261-268'
+  publisher: Embrapa
+  year: 2006
+  language: pt
+  url: https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140787/1/Especies-Arboreas-Brasileiras-vol-2-Guaviroveira.pdf
+flora-eugenia-mattosii:
+  citation: FLORA E FUNGA DO BRASIL, [s.d.]b
+  author: FLORA E FUNGA DO BRASIL
+  title: Eugenia mattosii D.Legrand
+  publisher: Jardim Botânico do Rio de Janeiro
+  language: pt
+  url: https://reflora.jbrj.gov.br/reflora/listaBrasil/FichaPublicaTaxonUC/FichaPublicaTaxonUC.do?id=FB10457
+flora-ficus-cestrifolia:
+  citation: FLORA E FUNGA DO BRASIL, [s.d.]c
+  author: FLORA E FUNGA DO BRASIL
+  title: Ficus cestrifolia Schott ex Spreng.
+  publisher: Jardim Botânico do Rio de Janeiro
+  language: pt
+  url: https://reflora.jbrj.gov.br/reflora/listaBrasil/FichaPublicaTaxonUC/FichaPublicaTaxonUC.do?id=FB10140
+sarmiento2015:
+  citation: SARMIENTO; SOUZA; FIOR, 2015
+  author: SARMIENTO, Andrés Iván Prato; SOUZA, Paulo Vitor Dutra de; FIOR, Claudimar Sidnei
+  title: 'Estaquia de Ficus cestrifolia Schott ex Spreng.'
+  subtitle: 'concentrações de ácido indol-3-butírico e ambientes de enraizamento. Iheringia, Série Botânica, v. 70, n. 1, p. 167-172'
+  year: 2015
+  language: pt
+  url: https://isb.emnuvens.com.br/iheringia/article/download/307/252/0
+
+flora-funga-brasil:
+  citation: FLORA…, [s.d.]
+  author: FLORA
+  title: e Funga do Brasil
+  entry: title
+  publisher: Jardim Botânico do Rio de Janeiro
+  language: pt
+  url: https://floradobrasil.jbrj.gov.br/
+
+barneby-calliandra:
+  citation: BARNEBY, [s.d.]
+  author: BARNEBY, Rupert C.
+  title: Calliandra spinosa
+  publisher: The New York Botanical Garden
+  language: en
+  url: https://sweetgum.nybg.org/science/vh/narratives-details/?irn=3895
+
+costa2011:
+  citation: COSTA, 2011
+  author: COSTA, Sergivaldo
+  title: Calliandra spinosa
+  publisher: Associação Nordestina de Bonsai
+  year: 2011
+  language: pt
+  url: https://web.archive.org/web/20130724015716/http://anbonsai.com.br/2011/umarizeiro-bravo/
+
+carvalho2008:
+  citation: CARVALHO, 2008
+  author: CARVALHO, Paulo Ernani Ramalho
+  title: Espécies arbóreas brasileiras
+  subtitle: v. 3
+  place: Brasília, DF
+  publisher: 'Embrapa Informação Tecnológica; Colombo: Embrapa Florestas'
+  year: 2008
+  language: pt
+
+barneby-grimes1996:
+  citation: BARNEBY; GRIMES, 1996
+  author: BARNEBY, Rupert C.; GRIMES, James W.
+  title: "Silk tree, guanacaste, monkey's earring: a generic system for the synandrous Mimosaceae of the Americas"
+  subtitle: 'part I: Abarema, Albizia, and allies. Memoirs of the New York Botanical Garden, v. 74, n. 1'
+  year: 1996
+  language: en
+  url: https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=15228
+
+gatto2022:
+  citation: GATTO, 2022
+  author: GATTO, Fernando
+  title: 'Phytolacca dioica: el ombú'
+  publisher: Kyomu Bonsai Uruguay
+  year: 2022
+  language: es
+  url: https://kyomubonsaiuruguay.blogspot.com/2022/09/phytolacca-dioica-el-ombu.html
+
+cardoso2009:
+  citation: CARDOSO, 2009
+  author: CARDOSO, Joel Henrique
+  title: 'Cultivo e conservação da feijoa: uma homenagem a um agricultor guardião'
+  place: Pelotas
+  publisher: Embrapa Clima Temperado
+  year: 2009
+  language: pt
+  url: https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/747166/1/documento288.pdf
+
+bonsaisul-espinilho:
+  citation: BONSAI SUL, [s.d.]
+  author: BONSAI SUL
+  title: 'Espécies: espinilho'
+  language: pt
+  url: https://web.archive.org/web/20091023211342/http://www.bonsaisul.com.br:80/artigos.php?id=35
+gbif-platycladus-orientalis:
+  citation: GBIF SECRETARIAT, [s.d.]a
+  author: GBIF SECRETARIAT
+  title: Platycladus orientalis (L.) Franco
+  subtitle: GBIF Backbone Taxonomy
+  language: en
+  url: https://www.gbif.org/species/2684855
+mistral-diospyros:
+  citation: MISTRAL BONSAI, [s.d.]d
+  author: MISTRAL BONSAI
+  title: Diospyros rhombifolia
+  subtitle: ficha técnica bonsái exterior
+  language: es
+  url: https://web.archive.org/web/20170427035156/http://www.mistralbonsai.com/todo-sobre-el-bonsai/fichas-tecnicas-de-bonsais/bonsai-exterior/diospyros/
+infojardin-diospyros-kaki:
+  citation: INFOJARDÍN, 2007a
+  author: INFOJARDÍN
+  title: 'Palosanto, caqui, kaki: Diospyros kaki'
+  subtitle: fichas de bonsái
+  year: 2007
+  language: es
+  url: https://web.archive.org/web/20070804145622/http://fichas.infojardin.com/bonsai/diospyros-kaki-palosanto-caqui-kaki.htm
+obonsai-regioes:
+  citation: O BONSAI, 2018
+  author: O BONSAI
+  title: Melhor bonsai para sua região
+  year: 2018
+  language: pt
+  url: https://web.archive.org/web/20181228090843/https://obonsai.com.br/c/6-melhor-bonsai-para-sua-regiao
+gbif-ficus-salicaria:
+  citation: GBIF SECRETARIAT, [s.d.]b
+  author: GBIF SECRETARIAT
+  title: Ficus salicaria C.C.Berg
+  subtitle: GBIF Backbone Taxonomy
+  language: en
+  url: https://www.gbif.org/species/5571067
+infojardin-ficus-nerifolia:
+  citation: INFOJARDÍN, 2007b
+  author: INFOJARDÍN
+  title: 'Ficus nerifolia: Ficus neriifolia = Ficus salicaria'
+  subtitle: fichas de bonsái
+  year: 2007
+  language: es
+  url: https://web.archive.org/web/20070415040008/http://fichas.infojardin.com/bonsai/ficus-neriifolia-ficus-nerifolia-bonsai.htm
+mistral-syzygium:
+  citation: MISTRAL BONSAI, [s.d.]e
+  author: MISTRAL BONSAI
+  title: Syzygium sp.
+  subtitle: ficha técnica bonsái interior
+  language: es
+  url: https://web.archive.org/web/20190724051208/https://www.mistralbonsai.com/todo-sobre-el-bonsai/fichas-tecnicas-de-bonsais/bonsai-interior/syzygium-sp/
+gbif-premna-obtusifolia:
+  citation: GBIF SECRETARIAT, [s.d.]c
+  author: GBIF SECRETARIAT
+  title: Premna obtusifolia R.Br.
+  subtitle: GBIF Backbone Taxonomy (sinônimo de Premna serratifolia L.)
+  language: en
+  url: https://www.gbif.org/species/2925345
+mistral-premna:
+  citation: MISTRAL BONSAI, [s.d.]f
+  author: MISTRAL BONSAI
+  title: Premna sp.
+  subtitle: ficha técnica bonsái de interior
+  language: es
+  url: https://web.archive.org/web/20170108122412/http://www.mistralbonsai.com/todo-sobre-el-bonsai/fichas-tecnicas-de-bonsais/bonsai-interior/premna-sp/
+bonsaiempire-premna:
+  citation: BONSAI EMPIRE, [s.d.]
+  author: BONSAI EMPIRE
+  title: Premna bonsai tree
+  language: en
+  url: https://www.bonsaiempire.com/tree-species/premna
+mistral-loropetalum:
+  citation: MISTRAL BONSAI, [s.d.]g
+  author: MISTRAL BONSAI
+  title: Loropetalum chinensis
+  subtitle: ficha técnica bonsái exterior
+  language: es
+  url: https://web.archive.org/web/20170525015414/http://www.mistralbonsai.com/todo-sobre-el-bonsai/fichas-tecnicas-de-bonsais/bonsai-exterior/loropetalum-chinensis/
+chellini-raizes:
+  citation: CHELLINI RIERA, [s.d.]
+  author: CHELLINI RIERA, Eusebio
+  title: 'Bonsai, arte y naturaleza: raíces y su uso en estilos'
+  language: es
+omiya-appreciating:
+  citation: OMIYA BONSAI ART MUSEUM, [s.d.]a
+  author: OMIYA BONSAI ART MUSEUM
+  title: Appreciating bonsai
+  language: en
+  url: https://web.archive.org/web/2025/https://www.bonsai-art-museum.jp/en/about/appreciating/
+omiya-higurashi:
+  citation: OMIYA BONSAI ART MUSEUM, [s.d.]b
+  author: OMIYA BONSAI ART MUSEUM
+  title: 'Goyo-matsu (Japanese white pine): Higurashi'
+  subtitle: collection A-001
+  language: en
+  url: https://web.archive.org/web/2025/https://www.bonsai-art-museum.jp/en/collection/a-001/
+valavanis-kokufu2026:
+  citation: VALAVANIS, 2026
+  author: VALAVANIS, William N.
+  title: 100th Koku-Fu Bonsai Exhibition, 2026
+  subtitle: part 1
+  year: 2026
+  language: en
+  url: https://valavanisbonsaiblog.com/2026/02/08/100th-kofu-fu-bonsai-exhibition-part-i-2026-part-1/
+omiya-village-history:
+  citation: OMIYA BONSAI VILLAGE, [s.d.]
+  author: OMIYA BONSAI VILLAGE
+  title: History
+  language: en
+  url: https://omiyabonsai.jp/history
+mlit-omiya-garden:
+  citation: JAPAN TOURISM AGENCY, [s.d.]
+  author: JAPAN TOURISM AGENCY
+  title: Bonsai Garden
+  subtitle: Omiya Bonsai Art Museum, multilingual explanation text database
+  language: en
+  url: https://www.mlit.go.jp/tagengo-db/en/R1-01366.html
+curitiba-felab2026:
+  citation: PREFEITURA DE CURITIBA, 2026
+  author: PREFEITURA DE CURITIBA
+  title: Exposição de bonsai atrai 10 mil visitantes no fim de semana
+  year: 2026
+  language: pt
+  url: https://www.curitiba.pr.gov.br/noticias/exposicao-de-bonsai-atrai-10-mil-visitantes-no-fim-de-semana/85806
+harrington-background:
+  citation: HARRINGTON, [s.d.]c
+  author: HARRINGTON, Harry
+  title: Building a photographic background for bonsai
+  publisher: Bonsai4me
+  language: en
+  url: https://bonsai4me.com/building-a-photographic-background/
+dupuich-photographing2018:
+  citation: DUPUICH, 2018
+  author: DUPUICH, Jonas
+  title: 'Photographing bonsai: getting the level right'
+  publisher: Bonsai Tonight
+  year: 2018
+  language: en
+  url: https://bonsaitonight.com/2018/10/23/photographing-bonsai-getting-the-level-right/
+
+felab-yama-ni-kaese:
+  citation: FELAB, 2016
+  author: FEDERACIÓN LATINOAMERICANA DE BONSÁI
+  title: Yama ni Kaese
+  year: 2016
+  language: es
+  url: https://web.archive.org/web/20161026012133/http://www.felab.com/
+
+mapa-bagagem-2025:
+  citation: BRASIL, 2025
+  author: BRASIL
+  title: 'Portaria MAPA nº 872, de 12 de dezembro de 2025: Regulamento para Ingresso, em território nacional, de Bens Agropecuários Transportados como Bagagem de Viajantes'
+  place: Brasília
+  publisher: Ministério da Agricultura e Pecuária
+  year: 2025
+  language: pt
+  url: https://www.gov.br/agricultura/pt-br/assuntos/sanidade-animal-e-vegetal/sanidade-vegetal/analise-de-riscos-de-pragas-arquivos/PortariaMAPA872_2025_Bagagem.pdf
+
+mapa-remessas-postais:
+  citation: BRASIL, [s.d.]
+  author: BRASIL. Ministério da Agricultura e Pecuária
+  title: 'Procedimentos específicos: remessas postais internacionais'
+  language: pt
+  url: https://www.gov.br/agricultura/pt-br/guia-de-servicos/arquivos/proc-espec-remessas-postais-internacionais.pdf

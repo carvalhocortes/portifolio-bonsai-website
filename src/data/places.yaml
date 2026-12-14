@@ -7,10 +7,38 @@
 # - `checked` é a data em que o site ou perfil foi conferido e estava ativo. Item com mais de 12 meses
 #   sem conferência sai da página (o build avisa).
 #
-# Campos: id (kebab-case, termina na UF), name, kind (association | club | nursery | shop | school),
+# Campos: id (kebab-case, termina na UF), name, kind (association | club | nursery | shop | school |
+# ceramist, ateliê que faz vasos de bonsai),
 # state (UF), city, zone (src/lib/taxonomy.ts), url e/ou instagram (sem @), email (opcional),
 # checked (AAAA-MM-DD). O texto opcional sobre encontros fica em src/i18n/locales/<idioma>/places.ts,
 # com o id como chave (ADR 0014).
+
+- id: associacao-bonsai-campo-das-vertentes-mg
+  name: Associação Bonsai Campo das Vertentes
+  kind: association
+  state: MG
+  city: Barbacena
+  zone: highland
+  instagram: abcv_bonsai
+  checked: 2026-12-13
+
+- id: associacao-maringaense-de-bonsai-pr
+  name: Associação Maringaense de Bonsai
+  kind: association
+  state: PR
+  city: Maringá
+  zone: subtropical
+  instagram: amb.bonsai
+  checked: 2026-12-13
+
+- id: associacao-paranaense-de-bonsai-pr
+  name: Associação Paranaense de Bonsai
+  kind: association
+  state: PR
+  city: Curitiba
+  zone: subtropical
+  instagram: apb_bonsai
+  checked: 2026-12-13
 
 - id: associacao-uniao-bonsai-rj
   name: Associação União Bonsai
@@ -19,7 +47,7 @@
   city: Rio de Janeiro
   zone: coastal
   instagram: uniaobonsai
-  checked: 2026-12-02
+  checked: 2026-12-13
 
 - id: belem-bonsai-pa
   name: Belém Bonsai
@@ -48,6 +76,15 @@
   zone: subtropical
   instagram: bonsaiborussia
   checked: 2026-12-02
+
+- id: bonsai-clube-abc-sp
+  name: Bonsai Clube ABC
+  kind: club
+  state: SP
+  city: Santo André
+  zone: highland
+  instagram: bonsai_clube_abc
+  checked: 2026-12-13
 
 - id: bonsai-design-sp
   name: Bonsai Design
@@ -127,6 +164,16 @@
   instagram: caminhodobonsai
   checked: 2026-12-02
 
+- id: clube-nipon-bonsai-sc
+  name: Clube Nipon Bonsai
+  kind: club
+  state: SC
+  city: Joinville
+  zone: subtropical
+  url: https://www.niponbonsai.com.br
+  instagram: niponbonsai
+  checked: 2026-12-13
+
 - id: confraria-bonsai-de-brasilia-df
   name: Confraria Bonsai de Brasília
   kind: club
@@ -145,6 +192,15 @@
   url: https://www.ishiyamabonsai.com.br/loja
   instagram: ishiyamabonsai
   checked: 2026-12-02
+
+- id: museu-do-bonsai-mg
+  name: Museu do Bonsai
+  kind: nursery
+  state: MG
+  city: Esmeraldas
+  zone: highland
+  instagram: _museudobonsai_
+  checked: 2026-12-13
 
 - id: o-bonsai-pr
   name: O Bonsai
@@ -211,7 +267,7 @@
   city: Porto Alegre
   zone: subtropical
   instagram: vivabonsai_valdoir
-  checked: 2026-12-02
+  checked: 2026-12-13
 
 - id: yama-en-bonsai-sc
   name: Yama-en Bonsai
@@ -223,3 +279,40 @@
   instagram: yamaenbonsai
   email: contato@yamaen.com.br
   checked: 2026-12-06
+
+- id: atelier-onodera-ceramica-sp
+  name: Atelier Onodera Cerâmica
+  kind: ceramist
+  state: SP
+  city: São Paulo
+  zone: highland
+  instagram: onodera_ceramica
+  checked: 2026-12-13
+
+- id: msan-bonsai-art-sc
+  name: MSan Bonsai Art
+  kind: ceramist
+  state: SC
+  city: Florianópolis
+  zone: subtropical
+  instagram: msanbonsai
+  checked: 2026-12-13
+
+# Consentimento dado pelos dois ceramistas ao dono do site em dez/2026.
+- id: flavio-costa-ceramica-rj
+  name: Flavio Costa Cerâmica & Bonsai
+  kind: ceramist
+  state: RJ
+  city: Cabo Frio
+  zone: coastal
+  instagram: flavioceramicaebonsai
+  checked: 2026-12-14
+
+- id: vasos-michel-vivian-sc
+  name: Vasos de Bonsai Michel Vivian
+  kind: ceramist
+  state: SC
+  city: Maravilha
+  zone: subtropical
+  instagram: vasosbonsaimv
+  checked: 2026-12-14
