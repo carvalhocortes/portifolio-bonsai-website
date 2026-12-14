@@ -806,3 +806,10 @@ ask-extension-chloramine:
   year: 2018
   language: en
   url: https://ask.extension.org/kb/faq.php?id=460986
+
+pastore-irrigacao:
+  citation: PASTORE, [s.d.]
+  author: PASTORE, Olavo
+  title: Sistema de irrigação automatizado
+  subtitle: eficiente e barato
+  language: pt

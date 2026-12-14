@@ -32,6 +32,8 @@ const sources: LocaleDefinition['sources'] = {
     'Consulted in the section on azalea soil, in a Portuguese translation made by a bonsai grower (Nelson).',
   'morro-velho-substrato-padrao':
     'Table of soil mixes by type of tree (general, pines and conifers, junipers, fruit trees, azalea).',
+  'pastore-irrigacao':
+    'Text published on the Atelier do Bonsai website, with prices from December 2004.',
 };
 
 export default sources;

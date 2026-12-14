@@ -32,6 +32,7 @@ const sources = {
     'Consultado no trecho sobre o solo das azaleias, em tradução para o português feita por um bonsaísta (Nelson).',
   'morro-velho-substrato-padrao':
     'Tabela de misturas de substrato por tipo de árvore (geral, pinheiros e coníferas, juníperos, frutíferas, azaleia).',
+  'pastore-irrigacao': 'Texto publicado no site Atelier do Bonsai, com preços de dezembro de 2004.',
 };
 
 export default sources;
