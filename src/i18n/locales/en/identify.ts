@@ -145,6 +145,8 @@ const identify: LocaleDefinition['identify'] = {
       'Opposite, thick, smooth and very glossy leaves, pale bark that peels in plates, and small round yellow or red fruits.',
     crabapple:
       'Alternate, oval, toothed leaves, white or pink five-petalled flowers on short shoots, and tiny apples hanging in autumn.',
+    cambui:
+      'Opposite, small leaves with smooth edges, thin and densely ramified branches, white flowers with many stamens and round little fruits on the shoots.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -245,6 +247,10 @@ const identify: LocaleDefinition['identify'] = {
       'Flowering cherry has long-stalked flowers in clusters and bark with horizontal bands; crab apple has flowers with five styles in the centre and bears tiny apples.',
     'crabapple|flowering-quince':
       'Flowering quince has spines, ear-like stipules at the leaf base and flowers almost stuck to the bare branch; crab apple has no spines and flowers with the new leaves.',
+    'cambui|eugenia':
+      'Eugenia has even smaller, glossy leaves in a dense hedge-like crown and reddish little fruits; cambuí has slightly larger leaves and round fruits borne among the leaves.',
+    'cambui|jaboticaba':
+      'Jaboticaba bears flowers and fruit straight on the trunk and thick branches and has bark that flakes in plates; cambuí bears flowers and fruit on the shoots, among the leaves.',
   },
 };
 

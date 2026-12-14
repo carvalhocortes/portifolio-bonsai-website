@@ -156,6 +156,8 @@ const identify = {
       'Folhas opostas, grossas, lisas e brilhantes, casca clara que descama em placas e frutinhos redondos amarelos ou vermelhos.',
     crabapple:
       'Folhas alternas, ovais e serrilhadas, flores brancas ou rosadas de cinco pétalas nos ramos curtos e maçãzinhas penduradas no outono.',
+    cambui:
+      'Folhas opostas, pequenas e de borda lisa, ramos finos e muito ramificados, flores brancas de muitos estames e frutinhos redondos nos ramos.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -256,6 +258,10 @@ const identify = {
       'A cerejeira tem flores de cabo longo, em cachos, e casca com faixas horizontais; a macieira tem flores com cinco estiletes no centro e dá maçãzinhas.',
     'crabapple|flowering-quince':
       'O marmeleiro-japonês tem espinhos, orelhas na base das folhas e flores quase coladas ao galho nu; a macieira não tem espinhos e floresce junto com as folhas novas.',
+    'cambui|eugenia':
+      'A eugênia tem folhas ainda menores e brilhantes, numa copa densa de cerca viva, e frutinhos avermelhados; o cambuí tem folhas um pouco maiores e frutinhos redondos nascidos junto às folhas.',
+    'cambui|jaboticaba':
+      'A jabuticabeira dá flores e frutos direto no tronco e nos galhos grossos e tem tronco que descama em placas; o cambuí dá flores e frutos nos ramos, junto às folhas.',
   },
 };
 

@@ -150,6 +150,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas opuestas, gruesas, lisas y muy brillantes, corteza clara que se descama en placas y frutitos redondos amarillos o rojos.',
     crabapple:
       'Hojas alternas, ovaladas y aserradas, flores blancas o rosadas de cinco pétalos en las ramas cortas y manzanitas colgando en otoño.',
+    cambui:
+      'Hojas opuestas, pequeñas y de borde liso, ramas finas y muy ramificadas, flores blancas de muchos estambres y frutitos redondos en las ramas.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -250,6 +252,10 @@ const identify: LocaleDefinition['identify'] = {
       'El cerezo tiene flores de pedúnculo largo, en racimos, y corteza con bandas horizontales; el manzano tiene flores con cinco estilos en el centro y da manzanitas.',
     'crabapple|flowering-quince':
       'El membrillero japonés tiene espinas, orejuelas en la base de las hojas y flores casi pegadas a la rama desnuda; el manzano no tiene espinas y florece junto con las hojas nuevas.',
+    'cambui|eugenia':
+      'La eugenia tiene hojas aún más pequeñas y brillantes, en una copa densa de seto, y frutitos rojizos; el cambuí tiene hojas algo más grandes y frutitos redondos que nacen entre las hojas.',
+    'cambui|jaboticaba':
+      'La jaboticaba da flores y frutos directamente en el tronco y en las ramas gruesas y tiene corteza que se desprende en placas; el cambuí da flores y frutos en las ramas, entre las hojas.',
   },
 };
 

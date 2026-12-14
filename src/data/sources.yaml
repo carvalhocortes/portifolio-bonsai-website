@@ -942,3 +942,19 @@ osu-hypertufa2023:
   year: 2023
   language: en
   url: https://extension.oregonstate.edu/news/craft-stone-look-planters-hypertufa
+flora-myrciaria-tenella:
+  citation: FLORA E FUNGA DO BRASIL, [s.d.]a
+  author: FLORA E FUNGA DO BRASIL
+  title: Myrciaria tenella (DC.) O.Berg
+  publisher: Jardim Botânico do Rio de Janeiro
+  language: pt
+  url: https://reflora.jbrj.gov.br/reflora/listaBrasil/FichaPublicaTaxonUC/FichaPublicaTaxonUC.do?id=FB10802
+lemos2018-cambui:
+  citation: LEMOS et al., 2018
+  author: LEMOS, E. E. P. et al.
+  title: Myrciaria floribunda
+  subtitle: 'cambuí. In: CORADIN, L.; CAMILLO, J.; PAREYN, F. G. C. (ed.). Espécies nativas da flora brasileira de valor econômico atual ou potencial: plantas para o futuro: região Nordeste, p. 205-216'
+  publisher: MMA
+  year: 2018
+  language: pt
+  url: https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1104673/1/Cambui.pdf
