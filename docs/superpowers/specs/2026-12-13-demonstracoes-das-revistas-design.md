@@ -249,3 +249,27 @@ atualiza os JPGs num commit à parte, sem mexer no MDX; a PR não espera a ediç
 - Formato do texto do crédito em cada idioma e do bloco "Baseado em".
 - Detalhes da ferramenta de recorte (biblioteca, qualidade do JPG, folha de contato).
 - Espécie do piloto 3 e eventual troca de piloto fraco, dentro da regra acima.
+
+## Revisão: texto junto das fotos (pedido do dono, 2026-12-13)
+
+O dono achou ruim a etapa com todas as fotos numa grade e o texto inteiro depois: "seria melhor o texto de cada imagem
+ou par de imagem estar com suas fotos, como seria em uma revista". Escolheu, entre duas opções mostradas:
+
+- **Formato:** blocos empilhados. A foto, ou o par lado a lado, ocupa a largura da coluna, e logo abaixo vem o parágrafo
+  dela. A outra opção, foto ao lado do texto alternando os lados, foi descartada: o par fica pequeno em meia coluna.
+- **Alcance:** só as 5 demonstrações das revistas. Os projetos-modelo ficam como estão.
+
+Como fica, por decisão minha:
+
+- **Componente:** dentro de `<Stage>`, um `<Photos of={frontmatter} n={['10', '11']} />` mostra aquelas fotos da etapa,
+  cada uma com o crédito ("Imagem: … p. N" e a chamada da fonte), e o parágrafo seguinte fala delas. As fotos continuam
+  no frontmatter, com `alt` e `page`.
+- **Uso:** na demonstração, a grade do topo da etapa sai. Toda foto da etapa aparece em um, e só um, `<Photos>`, na
+  ordem do frontmatter. Grupos de 1 ou 2 fotos; até 3 quando forem uma sequência que não se separa.
+- **Texto:**
+  - É o mesmo texto, redistribuído. Cada frase com `<Ref>` leva a sua chamada.
+  - Referências como "a primeira foto" viram referências ao próprio bloco ("nesta foto", "à esquerda").
+  - A etapa pode abrir com um parágrafo de contexto e fechar com o `<Quote>` e o parágrafo do Brasil.
+- **Teste:** prova que cada foto da etapa está em um bloco só. Prova também que EN e ES têm os mesmos blocos, na mesma
+  ordem, que o PT.
+- **Navegação:** o lightbox continua navegando entre todas as fotos da etapa.
