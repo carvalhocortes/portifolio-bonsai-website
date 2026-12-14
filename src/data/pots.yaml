@@ -727,3 +727,8 @@ species:
     shapes: [oval, tray]
     finish: matte
     colors: [brown, cream]
+  syzygium:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [dark-blue, cream, green]

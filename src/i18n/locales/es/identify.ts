@@ -179,6 +179,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas alternas, lisas y de borde entero, que caen en invierno, florecitas de color crema y frutos naranjas con un cáliz verde en forma de estrella.',
     'willow-leaf-fig':
       'Hojas alternas, estrechas y largas como las del sauce, de borde liso, látex blanco al cortar y raíces aéreas finas.',
+    syzygium:
+      'Hojas opuestas, brillantes y de borde liso, brotes nuevos rojizos, flores blancas en pompón, llenas de estambres, y frutos carnosos.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -317,6 +319,8 @@ const identify: LocaleDefinition['identify'] = {
       'El ficus microcarpa tiene hojas ovaladas, gruesas y brillantes; el ficus hoja de sauce tiene hojas finas, estrechas y largas.',
     'weeping-fig|willow-leaf-fig':
       'El ficus benjamina tiene hojas más anchas, con punta fina, en ramas colgantes; el ficus hoja de sauce tiene hojas estrechas, casi lineales.',
+    'eugenia|syzygium':
+      'La eugenia nativa tiene hojas aún más menudas, en una copa de seto; el cerezo de cepillo (Syzygium) tiene hojas algo más grandes, brotes rojizos y flores en pompón. Los libros extranjeros llaman eugenia a las dos.',
   },
 };
 

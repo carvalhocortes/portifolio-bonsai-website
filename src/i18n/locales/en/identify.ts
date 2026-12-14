@@ -174,6 +174,8 @@ const identify: LocaleDefinition['identify'] = {
       'Alternate, smooth leaves with entire edges that fall in winter, small cream-coloured flowers and orange fruits with a green star-shaped calyx.',
     'willow-leaf-fig':
       "Alternate leaves, narrow and long like a willow's, with smooth edges, white latex when cut and thin aerial roots.",
+    syzygium:
+      'Opposite, glossy leaves with smooth edges, reddish new shoots, white powder-puff flowers full of stamens and fleshy fruits.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -312,6 +314,8 @@ const identify: LocaleDefinition['identify'] = {
       'Chinese banyan has oval, thick, glossy leaves; the willow leaf fig has thin, narrow, long leaves.',
     'weeping-fig|willow-leaf-fig':
       'Weeping fig has wider leaves with a drip tip, on drooping branches; the willow leaf fig has narrow, almost linear leaves.',
+    'eugenia|syzygium':
+      'The native eugenia has even tinier leaves in a hedge-like crown; the brush cherry (Syzygium) has slightly larger leaves, reddish shoots and powder-puff flowers. Foreign books call both of them eugenia.',
   },
 };
 

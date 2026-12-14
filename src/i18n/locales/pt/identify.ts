@@ -185,6 +185,8 @@ const identify = {
       'Folhas alternas, lisas e de borda inteira, que caem no inverno, florzinhas cor de creme e frutos laranja com um cálice verde em forma de estrela.',
     'willow-leaf-fig':
       'Folhas alternas, estreitas e compridas como as do salgueiro, de borda lisa, látex branco ao cortar e raízes aéreas finas.',
+    syzygium:
+      'Folhas opostas, brilhantes e de borda lisa, brotos novos avermelhados, flores brancas em pompom, cheias de estames, e frutos carnudos.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -323,6 +325,8 @@ const identify = {
       'O ficus-microcarpa tem folhas ovais, grossas e brilhantes; o ficus folha-de-salgueiro tem folhas finas, estreitas e compridas.',
     'weeping-fig|willow-leaf-fig':
       'O ficus-benjamina tem folhas mais largas, com ponta fina, em galhos que pendem; o ficus folha-de-salgueiro tem folhas estreitas, quase lineares.',
+    'eugenia|syzygium':
+      'A eugênia nativa tem folhas ainda mais miúdas, numa copa de cerca viva; a cereja-australiana (Syzygium) tem folhas um pouco maiores, brotos avermelhados e flores em pompom. Os livros estrangeiros chamam as duas de eugenia.',
   },
 };
 
