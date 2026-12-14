@@ -722,3 +722,8 @@ species:
     shapes: [oval, round]
     finish: glazed
     colors: [blue, cream, celadon]
+  willow-leaf-fig:
+    group: evergreen
+    shapes: [oval, tray]
+    finish: matte
+    colors: [brown, cream]

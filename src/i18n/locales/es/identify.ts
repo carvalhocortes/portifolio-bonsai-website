@@ -177,6 +177,8 @@ const identify: LocaleDefinition['identify'] = {
       'Follaje en escamas, en ramillas aplanadas que se mantienen de pie como abanicos verticales, y piñas pequeñas, carnosas y azuladas.',
     persimmon:
       'Hojas alternas, lisas y de borde entero, que caen en invierno, florecitas de color crema y frutos naranjas con un cáliz verde en forma de estrella.',
+    'willow-leaf-fig':
+      'Hojas alternas, estrechas y largas como las del sauce, de borde liso, látex blanco al cortar y raíces aéreas finas.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -311,6 +313,10 @@ const identify: LocaleDefinition['identify'] = {
       'El hinoki tiene abanicos horizontales con marcas blancas en Y en el envés; la tuya oriental tiene abanicos de pie, verdes por ambos lados.',
     'juniper|oriental-arborvitae':
       'El enebro suele tener agujas que pinchan, al menos en los brotes nuevos, y frutitos azules redondos; la tuya oriental solo tiene escamas suaves, en abanicos aplanados.',
+    'ficus-microcarpa|willow-leaf-fig':
+      'El ficus microcarpa tiene hojas ovaladas, gruesas y brillantes; el ficus hoja de sauce tiene hojas finas, estrechas y largas.',
+    'weeping-fig|willow-leaf-fig':
+      'El ficus benjamina tiene hojas más anchas, con punta fina, en ramas colgantes; el ficus hoja de sauce tiene hojas estrechas, casi lineales.',
   },
 };
 

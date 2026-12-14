@@ -183,6 +183,8 @@ const identify = {
       'Folhagem em escamas, em raminhos achatados que ficam em pé, como leques verticais, e pinhas pequenas, carnudas e azuladas.',
     persimmon:
       'Folhas alternas, lisas e de borda inteira, que caem no inverno, florzinhas cor de creme e frutos laranja com um cálice verde em forma de estrela.',
+    'willow-leaf-fig':
+      'Folhas alternas, estreitas e compridas como as do salgueiro, de borda lisa, látex branco ao cortar e raízes aéreas finas.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -317,6 +319,10 @@ const identify = {
       'O hinoki tem leques horizontais com marcas brancas em Y no verso; a tuia tem leques em pé, verdes dos dois lados.',
     'juniper|oriental-arborvitae':
       'O junípero costuma ter agulhas que espetam, ao menos nos brotos novos, e frutinhos azuis redondos; a tuia só tem escamas macias, em leques achatados.',
+    'ficus-microcarpa|willow-leaf-fig':
+      'O ficus-microcarpa tem folhas ovais, grossas e brilhantes; o ficus folha-de-salgueiro tem folhas finas, estreitas e compridas.',
+    'weeping-fig|willow-leaf-fig':
+      'O ficus-benjamina tem folhas mais largas, com ponta fina, em galhos que pendem; o ficus folha-de-salgueiro tem folhas estreitas, quase lineares.',
   },
 };
 

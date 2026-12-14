@@ -172,6 +172,8 @@ const identify: LocaleDefinition['identify'] = {
       'Scale foliage on flat sprays that stand upright like vertical fans, and small, fleshy, bluish cones.',
     persimmon:
       'Alternate, smooth leaves with entire edges that fall in winter, small cream-coloured flowers and orange fruits with a green star-shaped calyx.',
+    'willow-leaf-fig':
+      "Alternate leaves, narrow and long like a willow's, with smooth edges, white latex when cut and thin aerial roots.",
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -306,6 +308,10 @@ const identify: LocaleDefinition['identify'] = {
       'Hinoki has horizontal sprays with white Y-shaped marks underneath; the oriental arborvitae has upright sprays, green on both sides.',
     'juniper|oriental-arborvitae':
       'Juniper usually has prickly needles, at least on new shoots, and round blue berries; the oriental arborvitae has only soft scales on flat sprays.',
+    'ficus-microcarpa|willow-leaf-fig':
+      'Chinese banyan has oval, thick, glossy leaves; the willow leaf fig has thin, narrow, long leaves.',
+    'weeping-fig|willow-leaf-fig':
+      'Weeping fig has wider leaves with a drip tip, on drooping branches; the willow leaf fig has narrow, almost linear leaves.',
   },
 };
 

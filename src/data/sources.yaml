@@ -1091,3 +1091,25 @@ infojardin-diospyros-kaki:
   year: 2007
   language: es
   url: https://web.archive.org/web/20070804145622/http://fichas.infojardin.com/bonsai/diospyros-kaki-palosanto-caqui-kaki.htm
+obonsai-regioes:
+  citation: O BONSAI, 2018
+  author: O BONSAI
+  title: Melhor bonsai para sua região
+  year: 2018
+  language: pt
+  url: https://web.archive.org/web/20181228090843/https://obonsai.com.br/c/6-melhor-bonsai-para-sua-regiao
+gbif-ficus-salicaria:
+  citation: GBIF SECRETARIAT, [s.d.]b
+  author: GBIF SECRETARIAT
+  title: Ficus salicaria C.C.Berg
+  subtitle: GBIF Backbone Taxonomy
+  language: en
+  url: https://www.gbif.org/species/5571067
+infojardin-ficus-nerifolia:
+  citation: INFOJARDÍN, 2007b
+  author: INFOJARDÍN
+  title: 'Ficus nerifolia: Ficus neriifolia = Ficus salicaria'
+  subtitle: fichas de bonsái
+  year: 2007
+  language: es
+  url: https://web.archive.org/web/20070415040008/http://fichas.infojardin.com/bonsai/ficus-neriifolia-ficus-nerifolia-bonsai.htm
