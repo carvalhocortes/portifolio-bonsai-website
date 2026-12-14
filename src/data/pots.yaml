@@ -667,3 +667,8 @@ species:
     shapes: [oval, soft-rectangular]
     finish: either
     colors: [cream, celadon, brown]
+  eugenia-mattosii:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [cream, blue, dark-blue]

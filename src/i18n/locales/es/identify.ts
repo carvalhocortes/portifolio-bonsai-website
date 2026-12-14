@@ -156,6 +156,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas opuestas, estrechas y puntiagudas, de borde liso, corteza lisa y gris amarillenta que se desprende en manchas claras, y frutos amarillos o anaranjados grandes, de 2 a 4 cm.',
     guabiroba:
       'Hojas opuestas, grandes y lustrosas, con nervios amarillos marcados en el envés, que caen en invierno, corteza que se suelta en tiras finas y frutos redondos amarillos.',
+    'eugenia-mattosii':
+      'Hojas opuestas, pequeñas, ovaladas y brillantes, verde oscuro, brotes nuevos rojizos, florecitas blancas perfumadas y frutitos rojos y lisos.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -268,6 +270,10 @@ const identify: LocaleDefinition['identify'] = {
       'El guayabo mantiene todo el año sus hojas mates y de nervios marcados y suelta la corteza en placas; la guabiroba pierde sus hojas lustrosas en invierno y suelta la corteza en tiras finas.',
     'guabiroba|strawberry-guava':
       'El arazá tiene hojas gruesas y brillantes que duran todo el año; la guabiroba tiene hojas más grandes y finas, que caen en invierno, y corteza que se suelta en tiras.',
+    'eugenia|eugenia-mattosii':
+      'La eugenia tiene hojas aún más menudas, en una copa densa de seto; la cereja-anã tiene hojas algo más grandes, verde oscuro, con brotes bien rojos y frutitos rojos brillantes.',
+    'eugenia-mattosii|surinam-cherry':
+      'La pitanga tiene hojas más grandes, de olor fuerte, y frutos con ocho gajos; la cereja-anã tiene hojas más pequeñas y frutitos rojos lisos.',
   },
 };
 

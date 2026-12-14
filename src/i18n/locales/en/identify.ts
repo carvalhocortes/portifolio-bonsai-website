@@ -151,6 +151,8 @@ const identify: LocaleDefinition['identify'] = {
       'Opposite, narrow, pointed leaves with smooth edges, smooth yellowish-grey bark that flakes in pale patches, and large yellow or orange fruits, 2 to 4 cm across.',
     guabiroba:
       'Opposite, large, glossy leaves with prominent yellow veins underneath that fall in winter, bark that peels in thin strips and round yellow fruits.',
+    'eugenia-mattosii':
+      'Opposite, small, oval, glossy dark green leaves, reddish new shoots, small fragrant white flowers and smooth little red fruits.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -263,6 +265,10 @@ const identify: LocaleDefinition['identify'] = {
       'Guava keeps its matte, strongly veined leaves all year and sheds its bark in plates; guabiroba drops its glossy leaves in winter and sheds its bark in thin strips.',
     'guabiroba|strawberry-guava':
       'Strawberry guava has thick, glossy leaves that stay all year; guabiroba has larger, thinner leaves that fall in winter, and bark that peels in strips.',
+    'eugenia|eugenia-mattosii':
+      'Eugenia has even tinier leaves in a dense hedge-like crown; cereja-anã has slightly larger, dark green leaves with bright red new shoots and shiny red little fruits.',
+    'eugenia-mattosii|surinam-cherry':
+      'Surinam cherry has larger, strongly scented leaves and fruits with eight ribs; cereja-anã has smaller leaves and smooth little red fruits.',
   },
 };
 

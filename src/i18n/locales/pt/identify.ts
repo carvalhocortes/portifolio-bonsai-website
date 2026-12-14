@@ -162,6 +162,8 @@ const identify = {
       'Folhas opostas, estreitas e pontudas, de borda lisa, casca lisa e cinza-amarelada que descama em manchas claras, e frutos amarelos ou alaranjados grandes, de 2 a 4 cm.',
     guabiroba:
       'Folhas opostas, grandes e lustrosas, com nervuras amarelas salientes no verso, que caem no inverno, casca que se solta em tiras finas e frutos redondos amarelos.',
+    'eugenia-mattosii':
+      'Folhas opostas, pequenas, ovais e brilhantes, verde-escuras, brotos novos avermelhados, florzinhas brancas perfumadas e frutinhos vermelhos e lisos.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -274,6 +276,10 @@ const identify = {
       'A goiabeira mantém as folhas o ano todo, foscas e de nervuras salientes, e solta a casca em placas; a guabiroba perde as folhas no inverno, tem folhas lustrosas e solta a casca em tiras finas.',
     'guabiroba|strawberry-guava':
       'O araçá tem folhas grossas e brilhantes que ficam o ano todo; a guabiroba tem folhas maiores e finas, que caem no inverno, e casca que se solta em tiras.',
+    'eugenia|eugenia-mattosii':
+      'A eugênia tem folhas ainda mais miúdas, numa copa densa de cerca viva; a cereja-anã tem folhas um pouco maiores, verde-escuras, com brotos bem vermelhos e frutinhos vermelhos brilhantes.',
+    'eugenia-mattosii|surinam-cherry':
+      'A pitangueira tem folhas maiores, de cheiro forte, e frutos com oito gomos; a cereja-anã tem folhas menores e frutinhos vermelhos lisos.',
   },
 };
 
