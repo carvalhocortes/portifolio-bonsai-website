@@ -92,55 +92,6 @@ const featured = (await getSpecies(locale))
       </a>
     </div>
     <p class="start-note">{t('home.startText')}</p>
-
-    {/* O que diferencia o site, logo na primeira tela: o que fazer agora na zona do leitor. Sem zona,
-        cinco botões gravam a escolha num toque. Sem JS, só o link para o calendário. */}
-    <section
-      class="now"
-      aria-labelledby="now-title"
-      data-now
-      data-tasks={JSON.stringify(nowTasks)}
-      data-seasons={JSON.stringify(seasonNames)}
-      data-seasons-north={JSON.stringify(seasonNamesNorth)}
-      data-zones={JSON.stringify(
-        Object.fromEntries([
-          ...zones.map((z) => [z, t(`zone.${z}` as MessageKey)]),
-          ['outside', t('start.outside')],
-        ]),
-      )}
-    >
-      <h2 id="now-title">
-        {t('home.nowTitle')} <span class="now-season" data-now-season></span>
-      </h2>
-      <p class="now-zone" data-now-zone hidden>
-        <strong data-now-zone-name></strong>{' '}
-        <a class="change" href={pageUrl(locale, 'zones')}>
-          {t('zone.change')}
-        </a>
-      </p>
-      <p class="now-outside" data-now-outside hidden>
-        {t('home.nowOutside')}
-      </p>
-      <ul class="now-tasks" data-now-tasks hidden></ul>
-      <div class="now-pick" data-now-pick hidden>
-        <p>{t('home.nowPick')}</p>
-        <div class="now-zones">
-          {zones.map((z) => (
-            <button type="button" class="chip" data-zone-pick={z}>
-              {t(`zone.${z}.short` as MessageKey)}
-            </button>
-          ))}
-        </div>
-      </div>
-      <p class="now-links">
-        <a href={pageUrl(locale, 'calendar')}>
-          {t('home.nowAll')} <span aria-hidden="true">→</span>
-        </a>
-        <a href={pageUrl(locale, 'zones')} data-now-unknown hidden>
-          {t('home.nowUnknown')} <span aria-hidden="true">→</span>
-        </a>
-      </p>
-    </section>
   </div>
   <Image
     class="hero-image"
@@ -151,6 +102,71 @@ const featured = (await getSpecies(locale))
     loading="eager"
     fetchpriority="high"
   />
+</section>
+
+{/* O que diferencia o site, logo na primeira tela: o que fazer agora na zona do leitor. Sem zona,
+      cinco botões gravam a escolha num toque. Sem JS, só o link para o calendário. */}
+<section
+  class="container now"
+  aria-labelledby="now-title"
+  data-now
+  data-tasks={JSON.stringify(nowTasks)}
+  data-seasons={JSON.stringify(seasonNames)}
+  data-seasons-north={JSON.stringify(seasonNamesNorth)}
+  data-hemispheres={JSON.stringify({
+    north: t('hemisphere.north'),
+    south: t('hemisphere.south'),
+  })}
+  data-zones={JSON.stringify(
+    Object.fromEntries([
+      ...zones.map((z) => [z, t(`zone.${z}` as MessageKey)]),
+      ['outside', t('start.outside')],
+    ]),
+  )}
+>
+  <h2 id="now-title">
+    {t('home.nowTitle')} <span class="now-season" data-now-season></span>
+  </h2>
+  <p class="now-zone" data-now-zone hidden>
+    <strong data-now-zone-name></strong>{' '}
+    <a class="change" href={pageUrl(locale, 'zones')}>
+      {t('zone.change')}
+    </a>
+  </p>
+  <p class="now-outside" data-now-outside hidden>
+    {t('home.nowOutside')}
+  </p>
+  {/* Fora do Brasil, o hemisfério não se adivinha: o Cone Sul tem as estações do Brasil. */}
+  <div class="now-pick" data-now-hemi hidden>
+    <p>{t('hemisphere.ask')}</p>
+    <div class="now-zones">
+      <button type="button" class="chip" data-hemi-pick="north">
+        {t('hemisphere.north')}
+      </button>
+      <button type="button" class="chip" data-hemi-pick="south">
+        {t('hemisphere.south')}
+      </button>
+    </div>
+  </div>
+  <ul class="now-tasks" data-now-tasks hidden></ul>
+  <div class="now-pick" data-now-pick hidden>
+    <p>{t('home.nowPick')}</p>
+    <div class="now-zones">
+      {zones.map((z) => (
+        <button type="button" class="chip" data-zone-pick={z}>
+          {t(`zone.${z}.short` as MessageKey)}
+        </button>
+      ))}
+    </div>
+  </div>
+  <p class="now-links">
+    <a href={pageUrl(locale, 'calendar')}>
+      {t('home.nowAll')} <span aria-hidden="true">→</span>
+    </a>
+    <a href={pageUrl(locale, 'zones')} data-now-unknown hidden>
+      {t('home.nowUnknown')} <span aria-hidden="true">→</span>
+    </a>
+  </p>
 </section>
 
 {/* As lições, para o script do "Continuar" (chave, título, endereço). */}
@@ -264,7 +280,15 @@ const featured = (await getSpecies(locale))
 </section>
 
 <script>
-  import { OUTSIDE, isOutside, northern, recall, remember } from '../lib/zoneStore';
+  import {
+    OUTSIDE,
+    hemisphere,
+    isOutside,
+    recall,
+    remember,
+    rememberHemisphere,
+    type Hemisphere,
+  } from '../lib/zoneStore';
   import { currentSeason, oppositeSeason } from '../lib/currentSeason';
 
   // Sorteia a ordem das espécies em destaque (o CSS mostra só as primeiras). A semente é o dia:
@@ -295,20 +319,25 @@ const featured = (await getSpecies(locale))
     const seasonNames: Record<string, string> = JSON.parse(now.dataset.seasons!);
     const seasonNamesNorth: Record<string, string> = JSON.parse(now.dataset.seasonsNorth!);
     const zoneNames: Record<string, string> = JSON.parse(now.dataset.zones!);
+    const hemiNames: Record<string, string> = JSON.parse(now.dataset.hemispheres!);
     const season = currentSeason();
     const show = () => {
       const zone = isOutside() ? OUTSIDE : recall();
-      const known = Boolean(zone && zoneNames[zone]);
       const outside = zone === OUTSIDE;
-      // Fora do Brasil vale a zona subtropical; no norte, a estação de lá (com os meses de lá).
-      const north = outside && northern();
+      // Fora do Brasil vale a zona subtropical, na estação do hemisfério do leitor; sem saber qual, pergunta.
+      const hemi = outside ? hemisphere() : 'south';
+      const known = Boolean(zone && zoneNames[zone]) && hemi !== null;
+      const north = hemi === 'north';
       const brSeason = north ? oppositeSeason[season] : season;
       now.querySelector('[data-now-season]')!.textContent = known
         ? (north ? seasonNamesNorth : seasonNames)[brSeason]
         : '';
-      now.querySelector<HTMLElement>('[data-now-zone]')!.hidden = !known;
-      now.querySelector<HTMLElement>('[data-now-outside]')!.hidden = !outside;
-      if (known) now.querySelector('[data-now-zone-name]')!.textContent = zoneNames[zone!];
+      now.querySelector<HTMLElement>('[data-now-zone]')!.hidden = !zone;
+      now.querySelector<HTMLElement>('[data-now-outside]')!.hidden = !(outside && known);
+      now.querySelector<HTMLElement>('[data-now-hemi]')!.hidden = !(outside && !hemi);
+      if (zone && zoneNames[zone])
+        now.querySelector('[data-now-zone-name]')!.textContent =
+          outside && hemi ? `${zoneNames[zone]} · ${hemiNames[hemi]}` : zoneNames[zone];
       const list = now.querySelector<HTMLElement>('[data-now-tasks]')!;
       const key = outside ? (north ? 'north' : 'subtropical') : zone!;
       const items = known ? (tasks[key]?.[brSeason] ?? []) : [];
@@ -320,10 +349,17 @@ const featured = (await getSpecies(locale))
         }),
       );
       list.hidden = items.length === 0;
-      now.querySelector<HTMLElement>('[data-now-pick]')!.hidden = known;
-      now.querySelector<HTMLElement>('[data-now-unknown]')!.hidden = known;
+      now.querySelector<HTMLElement>('[data-now-pick]')!.hidden = Boolean(zone);
+      now.querySelector<HTMLElement>('[data-now-unknown]')!.hidden = Boolean(zone);
     };
     now.addEventListener('click', (e) => {
+      const hemiButton = (e.target as HTMLElement).closest<HTMLElement>('[data-hemi-pick]');
+      if (hemiButton) {
+        rememberHemisphere(hemiButton.dataset.hemiPick as Hemisphere);
+        show();
+        now.querySelector<HTMLElement>('.change')?.focus();
+        return;
+      }
       const button = (e.target as HTMLElement).closest<HTMLElement>('[data-zone-pick]');
       if (!button) return;
       remember(button.dataset.zonePick!);
@@ -375,8 +411,8 @@ const featured = (await getSpecies(locale))
   }
   @media (min-width: 64rem) {
     .hero {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 3.5rem;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 3rem;
     }
   }
   .hero h1 {
@@ -388,6 +424,15 @@ const featured = (await getSpecies(locale))
     height: auto;
     border-radius: var(--radius);
     display: block;
+    /* A arte tem muita margem em branco: recorta ao redor da árvore, que passa a ocupar a coluna. */
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  @media (min-width: 64rem) {
+    .hero :global(.hero-image) {
+      aspect-ratio: 1;
+    }
   }
   @media (max-width: 40rem) {
     .hero.is-returning :global(.hero-image),
@@ -419,12 +464,26 @@ const featured = (await getSpecies(locale))
     min-width: 0;
   }
   /* Painel "Nesta estação, na sua zona": superfície branca com borda, como os cartões do site. */
+  /* Faixa compacta sob o hero: título à esquerda, zona/tarefas à direita. */
   .now {
-    margin-top: 2rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
+    display: grid;
+    gap: 0 2rem;
+    align-items: center;
+    padding-block: 0.75rem;
+    border-block: 1px solid var(--line);
+    margin-bottom: 2rem;
+  }
+  @media (min-width: 52rem) {
+    .now {
+      grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+    }
+    .now h2 {
+      grid-column: 1;
+      grid-row: 1 / span 8;
+    }
+    .now > :not(h2) {
+      grid-column: 2;
+    }
   }
   .now [hidden] {
     display: none;

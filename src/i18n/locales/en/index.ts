@@ -417,6 +417,9 @@ const en: LocaleDefinition = {
     'home.nowAll': 'Full calendar',
     'home.nowOutside':
       'Tasks for the subtropical zone, the coldest in Brazil, for the current season in your hemisphere.',
+    'hemisphere.ask': 'Which hemisphere do you live in?',
+    'hemisphere.north': 'Northern Hemisphere',
+    'hemisphere.south': 'Southern Hemisphere',
     'nav.menu': 'Main menu',
     'nav.more': 'More',
     'nav.groupLearn': 'Learn',
