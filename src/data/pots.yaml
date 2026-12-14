@@ -717,3 +717,8 @@ species:
     shapes: [rectangular, oval]
     finish: unglazed
     colors: [brown, red-brown]
+  persimmon:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [blue, cream, celadon]

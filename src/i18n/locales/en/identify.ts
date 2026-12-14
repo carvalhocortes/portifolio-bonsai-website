@@ -170,6 +170,8 @@ const identify: LocaleDefinition['identify'] = {
       'Twice-compound leaf with tiny leaflets, pairs of thin thorns at every node and fragrant yellow puffs on still-bare branches.',
     'oriental-arborvitae':
       'Scale foliage on flat sprays that stand upright like vertical fans, and small, fleshy, bluish cones.',
+    persimmon:
+      'Alternate, smooth leaves with entire edges that fall in winter, small cream-coloured flowers and orange fruits with a green star-shaped calyx.',
   },
   pairs: {
     'acerola|surinam-cherry':

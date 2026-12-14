@@ -1076,3 +1076,18 @@ gbif-platycladus-orientalis:
   subtitle: GBIF Backbone Taxonomy
   language: en
   url: https://www.gbif.org/species/2684855
+mistral-diospyros:
+  citation: MISTRAL BONSAI, [s.d.]d
+  author: MISTRAL BONSAI
+  title: Diospyros rhombifolia
+  subtitle: ficha técnica bonsái exterior
+  language: es
+  url: https://web.archive.org/web/20170427035156/http://www.mistralbonsai.com/todo-sobre-el-bonsai/fichas-tecnicas-de-bonsais/bonsai-exterior/diospyros/
+infojardin-diospyros-kaki:
+  citation: INFOJARDÍN, 2007a
+  author: INFOJARDÍN
+  title: 'Palosanto, caqui, kaki: Diospyros kaki'
+  subtitle: fichas de bonsái
+  year: 2007
+  language: es
+  url: https://web.archive.org/web/20070804145622/http://fichas.infojardin.com/bonsai/diospyros-kaki-palosanto-caqui-kaki.htm

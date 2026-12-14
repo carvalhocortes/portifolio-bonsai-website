@@ -181,6 +181,8 @@ const identify = {
       'Folha composta duas vezes, de folíolos miúdos, pares de espinhos finos em cada nó e pompons amarelos perfumados no galho ainda sem folhas.',
     'oriental-arborvitae':
       'Folhagem em escamas, em raminhos achatados que ficam em pé, como leques verticais, e pinhas pequenas, carnudas e azuladas.',
+    persimmon:
+      'Folhas alternas, lisas e de borda inteira, que caem no inverno, florzinhas cor de creme e frutos laranja com um cálice verde em forma de estrela.',
   },
   pairs: {
     'acerola|surinam-cherry':

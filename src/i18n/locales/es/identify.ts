@@ -175,6 +175,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hoja compuesta dos veces, de folíolos diminutos, pares de espinas finas en cada nudo y pompones amarillos perfumados en la rama todavía sin hojas.',
     'oriental-arborvitae':
       'Follaje en escamas, en ramillas aplanadas que se mantienen de pie como abanicos verticales, y piñas pequeñas, carnosas y azuladas.',
+    persimmon:
+      'Hojas alternas, lisas y de borde entero, que caen en invierno, florecitas de color crema y frutos naranjas con un cáliz verde en forma de estrella.',
   },
   pairs: {
     'acerola|surinam-cherry':
