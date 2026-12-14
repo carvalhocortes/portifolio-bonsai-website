@@ -6,8 +6,9 @@ O trabalho tem duas partes:
 1. **O Nano Banana restaura:** amplia, limpa a impressão e deixa liso o fundo de estúdio, **na proporção original da
    foto**. Cada foto vai com o **prompt-padrão** (igual para todas) e a **linha da foto**. Os prompts ficam em inglês,
    como os outros do projeto ([prompts-de-imagem.md](prompts-de-imagem.md)).
-2. **A ferramenta enquadra:** `publicar` deixa cada foto quadrada, com as margens e a posição do padrão, completando
-   com a cor do fundo. É conta, não IA: nada é inventado, e o enquadramento sai igual em todas.
+2. **A ferramenta endireita e enquadra:** `publicar` gira a foto pelo ângulo medido (campo `girar`), cortando as
+   quinas, e deixa quadradas as fotos de árvore inteira e os desenhos, completando com a cor do fundo. É conta, não IA:
+   nada é inventado. Detalhe e cena ficam na proporção própria.
 
 A divisão veio do teste com o Kimura: forçado ao quadrado, o modelo inventou galhos e chão que não existiam na foto
 para preencher o espaço, e enquadrou a árvore inteira encostada nas bordas.
@@ -24,7 +25,7 @@ mexer no assunto, e toda saída passa pela conferência no fim desta página.
 | Tamanho        | O Nano Banana devolve cerca de 1000 px; o site publica com até 1000 px. Ampliar mais não melhora a página e aumenta o risco de o modelo inventar detalhe.                                                                                                                                                            |
 | Fundo          | Foto de estúdio (árvore inteira): fundo liso, o mesmo creme-claro de papel das ilustrações do site, **`#F4F0E6`**, iluminação uniforme, sem degradê; fica só a sombra natural do vaso e da mesa. Cena de oficina e detalhe: o fundo real fica; só se corrige a cor.                                                  |
 | Árvore inteira | O Nano Banana abre margem de fundo dos lados e em cima (a árvore, centralizada, ocupa cerca de 75% da largura) e mantém a borda de baixo. A ferramenta depois completa o quadrado com a cor do fundo.                                                                                                                |
-| Detalhe e cena | A ferramenta completa até o quadrado com faixas da cor do fundo, sem cortar a foto.                                                                                                                                                                                                                                  |
+| Detalhe e cena | O fundo real fica (não vira creme liso) e a foto sai na proporção própria, sem faixas: numa foto que vai até a borda, fundo trocado ou faixa acrescentada deixam a cena com cara de recorte colado (foi o que aconteceu com a 04 do Kimura).                                                                         |
 | Pares          | Antes e depois do mesmo ângulo passam pela mesma conta, então saem com o mesmo enquadramento quando os originais têm o mesmo tamanho.                                                                                                                                                                                |
 | Cor            | Tirar a retícula da impressão (moiré), o amarelado do papel e a sombra da dobra da revista. Verdes e cascas naturais, sem saturar. Foto em preto e branco continua em preto e branco.                                                                                                                                |
 | Texto          | Nenhuma letra da revista na imagem: nem legenda, nem número de página, nem logotipo, nem pedaço de foto vizinha ou borda de papel. Texto em japonês pode ficar: o da cena (no vaso, numa placa, num rolo) e os rótulos do artigo japonês original. Setas e números impressos saem ou ficam conforme a linha da foto. |
@@ -76,7 +77,17 @@ Margins (exception to keeping the framing): extend the canvas with that same bac
 Note: none.
 ```
 
-Se o fundo vier acinzentado ou com cantos escuros, peça na mesma conversa:
+Na cena (pessoa trabalhando, foto ao ar livre), a linha manda manter o fundo real, mesmo que seja de estúdio: trocado
+por creme liso, a cena fica com cara de recorte colado (foi o que aconteceu com a 04 do Kimura):
+
+```text
+Photo type: workshop scene.
+Printed arrows and numbers: remove.
+Backdrop: keep the real background exactly as it is, with its natural tone and light falloff; only fix the faded color. Do not replace it with a flat color.
+Note: none.
+```
+
+Se o fundo da árvore inteira vier acinzentado ou com cantos escuros, peça na mesma conversa:
 
 ```text
 Good. Now only fix the backdrop: make it one flat, even #F4F0E6 (very light warm cream, not gray) from corner to corner, with no gradient and no darker corners. Keep the tree, pot, stand, framing and size exactly as they are.
@@ -98,7 +109,8 @@ Note: a corner of the neighboring photo's table shows at the top left, and part 
    original.
 4. Salve em `_acervo/fotos-revistas/<projeto>/editadas/` com **o mesmo nome** do original (a extensão pode mudar).
 5. Marque no `recortes.yaml` o `tipo` de cada foto (`arvore`, `detalhe`, `cena` ou `desenho`): é o que diz à
-   ferramenta como enquadrar.
+   ferramenta como enquadrar. Se a mesa ou a boca do vaso estiverem tortas, marque também `girar` (graus, positivo =
+   anti-horário), medido nas duas pontas de uma borda reta (topo da mesa, boca do vaso).
 6. Quando terminar um lote, rode `publicar` (comando no `LEIA-ME.md` da pasta) e me avise: eu confiro no site e faço o
    commit. Foto marcada `so_editada` (como a 04 do Kimura) só entra na página depois disso.
 
