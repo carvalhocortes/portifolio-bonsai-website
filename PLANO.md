@@ -171,9 +171,10 @@ slugs já definidos: crie os arquivos com exatamente esses nomes nos três idiom
 | Avançado      | 5     | Pinheiro-negro no Brasil         | `black-pine-in-brazil`         | `pinheiro-negro-no-brasil`      | `black-pine-in-brazil`         | `pino-negro-en-brasil`         |
 | Avançado      | 6     | **Juníperos**                    | `junipers`                     | `juniperos`                     | `junipers`                     | `enebros`                      |
 | Avançado      | 7     | **Satsuki**                      | `satsuki`                      | `satsuki`                       | `satsuki`                      | `satsuki`                      |
-| Avançado      | 8     | Coleta responsável               | `responsible-collecting`       | `coleta-responsavel`            | `responsible-collecting`       | `recoleccion-responsable`      |
-| Avançado      | 9     | Shohin e mame                    | `shohin-and-mame`              | `shohin-e-mame`                 | `shohin-and-mame`              | `shohin-y-mame`                |
-| Avançado      | 10    | Exposição                        | `display`                      | `exposicao`                     | `display`                      | `exposicion`                   |
+| Avançado      | 8     | **Ficus e tropicais**            | `ficus-and-tropicals`          | `ficus-e-tropicais`             | `ficus-and-tropicals`          | `ficus-y-tropicales`           |
+| Avançado      | 9     | Coleta responsável               | `responsible-collecting`       | `coleta-responsavel`            | `responsible-collecting`       | `recoleccion-responsable`      |
+| Avançado      | 10    | Shohin e mame                    | `shohin-and-mame`              | `shohin-e-mame`                 | `shohin-and-mame`              | `shohin-y-mame`                |
+| Avançado      | 11    | Exposição                        | `display`                      | `exposicao`                     | `display`                      | `exposicion`                   |
 
 **Enxertia:** a lição perde a alporquia (que vira lição própria) e sobe para o avançado, mas **mantém a `key`
 `grafting-and-layering` e os slugs `enxertia-e-alporquia`, `grafting-and-layering` e `injerto-y-acodo`**. O site é

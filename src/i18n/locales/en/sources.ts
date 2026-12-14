@@ -36,6 +36,8 @@ const sources: LocaleDefinition['sources'] = {
     'Text published on the Atelier do Bonsai website, with prices from December 2004.',
   silva2019:
     'Review article on propagating jaboticaba by seed, grafting, air layering and cuttings, with the fruiting age for each route.',
+  'chellini-raizes':
+    'Article published on the Atelier do Bonsai website; the author is Venezuelan and writes for a tropical climate.',
 };
 
 export default sources;

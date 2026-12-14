@@ -1,0 +1,55 @@
+---
+/**
+ * Redução do tronco de um ficus, em dois quadros. À esquerda, o tronco grosso cortado reto logo
+ * acima de um galho lateral com metade da grossura, que vira o novo ápice, e pasta na borda do
+ * corte. À direita, um ano depois, o ápice mais grosso e o ombro do corte rebaixado em rampa.
+ */
+import DiagramSvg from '../../DiagramSvg.astro';
+import type { DiagramDrawingProps } from '../../../lib/diagrams';
+type Props = DiagramDrawingProps;
+---
+
+<DiagramSvg viewBox="0 0 640 340" {...Astro.props}>
+  <!-- logo depois do corte -->
+  <path d="M90 320 C96 250 100 200 102 150 H162 C164 200 168 250 176 320 Z" class="wood" />
+  <path d="M102 150 V110 H162 V150" class="muted" />
+  <path d="M94 150 H170" class="guide" />
+  <path d="M100 150 H164" class="accent" stroke-width="5" />
+  <path d="M150 196 C176 168 196 134 210 96 L226 102 C214 140 196 176 166 206 Z" class="wood" />
+  <ellipse cx="226" cy="84" rx="40" ry="20" class="foliage" />
+  <path d="M232 112 H262 M232 128 H262" class="guide" />
+
+  <!-- um ano depois -->
+  <path
+    d="M400 320 C406 250 410 200 412 166 L440 146 H472 C474 200 478 250 486 320 Z"
+    class="wood"
+  />
+  <path d="M412 166 L440 146" class="accent" stroke-width="3" />
+  <path d="M452 200 C486 166 508 126 520 80 L548 88 C536 136 512 178 476 212 Z" class="wood" />
+  <ellipse cx="548" cy="64" rx="58" ry="28" class="foliage" />
+
+  <g class="callout">
+    <circle cx="60" cy="150" r="16" />
+    <text x="60" y="150">
+      1
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="286" cy="120" r="16" />
+    <text x="286" y="120">
+      2
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="132" cy="124" r="16" />
+    <text x="132" y="124">
+      3
+    </text>
+  </g>
+  <g class="callout">
+    <circle cx="384" cy="146" r="16" />
+    <text x="384" y="146">
+      4
+    </text>
+  </g>
+</DiagramSvg>

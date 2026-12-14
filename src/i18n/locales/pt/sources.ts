@@ -35,6 +35,8 @@ const sources = {
   'pastore-irrigacao': 'Texto publicado no site Atelier do Bonsai, com preços de dezembro de 2004.',
   silva2019:
     'Artigo de revisão sobre a propagação da jabuticabeira por semente, enxertia, alporquia e estaca, com a idade de frutificação de cada caminho.',
+  'chellini-raizes':
+    'Artigo publicado no site Atelier do Bonsai; o autor é venezuelano e escreve para clima tropical.',
 };
 
 export default sources;

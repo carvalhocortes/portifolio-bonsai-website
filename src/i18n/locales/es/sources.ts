@@ -36,6 +36,8 @@ const sources: LocaleDefinition['sources'] = {
     'Texto publicado en el sitio Atelier do Bonsai, con precios de diciembre de 2004.',
   silva2019:
     'Artículo de revisión sobre la propagación de la jaboticaba por semilla, injerto, acodo aéreo y esqueje, con la edad de fructificación de cada camino.',
+  'chellini-raizes':
+    'Artículo publicado en el sitio Atelier do Bonsai; el autor es venezolano y escribe para clima tropical.',
 };
 
 export default sources;
