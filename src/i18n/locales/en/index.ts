@@ -46,6 +46,8 @@ const en: LocaleDefinition = {
     indoor: 'indoor-bonsai',
     // musgo
     moss: 'moss',
+    // faça você mesmo
+    diy: 'diy',
     // projetos
     projects: 'projects',
   },
@@ -358,6 +360,7 @@ const en: LocaleDefinition = {
     'nav.pots': 'Pot guide',
     'nav.indoor': 'Indoor bonsai',
     'nav.moss': 'Moss',
+    'nav.diy': 'Do it yourself',
     'pots.styles': 'Styles',
     'pots.drawingNote':
       'Schematic drawings: on the left the pot from the side, on the right from above.',

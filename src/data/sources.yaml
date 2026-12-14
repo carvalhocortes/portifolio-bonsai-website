@@ -916,3 +916,29 @@ percival2004:
   year: 2004
   language: en
   url: https://auf.isa-arbor.com/content/30/6/357
+
+abcp-construcoes-rurais:
+  citation: ASSOCIAÇÃO BRASILEIRA DE CIMENTO PORTLAND, [s.d.]
+  author: ASSOCIAÇÃO BRASILEIRA DE CIMENTO PORTLAND
+  title: 'Guia de construções rurais à base de cimento: fascículo 2, como usar os materiais'
+  place: São Paulo
+  publisher: ABCP
+  language: pt
+  url: https://www.esalq.usp.br/departamentos/leb/kesia/intranet/Guia_de_Construcoes_Rurais_2_2015.pdf
+
+cornell-hypertufa:
+  citation: CORNELL GARDEN-BASED LEARNING, [s.d.]
+  author: CORNELL GARDEN-BASED LEARNING
+  title: 'Hypertufa: creating simulated-stone containers, grown-up mudpies'
+  publisher: Cornell University
+  language: en
+  url: https://gardening.cals.cornell.edu/files/newlogohypertufa-1ytg2of-1xr3zog.pdf
+
+osu-hypertufa2023:
+  citation: MCMAHAN, 2023
+  author: MCMAHAN, Linda R.
+  title: Craft stone-look planters with hypertufa
+  publisher: Oregon State University Extension Service
+  year: 2023
+  language: en
+  url: https://extension.oregonstate.edu/news/craft-stone-look-planters-hypertufa

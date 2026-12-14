@@ -46,6 +46,8 @@ const es: LocaleDefinition = {
     indoor: 'bonsai-en-interior',
     // musgo
     moss: 'musgo',
+    // faça você mesmo
+    diy: 'hazlo-tu-mismo',
     // projetos
     projects: 'proyectos',
   },
@@ -361,6 +363,7 @@ const es: LocaleDefinition = {
     'nav.pots': 'Guía de macetas',
     'nav.indoor': 'Bonsái en interior',
     'nav.moss': 'Musgo',
+    'nav.diy': 'Hazlo tú mismo',
     'pots.styles': 'Estilos',
     'pots.drawingNote':
       'Dibujos esquemáticos: a la izquierda la maceta de lado, a la derecha vista desde arriba.',

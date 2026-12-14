@@ -48,6 +48,8 @@ const pt = {
     indoor: 'bonsai-em-apartamento',
     // musgo
     moss: 'musgo',
+    // faça você mesmo
+    diy: 'faca-voce-mesmo',
     // projetos
     projects: 'projetos',
   },
@@ -360,6 +362,7 @@ const pt = {
     'nav.pots': 'Guia de vasos',
     'nav.indoor': 'Bonsai em apartamento',
     'nav.moss': 'Musgo',
+    'nav.diy': 'Faça você mesmo',
     'pots.styles': 'Estilos',
     'pots.drawingNote':
       'Desenhos esquemáticos: à esquerda o vaso de lado, à direita visto de cima.',

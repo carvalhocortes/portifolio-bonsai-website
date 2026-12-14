@@ -38,6 +38,8 @@ const textPages = [
   'indoor',
   // musgo
   'moss',
+  // faça você mesmo
+  'diy',
 ] as const satisfies readonly Page[];
 type TextPage = (typeof textPages)[number];
 
