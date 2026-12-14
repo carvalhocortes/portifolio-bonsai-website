@@ -507,6 +507,111 @@ const glossary: LocaleDefinition['glossary'] = {
     definition:
       'Watering in which the soil draws water from below, through a wick or through the base of the pot standing in a tray, instead of watering from above. It is for short absences, not for routine.',
   },
+  saikei: {
+    term: 'Saikei',
+    definition:
+      'Tray landscape: several small trees, rocks and sometimes low plants arranged in a shallow container to evoke a piece of nature. It differs from yose-ue because the rocks and the terrain are part of the scene, and the whole matters more than any single tree.',
+  },
+  bonseki: {
+    term: 'Bonseki',
+    definition:
+      'A miniature landscape made only of small stones, white sand and powder on a black lacquered tray, with no living plants. It is an ephemeral art: the scene is undone when the tray is put away.',
+  },
+  shohaku: {
+    term: 'Shohaku',
+    definition:
+      'The group of evergreen conifers in Japanese bonsai: pines, junipers, cypresses and the like. What is prized in them is old bark, deadwood and foliage that stays all year.',
+  },
+  zoki: {
+    term: 'Zoki',
+    definition:
+      'Everything that is not shohaku: broadleaf trees, mostly deciduous, such as maples, elms and hornbeams. It includes flowering (hana-mono) and fruiting (mi-mono) trees; their strength is fine ramification and change through the seasons.',
+  },
+  'hana-mono': {
+    term: 'Hana-mono',
+    definition:
+      'Bonsai grown mainly for its flowers, such as azaleas, Japanese apricots and cherries. Pruning has to respect the time when the plant sets the buds for the next flowering.',
+  },
+  'mi-mono': {
+    term: 'Mi-mono',
+    definition:
+      'Bonsai grown for its fruit, such as pomegranate, Surinam cherry, crab apple and pyracantha. Fewer fruits are left than the plant would bear, so as not to exhaust it.',
+  },
+  'tachi-agari': {
+    term: 'Tachi-agari',
+    definition:
+      'The stretch of trunk between the soil and the first branch. It is the first thing the eye reads in a tree: it should rise with visible taper and show where the trunk is heading.',
+  },
+  'happo-nebari': {
+    term: 'Happo-nebari',
+    definition:
+      'The ideal nebari, with roots leaving the base in every direction, like spokes. It gives the impression of a firm, well-planted tree.',
+  },
+  edaburi: {
+    term: 'Edaburi',
+    definition:
+      'The set of branches and how they are arranged: alternating left and right, some to the back, getting shorter and closer together towards the apex. It is one of the points looked at when judging a bonsai.',
+  },
+  'imi-eda': {
+    term: 'Imi-eda',
+    definition:
+      'A branch that spoils the design and is therefore usually removed or corrected with wire: two branches from the same point, a branch crossing the trunk, growing inwards, downwards or straight to the front.',
+  },
+  mei: {
+    term: 'Mei',
+    definition:
+      'A proper name given to a notable tree, as a work of art is given a title. The great Japanese museum and exhibition bonsai are known by their mei, sometimes taken from a poem.',
+  },
+  sankan: {
+    term: 'Sankan',
+    definition:
+      'Three-trunk style, with trunks of different heights and thicknesses rising from one base. It is a case of kabudachi; in Japanese tradition trunks come in odd numbers.',
+  },
+  gokan: {
+    term: 'Gokan',
+    definition:
+      'Five-trunk style from a single base. As in sankan, one main trunk stands out by height and thickness, and the others accompany it.',
+  },
+  sharimiki: {
+    term: 'Sharimiki',
+    definition:
+      'Style in which most of the trunk is pale, twisted deadwood, and only one or a few strips of live bark carry sap up to the crown. It is common in junipers collected from the wild.',
+  },
+  'wabi-sabi': {
+    term: 'Wabi-sabi',
+    definition:
+      'A Japanese aesthetic idea that values the simple, the worn and the imperfect: cracked bark, an old pot, deadwood, the mark of time. It explains why a modest, aged tree can be worth more than a showy one.',
+  },
+  korabuki: {
+    term: 'Korabuki',
+    definition:
+      'A rare style in which the roots spread around the base of the trunk and form a low, rounded mass like a turtle shell, which gives the style its name.',
+  },
+  netsuranari: {
+    term: 'Netsuranari',
+    definition:
+      'Connected-root style: several trees rise from a root running along the soil surface. It looks like a yose-ue but is a single plant; it differs from ikadabuki because the trunks come from a root, not from a trunk laid down.',
+  },
+  kiryu: {
+    term: 'Kiryu',
+    definition:
+      'A Japanese granular soil, yellowish, hard and acidic, from the Kiryū area. It drains well and is slow to break down; it is usually mixed with akadama for pines and junipers. Like akadama, it is imported and expensive in Brazil.',
+  },
+  'zashiki-kazari': {
+    term: 'Zashiki-kazari',
+    definition:
+      'Formal arrangement of objects in the Japanese tatami room: a hanging scroll, vases and other pieces in set places, such as the tokonoma. It acquired its rules in the Muromachi period (14th to 16th centuries); bonsai only joined it at the end of the Edo period, and bonsai display in the tokonoma comes from there.',
+  },
+  niwaki: {
+    term: 'Niwaki',
+    definition:
+      'A Japanese garden tree, planted in the ground and shaped by pruning over many years to look like an old tree, often with cloud-shaped foliage pads. It applies bonsai principles at garden scale.',
+  },
+  'ground-layering': {
+    term: 'Ground layering',
+    definition:
+      'A technique that makes a branch root without separating it from the plant: the branch is bent down to the ground or to a pot alongside, a section of it is wounded and buried, and it is pinned in place. Once roots form, it is cut from the parent. It is simpler than air layering and suits low, flexible branches.',
+  },
 };
 
 export default glossary;

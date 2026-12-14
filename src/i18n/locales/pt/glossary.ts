@@ -506,6 +506,111 @@ const glossary = {
     definition:
       'Rega em que o substrato puxa água de baixo, por um pavio ou pela base do vaso apoiada numa bandeja, sem regar por cima. Serve para ausências curtas, não como rotina.',
   },
+  saikei: {
+    term: 'Saikei',
+    definition:
+      'Paisagem em bandeja: várias árvores pequenas, pedras e às vezes plantas rasteiras montadas num vaso raso para lembrar um trecho de natureza. Difere do yose-ue porque as pedras e o relevo fazem parte da cena, e o conjunto vale mais que cada árvore.',
+  },
+  bonseki: {
+    term: 'Bonseki',
+    definition:
+      'Paisagem em miniatura feita só com pedrinhas, areia branca e pó sobre uma bandeja laqueada preta, sem nenhuma planta viva. É uma arte efêmera: a cena se desfaz quando a bandeja é guardada.',
+  },
+  shohaku: {
+    term: 'Shohaku',
+    definition:
+      'Grupo das coníferas perenes no bonsai japonês: pinheiros, juníperos, ciprestes e afins. O que se valoriza nelas é a casca velha, a madeira morta e a folhagem que fica o ano todo.',
+  },
+  zoki: {
+    term: 'Zoki',
+    definition:
+      'Tudo o que não é shohaku: as folhosas, em geral caducifólias, como bordos, olmos e carpinos. Inclui as árvores de flor (hana-mono) e de fruto (mi-mono); o forte delas é a ramificação fina e a mudança ao longo das estações.',
+  },
+  'hana-mono': {
+    term: 'Hana-mono',
+    definition:
+      'Bonsai cultivado sobretudo pela floração, como azaleias, ameixeiras e cerejeiras. A poda tem de respeitar a época em que a planta forma os botões da próxima florada.',
+  },
+  'mi-mono': {
+    term: 'Mi-mono',
+    definition:
+      'Bonsai cultivado pelos frutos, como romãzeira, pitangueira, macieira-silvestre e piracanta. Deixa-se menos fruto do que a planta daria, para não esgotá-la.',
+  },
+  'tachi-agari': {
+    term: 'Tachi-agari',
+    definition:
+      'O trecho do tronco entre o solo e o primeiro galho. É a primeira coisa que o olho lê na árvore: deve subir com afunilamento visível e mostrar para onde o tronco vai.',
+  },
+  'happo-nebari': {
+    term: 'Happo-nebari',
+    definition:
+      'O nebari ideal, com raízes saindo da base para todos os lados, como raios. Dá a impressão de uma árvore firme e bem plantada.',
+  },
+  edaburi: {
+    term: 'Edaburi',
+    definition:
+      'O conjunto dos galhos e o modo como se distribuem: alternados de um lado e do outro, alguns para trás, cada vez mais curtos e próximos até o ápice. É um dos pontos que se observa ao avaliar um bonsai.',
+  },
+  'imi-eda': {
+    term: 'Imi-eda',
+    definition:
+      'Galho que estraga o desenho e por isso costuma ser cortado ou corrigido com arame: dois galhos saindo do mesmo ponto, galho que cruza o tronco, que cresce para dentro, para baixo ou bem na frente.',
+  },
+  mei: {
+    term: 'Mei',
+    definition:
+      'Nome próprio dado a uma árvore notável, como se dá a uma obra de arte. Os grandes bonsais japoneses de museu e de exposição são conhecidos pelo mei, às vezes tirado de um poema.',
+  },
+  sankan: {
+    term: 'Sankan',
+    definition:
+      'Estilo de três troncos que saem da mesma base, de alturas e grossuras diferentes. É um caso de kabudachi; na tradição japonesa os troncos vêm em número ímpar.',
+  },
+  gokan: {
+    term: 'Gokan',
+    definition:
+      'Estilo de cinco troncos saindo de uma só base. Como no sankan, um tronco principal se destaca pela altura e pela grossura, e os outros o acompanham.',
+  },
+  sharimiki: {
+    term: 'Sharimiki',
+    definition:
+      'Estilo em que a maior parte do tronco é madeira morta, clara e retorcida, e só uma ou poucas faixas de casca viva levam seiva até a copa. É comum em juníperos coletados na natureza.',
+  },
+  'wabi-sabi': {
+    term: 'Wabi-sabi',
+    definition:
+      'Ideia estética japonesa que valoriza o simples, o gasto e o imperfeito: casca rachada, vaso antigo, madeira morta, a marca do tempo. Explica por que uma árvore discreta e envelhecida pode valer mais que uma vistosa.',
+  },
+  korabuki: {
+    term: 'Korabuki',
+    definition:
+      'Estilo raro em que as raízes se espalham em volta da base do tronco e formam uma massa baixa e arredondada, como um casco de tartaruga, que dá nome ao estilo.',
+  },
+  netsuranari: {
+    term: 'Netsuranari',
+    definition:
+      'Estilo de raiz contínua: várias árvores nascem de uma raiz que corre pela superfície do solo. Parece um yose-ue, mas é uma planta só; difere do ikadabuki porque os troncos saem de uma raiz, e não de um tronco deitado.',
+  },
+  kiryu: {
+    term: 'Kiryu',
+    definition:
+      'Substrato granulado japonês, amarelado, duro e ácido, da região de Kiryū. Drena bem e demora a se desfazer; costuma ir misturado à akadama em substratos de pinheiros e juníperos. Como a akadama, é importado e caro no Brasil.',
+  },
+  'zashiki-kazari': {
+    term: 'Zashiki-kazari',
+    definition:
+      'Arranjo formal de objetos na sala de tatame japonesa: pintura em rolo, vasos e outras peças em lugares definidos, como o tokonoma. Ganhou regras no período Muromachi (séculos XIV a XVI); o bonsai só entrou nele no fim do período Edo, e daí vem a exposição de bonsai no tokonoma.',
+  },
+  niwaki: {
+    term: 'Niwaki',
+    definition:
+      'Árvore de jardim japonês, plantada no chão e conduzida por poda durante anos para ter forma de árvore velha, muitas vezes com a copa em nuvens. Usa os princípios do bonsai em escala de jardim.',
+  },
+  'ground-layering': {
+    term: 'Mergulhia',
+    definition:
+      'Técnica que faz um galho enraizar sem separá-lo da planta: o galho é curvado até o chão ou até um vaso ao lado, um trecho dele é ferido e enterrado e fica preso no lugar. Quando as raízes se formam, ele é cortado da mãe. É mais simples que o alporque e serve para galhos baixos e flexíveis.',
+  },
 };
 
 export default glossary;

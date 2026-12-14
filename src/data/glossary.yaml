@@ -359,3 +359,86 @@ juvenile-foliage:
 
 capillary-watering:
   related: [perched-water-table]
+
+saikei:
+  japanese: Saikei (彩景)
+  related: [yose-ue, penjing, bonseki]
+
+bonseki:
+  japanese: Bonseki (盆石)
+  related: [suiseki, saikei, suiban]
+
+shohaku:
+  japanese: Shōhaku (松柏)
+  related: [zoki, evergreen]
+
+zoki:
+  japanese: Zōki (雑木)
+  related: [shohaku, hana-mono, mi-mono, deciduous]
+
+hana-mono:
+  japanese: Hana-mono (花物)
+  related: [zoki, mi-mono, satsuki]
+
+mi-mono:
+  japanese: Mi-mono (実物)
+  related: [zoki, hana-mono]
+
+tachi-agari:
+  japanese: Tachi-agari (立ち上がり)
+  related: [nebari, taper, edaburi]
+
+happo-nebari:
+  japanese: Happō-nebari (八方根張り)
+  related: [nebari, tachi-agari, korabuki]
+
+edaburi:
+  japanese: Edaburi (枝振り)
+  related: [imi-eda, back-branch, apex]
+
+imi-eda:
+  japanese: Imi-eda (忌み枝)
+  related: [edaburi, back-branch]
+
+mei:
+  japanese: Mei (銘)
+  related: [shimpaku, tokokazari]
+
+sankan:
+  japanese: Sankan (三幹)
+  related: [sokan, gokan, kabudachi]
+
+gokan:
+  japanese: Gokan (五幹)
+  related: [sankan, kabudachi, yose-ue]
+
+sharimiki:
+  japanese: Sharimiki (舎利幹)
+  related: [shari, jin, shimpaku]
+
+wabi-sabi:
+  japanese: Wabi-sabi (侘寂)
+  related: [yohaku-no-bi, shin-gyo-so]
+
+korabuki:
+  japanese: Korabuki (甲羅吹き)
+  related: [nebari, happo-nebari, netsuranari]
+
+netsuranari:
+  japanese: Netsuranari (根連なり)
+  related: [ikadabuki, yose-ue, kabudachi]
+
+kiryu:
+  japanese: Kiryū (桐生砂, kiryūzuna)
+  related: [akadama, kanuma, particle-size]
+
+zashiki-kazari:
+  japanese: Zashiki-kazari (座敷飾り)
+  related: [tokonoma, tokokazari]
+
+niwaki:
+  japanese: Niwaki (庭木)
+  related: [pinching, shohaku]
+
+ground-layering:
+  related: [air-layering, cutting]
