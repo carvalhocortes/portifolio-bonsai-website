@@ -169,6 +169,8 @@ const identify: LocaleDefinition['identify'] = {
     mulungu:
       'Hoja de tres folíolos grandes, aterciopelados por debajo, ramas con aguijones y flores rojo anaranjadas en el árbol sin hojas.',
     ombu: 'Hojas grandes, simples y coriáceas, con el pecíolo rojizo cuando es nuevo, base del tronco muy ancha y raíces que serpentean sobre el suelo.',
+    feijoa:
+      'Hojas opuestas, ovaladas, verde oscuro por arriba y blancas y afelpadas por debajo, corteza parda que se descama y flores de estambres rojos.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -293,6 +295,8 @@ const identify: LocaleDefinition['identify'] = {
       'La caliandra espinosa tiene ramas que terminan en espina, corteza gruesa de corcho y pierde las hojas en la sequía; la caliandra de vivero no tiene espinas, tiene corteza lisa y conserva las hojas todo el año.',
     'brazilian-raintree|tatarena':
       'El pithecellobium tiene corteza manchada y vainas enrolladas en espiral; la tatarena tiene tronco liso, más pares de folíolos en cada hoja y vainas anchas, solo curvadas en arco.',
+    'feijoa|guava':
+      'El guayabo tiene hojas grandes, opacas y de nervaduras marcadas, verdes de los dos lados; el guayabo del país tiene hojas más chicas, blancas y afelpadas por debajo, y flores de estambres rojos.',
   },
 };
 

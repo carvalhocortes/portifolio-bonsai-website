@@ -164,6 +164,8 @@ const identify: LocaleDefinition['identify'] = {
     mulungu:
       'Leaves of three large leaflets, velvety underneath, prickly branches and orange-red flowers on the leafless tree.',
     ombu: 'Large, simple, leathery leaves with a stalk that is reddish when young, a very broad trunk base and roots that snake over the ground.',
+    feijoa:
+      'Opposite, oval leaves, dark green above and white and felted beneath, flaking brown bark and flowers with red stamens.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -288,6 +290,8 @@ const identify: LocaleDefinition['identify'] = {
       'Spiny calliandra has branches ending in a thorn, thick corky bark and drops its leaves in the drought; the nursery calliandra has no thorns, smooth bark and keeps its leaves all year.',
     'brazilian-raintree|tatarena':
       'The Brazilian raintree has mottled bark and pods coiled in a spiral; tatarena has a smooth trunk, more leaflet pairs on each leaf and broad pods that are only curved in an arc.',
+    'feijoa|guava':
+      'Guava has large, dull leaves with raised veins, green on both sides; feijoa has smaller leaves, white and felted beneath, and flowers with red stamens.',
   },
 };
 

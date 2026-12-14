@@ -702,3 +702,8 @@ species:
     shapes: [oval, tray]
     finish: matte
     colors: [brown, gray]
+  feijoa:
+    group: flowering
+    shapes: [oval, round]
+    finish: glazed
+    colors: [blue, cream]

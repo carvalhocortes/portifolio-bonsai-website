@@ -175,6 +175,8 @@ const identify = {
     mulungu:
       'Folha de três folíolos grandes, aveludados no verso, ramos com acúleos e flores vermelho-alaranjadas na árvore sem folhas.',
     ombu: 'Folhas grandes, simples e de couro, com cabo avermelhado quando novo, base do tronco muito larga e raízes que serpenteiam sobre o chão.',
+    feijoa:
+      'Folhas opostas, ovais, verde-escuras por cima e brancas e aveludadas por baixo, casca parda que descama e flores de estames vermelhos.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -299,6 +301,8 @@ const identify = {
       'A caliandra-espinhosa tem galhos terminados em espinho, casca grossa de cortiça e perde as folhas na seca; a caliandra dos viveiros não tem espinhos, tem casca lisa e fica com folhas o ano todo.',
     'brazilian-raintree|tatarena':
       'O pithecellobium tem casca manchada e vagens enroladas em espiral; a tatarena tem tronco liso, mais pares de folíolos em cada folha e vagens largas, só curvadas em arco.',
+    'feijoa|guava':
+      'A goiabeira tem folhas grandes, foscas e de nervuras salientes, verdes dos dois lados; a goiabeira-serrana tem folhas menores, brancas e aveludadas por baixo, e flores de estames vermelhos.',
   },
 };
 
