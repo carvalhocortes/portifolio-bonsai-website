@@ -29,6 +29,7 @@ const pt = {
     search: 'buscar',
     contact: 'fale-conosco',
     problems: 'problemas',
+    rescue: 'resgate',
     display: 'como-expor',
     pots: 'guia-de-vasos',
     start: 'comece-aqui',

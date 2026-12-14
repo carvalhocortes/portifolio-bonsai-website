@@ -27,6 +27,7 @@ const en: LocaleDefinition = {
     search: 'search',
     contact: 'contact',
     problems: 'problems',
+    rescue: 'rescue',
     display: 'display',
     pots: 'pot-guide',
     start: 'start-here',

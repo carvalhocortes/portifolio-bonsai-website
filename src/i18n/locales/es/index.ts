@@ -27,6 +27,7 @@ const es: LocaleDefinition = {
     search: 'buscar',
     contact: 'contacto',
     problems: 'problemas',
+    rescue: 'rescate',
     display: 'como-exponer',
     pots: 'guia-de-macetas',
     start: 'empieza-aqui',
