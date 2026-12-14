@@ -36,15 +36,24 @@ const photos = n.map((id) => {
 const credit = [of.photographer, periodicalLabel(of.source)].filter(Boolean).join(' · ');
 // A coluna tem cerca de 44rem; lado a lado, cada foto fica com a sua parte dela.
 const sizes = `(min-width: 48rem) ${Math.ceil(44 / photos.length)}rem, 100vw`;
+// Todas as fotos do grupo declaram a mesma altura (a menor delas, para não ampliar nenhuma), e a largura vem da
+// proporção de cada uma. O flex encolhe as larguras na mesma razão, e as alturas continuam iguais. A CSP do site
+// bloqueia style="", por isso a proporção vai nos atributos width e height, e não numa variável CSS.
+const height = Math.min(...photos.map((p) => p.image.height));
 ---
 
 <div class:list={['photos', { many: photos.length > 1 }]}>
   {photos.map((p) => (
-    <figure
-      class:list={{ tall: photos.length === 1 && p.image.height > p.image.width }}
-      style={`--ratio: ${(p.image.width / p.image.height).toFixed(3)}`}
-    >
-      <Image src={p.image} alt={p.alt} widths={[480, 800, 1000]} sizes={sizes} data-zoom />
+    <figure class:list={{ tall: photos.length === 1 && p.image.height > p.image.width }}>
+      <Image
+        src={p.image}
+        alt={p.alt}
+        width={Math.round((height * p.image.width) / p.image.height)}
+        height={height}
+        widths={[480, 800, 1000]}
+        sizes={sizes}
+        data-zoom
+      />
       <figcaption>
         {`${t('projects.photoCredit')}: ${credit}, ${t('references.page')} ${p.page}`}{' '}
         <Ref source={of.source} page={p.page} />
@@ -61,15 +70,17 @@ const sizes = `(min-width: 48rem) ${Math.ceil(44 / photos.length)}rem, 100vw`;
     margin: 1.75rem 0 1rem;
   }
   /*
-   * Lado a lado, cada foto cresce na proporção da sua largura pela altura: assim todas ficam com a mesma altura, como
-   * numa linha de revista, mesmo quando uma é em pé e a outra deitada.
+   * Lado a lado, todas as fotos ficam com a mesma altura, como numa linha de revista, mesmo quando uma é em pé e a
+   * outra deitada: a base de cada uma é a largura declarada no atributo width, e o flex encolhe todas na mesma razão.
+   * Não ponha width na img: width: 100% iguala as bases, e width: auto faz o navegador medir a foto pelo sizes.
    */
   .photos.many {
     display: flex;
+    justify-content: center;
     align-items: flex-start;
   }
   .photos.many figure {
-    flex: var(--ratio) 1 0;
+    flex: 0 1 auto;
     min-width: 0;
   }
   @media (max-width: 36rem) {
@@ -88,10 +99,6 @@ const sizes = `(min-width: 48rem) ${Math.ceil(44 / photos.length)}rem, 100vw`;
     border-radius: var(--radius);
     background: var(--surface-muted);
   }
-  /* Lado a lado, cada foto enche a sua coluna. */
-  .photos.many :global(img) {
-    width: 100%;
-  }
   figure {
     margin: 0;
   }
@@ -108,6 +115,9 @@ const sizes = `(min-width: 48rem) ${Math.ceil(44 / photos.length)}rem, 100vw`;
   }
   /* Crédito da foto de revista: o mesmo de Figure.astro. */
   figcaption {
+    /* A legenda acompanha a largura da foto, sem alargar a figura (e sem desfazer as alturas iguais). */
+    width: 0;
+    min-width: 100%;
     font-size: 0.88rem;
     font-style: italic;
     color: var(--text-muted);
