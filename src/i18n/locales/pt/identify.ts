@@ -170,6 +170,8 @@ const identify = {
       'Galhos duros terminados em espinho, casca clara e grossa como cortiça, folhinhas miúdas que caem na seca e pompons brancos que avermelham ao murchar.',
     umburana:
       'Tronco tortuoso com espinhos, casca lisa que se solta em lâminas enroladas, verde ou alaranjada, e folhas compostas de 3 a 9 folíolos com cheiro de resina.',
+    tatarena:
+      'Folha dividida duas vezes, de folíolos minúsculos e numerosos, espinhos curtos nos nós, cabecinhas de flores brancas e vagens largas curvadas em arco.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -292,6 +294,8 @@ const identify = {
       'O ficus-microcarpa é asiático, de folhas grossas e brilhantes, e é o fícus de bonsai mais vendido; a figueira-de-folha-miúda é nativa do Sul do Brasil e aguenta mais frio.',
     'calliandra|spiny-calliandra':
       'A caliandra-espinhosa tem galhos terminados em espinho, casca grossa de cortiça e perde as folhas na seca; a caliandra dos viveiros não tem espinhos, tem casca lisa e fica com folhas o ano todo.',
+    'brazilian-raintree|tatarena':
+      'O pithecellobium tem casca manchada e vagens enroladas em espiral; a tatarena tem tronco liso, mais pares de folíolos em cada folha e vagens largas, só curvadas em arco.',
   },
 };
 

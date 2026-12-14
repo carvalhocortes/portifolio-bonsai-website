@@ -159,6 +159,8 @@ const identify: LocaleDefinition['identify'] = {
       'Stiff branches ending in a thorn, pale bark thick like cork, tiny leaflets that fall in the drought and white puffs that turn red as they fade.',
     umburana:
       'Twisted, thorny trunk, smooth bark peeling in curling sheets, green or orange, and compound leaves of 3 to 9 leaflets that smell of resin.',
+    tatarena:
+      'Twice-divided leaf with many minute leaflets, short thorns at the nodes, small white flower heads and broad pods curved in an arc.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -281,6 +283,8 @@ const identify: LocaleDefinition['identify'] = {
       'Chinese banyan is Asian, with thick, glossy leaves, and is the most sold bonsai ficus; the small-leaf fig is native to southern Brazil and handles more cold.',
     'calliandra|spiny-calliandra':
       'Spiny calliandra has branches ending in a thorn, thick corky bark and drops its leaves in the drought; the nursery calliandra has no thorns, smooth bark and keeps its leaves all year.',
+    'brazilian-raintree|tatarena':
+      'The Brazilian raintree has mottled bark and pods coiled in a spiral; tatarena has a smooth trunk, more leaflet pairs on each leaf and broad pods that are only curved in an arc.',
   },
 };
 

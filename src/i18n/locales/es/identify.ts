@@ -164,6 +164,8 @@ const identify: LocaleDefinition['identify'] = {
       'Ramas duras que terminan en espina, corteza clara y gruesa como corcho, folíolos diminutos que caen en la sequía y pompones blancos que enrojecen al marchitarse.',
     umburana:
       'Tronco tortuoso con espinas, corteza lisa que se desprende en láminas enrolladas, verde o anaranjada, y hojas compuestas de 3 a 9 folíolos con olor a resina.',
+    tatarena:
+      'Hoja dividida dos veces, de folíolos diminutos y numerosos, espinas cortas en los nudos, cabezuelas de flores blancas y vainas anchas curvadas en arco.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -286,6 +288,8 @@ const identify: LocaleDefinition['identify'] = {
       'El laurel de Indias es asiático, de hojas gruesas y brillantes, y es el ficus de bonsái más vendido; la higuera de hoja menuda es nativa del sur de Brasil y aguanta más frío.',
     'calliandra|spiny-calliandra':
       'La caliandra espinosa tiene ramas que terminan en espina, corteza gruesa de corcho y pierde las hojas en la sequía; la caliandra de vivero no tiene espinas, tiene corteza lisa y conserva las hojas todo el año.',
+    'brazilian-raintree|tatarena':
+      'El pithecellobium tiene corteza manchada y vainas enrolladas en espiral; la tatarena tiene tronco liso, más pares de folíolos en cada hoja y vainas anchas, solo curvadas en arco.',
   },
 };
 
