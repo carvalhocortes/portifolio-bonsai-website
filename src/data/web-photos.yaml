@@ -2284,6 +2284,17 @@ desert-rose:
     permission: granted
     contact: 'https://www.instagram.com/bonsaib_134/'
     year: 2022
+eugenia:
+  - id: eugenia-1
+    alt:
+      pt: 'Eugênia de folhas miúdas e brilhantes com brotos avermelhados, tronco curto e nodoso e copa larga e baixa, em vaso redondo raso cinza-escuro, diante de fundo branco.'
+      en: 'Eugenia with tiny glossy leaves and reddish new shoots, a short gnarled trunk and a broad, low crown, in a shallow dark grey round pot, against a white background.'
+      es: 'Eugenia de hojas menudas y brillantes con brotes rojizos, tronco corto y nudoso y copa ancha y baja, en maceta redonda baja gris oscura, ante fondo blanco.'
+    author: 'Atelier do Bonsai'
+    source: 'Atelier do Bonsai'
+    url: 'https://www.atelierdobonsai.com.br/Arvores_bonsai.php'
+    permission: granted
+    contact: 'https://www.atelierdobonsai.com.br/Contato.php'
 ficus-microcarpa:
   - id: ficus-microcarpa-1
     alt:
