@@ -1208,3 +1208,28 @@ dupuich-photographing2018:
   year: 2018
   language: en
   url: https://bonsaitonight.com/2018/10/23/photographing-bonsai-getting-the-level-right/
+
+felab-yama-ni-kaese:
+  citation: FELAB, 2016
+  author: FEDERACIÓN LATINOAMERICANA DE BONSÁI
+  title: Yama ni Kaese
+  year: 2016
+  language: es
+  url: https://web.archive.org/web/20161026012133/http://www.felab.com/
+
+mapa-bagagem-2025:
+  citation: BRASIL, 2025
+  author: BRASIL
+  title: 'Portaria MAPA nº 872, de 12 de dezembro de 2025: Regulamento para Ingresso, em território nacional, de Bens Agropecuários Transportados como Bagagem de Viajantes'
+  place: Brasília
+  publisher: Ministério da Agricultura e Pecuária
+  year: 2025
+  language: pt
+  url: https://www.gov.br/agricultura/pt-br/assuntos/sanidade-animal-e-vegetal/sanidade-vegetal/analise-de-riscos-de-pragas-arquivos/PortariaMAPA872_2025_Bagagem.pdf
+
+mapa-remessas-postais:
+  citation: BRASIL, [s.d.]
+  author: BRASIL. Ministério da Agricultura e Pecuária
+  title: 'Procedimentos específicos: remessas postais internacionais'
+  language: pt
+  url: https://www.gov.br/agricultura/pt-br/guia-de-servicos/arquivos/proc-espec-remessas-postais-internacionais.pdf
