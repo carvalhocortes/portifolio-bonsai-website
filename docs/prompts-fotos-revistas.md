@@ -130,6 +130,6 @@ Note: a corner of the neighboring photo's table shows at the top left, and part 
 ## Papel padrão e ilustrações (2026-12-14)
 
 - Fotos e ilustrações novas usam o papel `#F6F2EA`. As 9 árvores do Kimura ficaram em ≈`#F3EFE4` e não foram refeitas.
-- Ilustrações (`tipo: desenho`): redesenhar em **aquarela e nanquim** sobre o papel, sem cortar nas bordas e sem inclinar; as setas de fluxo ficam, as de rótulos saem. Se a cor original é amarela (hastes, placa), pedir que continue amarela.
+- Ilustrações (`tipo: desenho`): redesenhar em **aquarela e nanquim** sobre o papel, sem cortar nas bordas e sem inclinar; todas as setas saem (decisão do dono em 2026-12-14; as do Kato 55, 56, 60, 61 e 70 foram refeitas sem elas). Em desenho não use `tipo: desenho`: a ferramenta completaria com a cor de fundo fixa e criaria faixas; corte a margem que sobra e endireite pela linha da mesa ou da terra. Se a cor original é amarela (hastes, placa), pedir que continue amarela.
 - Todo texto tirado da ilustração aparece na página: campo `labels` da foto no MDX (PT/EN/ES), mostrado na legenda.
 - Fotos: o mesmo prompt de antes, com o fundo limpo no papel; escolher `arvore`, `detalhe` ou `cena` pelo tipo.
