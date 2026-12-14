@@ -5,19 +5,24 @@
  * O título, a época, as ilustrações (com o alt de cada uma em `alts`) e as lições vêm de
  * `stages[n-1]` no frontmatter; o texto (com <Ref>) vem do corpo. Ilustração ainda não gerada
  * simplesmente não aparece.
+ * Na demonstração (`kind: demo`), a época é o `when` (só se houver) e as fotos da revista vêm do
+ * corpo, em blocos <Photos> junto do texto de cada uma (ver ProjectPhotos.astro). As fotos de uma
+ * etapa formam um grupo do visualizador: setas, teclado e deslize passam de uma foto à outra.
  */
 import { Image } from 'astro:assets';
 import { localeFromUrl } from '../config';
 import { useTranslations, type MessageKey } from '../i18n';
 import { lessonUrl } from '../i18n/routes';
 import { getLessons } from '../lib/content';
-import { stageImages, type Stage } from '../lib/projects';
+import { stageImages, type DemoStage, type Stage } from '../lib/projects';
 
 interface Props {
   /** Número da etapa, a partir de 1. */
   n: number;
   /** O frontmatter do projeto (`frontmatter` no MDX). */
-  of: { stages: Stage[] };
+  of:
+    | { kind?: 'model'; stages: Stage[] }
+    | { kind: 'demo'; source: string; photographer?: string; stages: DemoStage[] };
 }
 
 const { n, of } = Astro.props;
@@ -31,26 +36,37 @@ const links = (stage.lessons ?? []).map((key) => {
   if (!found) throw new Error(`Etapa ${n}: lição "${key}" não existe.`);
   return { href: lessonUrl(locale, found.slug), title: found.lesson.data.title };
 });
-const ids = stage.images ?? [];
-const alts = stage.alts ?? [];
+const demo = of.kind === 'demo' ? of : undefined;
+const model = of.kind === 'demo' ? undefined : of.stages[n - 1];
+const ids = model?.images ?? [];
+const alts = model?.alts ?? [];
 if (alts.length > 0 && alts.length !== ids.length)
   throw new Error(`Etapa ${n}: "alts" precisa ter um texto para cada imagem de "images".`);
 // Cada ilustração tem o seu alt (mesma ordem de `images`); sem ele, o título da etapa.
 const altOf = (id: string) =>
   alts[ids.indexOf(id)] ?? `${t('projects.stage')} ${n}: ${stage.title}`;
 const pictures = stageImages(ids);
-const season = t(`season.${stage.season}` as MessageKey);
-const months = t(`season.${stage.season}.months` as MessageKey);
+const season = model && t(`season.${model.season}` as MessageKey);
+const months = model && t(`season.${model.season}.months` as MessageKey);
+const when = demo?.stages[n - 1].when;
 ---
 
-<section class="stage" id={`stage-${n}`} aria-labelledby={`stage-${n}-title`}>
+<section
+  class="stage"
+  id={`stage-${n}`}
+  aria-labelledby={`stage-${n}-title`}
+  data-zoom-group={demo ? '' : undefined}
+>
   <span class="dot" aria-hidden="true">
     {n}
   </span>
-  <p class="when">
-    {`${t('projects.year')} ${stage.year} · ${season} `}
-    <span>({months})</span>
-  </p>
+  {model && (
+    <p class="when">
+      {`${t('projects.year')} ${model.year} · ${season} `}
+      <span>({months})</span>
+    </p>
+  )}
+  {when && <p class="when">{when}</p>}
   <h2 id={`stage-${n}-title`}>{stage.title}</h2>
   {pictures.length > 0 && (
     <div class:list={['pictures', { many: pictures.length > 1 }]}>

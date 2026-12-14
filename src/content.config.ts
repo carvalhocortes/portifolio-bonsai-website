@@ -4,24 +4,12 @@ import { z } from 'astro/zod';
 import { difficulties, foliages, levels, lights, zones } from './lib/taxonomy';
 // identificador
 import { leafArrangements, leafMargins, leafSizes, leafTypes, marks } from './lib/taxonomy';
-import { seasons } from './lib/calendar'; // projetos
+import { projectSchema, social } from './lib/contentSchemas';
 
 /**
  * Cada arquivo fica em <coleção>/<idioma>/<slug>.mdx. O slug pode mudar de
  * idioma para idioma; o que liga as traduções é o campo `key`.
  */
-
-const social = z
-  .object({
-    summary: z.string(),
-    slides: z
-      .array(z.object({ title: z.string(), text: z.string().optional() }))
-      .min(1)
-      .max(8),
-    caption: z.string(),
-    hashtags: z.array(z.string()).default([]),
-  })
-  .optional();
 
 const lessons = defineCollection({
   loader: glob({ base: './src/content/lessons', pattern: '**/*.mdx' }),
@@ -94,42 +82,10 @@ const species = defineCollection({
 });
 
 // projetos
-/**
- * Diários de projeto (projetos-modelo): uma árvore imaginária acompanhada da matéria-prima à
- * forma inicial. As etapas usam tempo relativo (ano 1, 2… e estação do hemisfério sul) em vez
- * de datas: é um exemplo didático, que vale para qualquer ano, e as estações já se ajustam às
- * zonas pelo resto do site. As imagens são ids de ilustrações (IMG-110…) em src/assets/generated/;
- * a que ainda não foi gerada simplesmente não aparece.
- */
+/** Diários de projeto: projetos-modelo e demonstrações das revistas (src/lib/contentSchemas.ts). */
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.mdx' }),
-  schema: z.object({
-    key: z.string(),
-    title: z.string(),
-    description: z.string(),
-    /** `key` da ficha da espécie. */
-    species: z.string(),
-    /** Zona climática em que o exemplo se passa. */
-    zone,
-    stages: z
-      .array(
-        z.object({
-          year: z.number().int().positive(),
-          season: z.enum(seasons),
-          title: z.string(),
-          /** `key` das lições da técnica usada na etapa. */
-          lessons: z.array(z.string()).default([]),
-          images: z.array(z.string()).default([]),
-          /** Texto alternativo de cada imagem, na mesma ordem de `images`. */
-          alts: z.array(z.string()).default([]),
-        }),
-      )
-      .min(1),
-    sources: z.array(z.string()).default([]),
-    translatedFrom: z.coerce.date().optional(),
-    updated: z.coerce.date(),
-    social,
-  }),
+  schema: projectSchema,
 });
 
 export const collections = { lessons, pages, species, projects };

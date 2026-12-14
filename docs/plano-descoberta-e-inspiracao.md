@@ -248,6 +248,10 @@ fotos próprias de eventos. Um calendário de exposições brasileiras pode sair
 - **Etapas:** `stages[]` com `title`, `lessons` (keys) e `images` (ids). O texto de cada etapa fica no corpo, em
   `<Stage n={1} of={frontmatter}>…</Stage>`, para poder usar `<Ref>`. Os testes conferem que cada etapa tem o seu
   `<Stage>`, que as lições e a espécie existem, que toda imagem tem prompt e que as traduções têm as mesmas etapas.
+- **Demonstrações das revistas (2026-12-13):** /projetos/ ganha o tipo `demo`, que reconta um artigo de revista com as
+  fotos dele e crédito em cada uma; ver o design em
+  [`superpowers/specs/2026-12-13-demonstracoes-das-revistas-design.md`](superpowers/specs/2026-12-13-demonstracoes-das-revistas-design.md)
+  e a [ADR 0019](decisions/0019-demonstracoes-das-revistas.md).
 
 ---
 

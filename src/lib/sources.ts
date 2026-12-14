@@ -23,6 +23,10 @@ export const sourceSchema = z.strictObject({
   place: text.optional(),
   publisher: text.optional(),
   year: z.number().int().min(1000).max(2100).optional(),
+  /** Artigo de revista (ABNT): `title` é o do artigo; o periódico sai em negrito, com `issue`, `pages` e `year`. */
+  periodical: text.optional(),
+  issue: z.union([z.number().int().positive(), text]).optional(),
+  pages: text.optional(),
   language: z.enum(['pt', 'en', 'es', 'fr', 'it']),
   url: httpsUrl.optional(),
   /**
@@ -79,6 +83,23 @@ export function briefImprint(s: Pick<Source, 'edition' | 'place' | 'publisher' |
   return !text || text.endsWith('.') ? text : `${text}.`;
 }
 
+/** Local, "n. X", "p. Y" e ano que existem, separados por vírgula ("n. 18, p. 18-25, 1992."). */
+export function articleImprint(s: Pick<Source, 'place' | 'issue' | 'pages' | 'year'>) {
+  const parts = [s.place, s.issue != null && `n. ${s.issue}`, s.pages && `p. ${s.pages}`, s.year];
+  return `${parts.filter(Boolean).join(', ')}.`;
+}
+
+/** "Bonsai Today, n. 18": o periódico e o número, para os créditos. */
+export function periodicalLabel(key: string) {
+  const s = getSource(key);
+  return [s.periodical ?? s.title, s.issue != null && `n. ${s.issue}`].filter(Boolean).join(', ');
+}
+
+/** "." só quando o texto ainda não termina em ponto, "!" ou "?" (evita "palmé!." e "Josep M..").  */
+export function endDot(text: string) {
+  return /[.!?]$/.test(text) ? '' : '.';
+}
+
 /** Referência no padrão ABNT, em partes (o título vai em negrito no HTML). */
 export function abntParts(key: string, locale: Locale) {
   const s = getSource(key);
@@ -89,9 +110,10 @@ export function abntParts(key: string, locale: Locale) {
     author: s.author,
     titleEntry: s.entry === 'title',
     title,
-    imprint: s.edition ? `${s.edition} ${imprint}` : imprint,
+    periodical: s.periodical,
+    imprint: s.periodical ? articleImprint(s) : s.edition ? `${s.edition} ${imprint}` : imprint,
     /** Sem os marcadores [S. l.], [s. n.] e [s. d.]: é a forma das fontes no fim de cada página. */
-    brief: briefImprint(s),
+    brief: s.periodical ? articleImprint(s) : briefImprint(s),
     note: (locales[locale].sources as Record<string, string>)[key],
     url: s.url,
   };

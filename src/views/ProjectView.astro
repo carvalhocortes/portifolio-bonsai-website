@@ -2,7 +2,9 @@
 import { render } from 'astro:content';
 import AskForm from '../components/AskForm.astro';
 import Comments from '../components/Comments.astro';
+import ProjectPhotos from '../components/ProjectPhotos.astro';
 import ProjectStage from '../components/ProjectStage.astro';
+import Ref from '../components/Ref.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
 import TranslationNotice from '../components/TranslationNotice.astro';
 import ZoneBadges from '../components/ZoneBadges.astro';
@@ -11,6 +13,7 @@ import { mdxComponents } from '../components/mdx';
 import { provideCitations, refsInMdx } from '../layouts/citations';
 import { getSpecies } from '../lib/content';
 import { projectYears, stageImages, type Project } from '../lib/projects';
+import { getSource, periodicalLabel } from '../lib/sources';
 import { pageUrl, speciesUrl } from '../i18n/routes';
 import { useTranslations, type Locale, type MessageKey } from '../i18n';
 
@@ -26,8 +29,36 @@ const d = project.data;
 const species = (await getSpecies(locale)).find((s) => s.species.data.key === d.species);
 if (!species) throw new Error(`Projeto "${d.key}": espécie "${d.species}" não existe.`);
 const years = projectYears(project);
-provideCitations(Astro.locals, refsInMdx(project.body));
-const hasImages = stageImages(d.stages.flatMap((s) => s.images)).length > 0;
+// Demonstração: o artigo, depois cada foto (o crédito tem a página) e então o texto.
+provideCitations(
+  Astro.locals,
+  d.kind === 'demo'
+    ? [
+        { source: d.source },
+        ...d.stages.flatMap((s) => s.photos.map((p) => ({ source: d.source, page: p.page }))),
+        ...refsInMdx(project.body),
+      ]
+    : refsInMdx(project.body),
+);
+// "Bonsai Today, n. 18 (1992)" na lateral; "…, p. 18-25" na linha "Baseado em".
+const article = d.kind === 'demo' ? getSource(d.source) : undefined;
+const magazine =
+  d.kind === 'demo'
+    ? `${periodicalLabel(d.source)}${article?.year ? ` (${article.year})` : ''}`
+    : undefined;
+const basedOn =
+  article &&
+  [article.title, magazine, article.pages && `${t('references.page')} ${article.pages}`]
+    .filter(Boolean)
+    .join(', ');
+const hasImages = d.kind === 'model' && stageImages(d.stages.flatMap((s) => s.images)).length > 0;
+const timeline =
+  d.kind === 'demo'
+    ? d.stages.map((s) => ({ when: s.when, title: s.title }))
+    : d.stages.map((s) => ({
+        when: `${t('projects.year')} ${s.year} · ${t(`season.${s.season}` as MessageKey)}`,
+        title: s.title,
+      }));
 ---
 
 <div class="container reading project">
@@ -48,13 +79,26 @@ const hasImages = stageImages(d.stages.flatMap((s) => s.images)).length > 0;
       {isFallback && <TranslationNotice locale={locale} />}
     </header>
 
-    <aside class="example" role="note">
-      <strong>{t('projects.exampleTitle')}.</strong> {t('projects.exampleText')}
-    </aside>
+    {d.kind === 'demo' ? (
+      <>
+        <p class="based-on">
+          <strong>{t('projects.basedOn')}:</strong> {basedOn}
+          <Ref source={d.source} />
+        </p>
+        <aside class="example" role="note">
+          {t('projects.demoNote')}
+        </aside>
+      </>
+    ) : (
+      <aside class="example" role="note">
+        <strong>{t('projects.exampleTitle')}.</strong> {t('projects.exampleText')}
+      </aside>
+    )}
 
-    <RegionalNotice />
+    {/* A demonstração segue as datas do artigo (outro hemisfério); as notas para o Brasil ficam no texto. */}
+    {d.kind !== 'demo' && <RegionalNotice />}
     <div class="body prose">
-      <Content components={{ ...mdxComponents, Stage: ProjectStage }} />
+      <Content components={{ ...mdxComponents, Stage: ProjectStage, Photos: ProjectPhotos }} />
     </div>
     {hasImages && <p class="illustration-note">{t('projects.illustrationNote')}</p>}
     <SourceList locale={locale} />
@@ -75,26 +119,45 @@ const hasImages = stageImages(d.stages.flatMap((s) => s.images)).length > 0;
             <em>{species.species.data.scientificName}</em>
           </dd>
         </div>
-        <div>
-          <dt>{t('projects.duration')}</dt>
-          <dd>{`${years} ${t('projects.years')} · ${d.stages.length} ${t('projects.stages')}`}</dd>
-        </div>
-        <div>
-          <dt>{t('projects.zone')}</dt>
-          <dd>
-            <ZoneBadges locale={locale} zones={[d.zone]} />
-          </dd>
-        </div>
+        {d.kind === 'demo' ? (
+          <>
+            <div>
+              <dt>{t('projects.artist')}</dt>
+              <dd>{d.artist}</dd>
+            </div>
+            <div>
+              <dt>{t('projects.magazine')}</dt>
+              <dd>{magazine}</dd>
+            </div>
+            <div>
+              <dt>{t('projects.duration')}</dt>
+              <dd>{`${d.stages.length} ${t('projects.stages')}`}</dd>
+            </div>
+          </>
+        ) : (
+          <>
+            <div>
+              <dt>{t('projects.duration')}</dt>
+              <dd>
+                {`${years} ${t('projects.years')} · ${d.stages.length} ${t('projects.stages')}`}
+              </dd>
+            </div>
+            <div>
+              <dt>{t('projects.zone')}</dt>
+              <dd>
+                <ZoneBadges locale={locale} zones={[d.zone]} />
+              </dd>
+            </div>
+          </>
+        )}
       </dl>
       <nav class="timeline" aria-labelledby="timeline-title">
         <h2 id="timeline-title">{t('projects.timeline')}</h2>
         <ol>
-          {d.stages.map((s, i) => (
+          {timeline.map((s, i) => (
             <li>
               <a href={`#stage-${i + 1}`}>
-                <span class="when">
-                  {t('projects.year')} {s.year} · {t(`season.${s.season}` as MessageKey)}
-                </span>
+                {s.when && <span class="when">{s.when}</span>}
                 <span>{s.title}</span>
               </a>
             </li>
@@ -120,6 +183,11 @@ const hasImages = stageImages(d.stages.flatMap((s) => s.images)).length > 0;
   }
   .example strong {
     color: var(--text);
+  }
+  .based-on {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    text-indent: 0;
   }
   .body {
     margin-top: 2rem;

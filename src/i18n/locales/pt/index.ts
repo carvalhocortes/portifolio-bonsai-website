@@ -574,9 +574,9 @@ const pt = {
     // projetos
     'projects.title': 'Diários de projeto',
     'projects.description':
-      'Diários de projeto de bonsai: uma árvore acompanhada da matéria-prima à forma inicial, etapa por etapa e estação por estação, com a técnica de cada passo.',
+      'Diários de projeto de bonsai: árvores acompanhadas etapa por etapa, com o passo a passo de mestres publicado em revistas e projetos-modelo ilustrados para o clima do Brasil, com a técnica de cada passo.',
     'projects.intro':
-      'Uma árvore acompanhada da matéria-prima até a forma inicial, etapa por etapa, com o que foi feito, quando e por quê. Cada etapa leva à lição da técnica usada.',
+      'Árvores acompanhadas etapa por etapa, com o que foi feito, quando e por quê. Primeiro, passo a passo de mestres publicados em revistas, com as imagens originais; depois, projetos-modelo ilustrados para o clima do Brasil. Cada etapa leva à lição da técnica usada.',
     'projects.exampleTitle': 'Projeto-modelo',
     'projects.exampleText':
       'Este é um exemplo didático, não uma árvore real acompanhada. As etapas e os prazos mostram um caminho típico para o clima indicado, montado a partir das fontes citadas; as ilustrações imaginam a mesma árvore em cada fase. A sua árvore vai ter outro ritmo: observe-a.',
@@ -589,11 +589,20 @@ const pt = {
     'projects.zone': 'Clima do exemplo',
     'projects.duration': 'Duração',
     'projects.stageLessons': 'Para aprender a técnica',
-    'projects.forSpecies': 'Projetos-modelo com esta espécie',
+    'projects.forSpecies': 'Projetos com esta espécie',
     'projects.all': 'Ver todos os diários de projeto',
     'projects.illustrationNote': 'Ilustrações do Nebari, imaginando a mesma árvore em cada etapa.',
     'projects.pathCta':
       'Quer ver as técnicas aplicadas numa árvore só, do começo ao fim? Veja os diários de projeto.',
+    'projects.demosHeading': 'Passo a passo das revistas',
+    'projects.modelsHeading': 'Projetos-modelo',
+    'projects.demoTitle': 'Passo a passo da revista',
+    'projects.demoNote':
+      'As fotos e os desenhos desta página foram reproduzidos da revista citada, para estudo, com o crédito em cada imagem. O texto é do Nebari.',
+    'projects.basedOn': 'Baseado em',
+    'projects.artist': 'Artista',
+    'projects.magazine': 'Revista',
+    'projects.photoCredit': 'Imagem',
     // design
     'cite.source': 'Fonte',
     'sources.title': 'Fontes desta página',

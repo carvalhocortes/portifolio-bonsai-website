@@ -156,15 +156,19 @@ describe('textos alternativos', () => {
   );
 
   it.each(readCollection('projects').map((f) => [f.file, f] as const))(
-    '%s: um alt por imagem em cada etapa',
+    '%s: um alt por imagem (ou foto de revista) em cada etapa',
     (_, f) => {
       const stages = (f.frontmatter.stages ?? []) as {
         title: string;
         images?: unknown[];
         alts?: unknown[];
+        photos?: { file: string; alt?: string }[];
       }[];
-      for (const stage of stages)
-        expect((stage.alts ?? []).length, stage.title).toBe((stage.images ?? []).length);
+      for (const stage of stages) {
+        if (f.frontmatter.kind === 'demo') {
+          for (const p of stage.photos ?? []) expect(p.alt?.trim(), p.file).toBeTruthy();
+        } else expect((stage.alts ?? []).length, stage.title).toBe((stage.images ?? []).length);
+      }
     },
   );
 });

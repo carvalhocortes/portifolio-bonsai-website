@@ -190,9 +190,10 @@ Toda PR passa pelo [CI](.github/workflows/ci.yml): formatação, paridade de tra
 > [!IMPORTANT]
 > Rode `npm test` e `npm run format` antes de abrir a PR. Uma tradução faltando bloqueia o deploy.
 
-## Configuração pendente
+## Serviços externos
 
-Três serviços ficam desligados enquanto a chave estiver vazia em [`src/config.ts`](src/config.ts):
+Três serviços estão ligados por chaves em [`src/config.ts`](src/config.ts). Com a chave vazia, o serviço fica
+desligado:
 
 - `goatcounterCode`: código da conta no [GoatCounter](https://www.goatcounter.com) (analytics sem cookies).
 - `web3formsKey`: chave do [Web3Forms](https://web3forms.com) para o formulário "Mande sua dúvida", que aparece no

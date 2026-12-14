@@ -1,6 +1,7 @@
 ---
 /** Lista, na ficha da espécie, os diários de projeto com ela. Sem projeto, não mostra nada. */
 import { projectsOfSpecies, projectYears } from '../lib/projects';
+import { periodicalLabel } from '../lib/sources';
 import { pageUrl, projectUrl } from '../i18n/routes';
 import { useTranslations, type Locale } from '../i18n';
 
@@ -10,19 +11,26 @@ interface Props {
 }
 const { locale, speciesKey } = Astro.props;
 const t = useTranslations(locale);
-const projects = await projectsOfSpecies(locale, speciesKey);
+const projects = (await projectsOfSpecies(locale, speciesKey)).map(({ project, slug }) => {
+  const d = project.data;
+  const stages = `${d.stages.length} ${t('projects.stages')}`;
+  // Demonstração: etapas e revista; projeto-modelo: anos e etapas.
+  const facts =
+    d.kind === 'demo'
+      ? `${stages} · ${periodicalLabel(d.source)}`
+      : `${projectYears(project)} ${t('projects.years')}, ${stages}`;
+  return { project, slug, facts };
+});
 ---
 
 {projects.length > 0 && (
   <section class="species-projects" aria-labelledby="species-projects-title">
     <h2 id="species-projects-title">{t('projects.forSpecies')}</h2>
     <ul>
-      {projects.map(({ project, slug }) => (
+      {projects.map(({ project, slug, facts }) => (
         <li>
           <a href={projectUrl(locale, slug)}>{project.data.title}</a>
-          <span>
-            {`${project.data.description} (${projectYears(project)} ${t('projects.years')}, ${project.data.stages.length} ${t('projects.stages')})`}
-          </span>
+          <span>{`${project.data.description} (${facts})`}</span>
         </li>
       ))}
     </ul>

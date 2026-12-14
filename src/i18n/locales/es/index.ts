@@ -575,9 +575,9 @@ const es: LocaleDefinition = {
     // projetos
     'projects.title': 'Diarios de proyecto',
     'projects.description':
-      'Diarios de proyecto de bonsái: un árbol acompañado desde la materia prima hasta su forma inicial, etapa por etapa y estación por estación, con la técnica de cada paso.',
+      'Diarios de proyecto de bonsái: árboles acompañados etapa por etapa, con el paso a paso de maestros publicado en revistas y proyectos modelo ilustrados para el clima de Brasil, con la técnica de cada paso.',
     'projects.intro':
-      'Un árbol acompañado desde la materia prima hasta su forma inicial, etapa por etapa, con lo que se hizo, cuándo y por qué. Cada etapa lleva a la lección de la técnica usada.',
+      'Árboles acompañados etapa por etapa, con lo que se hizo, cuándo y por qué. Primero, paso a paso de maestros publicados en revistas, con las imágenes originales; después, proyectos modelo ilustrados para el clima de Brasil. Cada etapa lleva a la lección de la técnica usada.',
     'projects.exampleTitle': 'Proyecto modelo',
     'projects.exampleText':
       'Este es un ejemplo didáctico, no un árbol real acompañado. Las etapas y los plazos muestran un camino típico para el clima indicado, armado a partir de las fuentes citadas; las ilustraciones imaginan el mismo árbol en cada fase. Tu árbol tendrá su propio ritmo: obsérvalo.',
@@ -590,12 +590,21 @@ const es: LocaleDefinition = {
     'projects.zone': 'Clima del ejemplo',
     'projects.duration': 'Duración',
     'projects.stageLessons': 'Para aprender la técnica',
-    'projects.forSpecies': 'Proyectos modelo con esta especie',
+    'projects.forSpecies': 'Proyectos con esta especie',
     'projects.all': 'Ver todos los diarios de proyecto',
     'projects.illustrationNote':
       'Ilustraciones de Nebari, que imaginan el mismo árbol en cada etapa.',
     'projects.pathCta':
       '¿Quieres ver las técnicas aplicadas a un solo árbol, de principio a fin? Mira los diarios de proyecto.',
+    'projects.demosHeading': 'Paso a paso de las revistas',
+    'projects.modelsHeading': 'Proyectos modelo',
+    'projects.demoTitle': 'Paso a paso de la revista',
+    'projects.demoNote':
+      'Las fotos y los dibujos de esta página se reprodujeron de la revista citada, para estudio, con el crédito en cada imagen. El texto es de Nebari.',
+    'projects.basedOn': 'Basado en',
+    'projects.artist': 'Artista',
+    'projects.magazine': 'Revista',
+    'projects.photoCredit': 'Imagen',
     // design
     'cite.source': 'Fuente',
     'sources.title': 'Fuentes de esta página',

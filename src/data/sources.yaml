@@ -472,16 +472,46 @@ bonsai-today:
   publisher: Stone Lantern
   language: en
 
+kato-bt08:
+  citation: KATO; HAMANO; YAMASAKI, 1990
+  author: KATO, Hatsugi; HAMANO, Gansuke; YAMASAKI, Sakae
+  title: 'Propagation techniques: the cutting'
+  periodical: Bonsai Today
+  issue: 8
+  pages: 22-42
+  year: 1990
+  language: en
+
 bonsai-pasion:
   citation: BONSÁI PASIÓN, [s.d.]
   author: BONSÁI PASIÓN
   title: Bonsái Pasión
   language: es
 
+miquel-bp45:
+  citation: MIQUEL, 2009
+  author: MIQUEL, Josep M.
+  title: El trabajo real de la formación de un prebonsái
+  periodical: Bonsái Pasión
+  issue: 45
+  pages: 46-59
+  year: 2009
+  language: es
+
 esprit-bonsai:
   citation: ESPRIT BONSAÏ, [s.d.]
   author: ESPRIT BONSAÏ
   title: Esprit Bonsaï
+  language: fr
+
+esprit59-mochikomi:
+  citation: FISCHER, 2012
+  author: FISCHER, Udo
+  title: '«Mochikomi», 30 ans de travail sur un érable palmé!'
+  periodical: Esprit Bonsaï
+  issue: 59
+  pages: 54-58
+  year: 2012
   language: fr
 
 france-bonsai:
@@ -496,6 +526,29 @@ mistral-digital2009:
   title: Mistral Bonsai Digital
   year: 2009
   language: es
+
+kimura-bt18:
+  citation: KIMURA, 1992b
+  author: KIMURA, Masahiko
+  title: The awakening of a bonsai asleep for thirty years
+  periodical: Bonsai Today
+  issue: 18
+  pages: 17-25
+  year: 1992
+  language: en
+  wikipedia:
+    'KIMURA, Masahiko':
+      en: Masahiko Kimura (bonsai artist)
+
+matsuo-bt20:
+  citation: MATSUO, 1992
+  author: MATSUO, Kusida
+  title: Black pine from seed
+  periodical: Bonsai Today
+  issue: 20
+  pages: 39-50
+  year: 1992
+  language: en
 
 # --- Artigos e textos curtos ---
 
