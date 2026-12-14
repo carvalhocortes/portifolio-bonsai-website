@@ -40,6 +40,8 @@ const es: LocaleDefinition = {
     places: 'bonsai-en-brasil',
     // identificador
     identify: 'identificar',
+    // apartamento
+    indoor: 'bonsai-en-interior',
     // projetos
     projects: 'proyectos',
   },
@@ -353,6 +355,7 @@ const es: LocaleDefinition = {
     'nav.problems': 'Problemas comunes',
     'nav.display': 'Cómo exponer',
     'nav.pots': 'Guía de macetas',
+    'nav.indoor': 'Bonsái en interior',
     'pots.styles': 'Estilos',
     'pots.drawingNote':
       'Dibujos esquemáticos: a la izquierda la maceta de lado, a la derecha vista desde arriba.',

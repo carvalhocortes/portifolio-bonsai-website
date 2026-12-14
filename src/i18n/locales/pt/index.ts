@@ -42,6 +42,8 @@ const pt = {
     places: 'perto-de-voce',
     // identificador
     identify: 'identificar',
+    // apartamento
+    indoor: 'bonsai-em-apartamento',
     // projetos
     projects: 'projetos',
   },
@@ -352,6 +354,7 @@ const pt = {
     'nav.problems': 'Problemas comuns',
     'nav.display': 'Como expor',
     'nav.pots': 'Guia de vasos',
+    'nav.indoor': 'Bonsai em apartamento',
     'pots.styles': 'Estilos',
     'pots.drawingNote':
       'Desenhos esquemáticos: à esquerda o vaso de lado, à direita visto de cima.',

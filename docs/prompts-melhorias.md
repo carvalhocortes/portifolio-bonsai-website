@@ -138,7 +138,9 @@ Arquivo: `IMG-450.jpg` (em `src/assets/generated/`)
 Onde entra: `pragas-e-doencas.mdx` / `pests-and-diseases.mdx` / `plagas-y-enfermedades.mdx`, `<Figure pending="IMG-450">`, seção "Como cada um se parece".
 
 ```
+
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Close view of a small broadleaf bonsai in a shallow round brown pot, seen from the side and slightly above, so the surface of the soil fills the lower half of the picture. The soil is dark, wet and spongy, with bits of decaying bark and peat on top. A dozen tiny black flies with long legs, thin antennae and clear wings, much smaller than a house fly, hover a few centimetres above the soil and walk on it. In one small patch where the soil surface has been scraped open, three or four thin, translucent white larvae with tiny shiny black heads lie in the wet soil. Beside the trunk, a thin wooden stick pushed into the soil holds a plain bright yellow rectangular sticky card a little above the pot, with several of the same tiny black flies stuck to it; the card is completely blank, plain yellow, with no grid, print or marks. Real bonsai pot as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+
 ```
 
 #### IMG-451 · Pragas e doenças, galha da pitangueira · 4:3
@@ -147,7 +149,9 @@ Arquivo: `IMG-451.jpg` (em `src/assets/generated/`)
 Onde entra: `pragas-e-doencas.mdx` / `pests-and-diseases.mdx` / `plagas-y-enfermedades.mdx`, `<Figure pending="IMG-451">`, seção "Como cada um se parece".
 
 ```
+
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A shoot of Surinam cherry (Eugenia uniflora, pitangueira) lying on plain paper: a thin reddish-brown twig with opposite, small, glossy, oval leaves with pointed tips. The older leaves at the base are dark green and clean. The young leaves toward the tip, light green with a bronze-red tinge, carry many small round galls on the upper surface: smooth spherical swellings 3 to 5 millimetres across, pale green to milky white, from one or two to a dozen per leaf. In the lower right corner, a magnified detail inside a plain thin circle shows one gall cut in half: spongy, watery pale tissue around a small central chamber holding a single tiny white larva. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+
 ```
 
 #### IMG-452 · Pragas e doenças, lesma e caramujo · 4:3
@@ -156,7 +160,9 @@ Arquivo: `IMG-452.jpg` (em `src/assets/generated/`)
 Onde entra: `pragas-e-doencas.mdx` / `pests-and-diseases.mdx` / `plagas-y-enfermedades.mdx`, `<Figure pending="IMG-452">`, seção "Como cada um se parece".
 
 ```
+
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Night scene in soft cool blue light, as if lit by a torch from the left. A small broadleaf bonsai with soft, tender light green leaves in a shallow rectangular brown pot stands on a plain wooden bench. A brown garden snail with a round banded shell climbs the outside wall of the pot toward the rim, and a grey-brown slug without a shell rests on a low branch, eating the edge of a leaf. Several lower leaves have ragged, irregular holes and chewed edges. A glistening silvery slime trail winds across the bench boards up to the foot of the pot. Real bonsai pot as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+
 ```
 
 #### IMG-453 · Pragas e doenças, tombamento de mudas · 4:3
@@ -165,5 +171,24 @@ Arquivo: `IMG-453.jpg` (em `src/assets/generated/`)
 Onde entra: `pragas-e-doencas.mdx` / `pests-and-diseases.mdx` / `plagas-y-enfermedades.mdx`, `<Figure pending="IMG-453">`, seção "Como cada um se parece".
 
 ```
+
 Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. A shallow plastic seed tray filled with dark, wet, fine seed mix, seen from the side and slightly above. Dozens of tree seedlings a few centimetres tall, each with two rounded seed leaves, grow close together. On the right side of the tray, a patch of seedlings has collapsed and lies flat on the soil: at the base of each fallen stem, right at the soil line, the stem is dark brown, shrivelled and pinched thin like a thread, while the seed leaves above are still green. A faint cobweb of fine white mould covers the soil in that patch. On the left, the seedlings still stand upright and healthy, with firm green stems. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+
+```
+
+### Bonsai em apartamento · 1 imagem
+
+Página `bonsai-em-apartamento` (pt), `indoor-bonsai` (en), `bonsai-en-interior` (es). Id: `IMG-530`.
+
+#### IMG-530 · Bonsai em apartamento, prateleira com luz de cultivo · 4:3
+
+Arquivo: `IMG-530.jpg` (em `src/assets/generated/`)
+Onde entra: `bonsai-em-apartamento.mdx` / `indoor-bonsai.mdx` / `bonsai-en-interior.mdx`, `<Figure pending="IMG-530">`, seção "Luz de cultivo: conte a luz, não os watts".
+
+```
+
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Corner of a Brazilian apartment living room, seen from the side and slightly above. On the left, a tall window with a plain white frame lets in soft daylight. Against the wall next to it stands a simple two-level light wooden shelf. On the lower level, a shallow rectangular black plastic tray filled with grey gravel and a little water holds three small bonsai in shallow brown unglazed pots, the pots resting on the gravel above the water line: two Ficus microcarpa with thick grey trunks, small glossy dark green oval leaves and a few aerial roots, and one Schefflera arboricola with whorls of glossy palmate leaves on short stalks. Fixed to the underside of the upper shelf, about a hand's width above the canopies, a slim plain white LED bar casts a bright, even white light onto the trees, with no purple or pink tint. Its plain black cord runs down the side of the shelf to a small plain white plug-in timer with a round blank dial, plugged into a wall socket near the floor. A small plain round hygrometer with a blank face hangs on the side of the shelf. Real bonsai pots as described, with solid side walls, no stamp. No people. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint, and no markings on the timer, hygrometer or LED bar. Wherever writing might go, leave plain blank surfaces. Landscape 4:3 aspect ratio.
+
+```
+
 ```

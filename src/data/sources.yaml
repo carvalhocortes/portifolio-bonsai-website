@@ -859,3 +859,20 @@ diez-rodriguez2011:
   year: 2011
   language: pt
   url: https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/926270/1/documento337.pdf
+
+stallknecht2025:
+  citation: STALLKNECHT, 2025
+  author: STALLKNECHT, Eric
+  title: 'Calculating and using daily light integral (DLI): an introductory guide'
+  publisher: Virginia Cooperative Extension
+  year: 2025
+  language: en
+  url: https://pubs.ext.vt.edu/SPES/spes-720/spes-720.html
+
+umd-lighting2023:
+  citation: UNIVERSITY OF MARYLAND EXTENSION, 2023
+  author: UNIVERSITY OF MARYLAND EXTENSION
+  title: Lighting for indoor plants
+  year: 2023
+  language: en
+  url: https://extension.umd.edu/resource/lighting-indoor-plants
