@@ -707,3 +707,8 @@ species:
     shapes: [oval, round]
     finish: glazed
     colors: [blue, cream]
+  espinillo:
+    group: flowering
+    shapes: [oval, soft-rectangular]
+    finish: either
+    colors: [brown, cream, blue]

@@ -171,6 +171,8 @@ const identify: LocaleDefinition['identify'] = {
     ombu: 'Hojas grandes, simples y coriáceas, con el pecíolo rojizo cuando es nuevo, base del tronco muy ancha y raíces que serpentean sobre el suelo.',
     feijoa:
       'Hojas opuestas, ovaladas, verde oscuro por arriba y blancas y afelpadas por debajo, corteza parda que se descama y flores de estambres rojos.',
+    espinillo:
+      'Hoja compuesta dos veces, de folíolos diminutos, pares de espinas finas en cada nudo y pompones amarillos perfumados en la rama todavía sin hojas.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -297,6 +299,8 @@ const identify: LocaleDefinition['identify'] = {
       'El pithecellobium tiene corteza manchada y vainas enrolladas en espiral; la tatarena tiene tronco liso, más pares de folíolos en cada hoja y vainas anchas, solo curvadas en arco.',
     'feijoa|guava':
       'El guayabo tiene hojas grandes, opacas y de nervaduras marcadas, verdes de los dos lados; el guayabo del país tiene hojas más chicas, blancas y afelpadas por debajo, y flores de estambres rojos.',
+    'espinillo|spiny-calliandra':
+      'El espinillo tiene pares de espinas finas en cada nudo y pompones amarillos; la caliandra espinosa tiene ramas que terminan en una espina, corteza de corcho y pompones blancos que enrojecen.',
   },
 };
 

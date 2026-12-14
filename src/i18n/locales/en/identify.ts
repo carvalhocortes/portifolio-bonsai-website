@@ -166,6 +166,8 @@ const identify: LocaleDefinition['identify'] = {
     ombu: 'Large, simple, leathery leaves with a stalk that is reddish when young, a very broad trunk base and roots that snake over the ground.',
     feijoa:
       'Opposite, oval leaves, dark green above and white and felted beneath, flaking brown bark and flowers with red stamens.',
+    espinillo:
+      'Twice-compound leaf with tiny leaflets, pairs of thin thorns at every node and fragrant yellow puffs on still-bare branches.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -292,6 +294,8 @@ const identify: LocaleDefinition['identify'] = {
       'The Brazilian raintree has mottled bark and pods coiled in a spiral; tatarena has a smooth trunk, more leaflet pairs on each leaf and broad pods that are only curved in an arc.',
     'feijoa|guava':
       'Guava has large, dull leaves with raised veins, green on both sides; feijoa has smaller leaves, white and felted beneath, and flowers with red stamens.',
+    'espinillo|spiny-calliandra':
+      'Espinillo has pairs of thin thorns at every node and yellow puffs; spiny calliandra has branches that end in a thorn, corky bark and white puffs that turn red.',
   },
 };
 

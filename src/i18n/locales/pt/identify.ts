@@ -177,6 +177,8 @@ const identify = {
     ombu: 'Folhas grandes, simples e de couro, com cabo avermelhado quando novo, base do tronco muito larga e raízes que serpenteiam sobre o chão.',
     feijoa:
       'Folhas opostas, ovais, verde-escuras por cima e brancas e aveludadas por baixo, casca parda que descama e flores de estames vermelhos.',
+    espinillo:
+      'Folha composta duas vezes, de folíolos miúdos, pares de espinhos finos em cada nó e pompons amarelos perfumados no galho ainda sem folhas.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -303,6 +305,8 @@ const identify = {
       'O pithecellobium tem casca manchada e vagens enroladas em espiral; a tatarena tem tronco liso, mais pares de folíolos em cada folha e vagens largas, só curvadas em arco.',
     'feijoa|guava':
       'A goiabeira tem folhas grandes, foscas e de nervuras salientes, verdes dos dois lados; a goiabeira-serrana tem folhas menores, brancas e aveludadas por baixo, e flores de estames vermelhos.',
+    'espinillo|spiny-calliandra':
+      'O espinilho tem pares de espinhos finos em cada nó e pompons amarelos; a caliandra-espinhosa tem galhos que terminam num espinho, casca de cortiça e pompons brancos que avermelham.',
   },
 };
 
