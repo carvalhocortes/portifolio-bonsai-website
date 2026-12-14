@@ -158,6 +158,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas opuestas, grandes y lustrosas, con nervios amarillos marcados en el envés, que caen en invierno, corteza que se suelta en tiras finas y frutos redondos amarillos.',
     'eugenia-mattosii':
       'Hojas opuestas, pequeñas, ovaladas y brillantes, verde oscuro, brotes nuevos rojizos, florecitas blancas perfumadas y frutitos rojos y lisos.',
+    'ficus-cestrifolia':
+      'Hojas alternas, de borde liso y tamaño mediano, látex blanco al cortar e higos pequeños y redondos en las axilas de las hojas.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -274,6 +276,10 @@ const identify: LocaleDefinition['identify'] = {
       'La eugenia tiene hojas aún más menudas, en una copa densa de seto; la cereja-anã tiene hojas algo más grandes, verde oscuro, con brotes bien rojos y frutitos rojos brillantes.',
     'eugenia-mattosii|surinam-cherry':
       'La pitanga tiene hojas más grandes, de olor fuerte, y frutos con ocho gajos; la cereja-anã tiene hojas más pequeñas y frutitos rojos lisos.',
+    'ficus-cestrifolia|ficus-guaranitica':
+      'Las dos son higueras nativas y las dos pueden llamarse figueira-branca; confirma la especie con quien vende, porque solo por la hoja la diferencia es sutil.',
+    'ficus-cestrifolia|ficus-microcarpa':
+      'El laurel de Indias es asiático, de hojas gruesas y brillantes, y es el ficus de bonsái más vendido; la higuera de hoja menuda es nativa del sur de Brasil y aguanta más frío.',
   },
 };
 

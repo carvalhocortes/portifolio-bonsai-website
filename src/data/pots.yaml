@@ -672,3 +672,8 @@ species:
     shapes: [oval, round]
     finish: glazed
     colors: [cream, blue, dark-blue]
+  ficus-cestrifolia:
+    group: evergreen
+    shapes: [oval, tray]
+    finish: matte
+    colors: [brown, gray]

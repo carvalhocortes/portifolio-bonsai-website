@@ -153,6 +153,8 @@ const identify: LocaleDefinition['identify'] = {
       'Opposite, large, glossy leaves with prominent yellow veins underneath that fall in winter, bark that peels in thin strips and round yellow fruits.',
     'eugenia-mattosii':
       'Opposite, small, oval, glossy dark green leaves, reddish new shoots, small fragrant white flowers and smooth little red fruits.',
+    'ficus-cestrifolia':
+      'Alternate, medium-sized leaves with smooth edges, white latex when cut and small round figs in the leaf axils.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -269,6 +271,10 @@ const identify: LocaleDefinition['identify'] = {
       'Eugenia has even tinier leaves in a dense hedge-like crown; cereja-anã has slightly larger, dark green leaves with bright red new shoots and shiny red little fruits.',
     'eugenia-mattosii|surinam-cherry':
       'Surinam cherry has larger, strongly scented leaves and fruits with eight ribs; cereja-anã has smaller leaves and smooth little red fruits.',
+    'ficus-cestrifolia|ficus-guaranitica':
+      'Both are native figs and both may be called figueira-branca; check the species with the seller, because the difference in the leaf alone is subtle.',
+    'ficus-cestrifolia|ficus-microcarpa':
+      'Chinese banyan is Asian, with thick, glossy leaves, and is the most sold bonsai ficus; the small-leaf fig is native to southern Brazil and handles more cold.',
   },
 };
 

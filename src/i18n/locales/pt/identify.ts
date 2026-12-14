@@ -164,6 +164,8 @@ const identify = {
       'Folhas opostas, grandes e lustrosas, com nervuras amarelas salientes no verso, que caem no inverno, casca que se solta em tiras finas e frutos redondos amarelos.',
     'eugenia-mattosii':
       'Folhas opostas, pequenas, ovais e brilhantes, verde-escuras, brotos novos avermelhados, florzinhas brancas perfumadas e frutinhos vermelhos e lisos.',
+    'ficus-cestrifolia':
+      'Folhas alternas, de borda lisa e tamanho médio, látex branco ao cortar e figuinhos redondos nas axilas das folhas.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -280,6 +282,10 @@ const identify = {
       'A eugênia tem folhas ainda mais miúdas, numa copa densa de cerca viva; a cereja-anã tem folhas um pouco maiores, verde-escuras, com brotos bem vermelhos e frutinhos vermelhos brilhantes.',
     'eugenia-mattosii|surinam-cherry':
       'A pitangueira tem folhas maiores, de cheiro forte, e frutos com oito gomos; a cereja-anã tem folhas menores e frutinhos vermelhos lisos.',
+    'ficus-cestrifolia|ficus-guaranitica':
+      'As duas são figueiras nativas e as duas podem ser chamadas de figueira-branca; confirme a espécie com quem vende, porque só pela folha a diferença é sutil.',
+    'ficus-cestrifolia|ficus-microcarpa':
+      'O ficus-microcarpa é asiático, de folhas grossas e brilhantes, e é o fícus de bonsai mais vendido; a figueira-de-folha-miúda é nativa do Sul do Brasil e aguenta mais frio.',
   },
 };
 
