@@ -472,6 +472,10 @@ const featured = (await getSpecies(locale))
     padding-block: 0.75rem;
     border-block: 1px solid var(--line);
     margin-bottom: 2rem;
+    /* A borda desenha na caixa inteira; sem o padding lateral do .container, as linhas alinham com .rows e o texto. */
+    width: calc(100% - 2 * var(--gutter));
+    max-width: var(--page);
+    padding-inline: 0;
   }
   @media (min-width: 52rem) {
     .now {
