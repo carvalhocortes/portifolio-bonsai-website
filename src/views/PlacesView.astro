@@ -75,7 +75,8 @@ const policyAnchor = '#directory';
               </p>
               {placeMeetings(p.id, locale) && (
                 <p class="meetings">
-                  <strong>{t('places.meetings')}:</strong> {placeMeetings(p.id, locale)}
+                  <strong>{t(p.kind === 'ceramist' ? 'places.makes' : 'places.meetings')}:</strong>{' '}
+                  {placeMeetings(p.id, locale)}
                 </p>
               )}
               <p class="links">

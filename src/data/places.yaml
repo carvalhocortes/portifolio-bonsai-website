@@ -7,7 +7,8 @@
 # - `checked` é a data em que o site ou perfil foi conferido e estava ativo. Item com mais de 12 meses
 #   sem conferência sai da página (o build avisa).
 #
-# Campos: id (kebab-case, termina na UF), name, kind (association | club | nursery | shop | school),
+# Campos: id (kebab-case, termina na UF), name, kind (association | club | nursery | shop | school |
+# ceramist, ateliê que faz vasos de bonsai),
 # state (UF), city, zone (src/lib/taxonomy.ts), url e/ou instagram (sem @), email (opcional),
 # checked (AAAA-MM-DD). O texto opcional sobre encontros fica em src/i18n/locales/<idioma>/places.ts,
 # com o id como chave (ADR 0014).
@@ -278,3 +279,21 @@
   instagram: yamaenbonsai
   email: contato@yamaen.com.br
   checked: 2026-12-06
+
+- id: atelier-onodera-ceramica-sp
+  name: Atelier Onodera Cerâmica
+  kind: ceramist
+  state: SP
+  city: São Paulo
+  zone: highland
+  instagram: onodera_ceramica
+  checked: 2026-12-13
+
+- id: msan-bonsai-art-sc
+  name: MSan Bonsai Art
+  kind: ceramist
+  state: SC
+  city: Florianópolis
+  zone: subtropical
+  instagram: msanbonsai
+  checked: 2026-12-13

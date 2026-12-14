@@ -474,9 +474,9 @@ const es: LocaleDefinition = {
     // locais
     'places.title': 'Bonsái en Brasil',
     'places.description':
-      'Asociaciones, clubes, viveros, tiendas y escuelas de bonsái en Brasil, por estado, comprobados en sus sitios y perfiles oficiales. Sin ranking ni nada pagado.',
+      'Asociaciones, clubes, viveros, tiendas, escuelas y ceramistas de macetas de bonsái en Brasil, por estado, comprobados en sus sitios y perfiles oficiales. Sin ranking ni nada pagado.',
     'places.intro':
-      'Asociaciones, clubes, viveros, tiendas y escuelas de bonsái en Brasil, por estado. La lista está en orden alfabético, sin ranking y sin nada pagado: cada lugar se comprobó en su sitio o perfil oficial en la fecha indicada.',
+      'Asociaciones, clubes, viveros, tiendas, escuelas y ceramistas de macetas de bonsái en Brasil, por estado. La lista está en orden alfabético, sin ranking y sin nada pagado: cada lugar se comprobó en su sitio o perfil oficial en la fecha indicada.',
     'places.filterState': 'Estado',
     'places.allStates': 'Todos los estados',
     'places.filterKind': 'Tipo',
@@ -487,7 +487,9 @@ const es: LocaleDefinition = {
     'places.kind.nursery': 'Vivero',
     'places.kind.shop': 'Tienda',
     'places.kind.school': 'Escuela o curso',
+    'places.kind.ceramist': 'Ceramista (macetas)',
     'places.meetings': 'Encuentros',
+    'places.makes': 'Qué hace',
     'places.checked': 'Comprobado el',
     'places.website': 'Sitio web',
     'places.email': 'Correo',
@@ -496,7 +498,7 @@ const es: LocaleDefinition = {
     'places.policy': 'Cómo entra un lugar en la lista',
     'places.askTitle': 'Pide una inclusión o corrección',
     'places.askIntro':
-      '¿Conoces un club, asociación, vivero o tienda especializada que falta aquí, o viste un dato incorrecto? Envía el nombre, la ciudad y el sitio o Instagram oficial. La inclusión sigue la política de la página Acerca de.',
+      '¿Conoces un club, asociación, vivero, tienda especializada o taller de macetas que falta aquí, o viste un dato incorrecto? Envía el nombre, la ciudad y el sitio o Instagram oficial. La inclusión sigue la política de la página Acerca de.',
     'places.askSubject': 'inclusión o corrección en Bonsái en Brasil',
     // inspiracao
     'inspiration.title': 'Inspiración',

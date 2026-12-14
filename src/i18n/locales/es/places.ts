@@ -18,6 +18,11 @@ const places: LocaleDefinition['places'] = {
   'oficina-de-bonsai-umapaz-sp':
     'un miércoles al mes; consulta las fechas en la página del ayuntamiento',
   'viva-bonsai-rs': 'encuentro nocturno de práctica y grupos de iniciación',
+  'atelier-onodera-ceramica-sp':
+    'taller y escuela de cerámica; macetas para bonsái desde hace más de 20 años y clases intensivas',
+  'bonsai-mizuno-sp': 'curso de bonsái; también hace macetas propias, cocidas a 1.200 °C',
+  'msan-bonsai-art-sc':
+    'macetas de cerámica y bonsáis hechos a mano; clases y envíos a todo Brasil',
 };
 
 export default places;

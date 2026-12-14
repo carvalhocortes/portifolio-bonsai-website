@@ -18,6 +18,11 @@ const places = {
   'oficina-de-bonsai-umapaz-sp':
     'uma quarta-feira por mês; confira as datas na página da prefeitura',
   'viva-bonsai-rs': 'encontro noturno de prática e turmas de iniciação',
+  'atelier-onodera-ceramica-sp':
+    'ateliê e escola de cerâmica; vasos para bonsai há mais de 20 anos e aulas intensivas',
+  'bonsai-mizuno-sp': 'curso de bonsai; também faz vasos próprios, queimados a 1.200 °C',
+  'msan-bonsai-art-sc':
+    'vasos de cerâmica e bonsais feitos à mão; aulas e envio para todo o Brasil',
 };
 
 export default places;

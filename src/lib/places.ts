@@ -4,7 +4,7 @@ import { locales, type Locale } from '../i18n';
 import { zones } from './taxonomy';
 
 /** Tipos de lugar, na ordem do filtro. */
-export const placeKinds = ['association', 'club', 'nursery', 'shop', 'school'] as const;
+export const placeKinds = ['association', 'club', 'nursery', 'shop', 'school', 'ceramist'] as const;
 
 /** As 27 unidades da federação, com o nome usado na página (igual nos três idiomas). */
 export const brazilianStates = {

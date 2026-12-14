@@ -16,6 +16,10 @@ const places: LocaleDefinition['places'] = {
   'museu-do-bonsai-mg': 'open to visitors; Bonsai Event every year in late May',
   'oficina-de-bonsai-umapaz-sp': 'one Wednesday a month; check the dates on the city hall page',
   'viva-bonsai-rs': 'evening practice meetings and beginner classes',
+  'atelier-onodera-ceramica-sp':
+    'pottery studio and school; bonsai pots for over 20 years and intensive classes',
+  'bonsai-mizuno-sp': 'bonsai course; also makes its own pots, fired at 1,200 °C',
+  'msan-bonsai-art-sc': 'handmade ceramic pots and bonsai; classes and shipping across Brazil',
 };
 
 export default places;

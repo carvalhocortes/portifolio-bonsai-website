@@ -473,9 +473,9 @@ const pt = {
     // locais
     'places.title': 'Bonsai perto de você',
     'places.description':
-      'Associações, clubes, viveiros, lojas e escolas de bonsai no Brasil, por estado, conferidos nos sites e perfis oficiais. Sem ranking e sem nada pago.',
+      'Associações, clubes, viveiros, lojas, escolas e ceramistas de vasos de bonsai no Brasil, por estado, conferidos nos sites e perfis oficiais. Sem ranking e sem nada pago.',
     'places.intro':
-      'Associações, clubes, viveiros, lojas e escolas de bonsai no Brasil, por estado. A lista está em ordem alfabética, sem ranking e sem nada pago: cada lugar foi conferido no site ou perfil oficial na data indicada.',
+      'Associações, clubes, viveiros, lojas, escolas e ceramistas de vasos de bonsai no Brasil, por estado. A lista está em ordem alfabética, sem ranking e sem nada pago: cada lugar foi conferido no site ou perfil oficial na data indicada.',
     'places.filterState': 'Estado',
     'places.allStates': 'Todos os estados',
     'places.filterKind': 'Tipo',
@@ -486,7 +486,9 @@ const pt = {
     'places.kind.nursery': 'Viveiro',
     'places.kind.shop': 'Loja',
     'places.kind.school': 'Escola ou curso',
+    'places.kind.ceramist': 'Ceramista (vasos)',
     'places.meetings': 'Encontros',
+    'places.makes': 'O que faz',
     'places.checked': 'Conferido em',
     'places.website': 'Site',
     'places.email': 'E-mail',
@@ -495,7 +497,7 @@ const pt = {
     'places.policy': 'Como um lugar entra na lista',
     'places.askTitle': 'Peça uma inclusão ou correção',
     'places.askIntro':
-      'Conhece um clube, associação, viveiro ou loja especializada que falta aqui, ou viu um dado errado? Mande o nome, a cidade e o site ou Instagram oficial. A inclusão segue a política da página Sobre.',
+      'Conhece um clube, associação, viveiro, loja especializada ou ateliê de vasos que falta aqui, ou viu um dado errado? Mande o nome, a cidade e o site ou Instagram oficial. A inclusão segue a política da página Sobre.',
     'places.askSubject': 'inclusão ou correção em Perto de você',
     // inspiracao
     'inspiration.title': 'Inspiração',

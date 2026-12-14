@@ -471,9 +471,9 @@ const en: LocaleDefinition = {
     // locais
     'places.title': 'Bonsai in Brazil',
     'places.description':
-      'Bonsai associations, clubs, nurseries, shops and schools in Brazil, by state, checked on their official sites and profiles. No ranking, nothing paid.',
+      'Bonsai associations, clubs, nurseries, shops, schools and pot makers in Brazil, by state, checked on their official sites and profiles. No ranking, nothing paid.',
     'places.intro':
-      'Bonsai associations, clubs, nurseries, shops and schools in Brazil, by state. The list is alphabetical, with no ranking and nothing paid: each place was checked on its official website or profile on the date shown.',
+      'Bonsai associations, clubs, nurseries, shops, schools and pot makers in Brazil, by state. The list is alphabetical, with no ranking and nothing paid: each place was checked on its official website or profile on the date shown.',
     'places.filterState': 'State',
     'places.allStates': 'All states',
     'places.filterKind': 'Type',
@@ -484,7 +484,9 @@ const en: LocaleDefinition = {
     'places.kind.nursery': 'Nursery',
     'places.kind.shop': 'Shop',
     'places.kind.school': 'School or course',
+    'places.kind.ceramist': 'Potter (pots)',
     'places.meetings': 'Meetings',
+    'places.makes': 'What they make',
     'places.checked': 'Checked on',
     'places.website': 'Website',
     'places.email': 'Email',
@@ -493,7 +495,7 @@ const en: LocaleDefinition = {
     'places.policy': 'How a place gets on the list',
     'places.askTitle': 'Ask for an addition or correction',
     'places.askIntro':
-      'Do you know a club, association, nursery or specialist shop that is missing here, or did you spot a wrong detail? Send the name, the city and the official website or Instagram. Additions follow the policy on the About page.',
+      'Do you know a club, association, nursery, specialist shop or pot studio that is missing here, or did you spot a wrong detail? Send the name, the city and the official website or Instagram. Additions follow the policy on the About page.',
     'places.askSubject': 'addition or correction to Bonsai in Brazil',
     // inspiracao
     'inspiration.title': 'Inspiration',
