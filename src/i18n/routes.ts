@@ -34,6 +34,8 @@ const textPages = [
   'kokedama',
   // apartamento
   'indoor',
+  // musgo
+  'moss',
 ] as const satisfies readonly Page[];
 type TextPage = (typeof textPages)[number];
 

@@ -192,3 +192,74 @@ Clean botanical instructional illustration, soft watercolor and fine ink line, m
 ```
 
 ```
+
+### Musgo e companheiros · 7 imagens
+
+Página `musgo` (pt), `moss` (en), `musgo` (es). Ids: `IMG-531` a `IMG-537`.
+
+#### IMG-531 · Musgo, passo 1 de 4 (juntar placas finas de musgo de uma laje) · 4:3
+
+Arquivo: `IMG-531.jpg` (em `src/assets/generated/`)
+Onde entra: `musgo.mdx` (pt), `moss.mdx` (en), `musgo.mdx` (es), `<Step pending="IMG-531">`, passo 1 "Espere o transplante assentar e junte o musgo".
+Sequência: quadros IMG-531 a IMG-534, mesmas mãos e, nos dois últimos, a mesma árvore (gerar na mesma conversa, em ordem, usando o quadro anterior como referência).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Adult hands with short nails; the same hands in every frame of this sequence. Close three-quarter view from slightly above of a corner of a damp, shady grey concrete slab at the foot of a wall, partly covered by a low, dense, velvety cushion of fine dark green moss no taller than a few millimetres. One hand slides a thin flat metal spatula under the edge of the moss and lifts a thin, intact sheet of it, showing a thin layer of dark soil and a few fine brown rhizoids underneath; the other hand holds the lifted sheet. Beside it on the concrete lie a small shallow wooden tray with two sheets already gathered, a dead leaf and a tiny pulled-out weed set aside. Plain paper background with a soft shadow, no scenery unless described. All the hands in the picture belong to one single person, the one doing the work, and the scene is seen from that person's own point of view, looking over their hands: at most one left hand and one right hand, each with five fingers and correct anatomy; the left hand enters from the left or lower left with its thumb toward the centre, the right hand enters from the right or lower right with its thumb toward the centre; never two hands of the same side, never a second person. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+```
+
+#### IMG-532 · Musgo, passo 2 de 4 (secar e esfarelar) · 4:3
+
+Arquivo: `IMG-532.jpg` (em `src/assets/generated/`)
+Onde entra: `musgo.mdx` (pt), `moss.mdx` (en), `musgo.mdx` (es), `<Step pending="IMG-532">`, passo 2 "Seque e esfarele".
+Sequência: quadros IMG-531 a IMG-534, mesmas mãos e, nos dois últimos, a mesma árvore (gerar na mesma conversa, em ordem, usando o quadro anterior como referência).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Adult hands with short nails; the same hands in every frame of this sequence. Close view from slightly above of a plain sheet of blank white paper on a wooden table. Two hands hold a small clump of dry moss, now pale olive-green and brown, and rub it between the palms; fine green and brown crumbs fall onto the paper and form a small loose heap. Beside the paper, two more sheets of dry, curled moss rest in the same shallow wooden tray as before. Plain paper background with a soft shadow, no scenery unless described. All the hands in the picture belong to one single person, the one doing the work, and the scene is seen from that person's own point of view, looking over their hands: at most one left hand and one right hand, each with five fingers and correct anatomy; the left hand enters from the left or lower left with its thumb toward the centre, the right hand enters from the right or lower right with its thumb toward the centre; never two hands of the same side, never a second person. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+```
+
+#### IMG-533 · Musgo, passo 3 de 4 (espalhar o farelo sobre terra fina e pressionar) · 4:3
+
+Arquivo: `IMG-533.jpg` (em `src/assets/generated/`)
+Onde entra: `musgo.mdx` (pt), `moss.mdx` (en), `musgo.mdx` (es), `<Step pending="IMG-533">`, passo 3 "Espalhe sobre terra fina e pressione".
+Sequência: quadros IMG-531 a IMG-534, mesmas mãos e, nos dois últimos, a mesma árvore (gerar na mesma conversa, em ordem, usando o quadro anterior como referência).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Adult hands with short nails; the same hands in every frame of this sequence. A small broadleaf bonsai, a Chinese elm about 25 cm tall with a stout grey trunk, a wide radial nebari of four or five thick surface roots spreading into the soil, and a dense rounded canopy of small serrated leaves, in a shallow oval unglazed brown pot. Same tree and pot in every frame where it appears. Three-quarter view from slightly above. The soil surface of the pot is covered with a very thin, even layer of fine, dark sifted soil. One hand pinches moss crumbs from the heap on the paper sheet and sprinkles them evenly over the soil; a small flat trowel with a square blade rests on the rim of the pot, its blade dusted with soil, ready to press the crumbs down. A clean ring of bare soil about two fingers wide is left around the base of the trunk and over the surface roots, with no crumbs on it. Real bonsai pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. All the hands in the picture belong to one single person, the one doing the work, and the scene is seen from that person's own point of view, looking over their hands: at most one left hand and one right hand, each with five fingers and correct anatomy; the left hand enters from the left or lower left with its thumb toward the centre, the right hand enters from the right or lower right with its thumb toward the centre; never two hands of the same side, never a second person. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+```
+
+#### IMG-534 · Musgo, passo 4 de 4 (borrifar e manter úmido à meia-sombra) · 4:3
+
+Arquivo: `IMG-534.jpg` (em `src/assets/generated/`)
+Onde entra: `musgo.mdx` (pt), `moss.mdx` (en), `musgo.mdx` (es), `<Step pending="IMG-534">`, passo 4 "Borrife e mantenha úmido".
+Sequência: quadros IMG-531 a IMG-534, mesmas mãos e, nos dois últimos, a mesma árvore (gerar na mesma conversa, em ordem, usando o quadro anterior como referência).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Adult hands with short nails; the same hands in every frame of this sequence. A small broadleaf bonsai, a Chinese elm about 25 cm tall with a stout grey trunk, a wide radial nebari of four or five thick surface roots spreading into the soil, and a dense rounded canopy of small serrated leaves, in a shallow oval unglazed brown pot. Same tree and pot in every frame where it appears. Three-quarter view from slightly above, the same tree now standing on a wooden slatted bench under the soft dappled shadow of a green shade cloth. One hand holds a small plain clear plastic spray bottle and releases a fine mist over the soil surface, which is covered with moss crumbs pressed flat; tiny droplets glisten on the crumbs, and the first faint green haze shows on part of the surface. The ring of bare soil around the trunk base and the surface roots stays clear of moss. Real bonsai pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. All the hands in the picture belong to one single person, the one doing the work, and the scene is seen from that person's own point of view, looking over their hands: at most one left hand and one right hand, each with five fingers and correct anatomy; the left hand enters from the left or lower left with its thumb toward the centre, the right hand enters from the right or lower right with its thumb toward the centre; never two hands of the same side, never a second person. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+```
+
+#### IMG-535 · Musgo, Compare: certo (musgo para antes do nebari) · 4:3
+
+Arquivo: `IMG-535.jpg` (em `src/assets/generated/`)
+Onde entra: `musgo.mdx` (pt), `moss.mdx` (en), `musgo.mdx` (es), `<Compare>` da seção "Longe do tronco e do nebari", quadro `good` (`pending: 'IMG-535'`).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Close side view, slightly from above, of the base of a broadleaf bonsai trunk in a shallow unglazed brown pot. A low, fine, velvety carpet of dark green moss covers the soil and stops neatly a few centimetres from the trunk, leaving a ring of bare dry soil. The wide radial nebari, four or five thick grey surface roots spreading into the soil, and the grey bark at the base of the trunk are clean, dry and fully visible, with no moss on them. Same camera angle and same pot as the companion image of the moss climbing the trunk. Real bonsai pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+```
+
+#### IMG-536 · Musgo, Compare: errado (musgo sobre o nebari e subindo pelo tronco) · 4:3
+
+Arquivo: `IMG-536.jpg` (em `src/assets/generated/`)
+Onde entra: `musgo.mdx` (pt), `moss.mdx` (en), `musgo.mdx` (es), `<Compare>` da seção "Longe do tronco e do nebari", quadro `bad` (`pending: 'IMG-536'`).
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Close side view, slightly from above, of the base of a broadleaf bonsai trunk in a shallow unglazed brown pot, the same pot and angle as the companion image. A tall, dense, shaggy cushion of bright green moss covers the whole soil surface right up to the trunk, completely hides the surface roots so the nebari cannot be seen, and climbs several centimetres up the trunk in a wet green collar; where the moss meets the bark, the bark looks dark, damp and softened. Real bonsai pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+```
+
+#### IMG-537 · Musgo, musgo × hepática na superfície do vaso · 4:3
+
+Arquivo: `IMG-537.jpg` (em `src/assets/generated/`)
+Onde entra: `musgo.mdx` (pt), `moss.mdx` (en), `musgo.mdx` (es), `<Figure pending="IMG-537">`, seção "Hepáticas, limo e matinhos".
+
+```
+Clean botanical instructional illustration, soft watercolor and fine ink line, muted natural palette (moss green, bark brown, warm off-white paper background #F6F2EA), minimal shading, no text, no letters, no numbers, no watermark, consistent light from upper left, educational style similar to a modern horticulture handbook. Close top-down view of the soil surface inside a shallow unglazed brown bonsai pot, with a short piece of grey trunk base at the top edge. The left half is covered with small rounded cushions of low, fine moss made of countless tiny pointed leaves, soft and velvety. The right half shows flat, smooth, dark green liverwort: overlapping ribbon-like plates with forked, lobed edges lying flat on the wet soil, with a faint central groove and a few tiny cup-shaped structures on the surface; two of the plates carry small stalked umbrella-shaped structures standing a centimetre above them. A pair of fine bonsai tweezers lies on the rim, holding one whole plate of liverwort lifted off the soil. Real bonsai pots as described, with solid side walls, no stamp. Plain paper background with a soft shadow, no scenery unless described. The image is completely wordless and contains no writing of any kind: no title, captions, labels, numbers, letters, signature, watermark or any sentence from this description, anywhere on the picture, not even small or faint. Wherever writing might go, leave plain blank paper. Landscape 4:3 aspect ratio.
+```

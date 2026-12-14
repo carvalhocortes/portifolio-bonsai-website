@@ -44,6 +44,8 @@ const pt = {
     identify: 'identificar',
     // apartamento
     indoor: 'bonsai-em-apartamento',
+    // musgo
+    moss: 'musgo',
     // projetos
     projects: 'projetos',
   },
@@ -355,6 +357,7 @@ const pt = {
     'nav.display': 'Como expor',
     'nav.pots': 'Guia de vasos',
     'nav.indoor': 'Bonsai em apartamento',
+    'nav.moss': 'Musgo',
     'pots.styles': 'Estilos',
     'pots.drawingNote':
       'Desenhos esquemáticos: à esquerda o vaso de lado, à direita visto de cima.',
