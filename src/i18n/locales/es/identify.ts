@@ -162,6 +162,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas alternas, de borde liso y tamaño mediano, látex blanco al cortar e higos pequeños y redondos en las axilas de las hojas.',
     'spiny-calliandra':
       'Ramas duras que terminan en espina, corteza clara y gruesa como corcho, folíolos diminutos que caen en la sequía y pompones blancos que enrojecen al marchitarse.',
+    umburana:
+      'Tronco tortuoso con espinas, corteza lisa que se desprende en láminas enrolladas, verde o anaranjada, y hojas compuestas de 3 a 9 folíolos con olor a resina.',
   },
   pairs: {
     'acerola|surinam-cherry':

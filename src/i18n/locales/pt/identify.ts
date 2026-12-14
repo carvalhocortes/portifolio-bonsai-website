@@ -168,6 +168,8 @@ const identify = {
       'Folhas alternas, de borda lisa e tamanho médio, látex branco ao cortar e figuinhos redondos nas axilas das folhas.',
     'spiny-calliandra':
       'Galhos duros terminados em espinho, casca clara e grossa como cortiça, folhinhas miúdas que caem na seca e pompons brancos que avermelham ao murchar.',
+    umburana:
+      'Tronco tortuoso com espinhos, casca lisa que se solta em lâminas enroladas, verde ou alaranjada, e folhas compostas de 3 a 9 folíolos com cheiro de resina.',
   },
   pairs: {
     'acerola|surinam-cherry':

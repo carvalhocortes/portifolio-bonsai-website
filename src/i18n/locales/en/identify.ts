@@ -157,6 +157,8 @@ const identify: LocaleDefinition['identify'] = {
       'Alternate, medium-sized leaves with smooth edges, white latex when cut and small round figs in the leaf axils.',
     'spiny-calliandra':
       'Stiff branches ending in a thorn, pale bark thick like cork, tiny leaflets that fall in the drought and white puffs that turn red as they fade.',
+    umburana:
+      'Twisted, thorny trunk, smooth bark peeling in curling sheets, green or orange, and compound leaves of 3 to 9 leaflets that smell of resin.',
   },
   pairs: {
     'acerola|surinam-cherry':

@@ -682,3 +682,8 @@ species:
     shapes: [oval, tray]
     finish: matte
     colors: [brown, gray]
+  umburana:
+    group: deciduous
+    shapes: [oval, tray]
+    finish: matte
+    colors: [brown, gray]
