@@ -318,4 +318,42 @@ describe('diários de projeto', () => {
       );
     }
   });
+
+  /** Os blocos <Photos> de cada etapa: `[etapa][bloco] = ['10', '11']`. */
+  const photoBlocks = (body: string) => {
+    const stages: string[][][] = [];
+    for (const [, n, text] of body.matchAll(
+      /<Stage n=\{(\d+)\} of=\{frontmatter\}>([\s\S]*?)<\/Stage>/g,
+    )) {
+      stages[Number(n) - 1] = [
+        ...text.matchAll(/<Photos of=\{frontmatter\} n=\{\[([^\]]*)\]\} \/>/g),
+      ].map(([, ids]) => ids.split(',').map((id) => id.trim().replace(/^'|'$/g, '')));
+    }
+    return stages;
+  };
+  const demos = projects.filter((f) => f.frontmatter.kind === 'demo');
+
+  it.each(demos.map((f) => [f.file, f] as const))('%s: fotos junto do texto', (_, f) => {
+    const blocks = photoBlocks(f.body);
+    // Todo <Photos> do corpo está dentro de uma etapa e na forma que o teste lê.
+    expect(f.body.match(/<Photos\b/g)?.length ?? 0, '<Photos> fora do formato').toBe(
+      blocks.flat().length,
+    );
+    if (f.locale !== defaultLocale) {
+      const original = demos.find(
+        (o) => o.locale === defaultLocale && o.frontmatter.key === f.frontmatter.key,
+      )!;
+      expect(blocks, 'blocos de fotos diferentes do PT').toEqual(photoBlocks(original.body));
+    }
+    // shortcut: só confere a colocação das fotos nas demonstrações que já usam <Photos>; o `if` sai
+    // quando as 5 demonstrações estiverem convertidas.
+    if (!f.body.includes('<Photos')) return;
+    for (const [i, s] of (f.frontmatter.stages as Stage[]).entries()) {
+      // Cada foto da etapa num bloco só, na ordem do frontmatter, sem foto de outra etapa.
+      expect(blocks[i].flat(), `etapa ${i + 1}`).toEqual(
+        s.photos!.map((p) => p.file.split('/').at(-1)),
+      );
+      for (const b of blocks[i]) expect(b.length, `etapa ${i + 1}: ${b}`).toBeLessThanOrEqual(3);
+    }
+  });
 });

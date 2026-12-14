@@ -1,0 +1,95 @@
+---
+/**
+ * Fotos de uma demonstração da revista no meio do texto da etapa, como numa revista: o bloco de
+ * fotos e, logo abaixo, o parágrafo que fala delas. Uso no MDX, dentro de <Stage>:
+ *   <Photos of={frontmatter} n={['10', '11']} />
+ * `n` são os nomes das fotos, o fim de `file` no frontmatter (kimura-juniper/10 → '10'), na ordem
+ * do frontmatter. Cada foto sai numa <figure> com o crédito: fotógrafo, revista, número e página
+ * impressa. Uma foto ocupa a coluna; duas ou três ficam lado a lado e se empilham na tela estreita.
+ * O grupo do visualizador é a etapa inteira (`data-zoom-group` em ProjectStage.astro).
+ */
+import { Image } from 'astro:assets';
+import Ref from './Ref.astro';
+import { localeFromUrl } from '../config';
+import { useTranslations } from '../i18n';
+import { photoImage, type DemoStage } from '../lib/projects';
+import { periodicalLabel } from '../lib/sources';
+
+interface Props {
+  /** O frontmatter da demonstração (`frontmatter` no MDX). */
+  of: { source: string; photographer?: string; stages: DemoStage[] };
+  /** Os nomes das fotos do bloco: 1 ou 2, até 3 numa sequência que não se separa. */
+  n: string[];
+}
+
+const { of, n } = Astro.props;
+const t = useTranslations(localeFromUrl(Astro.url));
+const all = of.stages.flatMap((s) => s.photos);
+const photos = n.map((id) => {
+  const photo = all.find((p) => p.file.split('/').at(-1) === id);
+  if (!photo) throw new Error(`<Photos>: a foto "${id}" não está no frontmatter.`);
+  const image = photoImage(photo.file);
+  if (!image) throw new Error(`<Photos>: falta src/assets/magazine-photos/${photo.file}.jpg.`);
+  return { ...photo, image };
+});
+const credit = [of.photographer, periodicalLabel(of.source)].filter(Boolean).join(' · ');
+// A coluna tem cerca de 44rem; lado a lado, cada foto fica com a sua parte dela.
+const sizes = `(min-width: 48rem) ${Math.ceil(44 / photos.length)}rem, 100vw`;
+---
+
+<div class:list={['photos', { many: photos.length > 1 }]}>
+  {photos.map((p) => (
+    <figure class:list={{ tall: photos.length === 1 && p.image.height > p.image.width }}>
+      <Image src={p.image} alt={p.alt} widths={[480, 800, 1000]} sizes={sizes} data-zoom />
+      <figcaption>
+        {`${t('projects.photoCredit')}: ${credit}, ${t('references.page')} ${p.page}`}{' '}
+        <Ref source={of.source} page={p.page} />
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  /* Mais espaço acima que abaixo: o bloco fica junto do parágrafo dele, que vem logo depois. */
+  .photos {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.75rem 0 1rem;
+  }
+  .photos.many {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  }
+  .photos :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    background: var(--surface-muted);
+  }
+  /* Lado a lado, cada foto enche a sua coluna. */
+  .photos.many :global(img) {
+    width: 100%;
+  }
+  figure {
+    margin: 0;
+  }
+  /*
+   * Sozinha, a foto fica no tamanho dela, centrada: muitas são pequenas e esticadas ficariam borradas. A foto em pé
+   * fica mais estreita, para caber na altura da tela.
+   */
+  .photos:not(.many) figure {
+    width: fit-content;
+    margin-inline: auto;
+  }
+  .tall {
+    max-width: min(100%, 26rem);
+  }
+  /* Crédito da foto de revista: o mesmo de Figure.astro. */
+  figcaption {
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    text-indent: 0;
+  }
+</style>

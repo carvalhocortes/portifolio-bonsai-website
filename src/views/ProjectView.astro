@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import AskForm from '../components/AskForm.astro';
 import Comments from '../components/Comments.astro';
+import ProjectPhotos from '../components/ProjectPhotos.astro';
 import ProjectStage from '../components/ProjectStage.astro';
 import Ref from '../components/Ref.astro';
 import RegionalNotice from '../components/RegionalNotice.astro';
@@ -97,7 +98,7 @@ const timeline =
     {/* A demonstração segue as datas do artigo (outro hemisfério); as notas para o Brasil ficam no texto. */}
     {d.kind !== 'demo' && <RegionalNotice />}
     <div class="body prose">
-      <Content components={{ ...mdxComponents, Stage: ProjectStage }} />
+      <Content components={{ ...mdxComponents, Stage: ProjectStage, Photos: ProjectPhotos }} />
     </div>
     {hasImages && <p class="illustration-note">{t('projects.illustrationNote')}</p>}
     <SourceList locale={locale} />
