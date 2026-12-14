@@ -998,3 +998,29 @@ sarmiento2015:
   year: 2015
   language: pt
   url: https://isb.emnuvens.com.br/iheringia/article/download/307/252/0
+
+flora-funga-brasil:
+  citation: FLORA…, [s.d.]
+  author: FLORA
+  title: e Funga do Brasil
+  entry: title
+  publisher: Jardim Botânico do Rio de Janeiro
+  language: pt
+  url: https://floradobrasil.jbrj.gov.br/
+
+barneby-calliandra:
+  citation: BARNEBY, [s.d.]
+  author: BARNEBY, Rupert C.
+  title: Calliandra spinosa
+  publisher: The New York Botanical Garden
+  language: en
+  url: https://sweetgum.nybg.org/science/vh/narratives-details/?irn=3895
+
+costa2011:
+  citation: COSTA, 2011
+  author: COSTA, Sergivaldo
+  title: Calliandra spinosa
+  publisher: Associação Nordestina de Bonsai
+  year: 2011
+  language: pt
+  url: https://web.archive.org/web/20130724015716/http://anbonsai.com.br/2011/umarizeiro-bravo/

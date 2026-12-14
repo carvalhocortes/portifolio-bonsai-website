@@ -166,6 +166,8 @@ const identify = {
       'Folhas opostas, pequenas, ovais e brilhantes, verde-escuras, brotos novos avermelhados, florzinhas brancas perfumadas e frutinhos vermelhos e lisos.',
     'ficus-cestrifolia':
       'Folhas alternas, de borda lisa e tamanho médio, látex branco ao cortar e figuinhos redondos nas axilas das folhas.',
+    'spiny-calliandra':
+      'Galhos duros terminados em espinho, casca clara e grossa como cortiça, folhinhas miúdas que caem na seca e pompons brancos que avermelham ao murchar.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -286,6 +288,8 @@ const identify = {
       'As duas são figueiras nativas e as duas podem ser chamadas de figueira-branca; confirme a espécie com quem vende, porque só pela folha a diferença é sutil.',
     'ficus-cestrifolia|ficus-microcarpa':
       'O ficus-microcarpa é asiático, de folhas grossas e brilhantes, e é o fícus de bonsai mais vendido; a figueira-de-folha-miúda é nativa do Sul do Brasil e aguenta mais frio.',
+    'calliandra|spiny-calliandra':
+      'A caliandra-espinhosa tem galhos terminados em espinho, casca grossa de cortiça e perde as folhas na seca; a caliandra dos viveiros não tem espinhos, tem casca lisa e fica com folhas o ano todo.',
   },
 };
 

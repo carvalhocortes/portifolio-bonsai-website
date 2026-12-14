@@ -155,6 +155,8 @@ const identify: LocaleDefinition['identify'] = {
       'Opposite, small, oval, glossy dark green leaves, reddish new shoots, small fragrant white flowers and smooth little red fruits.',
     'ficus-cestrifolia':
       'Alternate, medium-sized leaves with smooth edges, white latex when cut and small round figs in the leaf axils.',
+    'spiny-calliandra':
+      'Stiff branches ending in a thorn, pale bark thick like cork, tiny leaflets that fall in the drought and white puffs that turn red as they fade.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -275,6 +277,8 @@ const identify: LocaleDefinition['identify'] = {
       'Both are native figs and both may be called figueira-branca; check the species with the seller, because the difference in the leaf alone is subtle.',
     'ficus-cestrifolia|ficus-microcarpa':
       'Chinese banyan is Asian, with thick, glossy leaves, and is the most sold bonsai ficus; the small-leaf fig is native to southern Brazil and handles more cold.',
+    'calliandra|spiny-calliandra':
+      'Spiny calliandra has branches ending in a thorn, thick corky bark and drops its leaves in the drought; the nursery calliandra has no thorns, smooth bark and keeps its leaves all year.',
   },
 };
 

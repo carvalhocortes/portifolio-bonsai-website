@@ -677,3 +677,8 @@ species:
     shapes: [oval, tray]
     finish: matte
     colors: [brown, gray]
+  spiny-calliandra:
+    group: deciduous
+    shapes: [oval, tray]
+    finish: matte
+    colors: [brown, gray]

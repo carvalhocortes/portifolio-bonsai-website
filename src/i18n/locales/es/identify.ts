@@ -160,6 +160,8 @@ const identify: LocaleDefinition['identify'] = {
       'Hojas opuestas, pequeñas, ovaladas y brillantes, verde oscuro, brotes nuevos rojizos, florecitas blancas perfumadas y frutitos rojos y lisos.',
     'ficus-cestrifolia':
       'Hojas alternas, de borde liso y tamaño mediano, látex blanco al cortar e higos pequeños y redondos en las axilas de las hojas.',
+    'spiny-calliandra':
+      'Ramas duras que terminan en espina, corteza clara y gruesa como corcho, folíolos diminutos que caen en la sequía y pompones blancos que enrojecen al marchitarse.',
   },
   pairs: {
     'acerola|surinam-cherry':
@@ -280,6 +282,8 @@ const identify: LocaleDefinition['identify'] = {
       'Las dos son higueras nativas y las dos pueden llamarse figueira-branca; confirma la especie con quien vende, porque solo por la hoja la diferencia es sutil.',
     'ficus-cestrifolia|ficus-microcarpa':
       'El laurel de Indias es asiático, de hojas gruesas y brillantes, y es el ficus de bonsái más vendido; la higuera de hoja menuda es nativa del sur de Brasil y aguanta más frío.',
+    'calliandra|spiny-calliandra':
+      'La caliandra espinosa tiene ramas que terminan en espina, corteza gruesa de corcho y pierde las hojas en la sequía; la caliandra de vivero no tiene espinas, tiene corteza lisa y conserva las hojas todo el año.',
   },
 };
 
