@@ -193,6 +193,12 @@ const en: LocaleDefinition = {
     'species.empty': 'No species match these filters.',
     'species.family': 'Family',
     'species.bookPhoto': 'Photo published in',
+    'species.magazineTitle': 'In Bonsai Today magazine',
+    'species.magazineIntro':
+      'Trees from the Gallery section of issue no. 8 (Jul.–Aug. 1990). The magazine gives height in inches; here it is in centimeters.',
+    'species.magazineHeight': 'height {cm} cm',
+    'species.magazineWidth': 'width {cm} cm',
+    'species.magazineVariety': 'variety of the species on this page',
     'species.specimens': 'Specimens in collections',
     'species.photoBy': 'Photo',
     'species.synonyms': 'Synonyms',

@@ -119,6 +119,24 @@ describe('fotos das obras nas fichas', () => {
   });
 });
 
+describe('fotos da Gallery da Bonsai Today n.º 8', () => {
+  const gallery = readYaml('gallery-photos.yaml') as unknown as Record<string, { id: string }[]>;
+  const speciesKeys = new Set(readCollection('species').map((f) => String(f.frontmatter.key)));
+  it('a obra está cadastrada', () => expect(sources['bonsai-today']).toBeTruthy());
+  it.each(Object.entries(gallery))('%s tem ficha e imagem em cada foto', (key, list) => {
+    expect(speciesKeys.has(key), key).toBe(true);
+    for (const { id } of list)
+      expect(
+        existsSync(join(process.cwd(), 'src/assets/gallery-photos/bonsai-today-08', `${id}.jpg`)),
+        id,
+      ).toBe(true);
+  });
+  it('nenhuma foto aparece em duas fichas', () => {
+    const ids = Object.values(gallery).flatMap((l) => l.map((p) => p.id));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
 describe('fotos de exemplares de outras fontes', () => {
   const photos = readYaml('web-photos.yaml') as unknown as Record<
     string,
