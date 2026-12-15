@@ -1,12 +1,5 @@
 ---
-import {
-  sources,
-  abntParts,
-  endDot,
-  authorParts,
-  sourceAnchor,
-  wikipediaUrl,
-} from '../lib/sources';
+import { sources, abntParts, authorParts, sourceAnchor, wikipediaUrl } from '../lib/sources';
 import { useTranslations, type Locale } from '../i18n';
 import { allWebPhotos, photoAnchor } from '../lib/webPhotos';
 
@@ -48,7 +41,7 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   <div class="prose">
     <ul class="references">
       {sorted.map(([key, source]) => {
-        const { titleEntry, title, periodical, imprint, note, url } = abntParts(key, locale);
+        const { titleEntry, title, imprint, note, url } = abntParts(key, locale);
         const titleWiki = wikipediaUrl(source.wikipedia?.title, locale);
         return (
           <li id={sourceAnchor(key)}>
@@ -61,16 +54,11 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
                 p.text
               ),
             )}
-            {periodical ? (
-              <>
-                {endDot(source.author)} {title}
-                {endDot(title)} <strong>{periodical}</strong>,
-              </>
-            ) : titleEntry ? (
+            {titleEntry ? (
               <>: {title}</>
             ) : (
               <>
-                {endDot(source.author)}{' '}
+                .{' '}
                 <strong>
                   {titleWiki ? (
                     <a href={titleWiki} class="wiki" title="Wikipedia">
@@ -82,8 +70,7 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
                 </strong>
               </>
             )}
-            {periodical ? ' ' : '. '}
-            {imprint}
+            . {imprint}
             {note && <span class="muted"> {note}</span>}
             {url && (
               <span>
@@ -103,43 +90,29 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
         const profile = first.source === 'Flickr' ? flickrProfile(first.url) : undefined;
         const insta = first.source === 'Instagram' ? instagramProfile(first.url) : undefined;
         const home = profile ?? siteHome[first.source];
-        const licenses = [
-          ...new Map(
-            group.filter((p) => p.license).map((p) => [p.license!, p.licenseUrl] as const),
-          ),
-        ];
+        const licenses = [...new Set(group.flatMap((p) => (p.license ? [p.license] : [])))];
         return (
           <li id={photoAnchor(first.author)}>
-            {first.author === first.source && home ? (
-              <strong>
+            <strong>
+              {first.author === first.source && home ? (
                 <a href={home}>{first.author}</a>
-              </strong>
-            ) : (
+              ) : (
+                first.author
+              )}
+            </strong>
+            {first.author !== first.source && (
               <>
-                <strong>{first.author}</strong>.{' '}
-                {home ? <a href={home}>{first.source}</a> : first.source}
-                {insta && (
-                  <>
-                    {' '}
-                    <a href={insta[0]}>@{insta[1]}</a>
-                  </>
+                .{' '}
+                {insta ? (
+                  <a href={insta[0]}>@{insta[1]}</a>
+                ) : home ? (
+                  <a href={home}>{first.source}</a>
+                ) : (
+                  first.source
                 )}
               </>
             )}
-            {licenses.length > 0 && '. '}
-            {licenses.map(([license, url], i) => (
-              <>
-                {i > 0 && ', '}
-                {url ? (
-                  <a href={url} rel="license">
-                    {license}
-                  </a>
-                ) : (
-                  license
-                )}
-              </>
-            ))}
-            .
+            {licenses.length > 0 && `. ${licenses.join(', ')}`}.
           </li>
         );
       })}
