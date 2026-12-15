@@ -194,6 +194,11 @@ const es: LocaleDefinition = {
     'species.empty': 'Ninguna especie con estos filtros.',
     'species.family': 'Familia',
     'species.bookPhoto': 'Foto publicada en',
+    'species.magazineTitle': 'En la revista Bonsai Today',
+    'species.magazineIntro':
+      'Ejemplares de la sección Gallery del número 8 (jul.–ago. 1990). La revista da la altura en pulgadas; aquí está en centímetros.',
+    'species.magazineHeight': 'altura {cm} cm',
+    'species.magazineVariety': 'variedad de la especie de esta ficha',
     'species.specimens': 'Ejemplares en colecciones',
     'species.photoBy': 'Foto',
     'species.synonyms': 'Sinónimos',

@@ -1,0 +1,31 @@
+# Fotos da seção Gallery da Bonsai Today n.º 8 (jul.–ago. 1990), por `key` de espécie. Imagens em
+# src/assets/gallery-photos/bonsai-today-08/<id>.jpg (máx. 800 px; restauradas e endireitadas, sem alterar a árvore).
+# latin: nome como a revista traz · inches: altura da legenda em polegadas · variety: variedade ou cultivar da espécie
+# desta ficha (a legenda avisa) · page: página impressa da revista.
+# Ainda sem ficha no site (aguardam a espécie): potentilla G06, stewartia G11, pilriteiro G12/G19/G23, cerejeira-de-nanquim
+# G14, corilopse G15, estoraque G22, photinia G25–G28. Aguardam refazer (mesa cortada): G00, G01, G03–G05, G07, G08,
+# G10–G13, G24, G29, G36, G41.
+
+juniper:
+  - { id: G02, page: 8, latin: Juniperus rigida, inches: 24 }
+  - { id: G09, page: 10, latin: Juniperus rigida, inches: 31 }
+  - { id: G17, page: 12, latin: Juniperus chinensis, inches: 33 }
+  - { id: G18, page: 12, latin: Juniperus chinensis, inches: 31 }
+  - { id: G33, page: 16, latin: Juniperus chinensis, inches: 29 }
+black-pine:
+  - { id: G20, page: 12, latin: Pinus thunbergii, inches: 19 }
+  - { id: G34, page: 17, latin: Pinus thunbergii, inches: 25 }
+  - { id: G31, page: 16, latin: Pinus thunbergii var. corticosa, inches: 34, variety: true }
+japanese-white-pine:
+  - { id: G30, page: 16, latin: Pinus parviflora, inches: 35 }
+  - { id: G39, page: 18, latin: Pinus parviflora, inches: 24 }
+maple:
+  - { id: G16, page: 11, latin: Acer palmatum, inches: 26 }
+  - { id: G37, page: 18, latin: Acer palmatum atropurpureum, inches: 29, variety: true }
+  - { id: G38, page: 18, latin: Acer palmatum, inches: 22 }
+beech:
+  - { id: G32, page: 16, latin: Fagus crenata, inches: 22 }
+ginkgo:
+  - { id: G35, page: 17, latin: Ginkgo biloba, inches: 26 }
+hornbeam:
+  - { id: G40, page: 18, latin: Carpinus turczaninovii, inches: 26 }

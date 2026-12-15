@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import { speciesImage } from '../lib/speciesImages';
 import { botanyPlate } from '../lib/botanyImages';
 import { bookPhoto } from '../lib/bookPhotos';
+import { galleryPhotos } from '../lib/galleryPhotos';
 import { isSpecimen, splitProgressions, webPhotos } from '../lib/webPhotos';
 import { getSource } from '../lib/sources';
 import Ref from '../components/Ref.astro';
@@ -42,6 +43,7 @@ const portrait = speciesImage(d.key);
 const plate = botanyPlate(d.key);
 const isConifer = d.foliage === 'conifer';
 const fromBook = bookPhoto(d.key);
+const magazine = galleryPhotos(d.key);
 // inspiracao: exemplares avulsos, progressões (a mesma árvore em anos diferentes) e detalhes da espécie
 const photos = webPhotos(d.key);
 const { single: specimens, progressions } = splitProgressions(photos.filter(isSpecimen));
@@ -56,6 +58,7 @@ const tocItems = [
     : []),
   ...(plate ? [h2('plate-title', isConifer ? t('species.plateConifer') : t('species.plate'))] : []),
   ...(photos.length > 0 ? [h2('inspiration-title', t('inspiration.title'))] : []),
+  ...(magazine.length > 0 ? [h2('magazine-title', t('species.magazineTitle'))] : []),
 ];
 const potEntry = potForSpecies(d.key);
 const pot = potEntry ? potSummary(locale, potEntry) : undefined;
@@ -76,6 +79,7 @@ const structured = articleLd({
 provideCitations(Astro.locals, [
   ...(fromBook ? [{ source: fromBook.source, page: fromBook.page }] : []),
   ...refsInMdx(species.body),
+  ...magazine.map((p) => ({ source: 'bonsai-today', page: `n. 8, p. ${p.page}` })),
 ]);
 // Obras sem autor (apostilas, revistas-guia) entram pelo título, guardado em `author`; `title` é só o subtítulo.
 const bookTitle = !bookSource
@@ -301,6 +305,31 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
           )}
         </section>
       )}
+      {magazine.length > 0 && (
+        <section class="magazine" id="revista" aria-labelledby="magazine-title" data-zoom-group>
+          <h2 id="magazine-title">{t('species.magazineTitle')}</h2>
+          <p class="muted">{t('species.magazineIntro')}</p>
+          <div class="magazine-grid">
+            {magazine.map((p) => (
+              <figure>
+                <Image
+                  src={p.image}
+                  alt={`${d.commonName} (${p.latin}): ${t('species.magazineTitle')}`}
+                  widths={[360, 640]}
+                  sizes="(min-width: 64rem) 16rem, 50vw"
+                  data-zoom
+                />
+                <figcaption>
+                  <em>{p.latin}</em>
+                  {p.variety && ` (${t('species.magazineVariety')})`},{' '}
+                  {t('species.magazineHeight').replace('{cm}', String(Math.round(p.inches * 2.54)))}
+                  . <Ref source="bonsai-today" page={`n. 8, p. ${p.page}`} />
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
       <SpeciesProjects locale={locale} speciesKey={d.key} />
       <SourceList locale={locale} />
       <Comments locale={locale} term={`species:${d.key}`} />
@@ -384,8 +413,29 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
     color: var(--text-muted);
   }
   .inspiration,
+  .magazine,
   .plate {
     margin-top: 3rem;
+  }
+  .magazine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1.25rem 1rem;
+  }
+  .magazine-grid figure {
+    margin: 0;
+  }
+  .magazine-grid :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .magazine-grid figcaption {
+    margin-top: 0.45rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-muted);
   }
   .plate figure {
     margin: 0;
