@@ -3,8 +3,8 @@
 # latin: nome como a revista traz · inches: altura da legenda em polegadas · variety: variedade ou cultivar da espécie
 # desta ficha (a legenda avisa) · page: página impressa da revista.
 # Ainda sem ficha no site (aguardam a espécie): potentilla G06, stewartia G11, pilriteiro G12/G19/G23, cerejeira-de-nanquim
-# G14, corilopse G15, estoraque G22, photinia G25–G28. Aguardam refazer (mesa cortada): G00, G01, G03–G05, G07, G08,
-# G10–G13, G24, G29, G36, G41.
+# G14, corilopse G15, estoraque G22, photinia G25–G28. Aguardam refazer (mesa cortada ou torta): G08, G10–G13, G17,
+# G24, G29, G36, G41. G00 (abertura da p.7) aguarda confirmar a espécie.
 
 juniper:
   - { id: G02, page: 8, latin: Juniperus rigida, inches: 24 }
@@ -13,6 +13,7 @@ juniper:
   - { id: G18, page: 12, latin: Juniperus chinensis, inches: 31 }
   - { id: G33, page: 16, latin: Juniperus chinensis, inches: 29 }
 black-pine:
+  - { id: G05, page: 8, latin: Pinus thunbergii, inches: 31 }
   - { id: G20, page: 12, latin: Pinus thunbergii, inches: 19 }
   - { id: G34, page: 17, latin: Pinus thunbergii, inches: 25 }
   - { id: G31, page: 16, latin: Pinus thunbergii var. corticosa, inches: 34, variety: true }
@@ -29,3 +30,10 @@ ginkgo:
   - { id: G35, page: 17, latin: Ginkgo biloba, inches: 26 }
 hornbeam:
   - { id: G40, page: 18, latin: Carpinus turczaninovii, inches: 26 }
+wisteria:
+  - { id: G01, page: 8, latin: Wisteria sinensis, inches: 26 }
+holly:
+  - { id: G03, page: 8, latin: Ilex serrata, inches: 28 }
+japanese-apricot:
+  - { id: G04, page: 8, latin: Prunus mume, inches: 26 }
+  - { id: G07, page: 9, latin: Prunus mume, inches: 21 }
