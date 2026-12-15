@@ -1,12 +1,5 @@
 ---
-import {
-  sources,
-  abntParts,
-  endDot,
-  authorParts,
-  sourceAnchor,
-  wikipediaUrl,
-} from '../lib/sources';
+import { sources, abntParts, authorParts, sourceAnchor, wikipediaUrl } from '../lib/sources';
 import { useTranslations, type Locale } from '../i18n';
 import { allWebPhotos, photoAnchor } from '../lib/webPhotos';
 
@@ -20,10 +13,15 @@ const siteHome: Record<string, string> = {
   'Wikimedia Commons': 'https://commons.wikimedia.org/',
   Flickr: 'https://www.flickr.com/',
   'Bonsai Empire': 'https://www.bonsaiempire.com.br/',
+  'Bonsai Kai': 'https://www.bonsaikai.com.br/',
+  'O Bonsai': 'https://www.obonsai.com.br/',
 };
 /** Perfil do autor no Flickr, a partir do link da foto. */
 const flickrProfile = (url: string) =>
   url.match(/^https:\/\/www\.flickr\.com\/photos\/[^/]+\//)?.[0];
+/** Perfil do autor no Instagram, a partir do link da foto. */
+const instagramProfile = (url: string) =>
+  url.match(/^https:\/\/www\.instagram\.com\/([^/]+)\//)?.slice(0, 2);
 const photoGroups = Object.values(
   allWebPhotos().reduce<Record<string, ReturnType<typeof allWebPhotos>>>((acc, p) => {
     (acc[`${p.source}|${p.author}`] ??= []).push(p);
@@ -45,7 +43,7 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
   <div class="prose">
     <ul class="references">
       {sorted.map(([key, source]) => {
-        const { titleEntry, title, periodical, imprint, note, url } = abntParts(key, locale);
+        const { titleEntry, title, imprint, note, url } = abntParts(key, locale);
         const titleWiki = wikipediaUrl(source.wikipedia?.title, locale);
         return (
           <li id={sourceAnchor(key)}>
@@ -58,16 +56,11 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
                 p.text
               ),
             )}
-            {periodical ? (
-              <>
-                {endDot(source.author)} {title}
-                {endDot(title)} <strong>{periodical}</strong>,
-              </>
-            ) : titleEntry ? (
+            {titleEntry ? (
               <>: {title}</>
             ) : (
               <>
-                {endDot(source.author)}{' '}
+                .{' '}
                 <strong>
                   {titleWiki ? (
                     <a href={titleWiki} class="wiki" title="Wikipedia">
@@ -79,8 +72,7 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
                 </strong>
               </>
             )}
-            {periodical ? ' ' : '. '}
-            {imprint}
+            . {imprint}
             {note && <span class="muted"> {note}</span>}
             {url && (
               <span>
@@ -98,37 +90,29 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
       {photoGroups.map((group) => {
         const first = group[0];
         const profile = first.source === 'Flickr' ? flickrProfile(first.url) : undefined;
+        const insta = first.source === 'Instagram' ? instagramProfile(first.url) : undefined;
         const home = profile ?? siteHome[first.source];
-        const licenses = [
-          ...new Map(
-            group.filter((p) => p.license).map((p) => [p.license!, p.licenseUrl] as const),
-          ),
-        ];
         return (
           <li id={photoAnchor(first.author)}>
-            {first.author === first.source && home ? (
-              <strong>
+            <strong>
+              {first.author === first.source && home ? (
                 <a href={home}>{first.author}</a>
-              </strong>
-            ) : (
+              ) : (
+                first.author
+              )}
+            </strong>
+            {first.author !== first.source && (
               <>
-                <strong>{first.author}</strong>.{' '}
-                {home ? <a href={home}>{first.source}</a> : first.source}
-              </>
-            )}
-            {licenses.length > 0 && '. '}
-            {licenses.map(([license, url], i) => (
-              <>
-                {i > 0 && ', '}
-                {url ? (
-                  <a href={url} rel="license">
-                    {license}
-                  </a>
+                .{' '}
+                {insta ? (
+                  <a href={insta[0]}>@{insta[1]}</a>
+                ) : home ? (
+                  <a href={home}>{first.source}</a>
                 ) : (
-                  license
+                  first.source
                 )}
               </>
-            ))}
+            )}
             .
           </li>
         );

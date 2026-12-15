@@ -809,7 +809,7 @@ black-pine:
       pt: 'Pinheiro-negro japonês de 36 anos com copa em camadas de agulhas verdes, em vaso retangular marrom sobre coluna clara, num viveiro com bancadas de bonsais.'
       en: 'Thirty-six-year-old Japanese black pine with a layered crown of green needles, in a brown rectangular pot on a pale column, in a nursery lined with bonsai benches.'
       es: 'Pino negro japonés de 36 años con copa en capas de acículas verdes, en maceta rectangular marrón sobre una columna clara, en un vivero con bancos de bonsáis.'
-    author: 'Shivam (@shivamrupya)'
+    author: 'Shivam'
     source: 'Instagram'
     url: 'https://www.instagram.com/shivamrupya/p/CrTq5bvOBq8/'
     permission: granted
@@ -1118,7 +1118,7 @@ bougainvillea:
       pt: 'Primavera de tronco inclinado com galhos abertos e flores magenta nas pontas, em vaso oval turquesa com musgo, sobre mesa de madeira entalhada, diante de fundo escuro.'
       en: 'Bougainvillea with a leaning trunk, open branches and magenta flowers at the tips, in a turquoise oval pot with moss, on a carved wooden stand, against a dark background.'
       es: 'Buganvilla de tronco inclinado con ramas abiertas y flores magenta en las puntas, en maceta oval turquesa con musgo, sobre una mesa de madera tallada, ante fondo oscuro.'
-    author: 'Bonsai Shivam'
+    author: 'Shivam'
     source: 'Instagram'
     url: 'https://www.instagram.com/shivamrupya/p/Df7P1dxp6Eq/'
     permission: granted
@@ -1129,7 +1129,7 @@ bougainvillea:
       pt: 'Primavera de 60 cm de tronco reto e claro com copa arredondada e flores pink, em vaso oval turquesa com musgo, sobre mesa baixa de madeira, diante de fundo escuro.'
       en: 'Bougainvillea 60 cm tall with a straight, pale trunk, a rounded crown and pink flowers, in a turquoise oval pot with moss, on a low wooden stand, against a dark background.'
       es: 'Buganvilla de 60 cm de tronco recto y claro con copa redondeada y flores rosa fuerte, en maceta oval turquesa con musgo, sobre una mesa baja de madera, ante fondo oscuro.'
-    author: 'Bonsai Shivam'
+    author: 'Shivam'
     source: 'Instagram'
     url: 'https://www.instagram.com/shivamrupya/p/Df93YAUJM79/'
     permission: granted
@@ -1619,7 +1619,7 @@ chinese-elm:
       pt: 'Olmo-chinês sem folhas, de tronco grosso e casca rugosa, com copa larga e arredondada de galhos finíssimos, em vaso oval raso escuro sobre musgo, diante de fundo branco.'
       en: 'Leafless Chinese elm with a thick trunk and rough bark and a broad, rounded crown of very fine twigs, in a shallow dark oval pot with moss, against a white background.'
       es: 'Olmo chino sin hojas, de tronco grueso y corteza rugosa, con copa ancha y redondeada de ramillas finísimas, en maceta oval baja oscura con musgo, ante fondo blanco.'
-    author: 'Makiko Koba'
+    author: 'Makiko Kobayashi'
     source: 'Instagram'
     url: 'https://www.instagram.com/makikokoba/p/DA7ICVcz1pA/'
     permission: granted
@@ -1938,7 +1938,7 @@ crape-myrtle:
       pt: 'Resedá antigo de tronco oco e esculpido com madeira morta clara, coberto de flores cor-de-rosa, em vaso oval marrom, diante de fundo preto.'
       en: 'Old crape myrtle with a hollow, carved trunk of pale deadwood, covered in pink flowers, in a brown oval pot, against a black background.'
       es: 'Lagerstroemia antigua de tronco hueco y tallado con madera muerta clara, cubierta de flores rosadas, en maceta oval marrón, ante fondo negro.'
-    author: 'Joseph McCoy (@joeybonsai)'
+    author: 'Joseph McCoy'
     source: 'Instagram'
     url: 'https://www.instagram.com/joeybonsai/p/Dbgcg29FFxq/'
     permission: granted
@@ -1949,7 +1949,7 @@ crape-myrtle:
       pt: 'Resedá antigo de troncos ocos e esculpidos, com copa de folhas verdes e flores cor-de-rosa, em vaso retangular azul esmaltado, diante de porta branca.'
       en: 'Old crape myrtle with hollow, carved trunks and a crown of green leaves and pink flowers, in a blue glazed rectangular pot, against a white door.'
       es: 'Lagerstroemia antigua de troncos huecos y tallados, con copa de hojas verdes y flores rosadas, en maceta rectangular azul esmaltada, ante una puerta blanca.'
-    author: 'Joseph McCoy (@joeybonsai)'
+    author: 'Joseph McCoy'
     source: 'Instagram'
     url: 'https://www.instagram.com/joeybonsai/p/Dbgcg29FFxq/'
     permission: granted
@@ -2284,17 +2284,6 @@ desert-rose:
     permission: granted
     contact: 'https://www.instagram.com/bonsaib_134/'
     year: 2022
-eugenia:
-  - id: eugenia-1
-    alt:
-      pt: 'Eugênia de folhas miúdas e brilhantes com brotos avermelhados, tronco curto e nodoso e copa larga e baixa, em vaso redondo raso cinza-escuro, diante de fundo branco.'
-      en: 'Eugenia with tiny glossy leaves and reddish new shoots, a short gnarled trunk and a broad, low crown, in a shallow dark grey round pot, against a white background.'
-      es: 'Eugenia de hojas menudas y brillantes con brotes rojizos, tronco corto y nudoso y copa ancha y baja, en maceta redonda baja gris oscura, ante fondo blanco.'
-    author: 'Atelier do Bonsai'
-    source: 'Atelier do Bonsai'
-    url: 'https://www.atelierdobonsai.com.br/Arvores_bonsai.php'
-    permission: granted
-    contact: 'https://www.atelierdobonsai.com.br/Contato.php'
 ficus-microcarpa:
   - id: ficus-microcarpa-1
     alt:
@@ -3546,7 +3535,7 @@ jacaranda:
       pt: 'Jacarandá de tronco sinuoso com folhagem fina e plumosa e um cacho de flores roxas no alto, em vaso oval escuro, diante de fundo preto.'
       en: 'Jacaranda with a winding trunk, fine feathery foliage and a cluster of purple flowers at the top, in a dark oval pot, against a black background.'
       es: 'Jacarandá de tronco sinuoso con follaje fino y plumoso y un racimo de flores moradas arriba, en maceta oval oscura, ante fondo negro.'
-    author: 'Joseph McCoy (@joeybonsai)'
+    author: 'Joseph McCoy'
     source: 'Instagram'
     url: 'https://www.instagram.com/joeybonsai/p/CdtfUw5pIgH/'
     permission: granted
@@ -3557,7 +3546,7 @@ jacaranda:
       pt: 'Jacarandá de tronco sinuoso e base engrossada, em primeira floração, com folhagem plumosa e flores roxas no alto, em vaso oval escuro sobre prato giratório branco.'
       en: 'Jacaranda with a winding trunk and swollen base in its first bloom, with feathery foliage and purple flowers at the top, in a dark oval pot on a white turntable.'
       es: 'Jacarandá de tronco sinuoso y base engrosada en su primera floración, con follaje plumoso y flores moradas arriba, en maceta oval oscura sobre plato giratorio blanco.'
-    author: 'Joseph McCoy (@joeybonsai)'
+    author: 'Joseph McCoy'
     source: 'Instagram'
     url: 'https://www.instagram.com/joeybonsai/p/CdtfUw5pIgH/'
     permission: granted
@@ -3737,7 +3726,7 @@ japanese-white-pine:
       pt: 'Pinheiro-branco-japonês de tronco escuro e sinuoso com camadas de agulhas verdes e ápice arredondado, em vaso plástico de cultivo preto, diante de parede branca.'
       en: 'Japanese white pine with a dark, winding trunk, layered pads of green needles and a rounded apex, in a black plastic nursery pot, against a white wall.'
       es: 'Pino blanco japonés de tronco oscuro y sinuoso con capas de acículas verdes y ápice redondeado, en maceta plástica negra de cultivo, ante una pared blanca.'
-    author: 'Caz Bonsai'
+    author: 'Caroline Scott'
     source: 'Instagram'
     url: 'https://www.instagram.com/cazbonsai/p/DKAGlO3q13Q/'
     permission: granted
@@ -5279,7 +5268,7 @@ maple:
       pt: 'Ácer deshojo de tronco grosso e nodoso, com copa ampla e arredondada de folhas vermelho-carmim, em vaso oval raso azul-escuro esmaltado.'
       en: 'Deshojo Japanese maple with a thick, gnarled trunk and a broad, rounded crown of crimson leaves, in a shallow dark blue glazed oval pot.'
       es: 'Arce deshojo de tronco grueso y nudoso, con copa amplia y redondeada de hojas rojo carmín, en maceta oval baja azul oscuro esmaltada.'
-    author: 'Chris (@chris_koibonsai)'
+    author: 'Chris Koi-Bonsai'
     source: 'Instagram'
     url: 'https://www.instagram.com/chris_koibonsai/p/DJFObtNNVw3/'
     permission: pending
@@ -5289,7 +5278,7 @@ maple:
       pt: 'Ácer tridente de tronco grosso e base larga com raízes expostas, copa densa e arredondada de folhas verde-claras, em vaso oval raso verde esmaltado sobre uma fatia de tronco.'
       en: 'Trident maple with a thick trunk and a wide base of exposed roots, a dense, rounded crown of light green leaves, in a shallow green glazed oval pot on a wooden slab.'
       es: 'Arce tridente de tronco grueso y base ancha con raíces expuestas, copa densa y redondeada de hojas verde claro, en maceta oval baja verde esmaltada sobre una rodaja de tronco.'
-    author: 'Chris (@chris_koibonsai)'
+    author: 'Chris Koi-Bonsai'
     source: 'Instagram'
     url: 'https://www.instagram.com/chris_koibonsai/reel/Cr9Jb7Ot9fx/'
     permission: pending
@@ -6352,7 +6341,7 @@ portulacaria:
       pt: 'Portulacária de tronco grosso e base larga, com galhos longos e abertos e copa larga em guarda-chuva de folhinhas verdes, em vaso redondo azul-escuro esmaltado com substrato vermelho.'
       en: 'Dwarf jade with a thick trunk and wide base, long spreading branches and a broad umbrella-shaped crown of small green leaves, in a dark blue glazed round pot with red substrate.'
       es: 'Portulacaria de tronco grueso y base ancha, con ramas largas y abiertas y copa ancha en forma de paraguas de hojitas verdes, en maceta redonda azul oscuro esmaltada con sustrato rojo.'
-    author: 'Bret Nicholas (@bonsaib_134)'
+    author: 'Bret Nicholas'
     source: 'Instagram'
     url: 'https://www.instagram.com/bonsaib_134/p/CWHaZEVjGox/'
     permission: pending
@@ -6363,7 +6352,7 @@ portulacaria:
       pt: 'Floresta de portulacária com cinco troncos claros de alturas diferentes e copas arredondadas de folhinhas verdes, em vaso oval raso azul esmaltado sobre banco de ripas de madeira.'
       en: 'Dwarf jade forest with five pale trunks of different heights and rounded crowns of small green leaves, in a shallow blue glazed oval pot on a slatted wooden stand.'
       es: 'Bosque de portulacaria con cinco troncos claros de distintas alturas y copas redondeadas de hojitas verdes, en maceta oval baja azul esmaltada sobre un banco de listones de madera.'
-    author: 'Bret Nicholas (@bonsaib_134)'
+    author: 'Bret Nicholas'
     source: 'Instagram'
     url: 'https://www.instagram.com/bonsaib_134/p/C8iXGIsxbq1/'
     permission: pending
@@ -6375,7 +6364,7 @@ portulacaria:
       pt: 'Portulacária pequena de tronco curto e grosso que se abre em vários galhos sinuosos, com copa em cúpula de folhas verde-claras, em vaso retangular vermelho-tijolo esmaltado sobre banco de ripas de madeira.'
       en: 'Small dwarf jade with a short, thick trunk splitting into several winding branches and a domed crown of light green leaves, in a brick-red glazed rectangular pot on a slatted wooden stand.'
       es: 'Portulacaria pequeña de tronco corto y grueso que se abre en varias ramas sinuosas, con copa en cúpula de hojas verde claro, en maceta rectangular rojo ladrillo esmaltada sobre un banco de listones de madera.'
-    author: 'Bret Nicholas (@bonsaib_134)'
+    author: 'Bret Nicholas'
     source: 'Instagram'
     url: 'https://www.instagram.com/bonsaib_134/p/ClL7QHiLDff/'
     permission: pending
@@ -6386,7 +6375,7 @@ portulacaria:
       pt: 'Portulacária de tronco grosso com base larga de raízes, galhos longos e horizontais em camadas e copa larga de folhinhas verdes com hastes avermelhadas, em vaso retangular raso verde-amarelado craquelado.'
       en: 'Dwarf jade with a thick trunk and a wide root base, long horizontal branches in layers and a broad crown of small green leaves on reddish stems, in a shallow yellow-green crackle-glazed rectangular pot.'
       es: 'Portulacaria de tronco grueso con base ancha de raíces, ramas largas y horizontales en capas y copa ancha de hojitas verdes con tallos rojizos, en maceta rectangular baja verde amarillento craquelada.'
-    author: 'Nick Petrides (@nicks_bonsai)'
+    author: 'Nick Petrides'
     source: 'Instagram'
     url: 'https://www.instagram.com/nicks_bonsai/p/DatFRq2jasn/'
     permission: pending
@@ -6714,7 +6703,7 @@ privet:
       pt: 'Ligustrinho de 27 cm de tronco inclinado e copa arredondada de folhinhas verde-claras, em vaso oval turquesa com musgo, sobre bloco de pedra, diante de fundo escuro.'
       en: 'Chinese privet 27 cm tall with a leaning trunk and a rounded crown of small light green leaves, in a turquoise oval pot with moss, on a stone block, against a dark background.'
       es: 'Aligustre de 27 cm de tronco inclinado y copa redondeada de hojitas verde claro, en maceta oval turquesa con musgo, sobre un bloque de piedra, ante fondo oscuro.'
-    author: 'Bonsai Shivam'
+    author: 'Shivam'
     source: 'Instagram'
     url: 'https://www.instagram.com/shivamrupya/p/DgLCYSrpab-/'
     permission: granted
@@ -6725,7 +6714,7 @@ privet:
       pt: 'Ligustrinho de tronco curto e grosso com copa larga em nuvens arredondadas de folhagem verde-clara, em vaso retangular marrom, sobre mesa de madeira, diante de fundo escuro.'
       en: 'Chinese privet with a short, thick trunk and a broad crown of rounded, cloud-like pads of light green foliage, in a brown rectangular pot, on a wooden stand, against a dark background.'
       es: 'Aligustre de tronco corto y grueso con copa ancha en nubes redondeadas de follaje verde claro, en maceta rectangular marrón, sobre una mesa de madera, ante fondo oscuro.'
-    author: 'Bonsai Shivam'
+    author: 'Shivam'
     source: 'Instagram'
     url: 'https://www.instagram.com/shivamrupya/p/DgSwoqHpJEN/'
     permission: granted
@@ -6770,7 +6759,7 @@ pyracantha:
       pt: 'Piracanta de tronco grosso e galhos finos e avermelhados quase sem folhas, recém-replantada em vaso redondo vermelho-tijolo, ao ar livre sobre gramado.'
       en: 'Pyracantha with a thick trunk and fine reddish, nearly leafless branches, freshly repotted in a brick-red round pot, outdoors over a lawn.'
       es: 'Piracanta de tronco grueso y ramas finas rojizas casi sin hojas, recién trasplantada a una maceta redonda rojo ladrillo, al aire libre sobre el césped.'
-    author: 'Momiji San (@momiji_bonsai)'
+    author: 'Momiji San'
     source: 'Instagram'
     url: 'https://www.instagram.com/momiji_bonsai/p/DXXRCdlCHd4/'
     permission: granted
@@ -7389,7 +7378,7 @@ wisteria:
       pt: 'Glicínia de cerca de 20 anos com dois troncos e cachos de flores roxas pendentes, em vaso oval verde-escuro esmaltado, diante de parede cinza.'
       en: 'Wisteria about 20 years old with two trunks and hanging clusters of purple flowers, in a dark green glazed oval pot, against a grey wall.'
       es: 'Glicinia de unos 20 años con dos troncos y racimos colgantes de flores moradas, en maceta oval verde oscuro esmaltada, ante una pared gris.'
-    author: 'Lynne (@mistymoonbonsai)'
+    author: 'Lynne'
     source: 'Instagram'
     url: 'https://www.instagram.com/mistymoonbonsai/p/DXRtU8hDES8/'
     permission: granted
@@ -7400,7 +7389,7 @@ wisteria:
       pt: 'Glicínia de tronco fino e inclinado com copa larga de folhagem verde, em vaso alto e estreito marrom sobre mesa de madeira, diante de parede cinza.'
       en: 'Wisteria with a slender, leaning trunk and a broad crown of green foliage, in a tall, narrow brown pot on a wooden table, against a grey wall.'
       es: 'Glicinia de tronco fino e inclinado con copa ancha de follaje verde, en maceta alta y estrecha marrón sobre mesa de madera, ante una pared gris.'
-    author: 'Tildy (@tildysbonsai)'
+    author: 'Tildy'
     source: 'Instagram'
     url: 'https://www.instagram.com/tildysbonsai/p/DV1zqMKE_PJ/'
     permission: granted
