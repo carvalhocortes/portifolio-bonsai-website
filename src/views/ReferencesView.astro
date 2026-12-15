@@ -24,6 +24,9 @@ const siteHome: Record<string, string> = {
 /** Perfil do autor no Flickr, a partir do link da foto. */
 const flickrProfile = (url: string) =>
   url.match(/^https:\/\/www\.flickr\.com\/photos\/[^/]+\//)?.[0];
+/** Perfil do autor no Instagram, a partir do link da foto. */
+const instagramProfile = (url: string) =>
+  url.match(/^https:\/\/www\.instagram\.com\/([^/]+)\//)?.slice(0, 2);
 const photoGroups = Object.values(
   allWebPhotos().reduce<Record<string, ReturnType<typeof allWebPhotos>>>((acc, p) => {
     (acc[`${p.source}|${p.author}`] ??= []).push(p);
@@ -98,6 +101,7 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
       {photoGroups.map((group) => {
         const first = group[0];
         const profile = first.source === 'Flickr' ? flickrProfile(first.url) : undefined;
+        const insta = first.source === 'Instagram' ? instagramProfile(first.url) : undefined;
         const home = profile ?? siteHome[first.source];
         const licenses = [
           ...new Map(
@@ -114,6 +118,12 @@ const sorted = Object.entries(sources).sort(([, a], [, b]) =>
               <>
                 <strong>{first.author}</strong>.{' '}
                 {home ? <a href={home}>{first.source}</a> : first.source}
+                {insta && (
+                  <>
+                    {' '}
+                    <a href={insta[0]}>@{insta[1]}</a>
+                  </>
+                )}
               </>
             )}
             {licenses.length > 0 && '. '}
