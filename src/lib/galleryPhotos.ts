@@ -9,8 +9,10 @@ export const galleryPhotoSchema = z.strictObject({
   page: z.number().int().positive(),
   /** Nome científico como a legenda da revista traz. */
   latin: text,
-  /** Altura da legenda, em polegadas. */
+  /** Altura da legenda, em polegadas (largura, com `width`). */
   inches: z.number().positive(),
+  /** A revista dá a largura da árvore, não a altura. */
+  width: z.boolean().optional(),
   /** Variedade ou cultivar da espécie da ficha: a legenda avisa. */
   variety: z.boolean().optional(),
 });

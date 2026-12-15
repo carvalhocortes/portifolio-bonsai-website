@@ -199,6 +199,7 @@ const pt = {
     'species.magazineIntro':
       'Exemplares da seção Gallery da edição n.º 8 (jul.–ago. 1990). A altura vem em polegadas na revista; aqui está em centímetros.',
     'species.magazineHeight': 'altura {cm} cm',
+    'species.magazineWidth': 'largura {cm} cm',
     'species.magazineVariety': 'variedade da espécie desta ficha',
     'species.specimens': 'Exemplares em coleções',
     'species.photoBy': 'Foto',

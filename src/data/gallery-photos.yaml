@@ -3,8 +3,9 @@
 # latin: nome como a revista traz · inches: altura da legenda em polegadas · variety: variedade ou cultivar da espécie
 # desta ficha (a legenda avisa) · page: página impressa da revista.
 # Ainda sem ficha no site (aguardam a espécie): potentilla G06, stewartia G11, pilriteiro G12/G19/G23, cerejeira-de-nanquim
-# G14, corilopse G15, estoraque G22, photinia G25–G28. Aguardam refazer (mesa cortada ou torta): G08, G10–G13, G17,
-# G24, G29, G36, G41. G00 (abertura da p.7) aguarda confirmar a espécie.
+# G14, corilopse G15, estoraque G22, photinia G25–G28. G00 (abertura da p.7) aguarda confirmar a espécie.
+# Publicadas com a mesa cortada ou torta (a refazer quando o Gemini voltar): G08, G10, G13, G17, G24, G29, G36, G41.
+# width: a revista dá a largura (G10), não a altura.
 
 juniper:
   - { id: G02, page: 8, latin: Juniperus rigida, inches: 24 }
@@ -12,18 +13,24 @@ juniper:
   - { id: G17, page: 12, latin: Juniperus chinensis, inches: 33 }
   - { id: G18, page: 12, latin: Juniperus chinensis, inches: 31 }
   - { id: G33, page: 16, latin: Juniperus chinensis, inches: 29 }
+  - { id: G24, page: 13, latin: Juniperus chinensis, inches: 31 }
+  - { id: G41, page: 18, latin: Juniperus chinensis, inches: 29 }
 black-pine:
   - { id: G05, page: 8, latin: Pinus thunbergii, inches: 31 }
   - { id: G20, page: 12, latin: Pinus thunbergii, inches: 19 }
   - { id: G34, page: 17, latin: Pinus thunbergii, inches: 25 }
   - { id: G31, page: 16, latin: Pinus thunbergii var. corticosa, inches: 34, variety: true }
+  - { id: G13, page: 10, latin: Pinus thunbergii, inches: 32 }
+  - { id: G36, page: 17, latin: Pinus thunbergii, inches: 20 }
 japanese-white-pine:
   - { id: G30, page: 16, latin: Pinus parviflora, inches: 35 }
   - { id: G39, page: 18, latin: Pinus parviflora, inches: 24 }
+  - { id: G29, page: 16, latin: Pinus parviflora, inches: 35 }
 maple:
   - { id: G16, page: 11, latin: Acer palmatum, inches: 26 }
   - { id: G37, page: 18, latin: Acer palmatum atropurpureum, inches: 29, variety: true }
   - { id: G38, page: 18, latin: Acer palmatum, inches: 22 }
+  - { id: G08, page: 9, latin: Acer buergerianum, inches: 18 }
 beech:
   - { id: G32, page: 16, latin: Fagus crenata, inches: 22 }
 ginkgo:
@@ -37,3 +44,5 @@ holly:
 japanese-apricot:
   - { id: G04, page: 8, latin: Prunus mume, inches: 26 }
   - { id: G07, page: 9, latin: Prunus mume, inches: 21 }
+zelkova:
+  - { id: G10, page: 10, latin: Zelkova serrata, inches: 27, width: true }

@@ -322,7 +322,10 @@ const hasComments = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.catego
                 <figcaption>
                   <em>{p.latin}</em>
                   {p.variety && ` (${t('species.magazineVariety')})`},{' '}
-                  {t('species.magazineHeight').replace('{cm}', String(Math.round(p.inches * 2.54)))}
+                  {t(p.width ? 'species.magazineWidth' : 'species.magazineHeight').replace(
+                    '{cm}',
+                    String(Math.round(p.inches * 2.54)),
+                  )}
                   . <Ref source="bonsai-today" page={`n. 8, p. ${p.page}`} />
                 </figcaption>
               </figure>
