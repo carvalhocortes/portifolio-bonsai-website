@@ -72,9 +72,20 @@ export function photoImage(file: string): ImageMetadata | undefined {
   return magazinePhotos[`../assets/magazine-photos/${file}.jpg`]?.default;
 }
 
-/** Imagem de capa: a última ilustração já gerada do projeto, ou a última foto da demonstração (a árvore mais formada). */
+const projectCovers = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/project-covers/*.jpg',
+  { eager: true },
+);
+
+/**
+ * Imagem de capa (4:3, árvore inteira e centrada). Primeiro a capa própria do projeto, em
+ * src/assets/project-covers/<key>.jpg; sem ela, a última ilustração já gerada, ou a última foto
+ * da demonstração (a árvore mais formada).
+ */
 export function projectCover(project: Project): ImageMetadata | undefined {
   const d = project.data;
+  const own = projectCovers[`../assets/project-covers/${d.key}.jpg`]?.default;
+  if (own) return own;
   if (d.kind === 'demo') return photoImage(d.stages.flatMap((s) => s.photos).at(-1)!.file);
   return stageImages(d.stages.flatMap((s) => s.images)).at(-1)?.image;
 }
