@@ -5,6 +5,7 @@ export const siteConfig = {
   author: 'Fernando Côrtes',
   authorUrl: 'https://carvalhocortes.com.br',
   authorLinkedin: 'https://www.linkedin.com/in/carvalhocortes/',
+  instagram: 'https://www.instagram.com/nebari_bonsai_brasil/',
   repository: 'https://github.com/carvalhocortes/portifolio-bonsai-website',
 
   /**
