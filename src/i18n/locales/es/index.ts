@@ -337,7 +337,7 @@ const es: LocaleDefinition = {
     'display.shohin.3': 'Mesita lateral (hanedashi): un árbol que fluye hacia el estante',
     'display.shohin.4': 'Una sola planta de acompañamiento',
     'home.imageAlt':
-      'Ilustración de un bonsái de jaboticaba con frutos oscuros que brotan del tronco, en una maceta marrón, sobre fondo crema.',
+      'Ilustración de un bonsái de jaboticaba con frutos oscuros que brotan del tronco, en una maceta ovalada color crema, sobre fondo de papel.',
     'social.readMore': 'Léelo completo en el sitio',
     'social.basedOn': 'Basado en',
     'search.type': 'Tipo',
