@@ -23,16 +23,16 @@
     "zones:grid": "tsx scripts/zone-grid.ts"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.4.10",
-    "@astrojs/mdx": "^8.1.6",
-    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/geist-sans": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.4.14",
     "leaflet": "^1.9.4",
     "pagefind": "^1.6.0",
-    "satori": "^0.64.3",
+    "satori": "^0.65.0",
     "satteri": "^0.11.7",
     "yaml": "^2.9.1"
   },
@@ -41,17 +41,17 @@
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@types/leaflet": "^1.9.23",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "geotiff": "^3.0.5",
     "globals": "^17.15.0",
-    "playwright-core": "^1.65.2",
-    "prettier": "^3.10.2",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   }
 }
