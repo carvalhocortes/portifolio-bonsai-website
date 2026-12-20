@@ -8,9 +8,12 @@
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import img004 from '../assets/generated/IMG-004.jpg';
-import img010 from '../assets/generated/IMG-010.jpg';
-import img384 from '../assets/generated/IMG-384.jpg';
+import haveWide from '../assets/generated/start-have-4x3.jpg';
+import haveSquare from '../assets/generated/start-have-1x1.jpg';
+import noneWide from '../assets/generated/start-none-4x3.jpg';
+import noneSquare from '../assets/generated/start-none-1x1.jpg';
+import practiceWide from '../assets/generated/start-practice-4x3.jpg';
+import practiceSquare from '../assets/generated/start-practice-1x1.jpg';
 import ZoneFinder from '../components/ZoneFinder.astro';
 import { zones } from '../lib/taxonomy';
 import { seasons, tasksFor } from '../lib/calendar';
@@ -51,7 +54,8 @@ type PageId = (typeof pages)[number];
  */
 const paths = {
   none: {
-    image: img384,
+    image: noneWide,
+    thumb: noneSquare,
     lessons: [
       'what-is-bonsai',
       'choosing-species',
@@ -63,12 +67,14 @@ const paths = {
     more: ['species', 'zones', 'problems'],
   },
   have: {
-    image: img010,
+    image: haveWide,
+    thumb: haveSquare,
     lessons: ['first-weeks', 'watering', 'light-and-placement', 'soil', 'fertilizing'],
     more: ['problems', 'calendar', 'pots'],
   },
   practice: {
-    image: img004,
+    image: practiceWide,
+    thumb: practiceSquare,
     lessons: [
       'maintenance-pruning',
       'formative-pruning',
@@ -135,10 +141,18 @@ const species = (await getSpecies(locale)).sort(
             <input type="radio" name="path" value={p} />
             <span class="door-card pick">
               <Image
+                class="door-wide"
                 src={paths[p].image}
                 alt=""
                 widths={[320, 520]}
                 sizes="(min-width: 56rem) 30vw, 100vw"
+              />
+              <Image
+                class="door-thumb"
+                src={paths[p].thumb}
+                alt=""
+                widths={[104, 208]}
+                sizes="6.5rem"
               />
               <span class="door-text">
                 <strong>{t(`start.path.${p}` as MessageKey)}</strong>
@@ -577,12 +591,15 @@ const species = (await getSpecies(locale)).sort(
       border-color 0.2s ease,
       box-shadow 0.2s ease;
   }
-  /* 4:3 e um pouco acima do centro: em 16:10 a árvore aramada perdia a copa e os pés do vaso. */
+  /* As imagens já vêm em 4:3 (e em 1:1 para a miniatura do celular), então o cover não corta nada.
+     As duas são lazy: a que fica escondida pelo display: none não chega a ser baixada. */
+  .door-card :global(.door-thumb) {
+    display: none;
+  }
   .door-card :global(img) {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    object-position: 50% 46%;
     display: block;
   }
   /* No celular as portas viram linhas (imagem pequena ao lado do texto), para a pergunta da zona
@@ -592,7 +609,11 @@ const species = (await getSpecies(locale)).sort(
       flex-direction: row;
       align-items: stretch;
     }
-    .door-card :global(img) {
+    .door-card :global(.door-wide) {
+      display: none;
+    }
+    .door-card :global(.door-thumb) {
+      display: block;
       width: 6.5rem;
       flex: none;
       aspect-ratio: 1;
