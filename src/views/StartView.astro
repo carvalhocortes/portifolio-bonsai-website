@@ -87,7 +87,12 @@ const paths = {
   },
 } as const satisfies Record<
   string,
-  { image: ImageMetadata; lessons: readonly string[]; more: readonly PageId[] }
+  {
+    image: ImageMetadata;
+    thumb: ImageMetadata;
+    lessons: readonly string[];
+    more: readonly PageId[];
+  }
 >;
 type Path = keyof typeof paths;
 const pathIds = Object.keys(paths) as Path[];
